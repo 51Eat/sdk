@@ -1,4 +1,147 @@
 # Reference
+## Business: Commerce Selling
+<details><summary><code>client.businessCommerceSelling.<a href="/src/api/resources/businessCommerceSelling/client/Client.ts">getBusinessCommerceAnnouncedSellerTerms</a>({ ...params }) -> FiveOneEat.GetBusinessCommerceAnnouncedSellerTermsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A version 51Eat announced, by the `id` in the selling settings'
+`upcoming_seller_terms`: its text as Markdown and safe HTML, the date
+it takes effect, and when the business's owner today accepted it early
+(null until they have, or once that acceptance was withdrawn or voided
+by an owner change or a newer announcement).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessCommerceSelling.getBusinessCommerceAnnouncedSellerTerms({
+    announcement: "announcement"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.GetBusinessCommerceAnnouncedSellerTermsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessCommerceSellingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.businessCommerceSelling.<a href="/src/api/resources/businessCommerceSelling/client/Client.ts">acceptBusinessCommerceAnnouncedSellerTerms</a>({ ...params }) -> FiveOneEat.AcceptBusinessCommerceAnnouncedSellerTermsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The owner accepts a version 51Eat announced before it takes effect, so
+the business keeps selling on that day. It counts if, that day, the
+same owner still owns the business and hasn't withdrawn the debit
+authorization since; otherwise they accept again then. Only the owner
+can accept (403 otherwise), and the IP address is recorded. A version
+replaced by a newer announcement is refused with 422 on
+`announcement`; one that took effect meanwhile is accepted as the
+current version. Accepting again changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms({
+    "Idempotency-Key": "Idempotency-Key",
+    announcement: "announcement"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.AcceptBusinessCommerceAnnouncedSellerTermsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessCommerceSellingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Customer
 <details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">search</a>({ ...params }) -> FiveOneEat.SearchCustomerResponse</code></summary>
 <dl>
@@ -5275,8 +5418,8 @@ await client.business.commerce.productCategories.update({
 <dl>
 <dd>
 
-Its children become top-level categories and its products, and theirs,
-are left uncategorised.
+Its children become top-level categories and keep their products. Only
+the products filed directly in it are left uncategorised.
 </dd>
 </dl>
 </dd>
@@ -7320,7 +7463,8 @@ await client.business.commerce.products.delete({
 <dl>
 <dd>
 
-The units an option is sold in, the tax codes the business's products
+The units an option is sold in (weight units only for a business that
+sells by weight, from a build that understands them), the tax codes the business's products
 may use (a restaurant seller's are food and drink, with
 `prepared_food_tax_code` as the default; everyone else's are general
 goods), its categories and unarchived locations, and whether it can
@@ -7468,7 +7612,7 @@ await client.business.commerce.variants.create({
     name: "name",
     price: 1.1,
     unit: "each",
-    quantity_step: 1
+    quantity_step: 1.1
 });
 
 ```
@@ -7609,7 +7753,7 @@ await client.business.commerce.variants.update({
     name: "name",
     price: 1.1,
     unit: "each",
-    quantity_step: 1
+    quantity_step: 1.1
 });
 
 ```

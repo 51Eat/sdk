@@ -19,12 +19,26 @@ export interface StoreProductRequest {
     tax_code: string;
     product_category_id?: string | null;
     metadata?: Record<string, unknown> | null;
+    ingredients?: string | null;
+    seo_title?: string | null;
+    seo_description?: string | null;
+    /** The allergens the product contains, as the seller lists them (ids from the catalog options). Left out, an update keeps what is saved; an empty list clears it. */
+    allergen_ids?: string[];
+    /** The certifications it carries: only ones the business itself holds (ids from the catalog options). Left out, an update keeps what is saved; an empty list clears it. */
+    certification_ids?: number[];
     /** Where it's offered: one entry per store or stand and way of buying. `online` needs one that takes pickup orders, `in_person` one that sells in person. */
     availability?: StoreProductRequest.Availability.Item[] | null;
     price?: number | null;
     compare_at_price?: number | null;
     unit?: FiveOneEat.Unit;
+    /** The step buyers add it in, in its unit: whole for counts, up to 3 decimals for a weight unit (lb, oz, kg, g), such as 0.25. */
     quantity_step?: number;
+    /** How much a pack holds, for display only, such as 24 (pints) or 20 (lb). Only an option priced per pack (not by weight) takes it, and only for a business that sells by weight. Left out, an update keeps the stored value; null clears it. */
+    pack_quantity?: number | null;
+    /** What `pack_quantity` is counted in: any unit value, such as pint or lb. Left out, an update keeps the stored value. */
+    pack_unit?: string | null;
+    /** True when the pack holds about that much, shown as "about 20 lb". Only for an option priced per pack. */
+    pack_is_estimate?: boolean;
     starting_stock?: StoreProductRequest.StartingStock.Item[];
 }
 
@@ -51,6 +65,7 @@ export namespace StoreProductRequest {
     export namespace StartingStock {
         export interface Item {
             location_id: string;
+            /** Whole for counts, up to 3 decimals for a weight unit, such as 12.5. */
             count: number;
         }
     }

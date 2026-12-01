@@ -6,6 +6,7 @@ export interface OrderItemResource {
     product_name?: string | undefined;
     variant_name?: (string | null) | undefined;
     sku?: (string | null) | undefined;
+    /** In the line's unit: whole for counts (2), in thousandths for weights (0.4). */
     quantity: number;
     unit_price_cents: number;
     total_cents: number;
