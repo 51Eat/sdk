@@ -9,6 +9,8 @@ export interface CatalogFormOptionsResource {
     tax_code_categories: CatalogFormOptionsResource.TaxCodeCategories.Item[];
     /** A restaurant seller's new products start on it; null for everyone else. */
     prepared_food_tax_code: string | null;
+    /** Whether its discounts apply at checkout: discounts are switched on for it and its plan includes them. */
+    discounts: boolean;
     /** Its product categories, flat: a child names its parent. */
     categories: CatalogFormOptionsResource.Categories.Item[];
     /**

@@ -188,7 +188,8 @@ export class CartsClient {
      * Any of: the store or stand (`location_id`), which clears the pickup
      * time when it changes and leaves lines not offered there flagged; the
      * pickup time (`pickup_at`, a slot's `starts_at`, or null); the buyer's
-     * details; the note. Applied in that order. An online cart takes a
+     * details; the note; the discount code (`discount_code`, or null to take
+     * it off); the tip (`tip`, or null to take it off). Applied in that order. An online cart takes a
      * location that offers pickup now, an in-person cart a stand that sells
      * in person now.
      *

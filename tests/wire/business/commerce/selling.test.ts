@@ -20,9 +20,18 @@ describe("SellingClient", () => {
                     due: true,
                     url: "url",
                 },
+                tips: { available: true, accepts_tips: true },
+                discounts: { available: true, in_plan: true },
                 locations: { stores: 1, stands: 1, switched_off: 1 },
                 approval: { status: "not_requested", requested_at: "requested_at", rejected_reason: "rejected_reason" },
-                upcoming_seller_terms: { effective_on: "effective_on", fee_changes: ["fee_changes"], url: "url" },
+                upcoming_seller_terms: {
+                    id: "id",
+                    version: 1,
+                    effective_on: "effective_on",
+                    fee_changes: ["fee_changes"],
+                    accepted_at: "accepted_at",
+                    url: "url",
+                },
             },
         };
 
@@ -91,9 +100,18 @@ describe("SellingClient", () => {
                     due: true,
                     url: "url",
                 },
+                tips: { available: true, accepts_tips: true },
+                discounts: { available: true, in_plan: true },
                 locations: { stores: 1, stands: 1, switched_off: 1 },
                 approval: { status: "not_requested", requested_at: "requested_at", rejected_reason: "rejected_reason" },
-                upcoming_seller_terms: { effective_on: "effective_on", fee_changes: ["fee_changes"], url: "url" },
+                upcoming_seller_terms: {
+                    id: "id",
+                    version: 1,
+                    effective_on: "effective_on",
+                    fee_changes: ["fee_changes"],
+                    accepted_at: "accepted_at",
+                    url: "url",
+                },
             },
         };
 
@@ -270,9 +288,18 @@ describe("SellingClient", () => {
                     due: true,
                     url: "url",
                 },
+                tips: { available: true, accepts_tips: true },
+                discounts: { available: true, in_plan: true },
                 locations: { stores: 1, stands: 1, switched_off: 1 },
                 approval: { status: "not_requested", requested_at: "requested_at", rejected_reason: "rejected_reason" },
-                upcoming_seller_terms: { effective_on: "effective_on", fee_changes: ["fee_changes"], url: "url" },
+                upcoming_seller_terms: {
+                    id: "id",
+                    version: 1,
+                    effective_on: "effective_on",
+                    fee_changes: ["fee_changes"],
+                    accepted_at: "accepted_at",
+                    url: "url",
+                },
             },
         };
 
@@ -380,9 +407,18 @@ describe("SellingClient", () => {
                     due: true,
                     url: "url",
                 },
+                tips: { available: true, accepts_tips: true },
+                discounts: { available: true, in_plan: true },
                 locations: { stores: 1, stands: 1, switched_off: 1 },
                 approval: { status: "not_requested", requested_at: "requested_at", rejected_reason: "rejected_reason" },
-                upcoming_seller_terms: { effective_on: "effective_on", fee_changes: ["fee_changes"], url: "url" },
+                upcoming_seller_terms: {
+                    id: "id",
+                    version: 1,
+                    effective_on: "effective_on",
+                    fee_changes: ["fee_changes"],
+                    accepted_at: "accepted_at",
+                    url: "url",
+                },
             },
         };
 

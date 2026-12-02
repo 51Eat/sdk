@@ -26,6 +26,9 @@ describe("LinesClient", () => {
                 pickup: { starts_at: "starts_at", local_date: "local_date", local_time: "local_time" },
                 buyer: { email: "email", name: "name", phone: "phone" },
                 customer_note: "customer_note",
+                discount_code: "discount_code",
+                accepts_discount_code: true,
+                tip: { percent: 1, amount_cents: 1 },
                 lines: [
                     {
                         id: "id",
@@ -167,6 +170,9 @@ describe("LinesClient", () => {
                 pickup: { starts_at: "starts_at", local_date: "local_date", local_time: "local_time" },
                 buyer: { email: "email", name: "name", phone: "phone" },
                 customer_note: "customer_note",
+                discount_code: "discount_code",
+                accepts_discount_code: true,
+                tip: { percent: 1, amount_cents: 1 },
                 lines: [
                     {
                         id: "id",
@@ -277,6 +283,9 @@ describe("LinesClient", () => {
                 pickup: { starts_at: "starts_at", local_date: "local_date", local_time: "local_time" },
                 buyer: { email: "email", name: "name", phone: "phone" },
                 customer_note: "customer_note",
+                discount_code: "discount_code",
+                accepts_discount_code: true,
+                tip: { percent: 1, amount_cents: 1 },
                 lines: [
                     {
                         id: "id",

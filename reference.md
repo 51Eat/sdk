@@ -1,4 +1,604 @@
 # Reference
+## Business: Commerce Discounts
+<details><summary><code>client.businessCommerceDiscounts.<a href="/src/api/resources/businessCommerceDiscounts/client/Client.ts">listBusinessCommerceDiscounts</a>() -> FiveOneEat.ListBusinessCommerceDiscountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Those it hasn't archived first, newest first, then the archived ones.
+Each carries `uses`, `target_count` and its `status`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessCommerceDiscounts.listBusinessCommerceDiscounts();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessCommerceDiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.businessCommerceDiscounts.<a href="/src/api/resources/businessCommerceDiscounts/client/Client.ts">createBusinessCommerceDiscount</a>({ ...params }) -> FiveOneEat.CreateBusinessCommerceDiscountResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Answers 201. Money is in dollars and the percentage in percent. A
+`code` makes it a code buyers enter; without one it applies by itself
+when it is the best discount for the order. At most one discount
+applies to an order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessCommerceDiscounts.createBusinessCommerceDiscount({
+    "Idempotency-Key": "Idempotency-Key",
+    name: "name",
+    type: "percent",
+    applies_to: "order"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.StoreDiscountRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessCommerceDiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.businessCommerceDiscounts.<a href="/src/api/resources/businessCommerceDiscounts/client/Client.ts">getBusinessCommerceDiscountFormOptions</a>() -> FiveOneEat.GetBusinessCommerceDiscountFormOptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The business's products and categories to limit a discount to, and the
+clock its dates are read on.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessCommerceDiscounts.getBusinessCommerceDiscountFormOptions();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessCommerceDiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.businessCommerceDiscounts.<a href="/src/api/resources/businessCommerceDiscounts/client/Client.ts">getBusinessCommerceDiscount</a>({ ...params }) -> FiveOneEat.GetBusinessCommerceDiscountResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+With the products or categories it is limited to, as `product_ids` and `category_ids`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessCommerceDiscounts.getBusinessCommerceDiscount({
+    discount: "discount"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.GetBusinessCommerceDiscountRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessCommerceDiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.businessCommerceDiscounts.<a href="/src/api/resources/businessCommerceDiscounts/client/Client.ts">updateBusinessCommerceDiscount</a>({ ...params }) -> FiveOneEat.UpdateBusinessCommerceDiscountResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Send the whole discount again, as the web form does. A buyer who was
+shown a total before the change is asked to check the new one at Pay.
+403 for an archived discount.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessCommerceDiscounts.updateBusinessCommerceDiscount({
+    discount: "discount",
+    name: "name",
+    type: "percent",
+    applies_to: "order",
+    channels: ["online"],
+    is_active: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.UpdateDiscountRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessCommerceDiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.businessCommerceDiscounts.<a href="/src/api/resources/businessCommerceDiscounts/client/Client.ts">archiveBusinessCommerceDiscount</a>({ ...params }) -> FiveOneEat.ArchiveBusinessCommerceDiscountResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Buyers can't use it any more and its code is free again. Orders that
+used it keep their record of it. Archiving an archived discount changes
+nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessCommerceDiscounts.archiveBusinessCommerceDiscount({
+    discount: "discount"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.ArchiveBusinessCommerceDiscountRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessCommerceDiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Business: Commerce Selling
+<details><summary><code>client.businessCommerceSelling.<a href="/src/api/resources/businessCommerceSelling/client/Client.ts">updateBusinessCommerceTips</a>({ ...params }) -> FiveOneEat.UpdateBusinessCommerceTipsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Whether buyers can add a tip to an online pickup order, off until the
+owner opts in. The tip is the buyer's choice, all of it the business's,
+and outside 51Eat's fee. Turning it on is refused (422 on `accepts_tips`)
+until tips are switched on for the business; turning it off always works.
+`tips` in the answer says where it stands.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessCommerceSelling.updateBusinessCommerceTips({
+    accepts_tips: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.UpdateTipsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessCommerceSellingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.businessCommerceSelling.<a href="/src/api/resources/businessCommerceSelling/client/Client.ts">getBusinessCommerceAnnouncedSellerTerms</a>({ ...params }) -> FiveOneEat.GetBusinessCommerceAnnouncedSellerTermsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A version 51Eat announced, by the `id` in the selling settings'
+`upcoming_seller_terms`: its text as Markdown and safe HTML, the date
+it takes effect, and when the business's owner today accepted it early
+(null until they have, or once that acceptance was withdrawn or voided
+by an owner change or a newer announcement).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessCommerceSelling.getBusinessCommerceAnnouncedSellerTerms({
+    announcement: "announcement"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.GetBusinessCommerceAnnouncedSellerTermsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessCommerceSellingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.businessCommerceSelling.<a href="/src/api/resources/businessCommerceSelling/client/Client.ts">acceptBusinessCommerceAnnouncedSellerTerms</a>({ ...params }) -> FiveOneEat.AcceptBusinessCommerceAnnouncedSellerTermsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The owner accepts a version 51Eat announced before it takes effect, so
+the business keeps selling on that day. It counts if, that day, the
+same owner still owns the business and hasn't withdrawn the debit
+authorization since; otherwise they accept again then. Only the owner
+can accept (403 otherwise), and the IP address is recorded. A version
+replaced by a newer announcement is refused with 422 on
+`announcement`; one that took effect meanwhile is accepted as the
+current version. Accepting again changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms({
+    "Idempotency-Key": "Idempotency-Key",
+    announcement: "announcement"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.AcceptBusinessCommerceAnnouncedSellerTermsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessCommerceSellingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Customer
 <details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">search</a>({ ...params }) -> FiveOneEat.SearchCustomerResponse</code></summary>
 <dl>
@@ -2625,7 +3225,8 @@ await client.business.events.listAttendees({
 
 Returns aggregated sales totals: gross revenue, refunds, tickets sold,
 and a per-ticket-type breakdown. Gross revenue counts every paid order,
-including those refunded since; refunds are subtracted once for net.
+including those refunded since; refunds are subtracted once for net,
+and so are the sales tax service fees 51Eat withheld from the organizer.
 </dd>
 </dl>
 </dd>
@@ -5275,8 +5876,8 @@ await client.business.commerce.productCategories.update({
 <dl>
 <dd>
 
-Its children become top-level categories and its products, and theirs,
-are left uncategorised.
+Its children become top-level categories and keep their products. Only
+the products filed directly in it are left uncategorised.
 </dd>
 </dl>
 </dd>
@@ -6925,10 +7526,6 @@ made, with the same status, and never refunds twice.
 await client.business.commerce.orders.refund({
     "Idempotency-Key": "Idempotency-Key",
     order: "order",
-    lines: [{
-            order_item_id: "order_item_id",
-            quantity: "quantity"
-        }],
     reason: "oversell"
 });
 
@@ -11656,7 +12253,8 @@ await client.commerce.carts.getCurrent({
 Any of: the store or stand (`location_id`), which clears the pickup
 time when it changes and leaves lines not offered there flagged; the
 pickup time (`pickup_at`, a slot's `starts_at`, or null); the buyer's
-details; the note. Applied in that order. An online cart takes a
+details; the note; the discount code (`discount_code`, or null to take
+it off); the tip (`tip`, or null to take it off). Applied in that order. An online cart takes a
 location that offers pickup now, an in-person cart a stand that sells
 in person now.
 </dd>
@@ -11873,7 +12471,8 @@ is still taking the money) or `unconfirmed` (Stripe didn't answer; show
 A refusal has a `code` and a `message`: `selling_paused`,
 `checkout_off` (the cart's checkout surface is switched off) and
 `selling_blocked` (with `blocker`) 422, `total_changed` 409 (with the
-new `quote`), `line_unavailable` 409 (with `line_ids`), `sold_out` 409
+new `quote`), `discount_unavailable` 409 (the discount ran out or
+ended; with `reason` and the new `quote`), `line_unavailable` 409 (with `line_ids`), `sold_out` 409
 (with `line_id` and `available`), `slot_full` and `slot_unavailable`
 409, `tax_not_collected` 422, `tax_unavailable` 503, `below_minimum`
 422, `payment_in_progress` 409, `captcha_required` 428 (render
@@ -16281,7 +16880,9 @@ await client.customer.businesses.bulletins.comments.reply({
 Place a temporary hold on tickets for the specified event. Holds expire after 10 minutes.
 A 403 means no ticket type is on sale, or a requested one isn't (inactive, or outside its
 sales window). A sold-out
-event answers 422, like any hold that asks for more tickets than are left.
+event answers 422, like any hold that asks for more tickets than are left. Paid tickets
+can't be held while selling is paused or ticket checkout is switched off: 422 with
+`code: selling_paused` and a `message` to show. Free tickets are unaffected.
 </dd>
 </dl>
 </dd>
@@ -16491,7 +17092,8 @@ Returns a client_secret for the mobile app to confirm payment with Stripe.
 
 A 409 `{status: "paid", message, payment_intent_id}` means these tickets
 are already paid for (the webhook issues them; never pay twice). A 409
-`{status: "processing", message}` means the payment is still in flight.
+`{status: "processing", message}` means the payment is still in flight. A 422 with
+`code: selling_paused` means selling is paused or ticket checkout is switched off.
 </dd>
 </dl>
 </dd>

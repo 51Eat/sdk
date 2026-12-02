@@ -8,5 +8,10 @@ export interface OrderItemResource {
     sku?: (string | null) | undefined;
     quantity: number;
     unit_price_cents: number;
+    /** The line before its discount. */
+    subtotal_cents: number;
+    /** The line's share of the order's discount. */
+    discount_cents: number;
+    /** The line after its discount, as stored at Pay. */
     total_cents: number;
 }

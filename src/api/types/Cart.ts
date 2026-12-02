@@ -16,6 +16,15 @@ export interface Cart {
     pickup: Cart.Pickup | null;
     buyer: Cart.Buyer;
     customer_note: string | null;
+    /** The discount code the buyer entered, or null. The quote says whether it applies. */
+    discount_code: string | null;
+    /** Whether the cart takes a discount code: the business offers discounts and no discount applies to this kind of cart. When false, show no code field. */
+    accepts_discount_code: boolean;
+    /**
+     * The tip the buyer chose, or null for none (the default). The quote says what it comes to,
+     * and whether the cart can take one.
+     */
+    tip: Cart.Tip | null;
     lines: Cart.Lines.Item[];
     line_count: number;
     /** The lines' totals added up, before 51Eat's fee and tax. */
@@ -83,6 +92,15 @@ export namespace Cart {
         email: string | null;
         name: string | null;
         phone: string | null;
+    }
+
+    /**
+     * The tip the buyer chose, or null for none (the default). The quote says what it comes to,
+     * and whether the cart can take one.
+     */
+    export interface Tip {
+        percent: number | null;
+        amount_cents: number | null;
     }
 
     export type Lines = Lines.Item[];

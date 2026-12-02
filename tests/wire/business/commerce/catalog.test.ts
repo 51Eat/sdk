@@ -15,6 +15,7 @@ describe("CatalogClient", () => {
                 tax_codes: [{ id: "id", name: "name", description: null, category: "category" }],
                 tax_code_categories: [{ value: "value", label: "label" }],
                 prepared_food_tax_code: "prepared_food_tax_code",
+                discounts: true,
                 categories: [{ id: "id", name: "name", parent_id: null }],
                 locations: [
                     {
