@@ -53,6 +53,7 @@ describe("CustomerClient", () => {
                         name: "name",
                         description: null,
                         base_price: null,
+                        price_range: null,
                         business: { id: "id", name: "name", handle: "handle" },
                     },
                 ],
