@@ -347,6 +347,187 @@ export class SellingClient {
     }
 
     /**
+     * A version 51Eat announced, by the `id` in the selling settings'
+     * `upcoming_seller_terms`: its text as Markdown and safe HTML, the date
+     * it takes effect, and when the business's owner today accepted it early
+     * (null until they have, or once that acceptance was withdrawn or voided
+     * by an owner change or a newer announcement).
+     *
+     * @param {FiveOneEat.business.commerce.GetAnnouncedSellerTermsSellingRequest} request
+     * @param {SellingClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
+     *
+     * @example
+     *     await client.business.commerce.selling.getAnnouncedSellerTerms({
+     *         announcement: "announcement"
+     *     })
+     */
+    public getAnnouncedSellerTerms(
+        request: FiveOneEat.business.commerce.GetAnnouncedSellerTermsSellingRequest,
+        requestOptions?: SellingClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.business.commerce.GetAnnouncedSellerTermsSellingResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getAnnouncedSellerTerms(request, requestOptions));
+    }
+
+    private async __getAnnouncedSellerTerms(
+        request: FiveOneEat.business.commerce.GetAnnouncedSellerTermsSellingRequest,
+        requestOptions?: SellingClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.GetAnnouncedSellerTermsSellingResponse>> {
+        const { announcement } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                `business/commerce/seller-terms/announcements/${core.url.encodePathParam(announcement)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryParameters: requestOptions?.queryParams,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.business.commerce.GetAnnouncedSellerTermsSellingResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/business/commerce/seller-terms/announcements/{announcement}",
+        );
+    }
+
+    /**
+     * The owner accepts a version 51Eat announced before it takes effect, so
+     * the business keeps selling on that day. It counts if, that day, the
+     * same owner still owns the business and hasn't withdrawn the debit
+     * authorization since; otherwise they accept again then. Only the owner
+     * can accept (403 otherwise), and the IP address is recorded. A version
+     * replaced by a newer announcement is refused with 422 on
+     * `announcement`; one that took effect meanwhile is accepted as the
+     * current version. Accepting again changes nothing.
+     *
+     * @param {FiveOneEat.business.commerce.AcceptAnnouncedSellerTermsSellingRequest} request
+     * @param {SellingClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
+     * @throws {@link FiveOneEat.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.business.commerce.selling.acceptAnnouncedSellerTerms({
+     *         "Idempotency-Key": "Idempotency-Key",
+     *         announcement: "announcement"
+     *     })
+     */
+    public acceptAnnouncedSellerTerms(
+        request: FiveOneEat.business.commerce.AcceptAnnouncedSellerTermsSellingRequest,
+        requestOptions?: SellingClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.business.commerce.AcceptAnnouncedSellerTermsSellingResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__acceptAnnouncedSellerTerms(request, requestOptions));
+    }
+
+    private async __acceptAnnouncedSellerTerms(
+        request: FiveOneEat.business.commerce.AcceptAnnouncedSellerTermsSellingRequest,
+        requestOptions?: SellingClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.AcceptAnnouncedSellerTermsSellingResponse>> {
+        const { announcement, "Idempotency-Key": idempotencyKey } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                `business/commerce/seller-terms/announcements/${core.url.encodePathParam(announcement)}/accept`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryParameters: requestOptions?.queryParams,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.business.commerce.AcceptAnnouncedSellerTermsSellingResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new FiveOneEat.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/business/commerce/seller-terms/announcements/{announcement}/accept",
+        );
+    }
+
+    /**
      * `sells_prepared_food` is only a hint for the admin who decides. Asking
      * again changes nothing and tells nobody twice; a business 51Eat turned
      * down can't ask again (422 on `selling_approval`).

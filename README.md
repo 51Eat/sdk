@@ -45,9 +45,12 @@ Instantiate and use the client with the following:
 import { FiveOneEatClient } from "@51eat/sdk";
 
 const client = new FiveOneEatClient({ token: "YOUR_TOKEN" });
-await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms({
-    "Idempotency-Key": "Idempotency-Key",
-    announcement: "announcement"
+await client.business.auth.register({
+    name: "name",
+    email: "email",
+    password: "password",
+    device_name: "device_name",
+    password_confirmation: "password_confirmation"
 });
 ```
 
@@ -71,7 +74,7 @@ following namespace:
 ```typescript
 import { FiveOneEat } from "@51eat/sdk";
 
-const request: FiveOneEat.GetBusinessCommerceAnnouncedSellerTermsRequest = {
+const request: FiveOneEat.SearchCustomerRequest = {
     ...
 };
 ```
@@ -85,7 +88,7 @@ will be thrown.
 import { FiveOneEatError } from "@51eat/sdk";
 
 try {
-    await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms(...);
+    await client.business.auth.register(...);
 } catch (err) {
     if (err instanceof FiveOneEatError) {
         console.log(err.statusCode);
@@ -148,9 +151,9 @@ For example, `fs.ReadStream` has a `path` property which the SDK uses to retriev
 This SDK supports direct imports of subpackage clients, which allows JavaScript bundlers to tree-shake and include only the imported subpackage code. This results in much smaller bundle sizes.
 
 ```typescript
-import { BusinessCommerceSellingClient } from '@51eat/sdk/businessCommerceSelling';
+import { CustomerClient } from '@51eat/sdk/customer';
 
-const client = new BusinessCommerceSellingClient({...});
+const client = new CustomerClient({...});
 ```
 
 ### Additional Headers
@@ -167,7 +170,7 @@ const client = new FiveOneEatClient({
     }
 });
 
-const response = await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms(..., {
+const response = await client.business.auth.register(..., {
     headers: {
         'X-Custom-Header': 'custom value'
     }
@@ -179,7 +182,7 @@ const response = await client.businessCommerceSelling.acceptBusinessCommerceAnno
 If you would like to send additional query string parameters as part of the request, use the `queryParams` request option.
 
 ```typescript
-const response = await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms(..., {
+const response = await client.business.auth.register(..., {
     queryParams: {
         'customQueryParamKey': 'custom query param value'
     }
@@ -201,7 +204,7 @@ A request is deemed retryable when any of the following HTTP status codes is ret
 Use the `maxRetries` request option to configure this behavior.
 
 ```typescript
-const response = await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms(..., {
+const response = await client.business.auth.register(..., {
     maxRetries: 0 // override maxRetries at the request level
 });
 ```
@@ -211,7 +214,7 @@ const response = await client.businessCommerceSelling.acceptBusinessCommerceAnno
 The SDK defaults to a 60 second timeout. Use the `timeoutInSeconds` option to configure this behavior.
 
 ```typescript
-const response = await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms(..., {
+const response = await client.business.auth.register(..., {
     timeoutInSeconds: 30 // override timeout to 30s
 });
 ```
@@ -222,7 +225,7 @@ The SDK allows users to abort requests at any point by passing in an abort signa
 
 ```typescript
 const controller = new AbortController();
-const response = await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms(..., {
+const response = await client.business.auth.register(..., {
     abortSignal: controller.signal
 });
 controller.abort(); // aborts the request
@@ -234,7 +237,7 @@ The SDK provides access to raw response data, including headers, through the `.w
 The `.withRawResponse()` method returns a promise that results to an object with a `data` and a `rawResponse` property.
 
 ```typescript
-const { data, rawResponse } = await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms(...).withRawResponse();
+const { data, rawResponse } = await client.business.auth.register(...).withRawResponse();
 
 console.log(data);
 console.log(rawResponse.headers['X-My-Header']);

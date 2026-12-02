@@ -22,28 +22,6 @@
             },
             "default": "./dist/cjs/index.js"
         },
-        "./businessCommerceSelling": {
-            "import": {
-                "types": "./dist/esm/api/resources/businessCommerceSelling/exports.d.mts",
-                "default": "./dist/esm/api/resources/businessCommerceSelling/exports.mjs"
-            },
-            "require": {
-                "types": "./dist/cjs/api/resources/businessCommerceSelling/exports.d.ts",
-                "default": "./dist/cjs/api/resources/businessCommerceSelling/exports.js"
-            },
-            "default": "./dist/cjs/api/resources/businessCommerceSelling/exports.js"
-        },
-        "./businessPopUps": {
-            "import": {
-                "types": "./dist/esm/api/resources/businessPopUps/exports.d.mts",
-                "default": "./dist/esm/api/resources/businessPopUps/exports.mjs"
-            },
-            "require": {
-                "types": "./dist/cjs/api/resources/businessPopUps/exports.d.ts",
-                "default": "./dist/cjs/api/resources/businessPopUps/exports.js"
-            },
-            "default": "./dist/cjs/api/resources/businessPopUps/exports.js"
-        },
         "./customer": {
             "import": {
                 "types": "./dist/esm/api/resources/customer/exports.d.mts",
@@ -417,6 +395,17 @@
                 "default": "./dist/cjs/api/resources/business/resources/commerce/resources/stock/exports.js"
             },
             "default": "./dist/cjs/api/resources/business/resources/commerce/resources/stock/exports.js"
+        },
+        "./business/commerce/popUps": {
+            "import": {
+                "types": "./dist/esm/api/resources/business/resources/commerce/resources/popUps/exports.d.mts",
+                "default": "./dist/esm/api/resources/business/resources/commerce/resources/popUps/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/business/resources/commerce/resources/popUps/exports.d.ts",
+                "default": "./dist/cjs/api/resources/business/resources/commerce/resources/popUps/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/business/resources/commerce/resources/popUps/exports.js"
         },
         "./business/events/ticketTypes": {
             "import": {

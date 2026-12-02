@@ -5,6 +5,7 @@ import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } 
 import { CatalogClient } from "../resources/catalog/client/Client.js";
 import { LocationsClient } from "../resources/locations/client/Client.js";
 import { OrdersClient } from "../resources/orders/client/Client.js";
+import { PopUpsClient } from "../resources/popUps/client/Client.js";
 import { ProductCategoriesClient } from "../resources/productCategories/client/Client.js";
 import { ProductImagesClient } from "../resources/productImages/client/Client.js";
 import { ProductsClient } from "../resources/products/client/Client.js";
@@ -27,6 +28,7 @@ export class CommerceClient {
     protected _productImages: ProductImagesClient | undefined;
     protected _selling: SellingClient | undefined;
     protected _stock: StockClient | undefined;
+    protected _popUps: PopUpsClient | undefined;
 
     constructor(options: CommerceClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -66,5 +68,9 @@ export class CommerceClient {
 
     public get stock(): StockClient {
         return (this._stock ??= new StockClient(this._options));
+    }
+
+    public get popUps(): PopUpsClient {
+        return (this._popUps ??= new PopUpsClient(this._options));
     }
 }
