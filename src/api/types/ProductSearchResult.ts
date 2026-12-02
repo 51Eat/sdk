@@ -4,11 +4,27 @@ export interface ProductSearchResult {
     id: string;
     name: string;
     description: string | null;
+    /** Always null: the commerce rebuild removed this column. Read `price_range`. */
     base_price: number | null;
+    /**
+     * The public price across the product's priced variants, in cents;
+     * null when none is priced. Same shape as the catalog's `price_range`.
+     */
+    price_range: ProductSearchResult.PriceRange | null;
     business: ProductSearchResult.Business;
 }
 
 export namespace ProductSearchResult {
+    /**
+     * The public price across the product's priced variants, in cents;
+     * null when none is priced. Same shape as the catalog's `price_range`.
+     */
+    export interface PriceRange {
+        min_cents: number;
+        max_cents: number;
+        currency: string;
+    }
+
     export interface Business {
         id: string;
         name: string;

@@ -277,8 +277,8 @@ export class ProductCategoriesClient {
     }
 
     /**
-     * Its children become top-level categories and its products, and theirs,
-     * are left uncategorised.
+     * Its children become top-level categories and keep their products. Only
+     * the products filed directly in it are left uncategorised.
      *
      * @param {FiveOneEat.business.commerce.DeleteProductCategoriesRequest} request
      * @param {ProductCategoriesClient.RequestOptions} requestOptions - Request-specific configuration.

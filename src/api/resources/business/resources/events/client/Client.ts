@@ -886,7 +886,8 @@ export class EventsClient {
     /**
      * Returns aggregated sales totals: gross revenue, refunds, tickets sold,
      * and a per-ticket-type breakdown. Gross revenue counts every paid order,
-     * including those refunded since; refunds are subtracted once for net.
+     * including those refunded since; refunds are subtracted once for net,
+     * and so are the sales tax service fees 51Eat withheld from the organizer.
      *
      * @param {FiveOneEat.business.SalesSummaryEventsRequest} request
      * @param {EventsClient.RequestOptions} requestOptions - Request-specific configuration.

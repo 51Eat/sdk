@@ -1,0 +1,28 @@
+# Changelog
+
+## 2.3.0
+
+Generated from 51Eat/web `staging` at fcba59e0 (includes web #601 and #604), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. Nothing was removed and no method, parameter, or type was renamed. Upgrading from 2.2.0 needs no runtime changes. Type checking can flag the "Type corrections" below, and hand-built objects of response types that gained required fields (see "Added").
+
+### Added
+
+- `ProductSearchResult.price_range` (`{ min_cents, max_cents, currency } | null`) on `customer.search` results: the public price across the product's priced variants, in cents; `null` when none is priced. `base_price` is still there; it is always `null` now and is marked deprecated, so read `price_range` instead (51EAT-451). It is required in the response type, so a hand-built `ProductSearchResult` fixture needs it too.
+- `publicLists.get` needs no token (51EAT-425). It no longer reads the client's auth, so a guest can open a shared list from a client created without `token`, and it sends no `Authorization` header. Other endpoints still require a token.
+- `businessCommerceSelling` client, with `getBusinessCommerceAnnouncedSellerTerms` and `acceptBusinessCommerceAnnouncedSellerTerms`, for announced seller terms (`business/commerce/seller-terms/announcements/{announcement}`), plus the `BusinessAnnouncedSellerTerms` type.
+- `BusinessSelling.upcoming_seller_terms` gains `id`, `version` and `accepted_at`. They are required in the response type, so code that builds this object by hand, such as a test fixture typed `BusinessSelling.UpcomingSellerTerms`, needs them too.
+- Optional `Idempotency-Key` header on `customer.events.ticketing.holdTickets`, `createPaymentIntent` and `confirmOrder`. Paid tickets can't be held or bought while selling is paused or ticket checkout is switched off (422, `code: selling_paused`).
+- `seller_tax_fee_cents` and `seller_tax_fee_returned_cents` on `BusinessEventOrderDetail`, and the sales tax service fee in the event sales summary.
+- Doc-comment updates (deleting a product category keeps its subcategories' products).
+
+### Type corrections
+
+These three fields on `BusinessEventOrderDetail` (`business.events.orders.get`) now describe what the API already returned. The runtime response is unchanged; only the TypeScript types differ. Code that read them under the old types may need a type fix.
+
+- `transaction`: `Transaction | undefined` is now `Transaction | null | undefined`.
+- `created_at` and `updated_at`: `string` is now `string | null`.
+- `tickets`: `string` is now an array of `{ id, ticket_number, status, used_at, ticket_type }`.
+
+### Other
+
+- `.fernignore` now lists `CHANGELOG.md`.
+- A wire test checks that `publicLists.get` works on a client with no token and sends no `Authorization` header, and that an authenticated endpoint still refuses to send without one.

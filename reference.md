@@ -1,4 +1,147 @@
 # Reference
+## Business: Commerce Selling
+<details><summary><code>client.businessCommerceSelling.<a href="/src/api/resources/businessCommerceSelling/client/Client.ts">getBusinessCommerceAnnouncedSellerTerms</a>({ ...params }) -> FiveOneEat.GetBusinessCommerceAnnouncedSellerTermsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A version 51Eat announced, by the `id` in the selling settings'
+`upcoming_seller_terms`: its text as Markdown and safe HTML, the date
+it takes effect, and when the business's owner today accepted it early
+(null until they have, or once that acceptance was withdrawn or voided
+by an owner change or a newer announcement).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessCommerceSelling.getBusinessCommerceAnnouncedSellerTerms({
+    announcement: "announcement"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.GetBusinessCommerceAnnouncedSellerTermsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessCommerceSellingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.businessCommerceSelling.<a href="/src/api/resources/businessCommerceSelling/client/Client.ts">acceptBusinessCommerceAnnouncedSellerTerms</a>({ ...params }) -> FiveOneEat.AcceptBusinessCommerceAnnouncedSellerTermsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The owner accepts a version 51Eat announced before it takes effect, so
+the business keeps selling on that day. It counts if, that day, the
+same owner still owns the business and hasn't withdrawn the debit
+authorization since; otherwise they accept again then. Only the owner
+can accept (403 otherwise), and the IP address is recorded. A version
+replaced by a newer announcement is refused with 422 on
+`announcement`; one that took effect meanwhile is accepted as the
+current version. Accepting again changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms({
+    "Idempotency-Key": "Idempotency-Key",
+    announcement: "announcement"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.AcceptBusinessCommerceAnnouncedSellerTermsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessCommerceSellingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Customer
 <details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">search</a>({ ...params }) -> FiveOneEat.SearchCustomerResponse</code></summary>
 <dl>
@@ -2625,7 +2768,8 @@ await client.business.events.listAttendees({
 
 Returns aggregated sales totals: gross revenue, refunds, tickets sold,
 and a per-ticket-type breakdown. Gross revenue counts every paid order,
-including those refunded since; refunds are subtracted once for net.
+including those refunded since; refunds are subtracted once for net,
+and so are the sales tax service fees 51Eat withheld from the organizer.
 </dd>
 </dl>
 </dd>
@@ -5275,8 +5419,8 @@ await client.business.commerce.productCategories.update({
 <dl>
 <dd>
 
-Its children become top-level categories and its products, and theirs,
-are left uncategorised.
+Its children become top-level categories and keep their products. Only
+the products filed directly in it are left uncategorised.
 </dd>
 </dl>
 </dd>
@@ -16281,7 +16425,9 @@ await client.customer.businesses.bulletins.comments.reply({
 Place a temporary hold on tickets for the specified event. Holds expire after 10 minutes.
 A 403 means no ticket type is on sale, or a requested one isn't (inactive, or outside its
 sales window). A sold-out
-event answers 422, like any hold that asks for more tickets than are left.
+event answers 422, like any hold that asks for more tickets than are left. Paid tickets
+can't be held while selling is paused or ticket checkout is switched off: 422 with
+`code: selling_paused` and a `message` to show. Free tickets are unaffected.
 </dd>
 </dl>
 </dd>
@@ -16491,7 +16637,8 @@ Returns a client_secret for the mobile app to confirm payment with Stripe.
 
 A 409 `{status: "paid", message, payment_intent_id}` means these tickets
 are already paid for (the webhook issues them; never pay twice). A 409
-`{status: "processing", message}` means the payment is still in flight.
+`{status: "processing", message}` means the payment is still in flight. A 422 with
+`code: selling_paused` means selling is paused or ticket checkout is switched off.
 </dd>
 </dl>
 </dd>

@@ -162,10 +162,14 @@ describe("OrdersClient", () => {
                     refunded_at: "2024-01-15T09:30:00Z",
                     refund_reason: "refund_reason",
                 },
+                seller_tax_fee_cents: 1,
+                seller_tax_fee_returned_cents: 1,
                 user: { id: "id", name: "name", email: "email" },
-                tickets: "tickets",
-                created_at: "created_at",
-                updated_at: "updated_at",
+                tickets: [
+                    { id: "id", ticket_number: "ticket_number", status: "status", used_at: null, ticket_type: null },
+                ],
+                created_at: "2024-01-15T09:30:00Z",
+                updated_at: "2024-01-15T09:30:00Z",
             },
         };
 

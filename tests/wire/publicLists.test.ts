@@ -72,4 +72,66 @@ describe("PublicListsClient", () => {
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
     });
+
+    // Guests open shared lists with no token. The endpoint needs no auth, so the client
+    // must neither throw for a missing token nor send an Authorization header.
+    // (This file is in .fernignore, so Fern keeps it across regenerations.)
+    test("get with no token sends no Authorization header", async () => {
+        const server = mockServerPool.createServer();
+        const sentHeaders: Headers[] = [];
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            environment: server.baseUrl,
+            fetch: async (input, init) => {
+                sentHeaders.push(new Headers(init?.headers));
+                return fetch(input, init);
+            },
+        });
+
+        const rawResponseBody = {
+            data: {
+                id: "id",
+                name: "name",
+                description: null,
+                slug: "slug",
+                owner_name: "owner_name",
+                items: [],
+                created_at: "created_at",
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .get("/public/lists/businessList")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.publicLists.get({
+            businessList: "businessList",
+        });
+
+        expect(response).toEqual(rawResponseBody);
+        expect(sentHeaders).toHaveLength(1);
+        expect(sentHeaders[0].has("authorization")).toBe(false);
+    });
+
+    test("an authenticated endpoint still refuses to send without a token", async () => {
+        const server = mockServerPool.createServer();
+        const sent: unknown[] = [];
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            environment: server.baseUrl,
+            fetch: async (input, init) => {
+                sent.push(input);
+                return fetch(input, init);
+            },
+        });
+
+        await expect(async () => {
+            return await client.business.auth.me();
+        }).rejects.toThrow();
+        expect(sent).toHaveLength(0);
+    });
 });

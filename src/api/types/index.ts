@@ -27,6 +27,7 @@ export * from "./BardSetValues.js";
 export * from "./BardTastingNotesSetValues.js";
 export * from "./BardTextNode.js";
 export * from "./BusinessAllergen.js";
+export * from "./BusinessAnnouncedSellerTerms.js";
 export * from "./BusinessBulletin.js";
 export * from "./BusinessBulletinComment.js";
 export * from "./BusinessBulletinCommentReply.js";
