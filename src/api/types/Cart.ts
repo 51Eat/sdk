@@ -10,7 +10,7 @@ export interface Cart {
     business: Cart.Business;
     /** `online` (pickup) or `in_person` (at a stand). */
     channel: Cart.Channel;
-    /** The store or stand chosen; null until an online cart's buyer chooses one. */
+    /** The store, stand or pop-up chosen; null until an online cart's buyer chooses one. */
     location: Cart.Location | null;
     /** The pickup slot chosen, an online cart's only. */
     pickup: Cart.Pickup | null;
@@ -41,25 +41,37 @@ export namespace Cart {
     export type Channel = (typeof Channel)[keyof typeof Channel];
 
     /**
-     * The store or stand chosen; null until an online cart's buyer chooses one.
+     * The store, stand or pop-up chosen; null until an online cart's buyer chooses one.
      */
     export interface Location {
         id: string;
-        /** `store` or `stand`. */
+        /** `store`, `stand` or `pop_up`. */
         kind: Location.Kind;
         is_main: boolean;
         name: string;
         timezone: string;
+        /** A pop-up's dates, as the locations list gives them. Null for a store or stand. */
+        pop_up: Location.PopUp | null;
         address: Location.Address;
     }
 
     export namespace Location {
-        /** `store` or `stand`. */
+        /** `store`, `stand` or `pop_up`. */
         export const Kind = {
             Store: "store",
             Stand: "stand",
+            PopUp: "pop_up",
         } as const;
         export type Kind = (typeof Kind)[keyof typeof Kind];
+
+        /**
+         * A pop-up's dates, as the locations list gives them. Null for a store or stand.
+         */
+        export interface PopUp {
+            starts_at: string;
+            ends_at: string;
+            orders_close_at: string | null;
+        }
 
         export interface Address {
             line1: string | null;

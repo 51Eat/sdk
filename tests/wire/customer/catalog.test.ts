@@ -23,6 +23,7 @@ describe("CatalogClient", () => {
                     longitude: 1.1,
                     phone: "phone",
                     timezone: "timezone",
+                    pop_up: { starts_at: "starts_at", ends_at: "ends_at", orders_close_at: null },
                     always_open: true,
                     opening_hours: {
                         schedule: [

@@ -269,8 +269,8 @@ export class CartsClient {
 
     /**
      * The pickup slots at the cart's location from `from` to `until`, on the
-     * location's own clock: a week from today unless asked otherwise, and
-     * at most 14 days. Each says how many places are left. A location that
+     * location's own clock: a week from today unless asked otherwise (from a
+     * pop-up's first day, when that's later), and at most 14 days. Each says how many places are left. A location that
      * doesn't take pickup orders at the moment has none. 422 for a cart with
      * no location yet, or an in-person cart.
      *

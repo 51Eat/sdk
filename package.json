@@ -1,6 +1,6 @@
 {
     "name": "@51eat/sdk",
-    "version": "2.3.0",
+    "version": "2.4.0",
     "private": false,
     "repository": {
         "type": "git",
@@ -32,6 +32,17 @@
                 "default": "./dist/cjs/api/resources/businessCommerceSelling/exports.js"
             },
             "default": "./dist/cjs/api/resources/businessCommerceSelling/exports.js"
+        },
+        "./businessPopUps": {
+            "import": {
+                "types": "./dist/esm/api/resources/businessPopUps/exports.d.mts",
+                "default": "./dist/esm/api/resources/businessPopUps/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/businessPopUps/exports.d.ts",
+                "default": "./dist/cjs/api/resources/businessPopUps/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/businessPopUps/exports.js"
         },
         "./customer": {
             "import": {

@@ -26,6 +26,7 @@ describe("ExploreClient", () => {
                     {
                         id: "id",
                         title: "title",
+                        recurring: true,
                         notes: null,
                         address: null,
                         city: null,
@@ -34,7 +35,7 @@ describe("ExploreClient", () => {
                         country: null,
                         latitude: null,
                         longitude: null,
-                        hours: { key: { isOpen: true, openTime: "openTime", closeTime: "closeTime" } },
+                        hours: { key: { isOpen: true, openTime: null, closeTime: null } },
                         full_address: "full_address",
                         starts_at: "starts_at",
                         ends_at: "ends_at",

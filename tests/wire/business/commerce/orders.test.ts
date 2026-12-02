@@ -135,6 +135,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -270,6 +271,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -436,6 +438,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -611,6 +614,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -791,6 +795,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -957,6 +962,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",

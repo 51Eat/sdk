@@ -16,6 +16,12 @@ export interface BusinessCommerceOrder {
     channel: BusinessCommerceOrder.Channel | null;
     placed_at: string | null;
     location: BusinessCommerceOrder.Location;
+    /**
+     * Where refunded units go back on hand unless you choose otherwise: the store or
+     * stand itself, or for a pop-up the store or stand its stock comes from. Null when
+     * that place keeps no stock, or the order's location is gone.
+     */
+    restock_location_id: string | null;
     pickup: BusinessCommerceOrder.Pickup | null;
     buyer: BusinessCommerceOrder.Buyer;
     customer_note: string | null;
@@ -154,7 +160,7 @@ export namespace BusinessCommerceOrder {
             type: string;
             at: string;
             actor: string | null;
-            /** `business_web`, `business_app`, `nova`, `checkout`, `webhook`, `sweep` or `system`. */
+            /** `business_web`, `business_app`, `nova`, `checkout`, `webhook`, `sweep`, `system`, or `buyer` (the buyer cancelled an order the seller moved). */
             source: string;
             reason: string | null;
             /** True for a partial pickup. */
