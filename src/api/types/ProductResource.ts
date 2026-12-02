@@ -22,6 +22,7 @@ export interface ProductResource {
     /** Where it's offered: each of the business's locations and a way of buying there. */
     availability?: ProductResource.Availability.Item[] | undefined;
     default_variant?: FiveOneEat.VariantResource | undefined;
+    recurring_offer?: (FiveOneEat.RecurringOffer | null) | undefined;
     created_at: string | null;
     updated_at: string | null;
 }

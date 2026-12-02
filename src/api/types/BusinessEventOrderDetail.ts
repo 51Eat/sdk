@@ -6,11 +6,20 @@ export interface BusinessEventOrderDetail {
     id: string;
     event_id: string;
     order_number: string;
-    transaction?: FiveOneEat.Transaction | undefined;
+    transaction?: (FiveOneEat.Transaction | null) | undefined;
+    /**
+     * The sales tax service fee 51Eat withheld from the organizer's share
+     * of this order for Stripe Tax (seller terms v2 §8A), in cents; 0 when
+     * none. Not in the buyer's total, and never refunded to them. Null on
+     * an order with no payment.
+     */
+    seller_tax_fee_cents?: number | undefined;
+    /** The part of that fee 51Eat gave back to the organizer because a refund of this order was 51Eat's error, in cents. Null on an order with no payment. */
+    seller_tax_fee_returned_cents?: number | undefined;
     user?: BusinessEventOrderDetail.User | undefined;
-    tickets?: string | undefined;
-    created_at: string;
-    updated_at: string;
+    tickets?: BusinessEventOrderDetail.Tickets.Item[] | undefined;
+    created_at: string | null;
+    updated_at: string | null;
 }
 
 export namespace BusinessEventOrderDetail {
@@ -18,5 +27,25 @@ export namespace BusinessEventOrderDetail {
         id: string;
         name: string;
         email: string;
+    }
+
+    export type Tickets = Tickets.Item[];
+
+    export namespace Tickets {
+        export interface Item {
+            id: string;
+            ticket_number: string;
+            status: string;
+            used_at: string | null;
+            ticket_type: Item.TicketType | null;
+        }
+
+        export namespace Item {
+            export interface TicketType {
+                id: string;
+                name: string;
+                price: string;
+            }
+        }
     }
 }

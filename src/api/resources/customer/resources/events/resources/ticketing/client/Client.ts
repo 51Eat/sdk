@@ -5,7 +5,7 @@ import {
     type NormalizedClientOptionsWithAuth,
     normalizeClientOptionsWithAuth,
 } from "../../../../../../../../BaseClient.js";
-import { mergeHeaders } from "../../../../../../../../core/headers.js";
+import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../../../../../core/headers.js";
 import * as core from "../../../../../../../../core/index.js";
 import * as environments from "../../../../../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../../../../../errors/handleNonStatusCodeError.js";
@@ -29,7 +29,9 @@ export class TicketingClient {
      * Place a temporary hold on tickets for the specified event. Holds expire after 10 minutes.
      * A 403 means no ticket type is on sale, or a requested one isn't (inactive, or outside its
      * sales window). A sold-out
-     * event answers 422, like any hold that asks for more tickets than are left.
+     * event answers 422, like any hold that asks for more tickets than are left. Paid tickets
+     * can't be held while selling is paused or ticket checkout is switched off: 422 with
+     * `code: selling_paused` and a `message` to show. Free tickets are unaffected.
      *
      * @param {FiveOneEat.customer.events.StoreTicketHoldRequest} request
      * @param {TicketingClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -59,11 +61,12 @@ export class TicketingClient {
         request: FiveOneEat.customer.events.StoreTicketHoldRequest,
         requestOptions?: TicketingClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.customer.events.HoldTicketsTicketingResponse>> {
-        const { eventId, ..._body } = request;
+        const { eventId, "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -293,7 +296,8 @@ export class TicketingClient {
      *
      * A 409 `{status: "paid", message, payment_intent_id}` means these tickets
      * are already paid for (the webhook issues them; never pay twice). A 409
-     * `{status: "processing", message}` means the payment is still in flight.
+     * `{status: "processing", message}` means the payment is still in flight. A 422 with
+     * `code: selling_paused` means selling is paused or ticket checkout is switched off.
      *
      * @param {FiveOneEat.customer.events.CreatePaymentIntentRequest} request
      * @param {TicketingClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -326,11 +330,12 @@ export class TicketingClient {
         request: FiveOneEat.customer.events.CreatePaymentIntentRequest,
         requestOptions?: TicketingClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.customer.events.CreatePaymentIntentTicketingResponse>> {
-        const { eventId, ..._body } = request;
+        const { eventId, "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({
@@ -417,11 +422,12 @@ export class TicketingClient {
         request: FiveOneEat.customer.events.StoreTicketOrderRequest,
         requestOptions?: TicketingClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.customer.events.ConfirmOrderTicketingResponse>> {
-        const { eventId, ..._body } = request;
+        const { eventId, "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey }),
             requestOptions?.headers,
         );
         const _response = await core.fetcher({

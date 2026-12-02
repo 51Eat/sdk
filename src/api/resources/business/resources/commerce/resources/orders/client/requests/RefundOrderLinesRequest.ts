@@ -18,7 +18,7 @@ export interface RefundOrderLinesRequest {
     /** Required, 1–255 characters, new for each refund you mean to make. Kept on the refund. */
     "Idempotency-Key": string;
     lines: RefundOrderLinesRequest.Lines.Item[];
-    /** Why money went back to the buyer: `refunds.reason_code` (51EAT-286). Decision 29 decides 51Eat's fee: when 51Eat or the business is at fault (`oversell`, `business_cancelled`, `unavailable`, `platform_error`), the buyer also gets back the fee share of the refunded lines and its tax. For the rest, 51Eat keeps them. */
+    /** Why money went back to the buyer: `refunds.reason_code` (51EAT-286). Decision 29 decides 51Eat's fee: when 51Eat or the business is at fault (`oversell`, `business_cancelled`, `unavailable`, `platform_error`), the buyer also gets back the fee share of the refunded lines and its tax. So do they for `subscription_cancelled` (51EAT-306): a subscription delivery charged after the buyer cancelled, which they never agreed to pay. For the rest, 51Eat keeps them. */
     reason: RefundOrderLinesRequest.Reason;
     note?: string | null;
 }
@@ -37,7 +37,7 @@ export namespace RefundOrderLinesRequest {
         }
     }
 
-    /** Why money went back to the buyer: `refunds.reason_code` (51EAT-286). Decision 29 decides 51Eat's fee: when 51Eat or the business is at fault (`oversell`, `business_cancelled`, `unavailable`, `platform_error`), the buyer also gets back the fee share of the refunded lines and its tax. For the rest, 51Eat keeps them. */
+    /** Why money went back to the buyer: `refunds.reason_code` (51EAT-286). Decision 29 decides 51Eat's fee: when 51Eat or the business is at fault (`oversell`, `business_cancelled`, `unavailable`, `platform_error`), the buyer also gets back the fee share of the refunded lines and its tax. So do they for `subscription_cancelled` (51EAT-306): a subscription delivery charged after the buyer cancelled, which they never agreed to pay. For the rest, 51Eat keeps them. */
     export const Reason = {
         Oversell: "oversell",
         BusinessCancelled: "business_cancelled",

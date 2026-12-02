@@ -50,9 +50,9 @@ export function normalizeClientOptions<T extends BaseClientOptions = BaseClientO
     const headers = mergeHeaders(
         {
             "X-Fern-Language": "JavaScript",
-            "X-Fern-SDK-Name": "@51eat/sdk",
-            "X-Fern-SDK-Version": "2.2.0",
-            "User-Agent": "@51eat/sdk/2.2.0",
+            "X-Fern-SDK-Name": "",
+            "X-Fern-SDK-Version": "2.3.0",
+            "User-Agent": "/2.3.0",
             "X-Fern-Runtime": core.RUNTIME.type,
             "X-Fern-Runtime-Version": core.RUNTIME.version,
         },

@@ -21,4 +21,8 @@ export interface PayRequest {
     save_card?: boolean;
     /** The Turnstile token, once Pay answered `captcha_required`. */
     captcha_token?: string | null;
+    /** For a cart holding a subscription: the buyer ticked the box beside the quote's `subscription.disclosure`. */
+    subscription_consent?: boolean;
+    /** For a cart holding a subscription: the quote's `subscription.disclosure.digest`, for the terms the buyer was shown. */
+    subscription_terms_digest?: string | null;
 }

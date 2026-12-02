@@ -14,4 +14,9 @@ export interface CartLineRequest {
     variant_id: string;
     /** In the variant's unit, a whole number of its steps: "2", or "1.5" in steps of 0.5. */
     quantity: string;
+    /**
+     * Subscribe for pickup every 1, 2 or 4 weeks instead of buying once (51EAT-306): signed-in buyers only, for a
+     * product the seller offers that often, in an online cart with nothing else in it.
+     */
+    subscription_frequency_weeks?: number | null;
 }

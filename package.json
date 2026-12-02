@@ -1,6 +1,6 @@
 {
     "name": "@51eat/sdk",
-    "version": "2.2.0",
+    "version": "2.3.0",
     "private": false,
     "repository": {
         "type": "git",
@@ -22,6 +22,50 @@
             },
             "default": "./dist/cjs/index.js"
         },
+        "./businessCommerceSelling": {
+            "import": {
+                "types": "./dist/esm/api/resources/businessCommerceSelling/exports.d.mts",
+                "default": "./dist/esm/api/resources/businessCommerceSelling/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/businessCommerceSelling/exports.d.ts",
+                "default": "./dist/cjs/api/resources/businessCommerceSelling/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/businessCommerceSelling/exports.js"
+        },
+        "./businessCommerceProducts": {
+            "import": {
+                "types": "./dist/esm/api/resources/businessCommerceProducts/exports.d.mts",
+                "default": "./dist/esm/api/resources/businessCommerceProducts/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/businessCommerceProducts/exports.d.ts",
+                "default": "./dist/cjs/api/resources/businessCommerceProducts/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/businessCommerceProducts/exports.js"
+        },
+        "./businessSubscribers": {
+            "import": {
+                "types": "./dist/esm/api/resources/businessSubscribers/exports.d.mts",
+                "default": "./dist/esm/api/resources/businessSubscribers/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/businessSubscribers/exports.d.ts",
+                "default": "./dist/cjs/api/resources/businessSubscribers/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/businessSubscribers/exports.js"
+        },
+        "./commerceSubscriptionDeliveries": {
+            "import": {
+                "types": "./dist/esm/api/resources/commerceSubscriptionDeliveries/exports.d.mts",
+                "default": "./dist/esm/api/resources/commerceSubscriptionDeliveries/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/commerceSubscriptionDeliveries/exports.d.ts",
+                "default": "./dist/cjs/api/resources/commerceSubscriptionDeliveries/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/commerceSubscriptionDeliveries/exports.js"
+        },
         "./customer": {
             "import": {
                 "types": "./dist/esm/api/resources/customer/exports.d.mts",
@@ -32,6 +76,17 @@
                 "default": "./dist/cjs/api/resources/customer/exports.js"
             },
             "default": "./dist/cjs/api/resources/customer/exports.js"
+        },
+        "./customerSubscriptions": {
+            "import": {
+                "types": "./dist/esm/api/resources/customerSubscriptions/exports.d.mts",
+                "default": "./dist/esm/api/resources/customerSubscriptions/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/customerSubscriptions/exports.d.ts",
+                "default": "./dist/cjs/api/resources/customerSubscriptions/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/customerSubscriptions/exports.js"
         },
         "./publicLists": {
             "import": {

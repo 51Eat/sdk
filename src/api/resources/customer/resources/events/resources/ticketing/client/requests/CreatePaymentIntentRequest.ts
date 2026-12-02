@@ -15,6 +15,8 @@
  */
 export interface CreatePaymentIntentRequest {
     eventId: string;
+    /** Optional, 1–255 characters, new for each tap of Pay. A retry with the same key and body gets the first answer back (`Idempotent-Replayed: true`) without paying again. */
+    "Idempotency-Key"?: string;
     billing_address: CreatePaymentIntentRequest.BillingAddress;
     /** The buyer ticked "Save this card for next time". Without it the card isn't saved. */
     save_card?: boolean;
