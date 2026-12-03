@@ -14,6 +14,8 @@ export interface CatalogLocation {
     longitude: number | null;
     phone: string | null;
     timezone: string;
+    /** A pop-up's dates: when it's there, and when its pre-orders close. Null for a store or stand. */
+    pop_up: CatalogLocation.PopUp | null;
     /** Open 24 hours, unless an exception closes it. */
     always_open: boolean;
     /** Null for a stand, and for a store with no hours entered yet. */
@@ -28,6 +30,7 @@ export namespace CatalogLocation {
     export const Kind = {
         Store: "store",
         Stand: "stand",
+        PopUp: "pop_up",
     } as const;
     export type Kind = (typeof Kind)[keyof typeof Kind];
 
@@ -43,6 +46,15 @@ export namespace CatalogLocation {
         state: string | null;
         zipcode: string | null;
         country: string | null;
+    }
+
+    /**
+     * A pop-up's dates: when it's there, and when its pre-orders close. Null for a store or stand.
+     */
+    export interface PopUp {
+        starts_at: string;
+        ends_at: string;
+        orders_close_at: string | null;
     }
 
     /**

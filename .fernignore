@@ -3,3 +3,4 @@
 .fern/replay.yml
 .gitattributes
 CHANGELOG.md
+tests/wire/publicLists.test.ts

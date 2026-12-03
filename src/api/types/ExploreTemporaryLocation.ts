@@ -5,6 +5,8 @@ import type * as FiveOneEat from "../index.js";
 export interface ExploreTemporaryLocation {
     id: string;
     title: string;
+    /** Whether it's a date of a recurring series. A date edited on its own has left its series. */
+    recurring: boolean;
     notes: string | null;
     address: string | null;
     city: string | null;
@@ -13,6 +15,7 @@ export interface ExploreTemporaryLocation {
     country: string | null;
     latitude: number | null;
     longitude: number | null;
+    /** Every day from Monday, or empty without hours. */
     hours: Record<string, ExploreTemporaryLocation.Hours.Value>;
     full_address: string;
     starts_at: string;
@@ -24,8 +27,8 @@ export namespace ExploreTemporaryLocation {
     export namespace Hours {
         export interface Value {
             isOpen: boolean;
-            openTime: string;
-            closeTime: string;
+            openTime: string | null;
+            closeTime: string | null;
         }
     }
 

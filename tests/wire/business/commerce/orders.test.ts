@@ -135,6 +135,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -157,14 +158,20 @@ describe("OrdersClient", () => {
                         quantity_cancelled: "quantity_cancelled",
                         quantity_open: "quantity_open",
                         quantity_refunded: null,
+                        subtotal_cents: 1,
+                        discount_cents: 1,
                         total_cents: 1,
                         tax_cents: 1,
                     },
                 ],
                 subtotal_cents: 1,
+                discount_cents: 1,
+                discount: { code: "code", name: "name", amount_cents: 1 },
                 tax_cents: 1,
                 fee_cents: 1,
                 fee_tax_cents: 1,
+                tip_cents: 1,
+                tip_refunded_cents: 1,
                 total_cents: 1,
                 seller_tax_fee_cents: 1,
                 currency: "USD",
@@ -270,6 +277,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -292,14 +300,20 @@ describe("OrdersClient", () => {
                         quantity_cancelled: "quantity_cancelled",
                         quantity_open: "quantity_open",
                         quantity_refunded: null,
+                        subtotal_cents: 1,
+                        discount_cents: 1,
                         total_cents: 1,
                         tax_cents: 1,
                     },
                 ],
                 subtotal_cents: 1,
+                discount_cents: 1,
+                discount: { code: "code", name: "name", amount_cents: 1 },
                 tax_cents: 1,
                 fee_cents: 1,
                 fee_tax_cents: 1,
+                tip_cents: 1,
+                tip_refunded_cents: 1,
                 total_cents: 1,
                 seller_tax_fee_cents: 1,
                 currency: "USD",
@@ -436,6 +450,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -458,14 +473,20 @@ describe("OrdersClient", () => {
                         quantity_cancelled: "quantity_cancelled",
                         quantity_open: "quantity_open",
                         quantity_refunded: null,
+                        subtotal_cents: 1,
+                        discount_cents: 1,
                         total_cents: 1,
                         tax_cents: 1,
                     },
                 ],
                 subtotal_cents: 1,
+                discount_cents: 1,
+                discount: { code: "code", name: "name", amount_cents: 1 },
                 tax_cents: 1,
                 fee_cents: 1,
                 fee_tax_cents: 1,
+                tip_cents: 1,
+                tip_refunded_cents: 1,
                 total_cents: 1,
                 seller_tax_fee_cents: 1,
                 currency: "USD",
@@ -611,6 +632,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -633,14 +655,20 @@ describe("OrdersClient", () => {
                         quantity_cancelled: "quantity_cancelled",
                         quantity_open: "quantity_open",
                         quantity_refunded: null,
+                        subtotal_cents: 1,
+                        discount_cents: 1,
                         total_cents: 1,
                         tax_cents: 1,
                     },
                 ],
                 subtotal_cents: 1,
+                discount_cents: 1,
+                discount: { code: "code", name: "name", amount_cents: 1 },
                 tax_cents: 1,
                 fee_cents: 1,
                 fee_tax_cents: 1,
+                tip_cents: 1,
+                tip_refunded_cents: 1,
                 total_cents: 1,
                 seller_tax_fee_cents: 1,
                 currency: "USD",
@@ -791,6 +819,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -813,14 +842,20 @@ describe("OrdersClient", () => {
                         quantity_cancelled: "quantity_cancelled",
                         quantity_open: "quantity_open",
                         quantity_refunded: null,
+                        subtotal_cents: 1,
+                        discount_cents: 1,
                         total_cents: 1,
                         tax_cents: 1,
                     },
                 ],
                 subtotal_cents: 1,
+                discount_cents: 1,
+                discount: { code: "code", name: "name", amount_cents: 1 },
                 tax_cents: 1,
                 fee_cents: 1,
                 fee_tax_cents: 1,
+                tip_cents: 1,
+                tip_refunded_cents: 1,
                 total_cents: 1,
                 seller_tax_fee_cents: 1,
                 currency: "USD",
@@ -957,6 +992,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -979,14 +1015,20 @@ describe("OrdersClient", () => {
                         quantity_cancelled: "quantity_cancelled",
                         quantity_open: "quantity_open",
                         quantity_refunded: null,
+                        subtotal_cents: 1,
+                        discount_cents: 1,
                         total_cents: 1,
                         tax_cents: 1,
                     },
                 ],
                 subtotal_cents: 1,
+                discount_cents: 1,
+                discount: { code: "code", name: "name", amount_cents: 1 },
                 tax_cents: 1,
                 fee_cents: 1,
                 fee_tax_cents: 1,
+                tip_cents: 1,
+                tip_refunded_cents: 1,
                 total_cents: 1,
                 seller_tax_fee_cents: 1,
                 currency: "USD",
@@ -1106,10 +1148,7 @@ describe("OrdersClient", () => {
     test("refund (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = {
-            lines: [{ order_item_id: "order_item_id", quantity: "quantity" }],
-            reason: "oversell",
-        };
+        const rawRequestBody = { reason: "oversell" };
         const rawResponseBody = {
             data: {
                 id: "id",
@@ -1119,6 +1158,7 @@ describe("OrdersClient", () => {
                 note: "note",
                 returns_fee: true,
                 created_at: "created_at",
+                tip_cents: 1,
                 lines: [
                     {
                         order_item_id: null,
@@ -1147,12 +1187,6 @@ describe("OrdersClient", () => {
         const response = await client.business.commerce.orders.refund({
             "Idempotency-Key": "Idempotency-Key",
             order: "order",
-            lines: [
-                {
-                    order_item_id: "order_item_id",
-                    quantity: "quantity",
-                },
-            ],
             reason: "oversell",
         });
         expect(response).toEqual(rawResponseBody);
@@ -1161,13 +1195,7 @@ describe("OrdersClient", () => {
     test("refund (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = {
-            lines: [
-                { order_item_id: "order_item_id", quantity: "quantity" },
-                { order_item_id: "order_item_id", quantity: "quantity" },
-            ],
-            reason: "oversell",
-        };
+        const rawRequestBody = { reason: "oversell" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -1184,16 +1212,6 @@ describe("OrdersClient", () => {
             return await client.business.commerce.orders.refund({
                 "Idempotency-Key": "idempotencyKey",
                 order: "order",
-                lines: [
-                    {
-                        order_item_id: "order_item_id",
-                        quantity: "quantity",
-                    },
-                    {
-                        order_item_id: "order_item_id",
-                        quantity: "quantity",
-                    },
-                ],
                 reason: "oversell",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
@@ -1202,13 +1220,7 @@ describe("OrdersClient", () => {
     test("refund (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = {
-            lines: [
-                { order_item_id: "order_item_id", quantity: "quantity" },
-                { order_item_id: "order_item_id", quantity: "quantity" },
-            ],
-            reason: "oversell",
-        };
+        const rawRequestBody = { reason: "oversell" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -1225,16 +1237,6 @@ describe("OrdersClient", () => {
             return await client.business.commerce.orders.refund({
                 "Idempotency-Key": "idempotencyKey",
                 order: "order",
-                lines: [
-                    {
-                        order_item_id: "order_item_id",
-                        quantity: "quantity",
-                    },
-                    {
-                        order_item_id: "order_item_id",
-                        quantity: "quantity",
-                    },
-                ],
                 reason: "oversell",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
@@ -1243,13 +1245,7 @@ describe("OrdersClient", () => {
     test("refund (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = {
-            lines: [
-                { order_item_id: "order_item_id", quantity: "quantity" },
-                { order_item_id: "order_item_id", quantity: "quantity" },
-            ],
-            reason: "oversell",
-        };
+        const rawRequestBody = { reason: "oversell" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -1266,16 +1262,6 @@ describe("OrdersClient", () => {
             return await client.business.commerce.orders.refund({
                 "Idempotency-Key": "idempotencyKey",
                 order: "order",
-                lines: [
-                    {
-                        order_item_id: "order_item_id",
-                        quantity: "quantity",
-                    },
-                    {
-                        order_item_id: "order_item_id",
-                        quantity: "quantity",
-                    },
-                ],
                 reason: "oversell",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
@@ -1284,13 +1270,7 @@ describe("OrdersClient", () => {
     test("refund (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = {
-            lines: [
-                { order_item_id: "order_item_id", quantity: "quantity" },
-                { order_item_id: "order_item_id", quantity: "quantity" },
-            ],
-            reason: "oversell",
-        };
+        const rawRequestBody = { reason: "oversell" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -1307,16 +1287,6 @@ describe("OrdersClient", () => {
             return await client.business.commerce.orders.refund({
                 "Idempotency-Key": "idempotencyKey",
                 order: "order",
-                lines: [
-                    {
-                        order_item_id: "order_item_id",
-                        quantity: "quantity",
-                    },
-                    {
-                        order_item_id: "order_item_id",
-                        quantity: "quantity",
-                    },
-                ],
                 reason: "oversell",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);

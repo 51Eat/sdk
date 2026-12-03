@@ -21,11 +21,15 @@ describe("LinesClient", () => {
                     is_main: true,
                     name: "name",
                     timezone: "timezone",
+                    pop_up: { starts_at: "starts_at", ends_at: "ends_at", orders_close_at: null },
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
                 pickup: { starts_at: "starts_at", local_date: "local_date", local_time: "local_time" },
                 buyer: { email: "email", name: "name", phone: "phone" },
                 customer_note: "customer_note",
+                discount_code: "discount_code",
+                accepts_discount_code: true,
+                tip: { percent: 1, amount_cents: 1 },
                 lines: [
                     {
                         id: "id",
@@ -162,11 +166,15 @@ describe("LinesClient", () => {
                     is_main: true,
                     name: "name",
                     timezone: "timezone",
+                    pop_up: { starts_at: "starts_at", ends_at: "ends_at", orders_close_at: null },
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
                 pickup: { starts_at: "starts_at", local_date: "local_date", local_time: "local_time" },
                 buyer: { email: "email", name: "name", phone: "phone" },
                 customer_note: "customer_note",
+                discount_code: "discount_code",
+                accepts_discount_code: true,
+                tip: { percent: 1, amount_cents: 1 },
                 lines: [
                     {
                         id: "id",
@@ -272,11 +280,15 @@ describe("LinesClient", () => {
                     is_main: true,
                     name: "name",
                     timezone: "timezone",
+                    pop_up: { starts_at: "starts_at", ends_at: "ends_at", orders_close_at: null },
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
                 pickup: { starts_at: "starts_at", local_date: "local_date", local_time: "local_time" },
                 buyer: { email: "email", name: "name", phone: "phone" },
                 customer_note: "customer_note",
+                discount_code: "discount_code",
+                accepts_discount_code: true,
+                tip: { percent: 1, amount_cents: 1 },
                 lines: [
                     {
                         id: "id",

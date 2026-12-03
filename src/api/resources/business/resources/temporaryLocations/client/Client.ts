@@ -23,6 +23,8 @@ export class TemporaryLocationsClient {
     }
 
     /**
+     * The next date of each series, and nothing cancelled or archived.
+     *
      * @param {TemporaryLocationsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
@@ -253,6 +255,9 @@ export class TemporaryLocationsClient {
     }
 
     /**
+     * Fields left out stay as they are. A pop-up with open orders keeps its
+     * address and dates (409).
+     *
      * @param {FiveOneEat.business.UpdateTemporaryLocationRequest} request
      * @param {TemporaryLocationsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -341,6 +346,8 @@ export class TemporaryLocationsClient {
     }
 
     /**
+     * A pop-up with orders can only be archived (409).
+     *
      * @param {FiveOneEat.business.DeleteTemporaryLocationsRequest} request
      * @param {TemporaryLocationsClient.RequestOptions} requestOptions - Request-specific configuration.
      *

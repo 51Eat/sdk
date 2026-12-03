@@ -682,10 +682,6 @@ export class OrdersClient {
      *     await client.business.commerce.orders.refund({
      *         "Idempotency-Key": "Idempotency-Key",
      *         order: "order",
-     *         lines: [{
-     *                 order_item_id: "order_item_id",
-     *                 quantity: "quantity"
-     *             }],
      *         reason: "oversell"
      *     })
      */

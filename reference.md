@@ -4749,6 +4749,20 @@ await client.business.allergens.list();
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The next date of each series, and nothing cancelled or archived.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -4894,6 +4908,21 @@ await client.business.temporaryLocations.get({
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Fields left out stay as they are. A pop-up with open orders keeps its
+address and dates (409).
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -4944,6 +4973,20 @@ await client.business.temporaryLocations.update({
 <details><summary><code>client.business.temporaryLocations.<a href="/src/api/resources/business/resources/temporaryLocations/client/Client.ts">delete</a>({ ...params }) -> FiveOneEat.DeleteTemporaryLocationsResponse</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A pop-up with orders can only be archived (409).
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -5462,6 +5505,394 @@ await client.business.commerce.productCategories.delete({
 <dd>
 
 **requestOptions:** `ProductCategoriesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Business Commerce Discounts
+<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">list</a>() -> FiveOneEat.ListDiscountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Those it hasn't archived first, newest first, then the archived ones.
+Each carries `uses`, `target_count` and its `status`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.discounts.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `DiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">create</a>({ ...params }) -> FiveOneEat.CreateDiscountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Answers 201. Money is in dollars and the percentage in percent. A
+`code` makes it a code buyers enter; without one it applies by itself
+when it is the best discount for the order. At most one discount
+applies to an order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.discounts.create({
+    "Idempotency-Key": "Idempotency-Key",
+    name: "name",
+    type: "percent",
+    applies_to: "order"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.StoreDiscountRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">getFormOptions</a>() -> FiveOneEat.GetFormOptionsDiscountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The business's products and categories to limit a discount to, and the
+clock its dates are read on.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.discounts.getFormOptions();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `DiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">get</a>({ ...params }) -> FiveOneEat.GetDiscountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+With the products or categories it is limited to, as `product_ids` and `category_ids`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.discounts.get({
+    discount: "discount"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.GetDiscountsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">update</a>({ ...params }) -> FiveOneEat.UpdateDiscountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Send the whole discount again, as the web form does. A buyer who was
+shown a total before the change is asked to check the new one at Pay.
+403 for an archived discount.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.discounts.update({
+    discount: "discount",
+    name: "name",
+    type: "percent",
+    applies_to: "order",
+    channels: ["online"],
+    is_active: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.UpdateDiscountRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">archive</a>({ ...params }) -> FiveOneEat.ArchiveDiscountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Buyers can't use it any more and its code is free again. Orders that
+used it keep their record of it. Archiving an archived discount changes
+nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.discounts.archive({
+    discount: "discount"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.ArchiveDiscountsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DiscountsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -7069,10 +7500,6 @@ made, with the same status, and never refunds twice.
 await client.business.commerce.orders.refund({
     "Idempotency-Key": "Idempotency-Key",
     order: "order",
-    lines: [{
-            order_item_id: "order_item_id",
-            quantity: "quantity"
-        }],
     reason: "oversell"
 });
 
@@ -7464,7 +7891,8 @@ await client.business.commerce.products.delete({
 <dl>
 <dd>
 
-The units an option is sold in, the tax codes the business's products
+The units an option is sold in (weight units only for a business that
+sells by weight, from a build that understands them), the tax codes the business's products
 may use (a restaurant seller's are food and drink, with
 `prepared_food_tax_code` as the default; everyone else's are general
 goods), its categories and unarchived locations, and whether it can
@@ -7612,7 +8040,7 @@ await client.business.commerce.variants.create({
     name: "name",
     price: 1.1,
     unit: "each",
-    quantity_step: 1
+    quantity_step: 1.1
 });
 
 ```
@@ -7753,7 +8181,7 @@ await client.business.commerce.variants.update({
     name: "name",
     price: 1.1,
     unit: "each",
-    quantity_step: 1
+    quantity_step: 1.1
 });
 
 ```
@@ -8363,6 +8791,75 @@ await client.business.commerce.selling.update({
 </dl>
 </details>
 
+<details><summary><code>client.business.commerce.selling.<a href="/src/api/resources/business/resources/commerce/resources/selling/client/Client.ts">updateTips</a>({ ...params }) -> FiveOneEat.UpdateTipsSellingResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Whether buyers can add a tip to an online pickup order, off until the
+owner opts in. The tip is the buyer's choice, all of it the business's,
+and outside 51Eat's fee. Turning it on is refused (422 on `accepts_tips`)
+until tips are switched on for the business; turning it off always works.
+`tips` in the answer says where it stands.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.selling.updateTips({
+    accepts_tips: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.UpdateTipsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SellingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.business.commerce.selling.<a href="/src/api/resources/business/resources/commerce/resources/selling/client/Client.ts">getSellerTerms</a>() -> FiveOneEat.GetSellerTermsSellingResponse</code></summary>
 <dl>
 <dd>
@@ -8683,6 +9180,1442 @@ await client.business.commerce.stock.adjust({
 <dd>
 
 **requestOptions:** `StockClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Business Commerce PopUps
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Every one-off pop-up and every date of every recurring series that
+isn't archived, 50 to a page. `timing=upcoming` (the default) is the
+ones that haven't ended, soonest first; `past` the ones that have,
+latest first. Cancelled ones stay, marked, so their orders can still
+be refunded or moved.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.ListPopUpsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">create</a>({ ...params }) -> FiveOneEat.CreatePopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Answers 201. `starts_at` and `ends_at` are in the business's time zone
+unless they carry an offset. Its followers are told. A pop-up holds no
+stock and takes no orders until you turn on its pre-orders.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.create({
+    "Idempotency-Key": "Idempotency-Key",
+    name: "name",
+    country: "country",
+    starts_at: "2024-01-15T09:30:00Z",
+    ends_at: "2024-01-15T09:30:00Z"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.StorePopUpRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">getUsualHours</a>() -> FiveOneEat.GetUsualHoursPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+For "Use my usual hours" on the pop-up form: the business's weekly
+schedule in the same shape as a pop-up's `hours`, the value the web's
+form fills in. Nothing is saved. Every day is listed, closed ones with
+null times.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.getUsualHours();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">listSeries</a>() -> FiveOneEat.ListSeriesPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The series that haven't ended, the one ending first at the top, each
+with how many dates are still to come and when the next starts.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.listSeries();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">createSeries</a>({ ...params }) -> FiveOneEat.CreateSeriesPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Every date is made now, one for each chosen weekday from `starts_on` to
+`ends_on` (at most 6 months out), from `start_time` to `end_time`;
+dates that already ended aren't made. Answers 201 with the dates made
+in `created`. Followers get one notice about the series, not one per
+date. 422 when no date is left to hold.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.createSeries({
+    "Idempotency-Key": "Idempotency-Key",
+    name: "name",
+    country: "country",
+    weekdays: [1],
+    starts_on: "2023-01-15",
+    ends_on: "2023-01-15",
+    start_time: "start_time",
+    end_time: "end_time"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.StorePopUpSeriesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">getSeries</a>({ ...params }) -> FiveOneEat.GetSeriesPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+With its dates that haven't ended, soonest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.getSeries({
+    popUpSeries: "popUpSeries"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.GetSeriesPopUpsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">updateSeries</a>({ ...params }) -> FiveOneEat.UpdateSeriesPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Send the whole form. Only the dates that haven't started change, and
+only the days the new schedule adds are made, so a date you archived or
+edited on its own never comes back. A date with open orders keeps its
+address and times, and takes the new name and notes: it comes back in
+`kept`, to cancel or move. Dates the schedule no longer includes are
+archived unless they have orders, and those come back in `kept` too.
+Editing a series tells nobody.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.updateSeries({
+    popUpSeries: "popUpSeries",
+    name: "name",
+    country: "country",
+    weekdays: [1],
+    starts_on: "2023-01-15",
+    ends_on: "2023-01-15",
+    start_time: "start_time",
+    end_time: "end_time"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.UpdatePopUpSeriesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">endSeries</a>({ ...params }) -> FiveOneEat.EndSeriesPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Archives the series and its dates that haven't started and have no
+orders. Dates with orders stay, in `kept`, for you to cancel or move.
+Dates that have started are left alone. Ending it again changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.endSeries({
+    popUpSeries: "popUpSeries"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.EndSeriesPopUpsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">setSeriesPreorders</a>({ ...params }) -> FiveOneEat.SetSeriesPreordersPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The same settings as a pop-up's, for the series and each of its dates
+that hasn't started: each date's orders open 7 days before it and close
+`cutoff_days_before` days before it (0 to 6) at `cutoff_time` in the
+series' time zone. Dates made later take them too. A date with open
+orders keeps its stock location and comes back in `kept` when the
+change would move it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.setSeriesPreorders({
+    popUpSeries: "popUpSeries",
+    offers_pickup: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.SetPopUpSeriesPreordersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">get</a>({ ...params }) -> FiveOneEat.GetPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+With its address and hours, its pre-order settings, and whether buyers
+can order from it now and what stops them.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.get({
+    popUp: "popUp"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.GetPopUpsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">update</a>({ ...params }) -> FiveOneEat.UpdatePopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Send the whole form: every field is its new value. Editing a date of a
+recurring series takes it out of the series. While it has open orders
+its address and dates can't change (409): cancel it or move its orders.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.update({
+    popUp: "popUp",
+    name: "name",
+    country: "country",
+    starts_at: "2024-01-15T09:30:00Z",
+    ends_at: "2024-01-15T09:30:00Z"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.UpdatePopUpRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">delete</a>({ ...params }) -> number</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Only one with no orders: otherwise 409, and it's archived instead.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.delete({
+    popUp: "popUp"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.DeletePopUpsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">cancel</a>({ ...params }) -> FiveOneEat.CancelPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+For the weather, a market closing that day, or anything else. It drops
+out of every list, takes no new orders, and its orders can't be marked
+no-shows. Answers with `affected_orders`: the paid orders still waiting
+at it, which you then refund all at once (`refund-orders`) or move one
+by one. Cancelling it again changes nothing and tells nobody.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.cancel({
+    popUp: "popUp"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.CancelPopUpsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">setPreorders</a>({ ...params }) -> FiveOneEat.SetPreordersPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Turns them on or off, or changes them. On, the pop-up takes pickup
+orders in its pickup `windows` from the stock of one of your stores or
+stands that keeps stock (`stock_location_id`), from 7 days before it
+starts until `orders_close_at`. A pop-up with no products yet starts
+with that store's online list. Saving them off keeps the placed orders.
+They only take orders once 51Eat opens pre-orders and the plan is Pro:
+`preorders.available`, `preorders.blocker` and `preorders.taking_orders`
+say. Refused with form errors on the field at fault (422); the stock
+location can't change while the pop-up has open orders (409).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.setPreorders({
+    popUp: "popUp",
+    offers_pickup: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.SetPopUpPreordersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">getProducts</a>({ ...params }) -> FiveOneEat.GetProductsPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Every product of the business, by name, and the IDs of those the
+pop-up sells (`selected`).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.getProducts({
+    popUp: "popUp"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.GetProductsPopUpsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">setProducts</a>({ ...params }) -> FiveOneEat.SetProductsPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sells exactly `product_ids` here, a pop-up's own list that never
+changes a product's stores or stands; an empty list takes them all off.
+Saving replaces what is there, so a retry is safe. Products can only be
+added while the pop-up takes pre-orders: otherwise a form error on
+`availability` (422).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.setProducts({
+    popUp: "popUp",
+    product_ids: ["product_ids"]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.SetPopUpProductsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">refundOrders</a>({ ...params }) -> FiveOneEat.RefundOrdersPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Queues a full refund for each order still waiting at it, 51Eat's fee
+included, and answers with how many (`queued`). Orders you moved away
+are left alone. The pop-up has to be cancelled first (422).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.refundOrders({
+    popUp: "popUp"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.RefundOrdersPopUpsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">listOrders</a>({ ...params }) -> FiveOneEat.ListOrdersPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The paid orders still owed to the buyer, earliest pickup slot first, all
+of them and not in pages: the ones you refund all at once once it's
+cancelled, or move. Orders already picked up, refunded or moved away
+aren't listed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.listOrders({
+    popUp: "popUp"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.ListOrdersPopUpsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">listMoveSlots</a>({ ...params }) -> FiveOneEat.ListMoveSlotsPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+This pop-up and the other upcoming dates of its series at the same
+street address that take stock from the same store or stand, each with
+the slots at least 24 hours from now, full ones marked. Slots outside
+the buyers' order window count: a seller can move an order after the
+cutoff, but not with less than 24 hours' notice.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.listMoveSlots({
+    popUp: "popUp"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.ListMoveSlotsPopUpsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">moveOrder</a>({ ...params }) -> FiveOneEat.MoveOrderPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+At the same pop-up, or another date of its series at the same address.
+Anywhere else, refund it. The buyer is emailed and can cancel the moved
+order for a full refund. Refused with a form error on `pickup_at` when
+the slot doesn't exist, is full or is less than 24 hours away (the buyer
+needs time to decide), the order isn't open, part of it was picked up,
+or the date is elsewhere (422).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.moveOrder({
+    popUp: "popUp",
+    order: "order",
+    pickup_at: "2024-01-15T09:30:00Z"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.MovePopUpOrderRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">getPackingList</a>({ ...params }) -> FiveOneEat.GetPackingListPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+What to pack and who collects it on one local day (`date`, `Y-m-d`, the
+day the pop-up starts when left out): each product's total still to
+hand over, and each order with its buyer, slot and lines for checking
+off with the picked-up endpoint. A moved order shows where and when it
+is now. Cancelled orders are left out. Every call is tracked as a view.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.getPackingList({
+    popUp: "popUp"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.GetPackingListPopUpsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -11800,7 +13733,8 @@ await client.commerce.carts.getCurrent({
 Any of: the store or stand (`location_id`), which clears the pickup
 time when it changes and leaves lines not offered there flagged; the
 pickup time (`pickup_at`, a slot's `starts_at`, or null); the buyer's
-details; the note. Applied in that order. An online cart takes a
+details; the note; the discount code (`discount_code`, or null to take
+it off); the tip (`tip`, or null to take it off). Applied in that order. An online cart takes a
 location that offers pickup now, an in-person cart a stand that sells
 in person now.
 </dd>
@@ -11868,8 +13802,8 @@ await client.commerce.carts.updateCurrent({
 <dd>
 
 The pickup slots at the cart's location from `from` to `until`, on the
-location's own clock: a week from today unless asked otherwise, and
-at most 14 days. Each says how many places are left. A location that
+location's own clock: a week from today unless asked otherwise (from a
+pop-up's first day, when that's later), and at most 14 days. Each says how many places are left. A location that
 doesn't take pickup orders at the moment has none. 422 for a cart with
 no location yet, or an in-person cart.
 </dd>
@@ -12017,7 +13951,8 @@ is still taking the money) or `unconfirmed` (Stripe didn't answer; show
 A refusal has a `code` and a `message`: `selling_paused`,
 `checkout_off` (the cart's checkout surface is switched off) and
 `selling_blocked` (with `blocker`) 422, `total_changed` 409 (with the
-new `quote`), `line_unavailable` 409 (with `line_ids`), `sold_out` 409
+new `quote`), `discount_unavailable` 409 (the discount ran out or
+ended; with `reason` and the new `quote`), `line_unavailable` 409 (with `line_ids`), `sold_out` 409
 (with `line_id` and `available`), `slot_full` and `slot_unavailable`
 409, `tax_not_collected` 422, `tax_unavailable` 503, `below_minimum`
 422, `payment_in_progress` 409, `captcha_required` 428 (render
@@ -13690,7 +15625,8 @@ await client.customer.businesses.photos({
 <dl>
 <dd>
 
-Retrieve active and upcoming temporary locations for a business.
+Retrieve a business's pop-ups that haven't ended: the next date of each
+series, nothing cancelled.
 </dd>
 </dl>
 </dd>
@@ -13964,7 +15900,10 @@ await client.customer.businesses.unfavorite({
 The stores and stands buyers can use: the main store first, then the
 other stores and the stands by name. Switched-off and archived
 locations are left out, and so are extra stores the owner's plan
-doesn't cover. 404 unless the business is public.
+doesn't cover. Then the pop-ups taking pre-orders right now, soonest
+first (`kind` `pop_up`, with their dates in `pop_up`), except for app
+builds from before pop-up pre-orders. 404 unless the business is
+public.
 </dd>
 </dl>
 </dd>
@@ -14232,11 +16171,12 @@ await client.customer.catalog.listCategories({
 <dl>
 <dd>
 
-The pickup slots from a day, `days` of them (7 by default, 14 at most),
-each with whether every place is taken. Times are on the location's
-own clock. A location that doesn't take pickup orders at the moment
-has no slots. 404 unless the location is listed and its business is
-public.
+The pickup slots from a day (today, or a pop-up's first day when
+that's later), `days` of them (7 by default, 14 at most), each with
+whether every place is taken. Times are on the location's own clock. A
+location that doesn't take pickup orders at the moment has no slots.
+404 unless the location is listed, or is a pop-up taking pre-orders,
+and its business is public.
 </dd>
 </dl>
 </dd>

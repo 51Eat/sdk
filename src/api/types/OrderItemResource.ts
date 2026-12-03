@@ -6,7 +6,13 @@ export interface OrderItemResource {
     product_name?: string | undefined;
     variant_name?: (string | null) | undefined;
     sku?: (string | null) | undefined;
+    /** In the line's unit: whole for counts (2), in thousandths for weights (0.4). */
     quantity: number;
     unit_price_cents: number;
+    /** The line before its discount. */
+    subtotal_cents: number;
+    /** The line's share of the order's discount. */
+    discount_cents: number;
+    /** The line after its discount, as stored at Pay. */
     total_cents: number;
 }

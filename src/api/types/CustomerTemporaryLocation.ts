@@ -3,6 +3,8 @@
 export interface CustomerTemporaryLocation {
     id: string;
     title: string;
+    /** Whether it's a date of a recurring series. A date edited on its own has left its series. */
+    recurring: boolean;
     notes: string | null;
     address: string | null;
     city: string | null;
@@ -11,6 +13,7 @@ export interface CustomerTemporaryLocation {
     country: string | null;
     latitude: number | null;
     longitude: number | null;
+    /** Every day from Monday, or empty without hours. */
     hours: Record<string, CustomerTemporaryLocation.Hours.Value>;
     starts_at: string;
     ends_at: string;
@@ -20,8 +23,8 @@ export namespace CustomerTemporaryLocation {
     export namespace Hours {
         export interface Value {
             isOpen: boolean;
-            openTime: string;
-            closeTime: string;
+            openTime: string | null;
+            closeTime: string | null;
         }
     }
 }

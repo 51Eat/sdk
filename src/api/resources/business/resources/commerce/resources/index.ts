@@ -1,11 +1,17 @@
 export * as catalog from "./catalog/index.js";
 export * from "./catalog/types/index.js";
+export * from "./discounts/client/requests/index.js";
+export * as discounts from "./discounts/index.js";
+export * from "./discounts/types/index.js";
 export * from "./locations/client/requests/index.js";
 export * as locations from "./locations/index.js";
 export * from "./locations/types/index.js";
 export * from "./orders/client/requests/index.js";
 export * as orders from "./orders/index.js";
 export * from "./orders/types/index.js";
+export * from "./popUps/client/requests/index.js";
+export * as popUps from "./popUps/index.js";
+export * from "./popUps/types/index.js";
 export * from "./productCategories/client/requests/index.js";
 export * as productCategories from "./productCategories/index.js";
 export * from "./productCategories/types/index.js";

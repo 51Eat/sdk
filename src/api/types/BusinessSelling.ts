@@ -6,6 +6,10 @@ export interface BusinessSelling {
     blocker: BusinessSelling.Blocker | null;
     /** The seller terms, which let 51Eat debit the business's Stripe account for a lost dispute (51EAT-287). */
     seller_terms: BusinessSelling.SellerTerms;
+    /** Tips on online pickup orders: `available` once they're switched on for the business, and `accepts_tips` when the owner opted in (off until they do). Buyers see a tip picker only with both. */
+    tips: BusinessSelling.Tips;
+    /** Discounts: `available` once they're switched on for the business, and `in_plan` when its plan (Pro) includes them. Owners manage them only with both. */
+    discounts: BusinessSelling.Discounts;
     locations: BusinessSelling.Locations;
     /** Where 51Eat's approval to sell stands: `not_requested`, `pending`, `approved` or `rejected`. */
     approval: BusinessSelling.Approval;
@@ -31,6 +35,22 @@ export namespace BusinessSelling {
         accepted_at: string | null;
         due: boolean;
         url: string;
+    }
+
+    /**
+     * Tips on online pickup orders: `available` once they're switched on for the business, and `accepts_tips` when the owner opted in (off until they do). Buyers see a tip picker only with both.
+     */
+    export interface Tips {
+        available: boolean;
+        accepts_tips: boolean;
+    }
+
+    /**
+     * Discounts: `available` once they're switched on for the business, and `in_plan` when its plan (Pro) includes them. Owners manage them only with both.
+     */
+    export interface Discounts {
+        available: boolean;
+        in_plan: boolean;
     }
 
     export interface Locations {
