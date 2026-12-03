@@ -273,6 +273,62 @@ describe("PopUpsClient", () => {
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
 
+    test("getUsualHours (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { data: { hours: { key: { isOpen: true, openTime: null, closeTime: null } } } };
+
+        server
+            .mockEndpoint()
+            .get("/business/commerce/pop-ups/usual-hours")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.business.commerce.popUps.getUsualHours();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("getUsualHours (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/business/commerce/pop-ups/usual-hours")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.commerce.popUps.getUsualHours();
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
+    test("getUsualHours (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/business/commerce/pop-ups/usual-hours")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.commerce.popUps.getUsualHours();
+        }).rejects.toThrow(FiveOneEat.ForbiddenError);
+    });
+
     test("listSeries (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
@@ -376,7 +432,106 @@ describe("PopUpsClient", () => {
             start_time: "start_time",
             end_time: "end_time",
         };
-        const rawResponseBody = 1;
+        const rawResponseBody = {
+            data: {
+                series: {
+                    id: "id",
+                    name: "name",
+                    notes: "notes",
+                    address: "address",
+                    city: "city",
+                    state: "state",
+                    zipcode: "zipcode",
+                    country: "country",
+                    latitude: 1.1,
+                    longitude: 1.1,
+                    timezone: "timezone",
+                    weekdays: [1],
+                    starts_on: "starts_on",
+                    ends_on: "ends_on",
+                    start_time: "start_time",
+                    end_time: "end_time",
+                    schedule: "schedule",
+                    archived: true,
+                    upcoming_dates_count: 1,
+                    next_starts_at: "next_starts_at",
+                    preorders: {
+                        enabled: true,
+                        stock_location: null,
+                        cutoff_days_before: null,
+                        cutoff_time: null,
+                        windows: [
+                            { day_of_week: 1, opens_at: "opens_at", closes_at: "closes_at", slot_capacity: null },
+                        ],
+                        product_ids: ["product_ids"],
+                    },
+                },
+                created: [
+                    {
+                        id: "id",
+                        name: "name",
+                        pop_up_series_id: null,
+                        status: "upcoming",
+                        timezone: "timezone",
+                        starts_at: "starts_at",
+                        ends_at: "ends_at",
+                        full_address: "full_address",
+                        cancelled_at: null,
+                        preorders_enabled: true,
+                        orders_close_at: null,
+                        open_orders_count: null,
+                    },
+                ],
+                updated: [
+                    {
+                        id: "id",
+                        name: "name",
+                        pop_up_series_id: null,
+                        status: "upcoming",
+                        timezone: "timezone",
+                        starts_at: "starts_at",
+                        ends_at: "ends_at",
+                        full_address: "full_address",
+                        cancelled_at: null,
+                        preorders_enabled: true,
+                        orders_close_at: null,
+                        open_orders_count: null,
+                    },
+                ],
+                archived: [
+                    {
+                        id: "id",
+                        name: "name",
+                        pop_up_series_id: null,
+                        status: "upcoming",
+                        timezone: "timezone",
+                        starts_at: "starts_at",
+                        ends_at: "ends_at",
+                        full_address: "full_address",
+                        cancelled_at: null,
+                        preorders_enabled: true,
+                        orders_close_at: null,
+                        open_orders_count: null,
+                    },
+                ],
+                kept: [
+                    {
+                        id: "id",
+                        name: "name",
+                        pop_up_series_id: null,
+                        status: "upcoming",
+                        timezone: "timezone",
+                        starts_at: "starts_at",
+                        ends_at: "ends_at",
+                        full_address: "full_address",
+                        cancelled_at: null,
+                        preorders_enabled: true,
+                        orders_close_at: null,
+                        open_orders_count: null,
+                    },
+                ],
+            },
+        };
 
         server
             .mockEndpoint()
@@ -2326,6 +2481,113 @@ describe("PopUpsClient", () => {
                 popUp: "popUp",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
+
+    test("listOrders (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: [
+                {
+                    id: "id",
+                    number: 1,
+                    reference: "reference",
+                    state: "open",
+                    payment_status: "not_required",
+                    fulfillment_status: "unfulfilled",
+                    channel: "online",
+                    placed_at: "placed_at",
+                    location: {
+                        id: null,
+                        name: null,
+                        timezone: "timezone",
+                        address: { line1: null, city: null, state: null, zipcode: null, country: null },
+                    },
+                    pickup: { starts_at: "starts_at", local_date: "local_date", local_time: "local_time" },
+                    buyer_name: "buyer_name",
+                    line_count: 1,
+                    total_cents: 1,
+                    currency: "USD",
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/business/commerce/pop-ups/popUp/orders")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.business.commerce.popUps.listOrders({
+            popUp: "popUp",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("listOrders (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/business/commerce/pop-ups/popUp/orders")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.commerce.popUps.listOrders({
+                popUp: "popUp",
+            });
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
+    test("listOrders (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/business/commerce/pop-ups/popUp/orders")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.commerce.popUps.listOrders({
+                popUp: "popUp",
+            });
+        }).rejects.toThrow(FiveOneEat.ForbiddenError);
+    });
+
+    test("listOrders (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/business/commerce/pop-ups/popUp/orders")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.commerce.popUps.listOrders({
+                popUp: "popUp",
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
     });
 
     test("listMoveSlots (1)", async () => {

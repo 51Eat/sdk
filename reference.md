@@ -8875,6 +8875,64 @@ await client.business.commerce.popUps.create({
 </dl>
 </details>
 
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">getUsualHours</a>() -> FiveOneEat.GetUsualHoursPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+For "Use my usual hours" on the pop-up form: the business's weekly
+schedule in the same shape as a pop-up's `hours`, the value the web's
+form fills in. Nothing is saved. Every day is listed, closed ones with
+null times.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.getUsualHours();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">listSeries</a>() -> FiveOneEat.ListSeriesPopUpsResponse</code></summary>
 <dl>
 <dd>
@@ -8931,7 +8989,7 @@ await client.business.commerce.popUps.listSeries();
 </dl>
 </details>
 
-<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">createSeries</a>({ ...params }) -> number</code></summary>
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">createSeries</a>({ ...params }) -> FiveOneEat.CreateSeriesPopUpsResponse</code></summary>
 <dl>
 <dd>
 
@@ -9817,6 +9875,74 @@ await client.business.commerce.popUps.refundOrders({
 <dd>
 
 **request:** `FiveOneEat.business.commerce.RefundOrdersPopUpsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">listOrders</a>({ ...params }) -> FiveOneEat.ListOrdersPopUpsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The paid orders still owed to the buyer, earliest pickup slot first, all
+of them and not in pages: the ones you refund all at once once it's
+cancelled, or move. Orders already picked up, refunded or moved away
+aren't listed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.popUps.listOrders({
+    popUp: "popUp"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.ListOrdersPopUpsRequest` 
     
 </dd>
 </dl>

@@ -78,6 +78,8 @@ export namespace BuyerOrder {
     }
 
     export interface Location {
+        /** What the pickup place is: `store`, `stand` or `pop_up`. Null if the location has since been removed. */
+        kind: Location.Kind | null;
         name: string | null;
         timezone: string;
         address: Location.Address;
@@ -86,6 +88,14 @@ export namespace BuyerOrder {
     }
 
     export namespace Location {
+        /** What the pickup place is: `store`, `stand` or `pop_up`. Null if the location has since been removed. */
+        export const Kind = {
+            Store: "store",
+            Stand: "stand",
+            PopUp: "pop_up",
+        } as const;
+        export type Kind = (typeof Kind)[keyof typeof Kind];
+
         export interface Address {
             line1: string | null;
             city: string | null;

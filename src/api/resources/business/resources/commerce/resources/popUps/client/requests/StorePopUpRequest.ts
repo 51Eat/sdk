@@ -22,7 +22,20 @@ export interface StorePopUpRequest {
     country: string;
     latitude?: number | null;
     longitude?: number | null;
-    hours?: string[] | null;
+    /** Its opening hours if it runs more than a day: a list of 7 days starting on Monday, each `{isOpen, openTime, closeTime}` with `HH:MM` times (null while closed). An empty list for none. */
+    hours?: StorePopUpRequest.Hours.Item[] | null;
     starts_at: string;
     ends_at: string;
+}
+
+export namespace StorePopUpRequest {
+    export type Hours = Hours.Item[];
+
+    export namespace Hours {
+        export interface Item {
+            isOpen: boolean;
+            openTime: string | null;
+            closeTime: string | null;
+        }
+    }
 }

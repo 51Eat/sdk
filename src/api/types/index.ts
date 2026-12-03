@@ -84,6 +84,7 @@ export * from "./BusinessPopUpPackingList.js";
 export * from "./BusinessPopUpProducts.js";
 export * from "./BusinessPopUpSeries.js";
 export * from "./BusinessPopUpSeriesSaved.js";
+export * from "./BusinessPopUpUsualHours.js";
 export * from "./BusinessProfile.js";
 export * from "./BusinessScheduleDayResource.js";
 export * from "./BusinessSearchResult.js";

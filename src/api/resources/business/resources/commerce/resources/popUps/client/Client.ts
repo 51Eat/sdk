@@ -204,6 +204,81 @@ export class PopUpsClient {
     }
 
     /**
+     * For "Use my usual hours" on the pop-up form: the business's weekly
+     * schedule in the same shape as a pop-up's `hours`, the value the web's
+     * form fills in. Nothing is saved. Every day is listed, closed ones with
+     * null times.
+     *
+     * @param {PopUpsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.ForbiddenError}
+     *
+     * @example
+     *     await client.business.commerce.popUps.getUsualHours()
+     */
+    public getUsualHours(
+        requestOptions?: PopUpsClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.business.commerce.GetUsualHoursPopUpsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getUsualHours(requestOptions));
+    }
+
+    private async __getUsualHours(
+        requestOptions?: PopUpsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.GetUsualHoursPopUpsResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                "business/commerce/pop-ups/usual-hours",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryParameters: requestOptions?.queryParams,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.business.commerce.GetUsualHoursPopUpsResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/business/commerce/pop-ups/usual-hours",
+        );
+    }
+
+    /**
      * The series that haven't ended, the one ending first at the top, each
      * with how many dates are still to come and when the next starts.
      *
@@ -305,14 +380,14 @@ export class PopUpsClient {
     public createSeries(
         request: FiveOneEat.business.commerce.StorePopUpSeriesRequest,
         requestOptions?: PopUpsClient.RequestOptions,
-    ): core.HttpResponsePromise<number> {
+    ): core.HttpResponsePromise<FiveOneEat.business.commerce.CreateSeriesPopUpsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__createSeries(request, requestOptions));
     }
 
     private async __createSeries(
         request: FiveOneEat.business.commerce.StorePopUpSeriesRequest,
         requestOptions?: PopUpsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<number>> {
+    ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.CreateSeriesPopUpsResponse>> {
         const { "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -341,7 +416,10 @@ export class PopUpsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as number, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as FiveOneEat.business.commerce.CreateSeriesPopUpsResponse,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -1441,6 +1519,90 @@ export class PopUpsClient {
             _response.rawResponse,
             "POST",
             "/business/commerce/pop-ups/{popUp}/refund-orders",
+        );
+    }
+
+    /**
+     * The paid orders still owed to the buyer, earliest pickup slot first, all
+     * of them and not in pages: the ones you refund all at once once it's
+     * cancelled, or move. Orders already picked up, refunded or moved away
+     * aren't listed.
+     *
+     * @param {FiveOneEat.business.commerce.ListOrdersPopUpsRequest} request
+     * @param {PopUpsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
+     *
+     * @example
+     *     await client.business.commerce.popUps.listOrders({
+     *         popUp: "popUp"
+     *     })
+     */
+    public listOrders(
+        request: FiveOneEat.business.commerce.ListOrdersPopUpsRequest,
+        requestOptions?: PopUpsClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.business.commerce.ListOrdersPopUpsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__listOrders(request, requestOptions));
+    }
+
+    private async __listOrders(
+        request: FiveOneEat.business.commerce.ListOrdersPopUpsRequest,
+        requestOptions?: PopUpsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.ListOrdersPopUpsResponse>> {
+        const { popUp } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                `business/commerce/pop-ups/${core.url.encodePathParam(popUp)}/orders`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryParameters: requestOptions?.queryParams,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.business.commerce.ListOrdersPopUpsResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/business/commerce/pop-ups/{popUp}/orders",
         );
     }
 
