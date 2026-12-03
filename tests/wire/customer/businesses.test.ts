@@ -71,6 +71,7 @@ describe("BusinessesClient", () => {
                     {
                         id: "id",
                         title: "title",
+                        recurring: true,
                         notes: null,
                         address: null,
                         city: null,
@@ -79,7 +80,7 @@ describe("BusinessesClient", () => {
                         country: null,
                         latitude: null,
                         longitude: null,
-                        hours: { key: { isOpen: true, openTime: "openTime", closeTime: "closeTime" } },
+                        hours: { key: { isOpen: true, openTime: null, closeTime: null } },
                         starts_at: "2024-01-15T09:30:00Z",
                         ends_at: "2024-01-15T09:30:00Z",
                     },
@@ -238,6 +239,7 @@ describe("BusinessesClient", () => {
                 {
                     id: "id",
                     title: "title",
+                    recurring: true,
                     notes: "notes",
                     address: "address",
                     city: "city",
@@ -246,7 +248,7 @@ describe("BusinessesClient", () => {
                     country: "country",
                     latitude: 1.1,
                     longitude: 1.1,
-                    hours: { key: { isOpen: true, openTime: "openTime", closeTime: "closeTime" } },
+                    hours: { key: { isOpen: true, openTime: null, closeTime: null } },
                     starts_at: "2024-01-15T09:30:00Z",
                     ends_at: "2024-01-15T09:30:00Z",
                 },

@@ -188,7 +188,8 @@ export class CartsClient {
      * Any of: the store or stand (`location_id`), which clears the pickup
      * time when it changes and leaves lines not offered there flagged; the
      * pickup time (`pickup_at`, a slot's `starts_at`, or null); the buyer's
-     * details; the note. Applied in that order. An online cart takes a
+     * details; the note; the discount code (`discount_code`, or null to take
+     * it off); the tip (`tip`, or null to take it off). Applied in that order. An online cart takes a
      * location that offers pickup now, an in-person cart a stand that sells
      * in person now.
      *
@@ -269,8 +270,8 @@ export class CartsClient {
 
     /**
      * The pickup slots at the cart's location from `from` to `until`, on the
-     * location's own clock: a week from today unless asked otherwise, and
-     * at most 14 days. Each says how many places are left. A location that
+     * location's own clock: a week from today unless asked otherwise (from a
+     * pop-up's first day, when that's later), and at most 14 days. Each says how many places are left. A location that
      * doesn't take pickup orders at the moment has none. 422 for a cart with
      * no location yet, or an in-person cart.
      *

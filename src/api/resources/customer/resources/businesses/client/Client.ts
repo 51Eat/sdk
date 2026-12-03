@@ -262,7 +262,8 @@ export class BusinessesClient {
     }
 
     /**
-     * Retrieve active and upcoming temporary locations for a business.
+     * Retrieve a business's pop-ups that haven't ended: the next date of each
+     * series, nothing cancelled.
      *
      * @param {FiveOneEat.customer.ListTemporaryLocationsBusinessesRequest} request
      * @param {BusinessesClient.RequestOptions} requestOptions - Request-specific configuration.

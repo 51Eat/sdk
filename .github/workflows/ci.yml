@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - next
   pull_request:
 
 concurrency:
@@ -49,7 +50,10 @@ jobs:
 
   publish:
     needs: [compile, test]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # `main` publishes the production line to npm's `latest` tag. `next` publishes
+    # pre-release lines (relaunch features not yet on the production API) under the `next`
+    # tag and marks the GitHub Release as a pre-release.
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/next')
     runs-on: ubuntu-latest
     permissions:
       contents: write  # Required for creating GitHub Releases
@@ -88,8 +92,11 @@ jobs:
         with:
           tag_name: ${{ steps.tag.outputs.tag }}
           generate_release_notes: true
+          prerelease: ${{ github.ref == 'refs/heads/next' }}
 
       - name: Publish to npm
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm publish --provenance --registry https://registry.npmjs.org
+          # Empty on `main`, so it publishes to `latest` exactly as before.
+          NPM_TAG_ARGS: ${{ github.ref == 'refs/heads/next' && '--tag next' || '' }}
+        run: npm publish --provenance --registry https://registry.npmjs.org $NPM_TAG_ARGS

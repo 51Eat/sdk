@@ -16,16 +16,31 @@ export interface BusinessCommerceOrder {
     channel: BusinessCommerceOrder.Channel | null;
     placed_at: string | null;
     location: BusinessCommerceOrder.Location;
+    /**
+     * Where refunded units go back on hand unless you choose otherwise: the store or
+     * stand itself, or for a pop-up the store or stand its stock comes from. Null when
+     * that place keeps no stock, or the order's location is gone.
+     */
+    restock_location_id: string | null;
     pickup: BusinessCommerceOrder.Pickup | null;
     buyer: BusinessCommerceOrder.Buyer;
     customer_note: string | null;
     lines: BusinessCommerceOrder.Lines.Item[];
+    /** The items before the discount. */
     subtotal_cents: number;
+    /** What the discount took off; the business funds it, and the fee and tax are on what's left. */
+    discount_cents: number;
+    /** The discount's code (null for an automatic one) and name, as at Pay; null when it had none. */
+    discount: BusinessCommerceOrder.Discount | null;
     /** Sales tax on the items. */
     tax_cents: number;
     /** The service fee, and the tax on it. */
     fee_cents: number;
     fee_tax_cents: number;
+    /** The buyer's tip, all of it the business's: untaxed and outside 51Eat's fee. 0 when there's none. */
+    tip_cents: number;
+    /** How much of the tip went back to the buyer so far. */
+    tip_refunded_cents: number;
     total_cents: number;
     /**
      * Sales tax service (Stripe Tax): withheld from the business's payout when it
@@ -123,6 +138,11 @@ export namespace BusinessCommerceOrder {
             quantity_open: string;
             /** Null for an old order that refunds by amount, not by line. */
             quantity_refunded: string | null;
+            /** The line before its discount. */
+            subtotal_cents: number;
+            /** The line's share of the order's discount, which the business funds. */
+            discount_cents: number;
+            /** The line after its discount: what the buyer paid for it before tax. */
             total_cents: number;
             tax_cents: number;
         }
@@ -130,6 +150,15 @@ export namespace BusinessCommerceOrder {
         export namespace Item {
             export type PriceSuffix = string | "each";
         }
+    }
+
+    /**
+     * The discount's code (null for an automatic one) and name, as at Pay; null when it had none.
+     */
+    export interface Discount {
+        code: string | null;
+        name: string;
+        amount_cents: number;
     }
 
     export const Currency = {
@@ -154,7 +183,7 @@ export namespace BusinessCommerceOrder {
             type: string;
             at: string;
             actor: string | null;
-            /** `business_web`, `business_app`, `nova`, `checkout`, `webhook`, `sweep` or `system`. */
+            /** `business_web`, `business_app`, `nova`, `checkout`, `webhook`, `sweep`, `system`, or `buyer` (the buyer cancelled an order the seller moved). */
             source: string;
             reason: string | null;
             /** True for a partial pickup. */

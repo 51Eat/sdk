@@ -20,6 +20,8 @@ describe("SellingClient", () => {
                     due: true,
                     url: "url",
                 },
+                tips: { available: true, accepts_tips: true },
+                discounts: { available: true, in_plan: true },
                 locations: { stores: 1, stands: 1, switched_off: 1 },
                 approval: { status: "not_requested", requested_at: "requested_at", rejected_reason: "rejected_reason" },
                 upcoming_seller_terms: {
@@ -98,6 +100,8 @@ describe("SellingClient", () => {
                     due: true,
                     url: "url",
                 },
+                tips: { available: true, accepts_tips: true },
+                discounts: { available: true, in_plan: true },
                 locations: { stores: 1, stands: 1, switched_off: 1 },
                 approval: { status: "not_requested", requested_at: "requested_at", rejected_reason: "rejected_reason" },
                 upcoming_seller_terms: {
@@ -188,6 +192,117 @@ describe("SellingClient", () => {
         await expect(async () => {
             return await client.business.commerce.selling.update({
                 enabled: true,
+            });
+        }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
+
+    test("updateTips (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { accepts_tips: true };
+        const rawResponseBody = {
+            data: {
+                selling_enabled: true,
+                blocker: { reason: "reason", message: "message" },
+                seller_terms: {
+                    current_version: 1,
+                    accepted_version: 1,
+                    accepted_at: "accepted_at",
+                    due: true,
+                    url: "url",
+                },
+                tips: { available: true, accepts_tips: true },
+                discounts: { available: true, in_plan: true },
+                locations: { stores: 1, stands: 1, switched_off: 1 },
+                approval: { status: "not_requested", requested_at: "requested_at", rejected_reason: "rejected_reason" },
+                upcoming_seller_terms: {
+                    id: "id",
+                    version: 1,
+                    effective_on: "effective_on",
+                    fee_changes: ["fee_changes"],
+                    accepted_at: "accepted_at",
+                    url: "url",
+                },
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/business/commerce/tips")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.business.commerce.selling.updateTips({
+            accepts_tips: true,
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("updateTips (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { accepts_tips: true };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/business/commerce/tips")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.commerce.selling.updateTips({
+                accepts_tips: true,
+            });
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
+    test("updateTips (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { accepts_tips: true };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/business/commerce/tips")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.commerce.selling.updateTips({
+                accepts_tips: true,
+            });
+        }).rejects.toThrow(FiveOneEat.ForbiddenError);
+    });
+
+    test("updateTips (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { accepts_tips: true };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/business/commerce/tips")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.commerce.selling.updateTips({
+                accepts_tips: true,
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
@@ -284,6 +399,8 @@ describe("SellingClient", () => {
                     due: true,
                     url: "url",
                 },
+                tips: { available: true, accepts_tips: true },
+                discounts: { available: true, in_plan: true },
                 locations: { stores: 1, stands: 1, switched_off: 1 },
                 approval: { status: "not_requested", requested_at: "requested_at", rejected_reason: "rejected_reason" },
                 upcoming_seller_terms: {
@@ -401,6 +518,8 @@ describe("SellingClient", () => {
                     due: true,
                     url: "url",
                 },
+                tips: { available: true, accepts_tips: true },
+                discounts: { available: true, in_plan: true },
                 locations: { stores: 1, stands: 1, switched_off: 1 },
                 approval: { status: "not_requested", requested_at: "requested_at", rejected_reason: "rejected_reason" },
                 upcoming_seller_terms: {

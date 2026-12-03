@@ -15,7 +15,9 @@ export interface AdjustLocationStockRequest {
     variant: string;
     /** Required, 1–255 characters, new for each change you mean to make: a retry with the same key never adjusts twice. */
     "Idempotency-Key": string;
+    /** What to add, or take away when negative: whole for counts, up to 3 decimals for an option sold by weight. */
     delta?: number | null;
+    /** What is there now: whole for counts, up to 3 decimals for an option sold by weight. */
     count?: number | null;
     note?: string | null;
 }

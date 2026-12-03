@@ -27,7 +27,11 @@ describe("VariantsClient", () => {
                     compare_at_price: 1.1,
                     unit: "unit",
                     price_suffix: "price_suffix",
-                    quantity_step: 1,
+                    quantity_step: 1.1,
+                    pack_quantity: 1.1,
+                    pack_unit: "pack_unit",
+                    pack_is_estimate: true,
+                    pack_label: "pack_label",
                     archived_at: "2024-01-15T09:30:00Z",
                     tracks_inventory: true,
                     allow_backorder: true,
@@ -127,7 +131,7 @@ describe("VariantsClient", () => {
     test("create (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1 };
+        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1.1 };
         const rawResponseBody = {
             data: {
                 id: "id",
@@ -145,7 +149,11 @@ describe("VariantsClient", () => {
                 compare_at_price: 1.1,
                 unit: "unit",
                 price_suffix: "price_suffix",
-                quantity_step: 1,
+                quantity_step: 1.1,
+                pack_quantity: 1.1,
+                pack_unit: "pack_unit",
+                pack_is_estimate: true,
+                pack_label: "pack_label",
                 archived_at: "2024-01-15T09:30:00Z",
                 tracks_inventory: true,
                 allow_backorder: true,
@@ -180,7 +188,7 @@ describe("VariantsClient", () => {
             name: "name",
             price: 1.1,
             unit: "each",
-            quantity_step: 1,
+            quantity_step: 1.1,
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -188,7 +196,7 @@ describe("VariantsClient", () => {
     test("create (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1000 };
+        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1.1 };
         const rawResponseBody = { key: "value" };
 
         server
@@ -208,7 +216,7 @@ describe("VariantsClient", () => {
                 name: "name",
                 price: 1.1,
                 unit: "each",
-                quantity_step: 1000,
+                quantity_step: 1.1,
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
     });
@@ -216,7 +224,7 @@ describe("VariantsClient", () => {
     test("create (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1000 };
+        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1.1 };
         const rawResponseBody = { key: "value" };
 
         server
@@ -236,7 +244,7 @@ describe("VariantsClient", () => {
                 name: "name",
                 price: 1.1,
                 unit: "each",
-                quantity_step: 1000,
+                quantity_step: 1.1,
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
     });
@@ -244,7 +252,7 @@ describe("VariantsClient", () => {
     test("create (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1000 };
+        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1.1 };
         const rawResponseBody = { key: "value" };
 
         server
@@ -264,7 +272,7 @@ describe("VariantsClient", () => {
                 name: "name",
                 price: 1.1,
                 unit: "each",
-                quantity_step: 1000,
+                quantity_step: 1.1,
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
     });
@@ -272,7 +280,7 @@ describe("VariantsClient", () => {
     test("create (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1000 };
+        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1.1 };
         const rawResponseBody = { key: "value" };
 
         server
@@ -292,7 +300,7 @@ describe("VariantsClient", () => {
                 name: "name",
                 price: 1.1,
                 unit: "each",
-                quantity_step: 1000,
+                quantity_step: 1.1,
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
@@ -318,7 +326,11 @@ describe("VariantsClient", () => {
                 compare_at_price: 1.1,
                 unit: "unit",
                 price_suffix: "price_suffix",
-                quantity_step: 1,
+                quantity_step: 1.1,
+                pack_quantity: 1.1,
+                pack_unit: "pack_unit",
+                pack_is_estimate: true,
+                pack_label: "pack_label",
                 archived_at: "2024-01-15T09:30:00Z",
                 tracks_inventory: true,
                 allow_backorder: true,
@@ -438,7 +450,7 @@ describe("VariantsClient", () => {
     test("update (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1 };
+        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1.1 };
         const rawResponseBody = {
             data: {
                 id: "id",
@@ -456,7 +468,11 @@ describe("VariantsClient", () => {
                 compare_at_price: 1.1,
                 unit: "unit",
                 price_suffix: "price_suffix",
-                quantity_step: 1,
+                quantity_step: 1.1,
+                pack_quantity: 1.1,
+                pack_unit: "pack_unit",
+                pack_is_estimate: true,
+                pack_label: "pack_label",
                 archived_at: "2024-01-15T09:30:00Z",
                 tracks_inventory: true,
                 allow_backorder: true,
@@ -490,7 +506,7 @@ describe("VariantsClient", () => {
             name: "name",
             price: 1.1,
             unit: "each",
-            quantity_step: 1,
+            quantity_step: 1.1,
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -498,7 +514,7 @@ describe("VariantsClient", () => {
     test("update (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1000 };
+        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1.1 };
         const rawResponseBody = { key: "value" };
 
         server
@@ -517,7 +533,7 @@ describe("VariantsClient", () => {
                 name: "name",
                 price: 1.1,
                 unit: "each",
-                quantity_step: 1000,
+                quantity_step: 1.1,
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
     });
@@ -525,7 +541,7 @@ describe("VariantsClient", () => {
     test("update (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1000 };
+        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1.1 };
         const rawResponseBody = { key: "value" };
 
         server
@@ -544,7 +560,7 @@ describe("VariantsClient", () => {
                 name: "name",
                 price: 1.1,
                 unit: "each",
-                quantity_step: 1000,
+                quantity_step: 1.1,
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
     });
@@ -552,7 +568,7 @@ describe("VariantsClient", () => {
     test("update (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1000 };
+        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1.1 };
         const rawResponseBody = { key: "value" };
 
         server
@@ -571,7 +587,7 @@ describe("VariantsClient", () => {
                 name: "name",
                 price: 1.1,
                 unit: "each",
-                quantity_step: 1000,
+                quantity_step: 1.1,
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
     });
@@ -579,7 +595,7 @@ describe("VariantsClient", () => {
     test("update (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1000 };
+        const rawRequestBody = { name: "name", price: 1.1, unit: "each", quantity_step: 1.1 };
         const rawResponseBody = { key: "value" };
 
         server
@@ -598,7 +614,7 @@ describe("VariantsClient", () => {
                 name: "name",
                 price: 1.1,
                 unit: "each",
-                quantity_step: 1000,
+                quantity_step: 1.1,
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
@@ -730,7 +746,11 @@ describe("VariantsClient", () => {
                 compare_at_price: 1.1,
                 unit: "unit",
                 price_suffix: "price_suffix",
-                quantity_step: 1,
+                quantity_step: 1.1,
+                pack_quantity: 1.1,
+                pack_unit: "pack_unit",
+                pack_is_estimate: true,
+                pack_label: "pack_label",
                 archived_at: "2024-01-15T09:30:00Z",
                 tracks_inventory: true,
                 allow_backorder: true,
@@ -883,7 +903,11 @@ describe("VariantsClient", () => {
                 compare_at_price: 1.1,
                 unit: "unit",
                 price_suffix: "price_suffix",
-                quantity_step: 1,
+                quantity_step: 1.1,
+                pack_quantity: 1.1,
+                pack_unit: "pack_unit",
+                pack_is_estimate: true,
+                pack_label: "pack_label",
                 archived_at: "2024-01-15T09:30:00Z",
                 tracks_inventory: true,
                 allow_backorder: true,

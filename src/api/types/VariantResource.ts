@@ -19,7 +19,16 @@ export interface VariantResource {
     compare_at_price: number | null;
     unit: string;
     price_suffix: string;
+    /** In the unit: whole for counts (2), in thousandths for weights (0.25). */
     quantity_step: number;
+    /** What a pack holds, for display only; null unless the option is priced per pack. */
+    pack_quantity: number | null;
+    /** A unit value, such as pint or lb. */
+    pack_unit: string | null;
+    /** True when the pack holds "about" that much. */
+    pack_is_estimate: boolean;
+    /** As buyers read it: "24 pints", "about 20 lb". */
+    pack_label: string | null;
     archived_at: string | null;
     tracks_inventory: boolean;
     allow_backorder: boolean;

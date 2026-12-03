@@ -10,6 +10,16 @@ export interface ProductResource {
     is_active: boolean;
     published_at: string | null;
     metadata: unknown[] | null;
+    /** What it's made of, as the seller wrote it. */
+    ingredients: string | null;
+    /** The title search engines show; the product name is used when empty. */
+    seo_title: string | null;
+    /** The description search engines show; the start of the description is used when empty. */
+    seo_description: string | null;
+    /** The allergens the seller lists for it. */
+    allergen_ids?: string[] | undefined;
+    /** The certifications it carries that the business still holds. */
+    certification_ids?: number[] | undefined;
     product_category_id: string | null;
     /**
      * Owner-only: shared with the customer stand shop, so it appears only

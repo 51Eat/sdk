@@ -7,7 +7,7 @@
  *     }
  */
 export interface ListPickupSlotsCartsRequest {
-    /** The first day, on the location's own clock. Today when left out. */
+    /** The first day, on the location's own clock. Today when left out, or a pop-up's first day when that's later. */
     from?: string | null;
     /** The last day, included, at most 14 days from `from`. Six days after `from` when left out. */
     until?: string | null;

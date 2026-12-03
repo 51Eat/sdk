@@ -10,12 +10,21 @@ export interface Cart {
     business: Cart.Business;
     /** `online` (pickup) or `in_person` (at a stand). */
     channel: Cart.Channel;
-    /** The store or stand chosen; null until an online cart's buyer chooses one. */
+    /** The store, stand or pop-up chosen; null until an online cart's buyer chooses one. */
     location: Cart.Location | null;
     /** The pickup slot chosen, an online cart's only. */
     pickup: Cart.Pickup | null;
     buyer: Cart.Buyer;
     customer_note: string | null;
+    /** The discount code the buyer entered, or null. The quote says whether it applies. */
+    discount_code: string | null;
+    /** Whether the cart takes a discount code: the business offers discounts and no discount applies to this kind of cart. When false, show no code field. */
+    accepts_discount_code: boolean;
+    /**
+     * The tip the buyer chose, or null for none (the default). The quote says what it comes to,
+     * and whether the cart can take one.
+     */
+    tip: Cart.Tip | null;
     lines: Cart.Lines.Item[];
     line_count: number;
     /** The lines' totals added up, before 51Eat's fee and tax. */
@@ -41,25 +50,37 @@ export namespace Cart {
     export type Channel = (typeof Channel)[keyof typeof Channel];
 
     /**
-     * The store or stand chosen; null until an online cart's buyer chooses one.
+     * The store, stand or pop-up chosen; null until an online cart's buyer chooses one.
      */
     export interface Location {
         id: string;
-        /** `store` or `stand`. */
+        /** `store`, `stand` or `pop_up`. */
         kind: Location.Kind;
         is_main: boolean;
         name: string;
         timezone: string;
+        /** A pop-up's dates, as the locations list gives them. Null for a store or stand. */
+        pop_up: Location.PopUp | null;
         address: Location.Address;
     }
 
     export namespace Location {
-        /** `store` or `stand`. */
+        /** `store`, `stand` or `pop_up`. */
         export const Kind = {
             Store: "store",
             Stand: "stand",
+            PopUp: "pop_up",
         } as const;
         export type Kind = (typeof Kind)[keyof typeof Kind];
+
+        /**
+         * A pop-up's dates, as the locations list gives them. Null for a store or stand.
+         */
+        export interface PopUp {
+            starts_at: string;
+            ends_at: string;
+            orders_close_at: string | null;
+        }
 
         export interface Address {
             line1: string | null;
@@ -83,6 +104,15 @@ export namespace Cart {
         email: string | null;
         name: string | null;
         phone: string | null;
+    }
+
+    /**
+     * The tip the buyer chose, or null for none (the default). The quote says what it comes to,
+     * and whether the cart can take one.
+     */
+    export interface Tip {
+        percent: number | null;
+        amount_cents: number | null;
     }
 
     export type Lines = Lines.Item[];

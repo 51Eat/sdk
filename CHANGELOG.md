@@ -1,5 +1,37 @@
 # Changelog
 
+## 2.4.0
+
+Published to npm under the `next` dist-tag, not `latest`. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.4.0` or `@51eat/sdk@next`. `latest` moves forward only when these features merge into web after the relaunch.
+
+Generated from an integration of 51Eat/web (`sdk-integration-2.4.0` at d8177434: `staging` adc550fb with `selling-pack-food-seo`, `51eat-400` and `51eat-390`), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. **These endpoints exist only behind switched-off flags and are not on the production API yet** (weight units, discounts, tips, pop-ups).
+
+Nothing was removed and no method, parameter, or type was renamed: every export, every client method and every request type of 2.3.0 is still there. Upgrading from 2.3.0 needs no runtime changes. Type checking can flag the "Type corrections" below, and hand-built objects of response types that gained required fields (see "Added").
+
+### Added
+
+- Weight units and pack contents (51EAT-303, 51EAT-397): `Unit` gains `lb`, `oz`, `kg` and `g`; `VariantResource` gains `pack_quantity`, `pack_unit`, `pack_is_estimate` and `pack_label`; `CatalogFormOptionsResource` gains `pack_contents`, `allergens` and `certifications`.
+- Food details and SEO: `ProductResource` gains `ingredients`, `seo_title` and `seo_description`; `CatalogProduct` gains `ingredients`, `allergens` and `certifications`. `OrderItemResource.quantity` can be a decimal for a weighed line.
+- Discounts (51EAT-398, 51EAT-400): `business.commerce.discounts` (`list`, `create`, `getFormOptions`, `get`, `update`, `archive`) and the `BusinessDiscount`, `BusinessDiscountFormOptions`, `DiscountScope` and `DiscountType` types. `Cart` gains `discount_code` and `accepts_discount_code`; `CartQuote`, `BusinessCommerceOrder` and `BuyerOrder` gain `discount_cents` and `discount`; `OrderItemResource` gains `subtotal_cents` and `discount_cents`; `CatalogFormOptionsResource` and `BusinessSelling` gain `discounts`; `CartQuote` gains `discount_code_error`.
+- Tips (51EAT-399): `business.commerce.selling.updateTips` (`accepts_tips`). `Cart` and `CartQuote` gain `tip`; `CartQuote`, `BusinessCommerceOrder`, `BuyerOrder`, `OrderResource` and `BusinessCommerceRefund` gain `tip_cents`; `BusinessCommerceOrder` gains `tip_refunded_cents`; `BusinessSelling` gains `tips`.
+- Pop-ups (51EAT-301, 51EAT-390): `business.commerce.popUps` with `list`, `create`, `get`, `update`, `delete`, `cancel`, `getUsualHours`, `listSeries`, `createSeries` (returns the saved series, `BusinessPopUpSeriesSaved`), `getSeries`, `updateSeries`, `endSeries`, `setSeriesPreorders`, `setPreorders`, `getProducts`, `setProducts`, `listOrders`, `refundOrders`, `listMoveSlots`, `moveOrder` and `getPackingList`, plus the `BusinessPopUp*`, `PopUpTiming` and `SellingBlocker` types. `BusinessTemporaryLocation`, `CustomerTemporaryLocation` and `ExploreTemporaryLocation` gain `recurring`; `CatalogLocation` gains `pop_up`; `BusinessCommerceOrder` gains `restock_location_id`.
+- Doc-comment updates.
+
+New required response fields (`recurring`, `pop_up`, `tip_cents`, `discount_cents`, `discount`, `tip`, `tips`, `discounts`, `restock_location_id`, `tip_refunded_cents`, `subtotal_cents`, `discount_code`, `accepts_discount_code`, `discount_code_error`, `pack_*`, `ingredients`, `seo_title`, `seo_description`, `allergens`, `certifications`, `pack_contents`) are required in the response types, so code that builds these objects by hand, such as test fixtures typed `Cart`, `CartQuote`, `OrderResource`, `VariantResource` or `BusinessTemporaryLocation`, needs them too.
+
+### Type corrections
+
+These change what TypeScript sees; the JSON the API returns for existing fields does not change.
+
+- Temporary-location `hours`: `openTime` and `closeTime` are now `string | null` (they were `string`) on `BusinessTemporaryLocation`, `CustomerTemporaryLocation` and `ExploreTemporaryLocation`, and so on every type and method that returns them (profile, explore, editorials, favorites, RSVPs, `business.businesses`, `business.profile`, `business.temporaryLocations`, `customer.businesses`). The API already sent `null` for a closed day, as the business app saves it; the old type said `string`. Code that reads them as strings needs a null check.
+- `business.commerce.orders.refund`: `RefundOrderLinesRequest.lines` is now optional (it was required), because a refund can give back only the tip (`include_tip`, new). Code that reads `lines` off the request type, such as one derived with `Omit<RefundOrderLinesRequest, ...>`, needs to handle `undefined`; code that sends it is unchanged.
+- `Cart.Location.Kind` and `CatalogLocation.Kind` gain `"pop_up"`, and `Unit` gains `lb`, `oz`, `kg` and `g`. An exhaustive `switch` or a `Record<Kind, ...>` over them needs the new cases. The API hides pop-ups from app builds below `feature_builds.pop_up_preorders`, so older builds never receive a `pop_up` location.
+
+### Other
+
+- `.fernignore` now also lists `tests/wire/publicLists.test.ts`, so a regeneration no longer overwrites the no-token wire test.
+- `.github/workflows/ci.yml`: a push to `next` publishes with `npm publish --provenance --tag next` and creates the GitHub Release as a pre-release; a push to `main` behaves as before (`latest`, a normal release).
+
 ## 2.3.0
 
 Generated from 51Eat/web `staging` at fcba59e0 (includes web #601 and #604), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. Nothing was removed and no method, parameter, or type was renamed. Upgrading from 2.2.0 needs no runtime changes. Type checking can flag the "Type corrections" below, and hand-built objects of response types that gained required fields (see "Added").

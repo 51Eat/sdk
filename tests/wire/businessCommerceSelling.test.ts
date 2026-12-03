@@ -115,6 +115,8 @@ describe("BusinessCommerceSellingClient", () => {
                     due: true,
                     url: "url",
                 },
+                tips: { available: true, accepts_tips: true },
+                discounts: { available: true, in_plan: true },
                 locations: { stores: 1, stands: 1, switched_off: 1 },
                 approval: { status: "not_requested", requested_at: "requested_at", rejected_reason: "rejected_reason" },
                 upcoming_seller_terms: {
