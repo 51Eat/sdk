@@ -600,7 +600,7 @@ describe("ProductsClient", () => {
     test("update (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", tax_code: "tax_code" };
+        const rawRequestBody = { name: "name" };
         const rawResponseBody = {
             data: {
                 id: "id",
@@ -728,7 +728,6 @@ describe("ProductsClient", () => {
         const response = await client.business.commerce.products.update({
             product: "product",
             name: "name",
-            tax_code: "tax_code",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -736,7 +735,7 @@ describe("ProductsClient", () => {
     test("update (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", tax_code: "tax_code" };
+        const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -752,7 +751,6 @@ describe("ProductsClient", () => {
             return await client.business.commerce.products.update({
                 product: "product",
                 name: "name",
-                tax_code: "tax_code",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
     });
@@ -760,7 +758,7 @@ describe("ProductsClient", () => {
     test("update (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", tax_code: "tax_code" };
+        const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -776,7 +774,6 @@ describe("ProductsClient", () => {
             return await client.business.commerce.products.update({
                 product: "product",
                 name: "name",
-                tax_code: "tax_code",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
     });
@@ -784,7 +781,7 @@ describe("ProductsClient", () => {
     test("update (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", tax_code: "tax_code" };
+        const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -800,7 +797,6 @@ describe("ProductsClient", () => {
             return await client.business.commerce.products.update({
                 product: "product",
                 name: "name",
-                tax_code: "tax_code",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
     });
@@ -808,7 +804,7 @@ describe("ProductsClient", () => {
     test("update (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", tax_code: "tax_code" };
+        const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -824,7 +820,6 @@ describe("ProductsClient", () => {
             return await client.business.commerce.products.update({
                 product: "product",
                 name: "name",
-                tax_code: "tax_code",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });

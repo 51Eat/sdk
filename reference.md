@@ -8074,8 +8074,7 @@ offered; left out, that stays as it is.
 ```typescript
 await client.business.commerce.products.update({
     product: "product",
-    name: "name",
-    tax_code: "tax_code"
+    name: "name"
 });
 
 ```

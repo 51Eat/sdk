@@ -304,8 +304,7 @@ export class ProductsClient {
      * @example
      *     await client.business.commerce.products.update({
      *         product: "product",
-     *         name: "name",
-     *         tax_code: "tax_code"
+     *         name: "name"
      *     })
      */
     public update(
