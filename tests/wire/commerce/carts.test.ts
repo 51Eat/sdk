@@ -26,6 +26,9 @@ describe("CartsClient", () => {
                 pickup: { starts_at: "starts_at", local_date: "local_date", local_time: "local_time" },
                 buyer: { email: "email", name: "name", phone: "phone" },
                 customer_note: "customer_note",
+                discount_code: "discount_code",
+                accepts_discount_code: true,
+                tip: { percent: 1, amount_cents: 1 },
                 lines: [
                     {
                         id: "id",
@@ -33,6 +36,7 @@ describe("CartsClient", () => {
                         variant_name: null,
                         product: { id: "id", slug: "slug", name: "name", image: null },
                         options: { key: "value" },
+                        parts: null,
                         unit: { key: "key", singular: "singular", plural: "plural", price_suffix: "each" },
                         quantity: "quantity",
                         quantity_step: "quantity_step",
@@ -113,6 +117,9 @@ describe("CartsClient", () => {
                 pickup: { starts_at: "starts_at", local_date: "local_date", local_time: "local_time" },
                 buyer: { email: "email", name: "name", phone: "phone" },
                 customer_note: "customer_note",
+                discount_code: "discount_code",
+                accepts_discount_code: true,
+                tip: { percent: 1, amount_cents: 1 },
                 lines: [
                     {
                         id: "id",
@@ -120,6 +127,7 @@ describe("CartsClient", () => {
                         variant_name: null,
                         product: { id: "id", slug: "slug", name: "name", image: null },
                         options: { key: "value" },
+                        parts: null,
                         unit: { key: "key", singular: "singular", plural: "plural", price_suffix: "each" },
                         quantity: "quantity",
                         quantity_step: "quantity_step",
@@ -220,6 +228,9 @@ describe("CartsClient", () => {
                 pickup: { starts_at: "starts_at", local_date: "local_date", local_time: "local_time" },
                 buyer: { email: "email", name: "name", phone: "phone" },
                 customer_note: "customer_note",
+                discount_code: "discount_code",
+                accepts_discount_code: true,
+                tip: { percent: 1, amount_cents: 1 },
                 lines: [
                     {
                         id: "id",
@@ -227,6 +238,7 @@ describe("CartsClient", () => {
                         variant_name: null,
                         product: { id: "id", slug: "slug", name: "name", image: null },
                         options: { key: "value" },
+                        parts: null,
                         unit: { key: "key", singular: "singular", plural: "plural", price_suffix: "each" },
                         quantity: "quantity",
                         quantity_step: "quantity_step",

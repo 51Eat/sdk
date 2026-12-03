@@ -9,5 +9,7 @@
  */
 export interface StoreTicketOrderRequest {
     eventId: string;
+    /** Optional, 1–255 characters, new for each confirmation. A retry with the same key and body gets the first answer back (`Idempotent-Replayed: true`) without placing the order again. */
+    "Idempotency-Key"?: string;
     payment_intent_id: string;
 }

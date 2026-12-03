@@ -12,6 +12,8 @@
  */
 export interface StoreTicketHoldRequest {
     eventId: string;
+    /** Optional, 1–255 characters, new for each tap of Buy. A retry with the same key and body gets the first answer back (`Idempotent-Replayed: true`) without holding seats again. */
+    "Idempotency-Key"?: string;
     tickets: StoreTicketHoldRequest.Tickets.Item[];
 }
 

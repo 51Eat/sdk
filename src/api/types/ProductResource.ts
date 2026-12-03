@@ -6,17 +6,32 @@ export interface ProductResource {
     id: string;
     name: string;
     slug: string;
+    /** `standard`, or `bundle`: a fixed set of other products' options sold at one price. A bundle's tax code and stock come from its parts. */
+    kind: ProductResource.Kind;
     description: string | null;
     is_active: boolean;
     published_at: string | null;
     metadata: unknown[] | null;
+    /** What it's made of, as the seller wrote it. */
+    ingredients: string | null;
+    /** The title search engines show; the product name is used when empty. */
+    seo_title: string | null;
+    /** The description search engines show; the start of the description is used when empty. */
+    seo_description: string | null;
+    /** The allergens the seller lists for it. */
+    allergen_ids?: string[] | undefined;
+    /** The certifications it carries that the business still holds. */
+    certification_ids?: number[] | undefined;
     product_category_id: string | null;
     /**
      * Owner-only: shared with the customer stand shop, so it appears only
-     * when the business controller loaded the `taxCode` relation.
+     * when the business controller loaded the `taxCode` relation. For a
+     * bundle, the code it's taxed under, worked out from its parts.
      */
     tax_code?: (string | null) | undefined;
     category?: FiveOneEat.ProductCategoryResource | undefined;
+    /** A bundle's parts and how it's taxed, when the controller loaded them (`GetProductDetails` does). */
+    bundle?: (ProductResource.Bundle | null) | undefined;
     images?: FiveOneEat.ImageResource[] | undefined;
     variants?: FiveOneEat.VariantResource[] | undefined;
     /** Where it's offered: each of the business's locations and a way of buying there. */
@@ -27,6 +42,57 @@ export interface ProductResource {
 }
 
 export namespace ProductResource {
+    /** `standard`, or `bundle`: a fixed set of other products' options sold at one price. A bundle's tax code and stock come from its parts. */
+    export const Kind = {
+        Standard: "standard",
+        Bundle: "bundle",
+    } as const;
+    export type Kind = (typeof Kind)[keyof typeof Kind];
+
+    /**
+     * A bundle's parts and how it's taxed, when the controller loaded them (`GetProductDetails` does).
+     */
+    export interface Bundle {
+        components: Bundle.Components.Item[];
+        tax_code: string | null;
+        tax_basis: Bundle.TaxBasis;
+        packaged: boolean;
+    }
+
+    export namespace Bundle {
+        export type Components = Components.Item[];
+
+        export namespace Components {
+            export interface Item {
+                variant_id: string;
+                product_id: string;
+                product_name: string;
+                variant_name: string;
+                label: string;
+                quantity: string;
+                unit: Item.Unit;
+                quantity_label: string;
+            }
+
+            export namespace Item {
+                export interface Unit {
+                    key: string;
+                    singular: string;
+                    plural: string;
+                }
+            }
+        }
+
+        export const TaxBasis = {
+            PreparedFood: "prepared_food",
+            Override: "override",
+            SameCode: "same_code",
+            AllExempt: "all_exempt",
+            Mixed: "mixed",
+        } as const;
+        export type TaxBasis = (typeof TaxBasis)[keyof typeof TaxBasis];
+    }
+
     export type Availability = Availability.Item[];
 
     export namespace Availability {

@@ -1,4 +1,10 @@
 export * as business from "./business/index.js";
+export * from "./businessCommerceDiscounts/client/requests/index.js";
+export * as businessCommerceDiscounts from "./businessCommerceDiscounts/index.js";
+export * from "./businessCommerceDiscounts/types/index.js";
+export * from "./businessCommerceSelling/client/requests/index.js";
+export * as businessCommerceSelling from "./businessCommerceSelling/index.js";
+export * from "./businessCommerceSelling/types/index.js";
 export * as commerce from "./commerce/index.js";
 export * from "./customer/client/requests/index.js";
 export * as customer from "./customer/index.js";

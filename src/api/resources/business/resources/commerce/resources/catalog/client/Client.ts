@@ -26,7 +26,8 @@ export class CatalogClient {
     }
 
     /**
-     * The units an option is sold in, the tax codes the business's products
+     * The units an option is sold in (weight units only for a business that
+     * sells by weight, from a build that understands them), the tax codes the business's products
      * may use (a restaurant seller's are food and drink, with
      * `prepared_food_tax_code` as the default; everyone else's are general
      * goods), its categories and unarchived locations, and whether it can

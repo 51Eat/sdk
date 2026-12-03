@@ -11,10 +11,14 @@ describe("CatalogClient", () => {
 
         const rawResponseBody = {
             data: {
-                units: [{ value: "value", label: "label" }],
+                units: [{ value: "value", label: "label", is_weight: true }],
                 tax_codes: [{ id: "id", name: "name", description: null, category: "category" }],
                 tax_code_categories: [{ value: "value", label: "label" }],
                 prepared_food_tax_code: "prepared_food_tax_code",
+                discounts: true,
+                pack_contents: true,
+                allergens: [{ id: "id", name: "name" }],
+                certifications: [{ id: 1, name: "name" }],
                 categories: [{ id: "id", name: "name", parent_id: null }],
                 locations: [
                     {

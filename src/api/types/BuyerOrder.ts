@@ -22,12 +22,19 @@ export interface BuyerOrder {
     buyer: BuyerOrder.Buyer;
     customer_note: string | null;
     lines: BuyerOrder.Lines.Item[];
+    /** The items before the discount. */
     subtotal_cents: number;
+    /** What the discount took off. */
+    discount_cents: number;
+    /** The discount's code (null for an automatic one) and name; null when it had none. */
+    discount: BuyerOrder.Discount | null;
     /** Sales tax on the items. */
     tax_cents: number;
     /** The service fee, and the tax on it. */
     fee_cents: number;
     fee_tax_cents: number;
+    /** Your tip, all of it the business's. 0 when there's none. */
+    tip_cents: number;
     total_cents: number;
     /** Gone back to the card so far. */
     refunded_cents: number;
@@ -127,6 +134,11 @@ export namespace BuyerOrder {
             /** How much of the line was handed over, and how much was cancelled. */
             quantity_fulfilled: string;
             quantity_cancelled: string;
+            /** The line before its discount. */
+            subtotal_cents: number;
+            /** The line's share of the discount. */
+            discount_cents: number;
+            /** The line after its discount. */
             total_cents: number;
             tax_cents: number;
         }
@@ -140,6 +152,15 @@ export namespace BuyerOrder {
 
             export type PriceSuffix = string | "each";
         }
+    }
+
+    /**
+     * The discount's code (null for an automatic one) and name; null when it had none.
+     */
+    export interface Discount {
+        code: string | null;
+        name: string;
+        amount_cents: number;
     }
 
     export const Currency = {

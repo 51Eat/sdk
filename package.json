@@ -1,6 +1,6 @@
 {
     "name": "@51eat/sdk",
-    "version": "2.2.0",
+    "version": "2.6.0",
     "private": false,
     "repository": {
         "type": "git",
@@ -21,6 +21,28 @@
                 "default": "./dist/cjs/index.js"
             },
             "default": "./dist/cjs/index.js"
+        },
+        "./businessCommerceDiscounts": {
+            "import": {
+                "types": "./dist/esm/api/resources/businessCommerceDiscounts/exports.d.mts",
+                "default": "./dist/esm/api/resources/businessCommerceDiscounts/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/businessCommerceDiscounts/exports.d.ts",
+                "default": "./dist/cjs/api/resources/businessCommerceDiscounts/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/businessCommerceDiscounts/exports.js"
+        },
+        "./businessCommerceSelling": {
+            "import": {
+                "types": "./dist/esm/api/resources/businessCommerceSelling/exports.d.mts",
+                "default": "./dist/esm/api/resources/businessCommerceSelling/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/businessCommerceSelling/exports.d.ts",
+                "default": "./dist/cjs/api/resources/businessCommerceSelling/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/businessCommerceSelling/exports.js"
         },
         "./customer": {
             "import": {
@@ -296,6 +318,17 @@
                 "default": "./dist/cjs/api/resources/business/resources/commerce/exports.js"
             },
             "default": "./dist/cjs/api/resources/business/resources/commerce/exports.js"
+        },
+        "./business/commerce/bundles": {
+            "import": {
+                "types": "./dist/esm/api/resources/business/resources/commerce/resources/bundles/exports.d.mts",
+                "default": "./dist/esm/api/resources/business/resources/commerce/resources/bundles/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/business/resources/commerce/resources/bundles/exports.d.ts",
+                "default": "./dist/cjs/api/resources/business/resources/commerce/resources/bundles/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/business/resources/commerce/resources/bundles/exports.js"
         },
         "./business/commerce/productCategories": {
             "import": {

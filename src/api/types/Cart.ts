@@ -16,6 +16,15 @@ export interface Cart {
     pickup: Cart.Pickup | null;
     buyer: Cart.Buyer;
     customer_note: string | null;
+    /** The discount code the buyer entered, or null. The quote says whether it applies. */
+    discount_code: string | null;
+    /** Whether the cart takes a discount code: the business offers discounts and no discount applies to this kind of cart. When false, show no code field. */
+    accepts_discount_code: boolean;
+    /**
+     * The tip the buyer chose, or null for none (the default). The quote says what it comes to,
+     * and whether the cart can take one.
+     */
+    tip: Cart.Tip | null;
     lines: Cart.Lines.Item[];
     line_count: number;
     /** The lines' totals added up, before 51Eat's fee and tax. */
@@ -85,6 +94,15 @@ export namespace Cart {
         phone: string | null;
     }
 
+    /**
+     * The tip the buyer chose, or null for none (the default). The quote says what it comes to,
+     * and whether the cart can take one.
+     */
+    export interface Tip {
+        percent: number | null;
+        amount_cents: number | null;
+    }
+
     export type Lines = Lines.Item[];
 
     export namespace Lines {
@@ -95,6 +113,11 @@ export namespace Cart {
             product: Item.Product;
             /** The options chosen; empty at relaunch. */
             options: Record<string, string>;
+            /**
+             * What one of a bundle holds, with its stock at the cart's location: a part
+             * `sold_out` is what the bundle can't be bought for. Null for a product that isn't a bundle.
+             */
+            parts: Item.Parts.Item[] | null;
             unit: Item.Unit;
             /** A decimal string without trailing zeros, such as "2" or "1.5". */
             quantity: string;
@@ -126,6 +149,25 @@ export namespace Cart {
                     url: string;
                     srcset: string;
                     alt_text: string | null;
+                }
+            }
+
+            export type Parts = Parts.Item[];
+
+            export namespace Parts {
+                export interface Item {
+                    name: string;
+                    quantity_label: string;
+                    stock_status: Item.StockStatus | null;
+                }
+
+                export namespace Item {
+                    export const StockStatus = {
+                        InStock: "in_stock",
+                        SoldOut: "sold_out",
+                        Backorder: "backorder",
+                    } as const;
+                    export type StockStatus = (typeof StockStatus)[keyof typeof StockStatus];
                 }
             }
 
