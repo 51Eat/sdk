@@ -1,6 +1,6 @@
 {
     "name": "@51eat/sdk",
-    "version": "2.4.0",
+    "version": "2.5.0",
     "private": false,
     "repository": {
         "type": "git",
@@ -429,6 +429,17 @@
             },
             "default": "./dist/cjs/api/resources/business/resources/commerce/resources/popUps/exports.js"
         },
+        "./business/commerce/subscribers": {
+            "import": {
+                "types": "./dist/esm/api/resources/business/resources/commerce/resources/subscribers/exports.d.mts",
+                "default": "./dist/esm/api/resources/business/resources/commerce/resources/subscribers/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/business/resources/commerce/resources/subscribers/exports.d.ts",
+                "default": "./dist/cjs/api/resources/business/resources/commerce/resources/subscribers/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/business/resources/commerce/resources/subscribers/exports.js"
+        },
         "./business/events/ticketTypes": {
             "import": {
                 "types": "./dist/esm/api/resources/business/resources/events/resources/ticketTypes/exports.d.mts",
@@ -627,6 +638,17 @@
             },
             "default": "./dist/cjs/api/resources/commerce/resources/orders/exports.js"
         },
+        "./commerce/subscriptionDeliveries": {
+            "import": {
+                "types": "./dist/esm/api/resources/commerce/resources/subscriptionDeliveries/exports.d.mts",
+                "default": "./dist/esm/api/resources/commerce/resources/subscriptionDeliveries/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/commerce/resources/subscriptionDeliveries/exports.d.ts",
+                "default": "./dist/cjs/api/resources/commerce/resources/subscriptionDeliveries/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/commerce/resources/subscriptionDeliveries/exports.js"
+        },
         "./commerce/carts/lines": {
             "import": {
                 "types": "./dist/esm/api/resources/commerce/resources/carts/resources/lines/exports.d.mts",
@@ -791,6 +813,17 @@
                 "default": "./dist/cjs/api/resources/customer/resources/stands/exports.js"
             },
             "default": "./dist/cjs/api/resources/customer/resources/stands/exports.js"
+        },
+        "./customer/subscriptions": {
+            "import": {
+                "types": "./dist/esm/api/resources/customer/resources/subscriptions/exports.d.mts",
+                "default": "./dist/esm/api/resources/customer/resources/subscriptions/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/customer/resources/subscriptions/exports.d.ts",
+                "default": "./dist/cjs/api/resources/customer/resources/subscriptions/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/customer/resources/subscriptions/exports.js"
         },
         "./customer/auth/tokens": {
             "import": {

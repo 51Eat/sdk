@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.5.0
+
+Published to npm under the `next` dist-tag, not `latest`, like 2.4.0. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.5.0` or `@51eat/sdk@next`. `latest` moves forward only when these features merge into web after the relaunch.
+
+Everything in 2.4.0, plus buyer subscriptions. Generated from an integration of 51Eat/web (`sdk-integration-2.5.0` at 0524d855: `sdk-integration-2.4.0` d8177434 with `subscriptions-popups-merge` 063d8c20, which is `subscriptions-web-api` merged with `51eat-400` and `51eat-390`), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. **These endpoints exist only behind switched-off flags and are not on the production API yet** (weight units, discounts, tips, pop-ups, subscriptions).
+
+Nothing was removed and no method, parameter, or type was renamed: every export, every client method and every request type of 2.4.0 and 2.3.0 is still there. Upgrading from 2.4.0 needs no runtime changes and no type corrections, only the new required response fields below on hand-built objects.
+
+### Added
+
+- Subscriptions (51EAT-306, 51EAT-410):
+  - `customer.subscriptions` for the buyer: `list`, `skipDelivery`, `pause`, `resume`, `getChangeOptions`, `change` (`quantity` is a decimal string), `startCardUpdate`, `updateCard` and `cancel`. `UpdateSubscriptionCardRequest.agreed` is a required boolean; the card update is refused unless it is `true`.
+  - `commerce.subscriptionDeliveries` (`get`, `pay`) to pay a delivery the buyer's bank asked them to confirm.
+  - `business.commerce.subscribers` for the seller: `list`, `listOrders`, `listFailedDeliveries`, `pause`, `resume` and `end`, and `business.commerce.products.setRecurringOffer`. `BusinessSubscriber` has `can_pause`, `can_resume`, `can_end` and `timezone`; `BusinessFailedDelivery` has `timezone`.
+  - `BuyerSubscription.can_resume` and `SubscriptionDelivery.payable` are booleans; `BuyerSubscription.upcoming_deliveries` is `SubscriptionCycle[]`.
+- `features.subscriptions` on `BusinessMe` (`GET /business/me`) and on `CustomerUser` (so also on login responses): whether buyer subscriptions are switched on for the active business.
+- `CatalogProduct.subscription` (the frequencies and discount a signed-in buyer may subscribe at, or `null`), `CartQuote.subscription` (the terms the buyer agrees to) and `Cart.Lines.Item.subscription_frequency_weeks`.
+
+These are required in the response types, so code that builds `BusinessMe`, `CustomerUser`, `Cart`, `CartQuote` or `CatalogProduct` objects by hand, such as test fixtures, needs them too.
+
+### Other
+
+- A subscription cart takes no discount and no tip: `Cart.discount_code` and `Cart.tip` are always `null` on it (a doc-comment change; the types already allow `null`).
+- `fern/overrides.yml` (in web) groups the subscription operations under the namespaces above, so none of them becomes a top-level client.
+
 ## 2.4.0
 
 Published to npm under the `next` dist-tag, not `latest`. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.4.0` or `@51eat/sdk@next`. `latest` moves forward only when these features merge into web after the relaunch.

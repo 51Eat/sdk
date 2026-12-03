@@ -34,6 +34,12 @@ export class LinesClient {
      * variant's unit, a whole number of its `quantity_step`, from 1 to 1000
      * steps. Answers with the cart.
      *
+     * With `subscription_frequency_weeks`, the buyer subscribes to the
+     * variant for pickup every 1, 2 or 4 weeks, at the subscriber price: the
+     * buyer has to be signed in, the cart online and empty, and the seller
+     * offer the product that often. A cart holding a subscription takes
+     * nothing else (422).
+     *
      * @param {FiveOneEat.commerce.carts.CartLineRequest} request
      * @param {LinesClient.RequestOptions} requestOptions - Request-specific configuration.
      *

@@ -25,6 +25,12 @@ export interface CatalogProduct {
      * too. The product page's and the "Pick up at" list's stores.
      */
     offers: CatalogProduct.Offers.Item[];
+    /**
+     * Whether a signed-in buyer may subscribe to it for pickup
+     * (51EAT-306), and how often; null when they can't. Add it to the
+     * cart with `subscription_frequency_weeks`.
+     */
+    subscription: CatalogProduct.Subscription | null;
     updated_at: string | null;
 }
 
@@ -125,6 +131,8 @@ export namespace CatalogProduct {
                 compare_at_cents: number | null;
                 currency: Price.Currency;
                 source: string | null;
+                /** A subscriber's unit price, with the subscription discount; null when it can't be subscribed to. */
+                subscriber_unit_price_cents: number | null;
             }
 
             export namespace Price {
@@ -186,5 +194,18 @@ export namespace CatalogProduct {
             pickup: boolean;
             in_person: boolean;
         }
+    }
+
+    /**
+     * Whether a signed-in buyer may subscribe to it for pickup
+     * (51EAT-306), and how often; null when they can't. Add it to the
+     * cart with `subscription_frequency_weeks`.
+     */
+    export interface Subscription {
+        frequencies: number[];
+        /** The subscriber discount, in basis points (500 is 5%). */
+        discount_bps: number;
+        /** How long before each pickup a delivery is charged, in hours. */
+        cutoff_hours: number;
     }
 }

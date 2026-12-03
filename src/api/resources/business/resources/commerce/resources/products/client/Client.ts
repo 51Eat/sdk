@@ -460,4 +460,102 @@ export class ProductsClient {
             "/business/commerce/products/{product}",
         );
     }
+
+    /**
+     * Lets buyers subscribe to the product for pickup every 1, 2 or 4 weeks,
+     * with an optional subscriber discount of up to 20%, each delivery
+     * charged `cutoff_hours` before pickup. Creates the offer or changes it;
+     * `is_active` false stops new signups. Changes reach new subscribers
+     * only. 201 when it creates the offer, 200 when it changes it. 404 while subscriptions aren't open to the business; 422 without
+     * Pro.
+     *
+     * @param {FiveOneEat.business.commerce.SetRecurringOfferRequest} request
+     * @param {ProductsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
+     * @throws {@link FiveOneEat.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.business.commerce.products.setRecurringOffer({
+     *         product: "product",
+     *         frequencies: [1],
+     *         cutoff_hours: 1,
+     *         is_active: true
+     *     })
+     */
+    public setRecurringOffer(
+        request: FiveOneEat.business.commerce.SetRecurringOfferRequest,
+        requestOptions?: ProductsClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.business.commerce.SetRecurringOfferProductsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__setRecurringOffer(request, requestOptions));
+    }
+
+    private async __setRecurringOffer(
+        request: FiveOneEat.business.commerce.SetRecurringOfferRequest,
+        requestOptions?: ProductsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.SetRecurringOfferProductsResponse>> {
+        const { product, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                `business/commerce/products/${core.url.encodePathParam(product)}/recurring-offer`,
+            ),
+            method: "PUT",
+            headers: _headers,
+            contentType: "application/json",
+            queryParameters: requestOptions?.queryParams,
+            requestType: "json",
+            body: _body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.business.commerce.SetRecurringOfferProductsResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new FiveOneEat.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/business/commerce/products/{product}/recurring-offer",
+        );
+    }
 }

@@ -26,6 +26,33 @@ describe("CheckoutClient", () => {
                 total_cents: 1,
                 currency: "USD",
                 blocker: { code: "empty", message: "message" },
+                subscription: {
+                    frequency_weeks: 1,
+                    unit_price_cents: 1,
+                    discount_bps: 1,
+                    per_delivery_cents: 1,
+                    fee_cents: 1,
+                    tax_cents: 1,
+                    today_cents: 1,
+                    cutoff_hours: 1,
+                    next_pickup_on: "next_pickup_on",
+                    payment_method_types: ["card"],
+                    disclosure: {
+                        version: "version",
+                        paragraphs: [{ lead: "lead", body: null }],
+                        text: "text",
+                        consent_label: "consent_label",
+                        digest: "digest",
+                    },
+                    payment_request: {
+                        payment_description: "payment_description",
+                        label: "label",
+                        amount_cents: 1,
+                        interval_unit: "day",
+                        interval_count: 1,
+                        management_url: "management_url",
+                    },
+                },
             },
         };
 
