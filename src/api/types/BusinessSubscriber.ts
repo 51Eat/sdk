@@ -10,6 +10,8 @@ export interface BusinessSubscriber {
     /** Pickup every this many weeks: 1, 2 or 4. */
     frequency_weeks: number;
     location_name: string | null;
+    /** The location's IANA time zone, to show its pickup times on its clock; null when the location was removed. */
+    timezone: string | null;
     /** `active`, `paused`, `cancelled` (the buyer's) or `ended` (the seller's side). */
     status: BusinessSubscriber.Status;
     /** Why it's paused: `buyer`, `payment_failed`, `seller`, `unavailable`, `plan` or `card_removed`. */
@@ -20,6 +22,12 @@ export interface BusinessSubscriber {
     failed_deliveries: number;
     /** Unpaid deliveries in a row; two pause the subscription. */
     consecutive_failures: number;
+    /** Whether the seller can pause it: it's active. */
+    can_pause: boolean;
+    /** Whether the seller can resume it: they paused it, and a card is saved. The buyer's, the card's and the plan's pauses aren't theirs to lift. */
+    can_resume: boolean;
+    /** Whether the seller can end it: it's active or paused. */
+    can_end: boolean;
     subscribed_at: string;
 }
 

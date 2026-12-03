@@ -13,7 +13,7 @@ describe("CommerceSubscriptionDeliveriesClient", () => {
             id: "id",
             subscription_id: "subscription_id",
             status: "status",
-            payable: "payable",
+            payable: true,
             business_name: "business_name",
             product_name: "product_name",
             variant_name: "variant_name",

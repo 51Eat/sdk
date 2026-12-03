@@ -5,7 +5,8 @@
  *     {
  *         subscription: "subscription",
  *         setup_intent: "setup_intent",
- *         digest: "digest"
+ *         digest: "digest",
+ *         agreed: true
  *     }
  */
 export interface UpdateSubscriptionCardRequest {
@@ -15,6 +16,6 @@ export interface UpdateSubscriptionCardRequest {
     setup_intent: string;
     /** The `digest` the card update offer gave, sent back so the consent holds what was shown. */
     digest: string;
-    /** The separate checkbox: the buyer agrees to the terms shown. */
-    agreed?: string;
+    /** The separate checkbox: whether it is ticked. Send what the box says; `false` is refused. */
+    agreed: boolean;
 }

@@ -1327,7 +1327,8 @@ changed.
 await client.customerSubscriptions.updateCustomerSubscriptionCard({
     subscription: "subscription",
     setup_intent: "setup_intent",
-    digest: "digest"
+    digest: "digest",
+    agreed: true
 });
 
 ```

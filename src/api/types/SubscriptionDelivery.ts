@@ -8,7 +8,7 @@ export interface SubscriptionDelivery {
     /** `scheduled`, `charging`, `awaiting_buyer`, `ordered`, `skipped` or `failed`. */
     status: string;
     /** Whether the buyer can pay it now: waiting for them, before its last time, with a quote that has no blocker. */
-    payable: string;
+    payable: boolean;
     business_name: string;
     product_name: string | null;
     variant_name: string | null;

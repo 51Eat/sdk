@@ -5,7 +5,7 @@
     "generatorConfig": {
         "namespaceExport": "FiveOneEat"
     },
-    "originGitCommit": "d15210123fd23db5c5986e3078029467a9721eab",
+    "originGitCommit": "38a65ab4a5a711d2fbbc774eaea3679d420afe24",
     "originGitCommitIsDirty": false,
     "invokedBy": "manual",
     "requestedVersion": "2.3.0",

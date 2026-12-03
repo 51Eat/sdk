@@ -7,6 +7,8 @@ export interface BusinessFailedDelivery {
     product: BusinessFailedDelivery.Product;
     /** The pickup that was skipped, as an ISO 8601 time in UTC. */
     pickup_at: string;
+    /** The location's IANA time zone, to show the pickup on its clock; null when the location was removed. */
+    timezone: string | null;
     /** Off-session charges made before it was given up on. */
     attempts: number;
     /** Why: `declined` (the card was declined), `not_confirmed` (the buyer's bank asked them to confirm and they didn't in time) or `no_card` (no saved card was left to charge). */

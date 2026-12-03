@@ -27,12 +27,23 @@ describe("CustomerSubscriptionsClient", () => {
                     card: { brand: null, last4: null, exp_month: null, exp_year: null },
                     pause_ends_at: "pause_ends_at",
                     can_pause: true,
-                    can_resume: "can_resume",
+                    can_resume: true,
                     can_change: true,
                     can_cancel: true,
                     cancelled_at: "cancelled_at",
                     subscribed_at: "subscribed_at",
-                    upcoming_deliveries: [],
+                    upcoming_deliveries: [
+                        {
+                            id: "id",
+                            status: "status",
+                            pickup_at: "pickup_at",
+                            charge_at: "charge_at",
+                            skip_reason: null,
+                            can_skip: true,
+                            order_id: null,
+                            pay_url: null,
+                        },
+                    ],
                 },
             ],
         };
@@ -204,12 +215,23 @@ describe("CustomerSubscriptionsClient", () => {
                 card: { brand: "brand", last4: "last4", exp_month: 1, exp_year: 1 },
                 pause_ends_at: "pause_ends_at",
                 can_pause: true,
-                can_resume: "can_resume",
+                can_resume: true,
                 can_change: true,
                 can_cancel: true,
                 cancelled_at: "cancelled_at",
                 subscribed_at: "subscribed_at",
-                upcoming_deliveries: [{ key: "value" }],
+                upcoming_deliveries: [
+                    {
+                        id: "id",
+                        status: "status",
+                        pickup_at: "pickup_at",
+                        charge_at: "charge_at",
+                        skip_reason: null,
+                        can_skip: true,
+                        order_id: null,
+                        pay_url: null,
+                    },
+                ],
             },
         };
 
@@ -332,12 +354,23 @@ describe("CustomerSubscriptionsClient", () => {
                 card: { brand: "brand", last4: "last4", exp_month: 1, exp_year: 1 },
                 pause_ends_at: "pause_ends_at",
                 can_pause: true,
-                can_resume: "can_resume",
+                can_resume: true,
                 can_change: true,
                 can_cancel: true,
                 cancelled_at: "cancelled_at",
                 subscribed_at: "subscribed_at",
-                upcoming_deliveries: [{ key: "value" }],
+                upcoming_deliveries: [
+                    {
+                        id: "id",
+                        status: "status",
+                        pickup_at: "pickup_at",
+                        charge_at: "charge_at",
+                        skip_reason: null,
+                        can_skip: true,
+                        order_id: null,
+                        pay_url: null,
+                    },
+                ],
             },
         };
 
@@ -585,12 +618,23 @@ describe("CustomerSubscriptionsClient", () => {
                 card: { brand: "brand", last4: "last4", exp_month: 1, exp_year: 1 },
                 pause_ends_at: "pause_ends_at",
                 can_pause: true,
-                can_resume: "can_resume",
+                can_resume: true,
                 can_change: true,
                 can_cancel: true,
                 cancelled_at: "cancelled_at",
                 subscribed_at: "subscribed_at",
-                upcoming_deliveries: [{ key: "value" }],
+                upcoming_deliveries: [
+                    {
+                        id: "id",
+                        status: "status",
+                        pickup_at: "pickup_at",
+                        charge_at: "charge_at",
+                        skip_reason: null,
+                        can_skip: true,
+                        order_id: null,
+                        pay_url: null,
+                    },
+                ],
             },
         };
 
@@ -813,7 +857,7 @@ describe("CustomerSubscriptionsClient", () => {
     test("updateCustomerSubscriptionCard (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { setup_intent: "setup_intent", digest: "digest" };
+        const rawRequestBody = { setup_intent: "setup_intent", digest: "digest", agreed: true };
         const rawResponseBody = {
             data: {
                 id: "id",
@@ -831,12 +875,23 @@ describe("CustomerSubscriptionsClient", () => {
                 card: { brand: "brand", last4: "last4", exp_month: 1, exp_year: 1 },
                 pause_ends_at: "pause_ends_at",
                 can_pause: true,
-                can_resume: "can_resume",
+                can_resume: true,
                 can_change: true,
                 can_cancel: true,
                 cancelled_at: "cancelled_at",
                 subscribed_at: "subscribed_at",
-                upcoming_deliveries: [{ key: "value" }],
+                upcoming_deliveries: [
+                    {
+                        id: "id",
+                        status: "status",
+                        pickup_at: "pickup_at",
+                        charge_at: "charge_at",
+                        skip_reason: null,
+                        can_skip: true,
+                        order_id: null,
+                        pay_url: null,
+                    },
+                ],
             },
         };
 
@@ -853,6 +908,7 @@ describe("CustomerSubscriptionsClient", () => {
             subscription: "subscription",
             setup_intent: "setup_intent",
             digest: "digest",
+            agreed: true,
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -863,6 +919,7 @@ describe("CustomerSubscriptionsClient", () => {
         const rawRequestBody = {
             setup_intent: "setup_intent",
             digest: "blackcurrant....................................................",
+            agreed: true,
         };
         const rawResponseBody = { key: "value" };
 
@@ -880,6 +937,7 @@ describe("CustomerSubscriptionsClient", () => {
                 subscription: "subscription",
                 setup_intent: "setup_intent",
                 digest: "blackcurrant....................................................",
+                agreed: true,
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
     });
@@ -890,6 +948,7 @@ describe("CustomerSubscriptionsClient", () => {
         const rawRequestBody = {
             setup_intent: "setup_intent",
             digest: "blackcurrant....................................................",
+            agreed: true,
         };
         const rawResponseBody = { key: "value" };
 
@@ -907,6 +966,7 @@ describe("CustomerSubscriptionsClient", () => {
                 subscription: "subscription",
                 setup_intent: "setup_intent",
                 digest: "blackcurrant....................................................",
+                agreed: true,
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
     });
@@ -917,6 +977,7 @@ describe("CustomerSubscriptionsClient", () => {
         const rawRequestBody = {
             setup_intent: "setup_intent",
             digest: "blackcurrant....................................................",
+            agreed: true,
         };
         const rawResponseBody = { key: "value" };
 
@@ -934,6 +995,7 @@ describe("CustomerSubscriptionsClient", () => {
                 subscription: "subscription",
                 setup_intent: "setup_intent",
                 digest: "blackcurrant....................................................",
+                agreed: true,
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
     });
@@ -944,6 +1006,7 @@ describe("CustomerSubscriptionsClient", () => {
         const rawRequestBody = {
             setup_intent: "setup_intent",
             digest: "blackcurrant....................................................",
+            agreed: true,
         };
         const rawResponseBody = { key: "value" };
 
@@ -961,6 +1024,7 @@ describe("CustomerSubscriptionsClient", () => {
                 subscription: "subscription",
                 setup_intent: "setup_intent",
                 digest: "blackcurrant....................................................",
+                agreed: true,
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
@@ -986,12 +1050,23 @@ describe("CustomerSubscriptionsClient", () => {
                 card: { brand: "brand", last4: "last4", exp_month: 1, exp_year: 1 },
                 pause_ends_at: "pause_ends_at",
                 can_pause: true,
-                can_resume: "can_resume",
+                can_resume: true,
                 can_change: true,
                 can_cancel: true,
                 cancelled_at: "cancelled_at",
                 subscribed_at: "subscribed_at",
-                upcoming_deliveries: [{ key: "value" }],
+                upcoming_deliveries: [
+                    {
+                        id: "id",
+                        status: "status",
+                        pickup_at: "pickup_at",
+                        charge_at: "charge_at",
+                        skip_reason: null,
+                        can_skip: true,
+                        order_id: null,
+                        pay_url: null,
+                    },
+                ],
             },
         };
 

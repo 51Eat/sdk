@@ -8,16 +8,17 @@ export interface CustomerUser {
     phone: string | null;
     role: string;
     avatar_url: string | null;
-    /** Release flags (Laravel Pennant), the same as the web's. */
+    /** Release flags (Laravel Pennant), the same as the web's. `subscriptions` is whether the active business has buyer subscriptions switched on. */
     features: CustomerUser.Features;
 }
 
 export namespace CustomerUser {
     /**
-     * Release flags (Laravel Pennant), the same as the web's.
+     * Release flags (Laravel Pennant), the same as the web's. `subscriptions` is whether the active business has buyer subscriptions switched on.
      */
     export interface Features {
         markets: boolean;
         wholesale: boolean;
+        subscriptions: boolean;
     }
 }

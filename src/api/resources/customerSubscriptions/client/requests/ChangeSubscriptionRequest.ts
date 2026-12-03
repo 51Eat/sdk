@@ -9,8 +9,8 @@
 export interface ChangeSubscriptionRequest {
     /** The subscription ID */
     subscription: string;
-    /** A quantity in the option's unit, such as "2" or "1.5". */
-    quantity?: number;
+    /** A quantity in the option's unit, as a decimal string such as "2" or "1.5". */
+    quantity?: string;
     /** Another option of the same product. */
     variant_id?: string;
     /** The unit price the buyer was shown for a new option, in cents: it must match today's subscriber price. */

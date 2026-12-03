@@ -25,7 +25,7 @@ describe("AuthClient", () => {
                     phone: "phone",
                     role: "role",
                     avatar_url: "avatar_url",
-                    features: { markets: true, wholesale: true },
+                    features: { markets: true, wholesale: true, subscriptions: true },
                 },
             },
         };
@@ -95,7 +95,7 @@ describe("AuthClient", () => {
                     phone: "phone",
                     role: "role",
                     avatar_url: "avatar_url",
-                    features: { markets: true, wholesale: true },
+                    features: { markets: true, wholesale: true, subscriptions: true },
                 },
             },
         };
@@ -255,7 +255,7 @@ describe("AuthClient", () => {
                 phone: "phone",
                 role: "role",
                 avatar_url: "avatar_url",
-                features: { markets: true, wholesale: true },
+                features: { markets: true, wholesale: true, subscriptions: true },
             },
         };
 
@@ -290,7 +290,7 @@ describe("AuthClient", () => {
                 phone: "phone",
                 role: "role",
                 avatar_url: "avatar_url",
-                features: { markets: true, wholesale: true },
+                features: { markets: true, wholesale: true, subscriptions: true },
             },
         };
 
@@ -424,7 +424,7 @@ describe("AuthClient", () => {
                 phone: "phone",
                 role: "role",
                 avatar_url: "avatar_url",
-                features: { markets: true, wholesale: true },
+                features: { markets: true, wholesale: true, subscriptions: true },
             },
         };
 
@@ -499,7 +499,7 @@ describe("AuthClient", () => {
                 phone: "phone",
                 role: "role",
                 avatar_url: "avatar_url",
-                features: { markets: true, wholesale: true },
+                features: { markets: true, wholesale: true, subscriptions: true },
             },
         };
 
