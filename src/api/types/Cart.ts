@@ -16,13 +16,16 @@ export interface Cart {
     pickup: Cart.Pickup | null;
     buyer: Cart.Buyer;
     customer_note: string | null;
-    /** The discount code the buyer entered, or null. The quote says whether it applies. */
+    /**
+     * The discount code the buyer entered, or null. The quote says whether it applies.
+     * Always null on a subscription's cart, which takes no discount.
+     */
     discount_code: string | null;
-    /** Whether the cart takes a discount code: the business offers discounts and no discount applies to this kind of cart. When false, show no code field. */
+    /** Whether the cart takes a discount code: the business offers discounts and the cart isn't a subscription's, which takes no discount. When false, show no code field. */
     accepts_discount_code: boolean;
     /**
      * The tip the buyer chose, or null for none (the default). The quote says what it comes to,
-     * and whether the cart can take one.
+     * and whether the cart can take one. Always null on a subscription's cart, which takes no tip.
      */
     tip: Cart.Tip | null;
     lines: Cart.Lines.Item[];
@@ -108,7 +111,7 @@ export namespace Cart {
 
     /**
      * The tip the buyer chose, or null for none (the default). The quote says what it comes to,
-     * and whether the cart can take one.
+     * and whether the cart can take one. Always null on a subscription's cart, which takes no tip.
      */
     export interface Tip {
         percent: number | null;
@@ -134,7 +137,10 @@ export namespace Cart {
             quantity_label: string;
             unit_price_cents: number;
             total_cents: number;
-            price_source: string;
+            /** `base`, or `subscription` for a subscriber's price. */
+            price_source: Item.PriceSource;
+            /** Set on a line the buyer subscribes to: pickup every this many weeks (51EAT-306). A cart holding one holds nothing else. */
+            subscription_frequency_weeks: number | null;
             /** Whether the product is offered at the cart's location, the cart's way; null before a location is chosen. */
             offered_here: boolean | null;
             /** False when the variant is archived or unpriced, or the product unpublished or without a tax code: remove the line. */
@@ -170,6 +176,12 @@ export namespace Cart {
                 export type PriceSuffix = string | "each";
             }
 
+            /** `base`, or `subscription` for a subscriber's price. */
+            export const PriceSource = {
+                Base: "base",
+                Subscription: "subscription",
+            } as const;
+            export type PriceSource = (typeof PriceSource)[keyof typeof PriceSource];
             /** At the cart's location: `in_stock`, `sold_out` or `backorder`; null before a location is chosen. */
             export const StockStatus = {
                 InStock: "in_stock",

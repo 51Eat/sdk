@@ -5,6 +5,7 @@ import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } 
 import { CartsClient } from "../resources/carts/client/Client.js";
 import { CheckoutClient } from "../resources/checkout/client/Client.js";
 import { OrdersClient } from "../resources/orders/client/Client.js";
+import { SubscriptionDeliveriesClient } from "../resources/subscriptionDeliveries/client/Client.js";
 
 export declare namespace CommerceClient {
     export type Options = BaseClientOptions;
@@ -15,6 +16,7 @@ export class CommerceClient {
     protected _carts: CartsClient | undefined;
     protected _checkout: CheckoutClient | undefined;
     protected _orders: OrdersClient | undefined;
+    protected _subscriptionDeliveries: SubscriptionDeliveriesClient | undefined;
 
     constructor(options: CommerceClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -30,5 +32,9 @@ export class CommerceClient {
 
     public get orders(): OrdersClient {
         return (this._orders ??= new OrdersClient(this._options));
+    }
+
+    public get subscriptionDeliveries(): SubscriptionDeliveriesClient {
+        return (this._subscriptionDeliveries ??= new SubscriptionDeliveriesClient(this._options));
     }
 }

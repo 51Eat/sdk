@@ -85,6 +85,14 @@ describe("ProductsClient", () => {
                         created_at: null,
                         updated_at: null,
                     },
+                    recurring_offer: {
+                        id: "id",
+                        product_id: "product_id",
+                        frequencies: [1],
+                        subscriber_discount_bps: 1,
+                        cutoff_hours: 1,
+                        is_active: true,
+                    },
                     created_at: "2024-01-15T09:30:00Z",
                     updated_at: "2024-01-15T09:30:00Z",
                 },
@@ -266,6 +274,14 @@ describe("ProductsClient", () => {
                     ],
                     created_at: "2024-01-15T09:30:00Z",
                     updated_at: "2024-01-15T09:30:00Z",
+                },
+                recurring_offer: {
+                    id: "id",
+                    product_id: "product_id",
+                    frequencies: [1],
+                    subscriber_discount_bps: 1,
+                    cutoff_hours: 1,
+                    is_active: true,
                 },
                 created_at: "2024-01-15T09:30:00Z",
                 updated_at: "2024-01-15T09:30:00Z",
@@ -461,6 +477,14 @@ describe("ProductsClient", () => {
                     created_at: "2024-01-15T09:30:00Z",
                     updated_at: "2024-01-15T09:30:00Z",
                 },
+                recurring_offer: {
+                    id: "id",
+                    product_id: "product_id",
+                    frequencies: [1],
+                    subscriber_discount_bps: 1,
+                    cutoff_hours: 1,
+                    is_active: true,
+                },
                 created_at: "2024-01-15T09:30:00Z",
                 updated_at: "2024-01-15T09:30:00Z",
             },
@@ -638,6 +662,14 @@ describe("ProductsClient", () => {
                     ],
                     created_at: "2024-01-15T09:30:00Z",
                     updated_at: "2024-01-15T09:30:00Z",
+                },
+                recurring_offer: {
+                    id: "id",
+                    product_id: "product_id",
+                    frequencies: [1],
+                    subscriber_discount_bps: 1,
+                    cutoff_hours: 1,
+                    is_active: true,
                 },
                 created_at: "2024-01-15T09:30:00Z",
                 updated_at: "2024-01-15T09:30:00Z",
@@ -830,5 +862,138 @@ describe("ProductsClient", () => {
                 product: "product",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
+    });
+
+    test("setRecurringOffer (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { frequencies: [1], cutoff_hours: 1, is_active: true };
+        const rawResponseBody = {
+            data: {
+                id: "id",
+                product_id: "product_id",
+                frequencies: [1],
+                subscriber_discount_bps: 1,
+                cutoff_hours: 1,
+                is_active: true,
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .put("/business/commerce/products/product/recurring-offer")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.business.commerce.products.setRecurringOffer({
+            product: "product",
+            frequencies: [1],
+            cutoff_hours: 1,
+            is_active: true,
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("setRecurringOffer (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { frequencies: [1, 1], cutoff_hours: 168, is_active: true };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/business/commerce/products/product/recurring-offer")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.commerce.products.setRecurringOffer({
+                product: "product",
+                frequencies: [1, 1],
+                cutoff_hours: 168,
+                is_active: true,
+            });
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
+    test("setRecurringOffer (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { frequencies: [1, 1], cutoff_hours: 168, is_active: true };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/business/commerce/products/product/recurring-offer")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.commerce.products.setRecurringOffer({
+                product: "product",
+                frequencies: [1, 1],
+                cutoff_hours: 168,
+                is_active: true,
+            });
+        }).rejects.toThrow(FiveOneEat.ForbiddenError);
+    });
+
+    test("setRecurringOffer (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { frequencies: [1, 1], cutoff_hours: 168, is_active: true };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/business/commerce/products/product/recurring-offer")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.commerce.products.setRecurringOffer({
+                product: "product",
+                frequencies: [1, 1],
+                cutoff_hours: 168,
+                is_active: true,
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
+    });
+
+    test("setRecurringOffer (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { frequencies: [1, 1], cutoff_hours: 168, is_active: true };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/business/commerce/products/product/recurring-offer")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.commerce.products.setRecurringOffer({
+                product: "product",
+                frequencies: [1, 1],
+                cutoff_hours: 168,
+                is_active: true,
+            });
+        }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
 });

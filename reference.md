@@ -7878,6 +7878,79 @@ await client.business.commerce.products.delete({
 </dl>
 </details>
 
+<details><summary><code>client.business.commerce.products.<a href="/src/api/resources/business/resources/commerce/resources/products/client/Client.ts">setRecurringOffer</a>({ ...params }) -> FiveOneEat.SetRecurringOfferProductsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lets buyers subscribe to the product for pickup every 1, 2 or 4 weeks,
+with an optional subscriber discount of up to 20%, each delivery
+charged `cutoff_hours` before pickup. Creates the offer or changes it;
+`is_active` false stops new signups. Changes reach new subscribers
+only. 201 when it creates the offer, 200 when it changes it. 404 while subscriptions aren't open to the business; 422 without
+Pro.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.products.setRecurringOffer({
+    product: "product",
+    frequencies: [1],
+    cutoff_hours: 1,
+    is_active: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.SetRecurringOfferRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ProductsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Business Commerce Catalog
 <details><summary><code>client.business.commerce.catalog.<a href="/src/api/resources/business/resources/commerce/resources/catalog/client/Client.ts">getOptions</a>() -> FiveOneEat.GetOptionsCatalogResponse</code></summary>
 <dl>
@@ -10616,6 +10689,403 @@ await client.business.commerce.popUps.getPackingList({
 <dd>
 
 **requestOptions:** `PopUpsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Business Commerce Subscribers
+<details><summary><code>client.business.commerce.subscribers.<a href="/src/api/resources/business/resources/commerce/resources/subscribers/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListSubscribersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The business's subscribers, active and paused first, 25 to a page, with
+each one's product, status, next pickup and unpaid deliveries.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.subscribers.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.ListSubscribersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscribersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.subscribers.<a href="/src/api/resources/business/resources/commerce/resources/subscribers/client/Client.ts">listOrders</a>({ ...params }) -> FiveOneEat.ListOrdersSubscribersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The subscribers' deliveries already charged and still to hand over:
+ordinary open orders, soonest pickup first, 25 to a page. Pack, mark
+ready, hand over and refund them with the order endpoints.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.subscribers.listOrders();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.ListOrdersSubscribersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscribersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.subscribers.<a href="/src/api/resources/business/resources/commerce/resources/subscribers/client/Client.ts">listFailedDeliveries</a>({ ...params }) -> FiveOneEat.ListFailedDeliveriesSubscribersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deliveries of the last 60 days that were never charged because the
+payment didn't go through, most recent pickup first, 25 to a page.
+Nothing was charged and there is no order; the buyer was told to update
+their card.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.subscribers.listFailedDeliveries();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.ListFailedDeliveriesSubscribersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscribersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.subscribers.<a href="/src/api/resources/business/resources/commerce/resources/subscribers/client/Client.ts">pause</a>({ ...params }) -> FiveOneEat.PauseSubscribersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Nothing is charged for the subscriber until you resume it, and each
+delivery reaching its cutoff meanwhile is skipped. The buyer is told. 422
+when it isn't active.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.subscribers.pause({
+    subscription: "subscription"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.PauseSubscribersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscribersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.subscribers.<a href="/src/api/resources/business/resources/commerce/resources/subscribers/client/Client.ts">resume</a>({ ...params }) -> FiveOneEat.ResumeSubscribersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Resumes a subscription you paused. The buyer is told. 422 when it
+isn't paused, or the buyer or the system paused it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.subscribers.resume({
+    subscription: "subscription"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.ResumeSubscribersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscribersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.subscribers.<a href="/src/api/resources/business/resources/commerce/resources/subscribers/client/Client.ts">end</a>({ ...params }) -> FiveOneEat.EndSubscribersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Ends it with notice by default: the buyer is told, deliveries go on as
+agreed, and it ends 14 days later. With `immediately`, it ends now and
+deliveries not yet charged are skipped; the buyer is told. 422 when it
+is already stopped.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.subscribers.end({
+    subscription: "subscription"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.EndSubscriberRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscribersClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -13957,7 +14427,13 @@ ended; with `reason` and the new `quote`), `line_unavailable` 409 (with `line_id
 409, `tax_not_collected` 422, `tax_unavailable` 503, `below_minimum`
 422, `payment_in_progress` 409, `captcha_required` 428 (render
 Turnstile with action `checkout` and send `captcha_token`),
-`too_many_unfinished_orders` 429, and `payment_failed` 402.
+`too_many_unfinished_orders` 429, `payment_failed` 402, and, for a
+subscription, `subscription_terms_changed` 409 (with the new `quote`:
+show its disclosure and ask the buyer to agree again).
+
+A cart holding a subscription needs a signed-in buyer,
+`subscription_consent` true and `subscription_terms_digest` from the
+quote (422 otherwise); its card is saved for the deliveries.
 
 Send a new `Idempotency-Key` for each tap: a retry with the same key
 gets the first answer back.
@@ -14218,6 +14694,156 @@ await client.commerce.orders.get({
 </dl>
 </details>
 
+## Commerce SubscriptionDeliveries
+<details><summary><code>client.commerce.subscriptionDeliveries.<a href="/src/api/resources/commerce/resources/subscriptionDeliveries/client/Client.ts">get</a>({ ...params }) -> FiveOneEat.SubscriptionDelivery</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A delivery of the buyer's subscription whose bank asked them to confirm
+the payment. `payable` says whether it can be paid now (until
+`pay_by`, 12 hours before pickup); its `quote` is what it costs. Only
+its buyer may read it. 503 `tax_unavailable` when sales tax can't be
+worked out right now.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.commerce.subscriptionDeliveries.get({
+    cycle: "cycle"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.commerce.GetSubscriptionDeliveriesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscriptionDeliveriesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.commerce.subscriptionDeliveries.<a href="/src/api/resources/commerce/resources/subscriptionDeliveries/client/Client.ts">pay</a>({ ...params }) -> FiveOneEat.PayResult</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Pays a delivery the buyer's bank asked them to confirm, with the
+buyer at the screen, as Pay does: `status` is `succeeded`,
+`requires_action` (call `stripe.handleNextAction()` with
+`client_secret`, then the order's payment result), `processing` or
+`unconfirmed`.
+
+A refusal has a `code` and a `message`: `delivery_not_payable` 409 (it
+was paid, skipped, or is past `pay_by`), and Pay's own, such as
+`total_changed` 409 (with the new `quote`), `sold_out` and `slot_full`
+409 (the delivery is then skipped), `payment_in_progress` 409 and
+`payment_failed` 402 (the buyer can try another card until `pay_by`).
+
+Send a new `Idempotency-Key` for each tap.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.commerce.subscriptionDeliveries.pay({
+    "Idempotency-Key": "Idempotency-Key",
+    cycle: "cycle",
+    confirmation_token: "confirmation_token",
+    shown_total_cents: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.commerce.PaySubscriptionDeliveryRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscriptionDeliveriesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Commerce Carts Lines
 <details><summary><code>client.commerce.carts.lines.<a href="/src/api/resources/commerce/resources/carts/resources/lines/client/Client.ts">add</a>({ ...params }) -> FiveOneEat.AddLinesResponse</code></summary>
 <dl>
@@ -14241,6 +14867,12 @@ store that offers it), and a cart with no items drops its store, so
 `location` is null and the buyer chooses one. The quantity is in the
 variant's unit, a whole number of its `quantity_step`, from 1 to 1000
 steps. Answers with the cart.
+
+With `subscription_frequency_weeks`, the buyer subscribes to the
+variant for pickup every 1, 2 or 4 weeks, at the subscriber price: the
+buyer has to be signed in, the cart online and empty, and the seller
+offer the product that often. A cart holding a subscription takes
+nothing else (422).
 </dd>
 </dl>
 </dd>
@@ -17511,6 +18143,607 @@ await client.customer.stands.nearby({
 <dd>
 
 **requestOptions:** `StandsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Customer Subscriptions
+<details><summary><code>client.customer.subscriptions.<a href="/src/api/resources/customer/resources/subscriptions/client/Client.ts">list</a>() -> FiveOneEat.ListSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The signed-in buyer's subscriptions: active and paused first, then the
+ones that stopped. Each has what they may do now (`can_pause`,
+`can_resume`, `can_change`, `can_cancel`) and its next deliveries, each
+with `can_skip`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.subscriptions.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscriptionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.subscriptions.<a href="/src/api/resources/customer/resources/subscriptions/client/Client.ts">skipDelivery</a>({ ...params }) -> FiveOneEat.SkipDeliverySubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Skips one upcoming delivery: it isn't charged. Until its cutoff
+(`charge_at`), or while it waits for a retry of a charge that failed.
+422 once it's charged, paid, or past its cutoff.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.subscriptions.skipDelivery({
+    cycle: "cycle"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.customer.SkipDeliverySubscriptionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscriptionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.subscriptions.<a href="/src/api/resources/customer/resources/subscriptions/client/Client.ts">pause</a>({ ...params }) -> FiveOneEat.PauseSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Nothing is charged until it's resumed, and each delivery reaching its
+cutoff meanwhile is skipped. 422 when it isn't active.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.subscriptions.pause({
+    subscription: "subscription"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.customer.PauseSubscriptionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscriptionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.subscriptions.<a href="/src/api/resources/customer/resources/subscriptions/client/Client.ts">resume</a>({ ...params }) -> FiveOneEat.ResumeSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Resumes one the buyer paused, or one paused after two unpaid
+deliveries. 422 for a pause by the seller or for the seller's plan, or
+one for a removed card, which lifts only with a new card.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.subscriptions.resume({
+    subscription: "subscription"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.customer.ResumeSubscriptionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscriptionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.subscriptions.<a href="/src/api/resources/customer/resources/subscriptions/client/Client.ts">getChangeOptions</a>({ ...params }) -> FiveOneEat.GetChangeOptionsSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The product's options at today's subscriber price, the frequencies still
+offered, and the locations with the slots a new weekly pickup may start
+at.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.subscriptions.getChangeOptions({
+    subscription: "subscription"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.customer.GetChangeOptionsSubscriptionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscriptionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.subscriptions.<a href="/src/api/resources/customer/resources/subscriptions/client/Client.ts">change</a>({ ...params }) -> FiveOneEat.ChangeSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Any of quantity, option, frequency, location and weekly pickup, from the
+next delivery not yet charged. A new option needs
+`shown_unit_price_cents`; a new frequency, location or pickup needs
+`pickup_at`, the first pickup of the new schedule. The price and 51Eat's
+fee stay locked. 422 when the change isn't allowed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.subscriptions.change({
+    subscription: "subscription"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.customer.ChangeSubscriptionRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscriptionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.subscriptions.<a href="/src/api/resources/customer/resources/subscriptions/client/Client.ts">startCardUpdate</a>({ ...params }) -> FiveOneEat.StartCardUpdateSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A SetupIntent for the card form (cards only, with Apple Pay and Google
+Pay as cards) and the terms with the unticked checkbox to show beside it,
+word for word. Nothing changes until the card is confirmed with
+`PUT /customer/commerce/subscriptions/{id}/card`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.subscriptions.startCardUpdate({
+    subscription: "subscription"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.customer.StartCardUpdateSubscriptionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscriptionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.subscriptions.<a href="/src/api/resources/customer/resources/subscriptions/client/Client.ts">updateCard</a>({ ...params }) -> FiveOneEat.UpdateCardSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Puts the card the SetupIntent saved on the subscription, with a new
+consent record of the terms shown. `agreed` must be true, the checkbox
+ticked; `digest` is the offer's. A pause for two unpaid deliveries or a
+removed card is lifted. 422 when the card isn't saved, or the terms
+changed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.subscriptions.updateCard({
+    subscription: "subscription",
+    setup_intent: "setup_intent",
+    digest: "digest",
+    agreed: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.customer.UpdateSubscriptionCardRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscriptionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.subscriptions.<a href="/src/api/resources/customer/resources/subscriptions/client/Client.ts">cancel</a>({ ...params }) -> FiveOneEat.CancelSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Cancels it in one step, from when the request arrived. Nothing is
+charged after it. Cancelling one that's already stopped changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.subscriptions.cancel({
+    subscription: "subscription"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.customer.CancelSubscriptionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SubscriptionsClient.RequestOptions` 
     
 </dd>
 </dl>

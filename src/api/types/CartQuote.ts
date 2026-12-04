@@ -29,6 +29,21 @@ export interface CartQuote {
     currency: CartQuote.Currency;
     /** Why the cart can't be paid as it stands, or null when it can. */
     blocker: CartQuote.Blocker | null;
+    /**
+     * For a cart holding a subscription line, once it has a store, a
+     * pickup time and its tax (51EAT-306); null otherwise. Show
+     * `disclosure.paragraphs` next to the card field, word for word and
+     * not collapsed, each `lead` in bold followed by its `body`, right
+     * above a separate, unticked checkbox labelled
+     * `disclosure.consent_label`.
+     * Send Pay `subscription_consent` (whether it's ticked) and
+     * `subscription_terms_digest` (`disclosure.digest`). Save the card
+     * with `allow_redisplay: limited`, offer only
+     * `payment_method_types` (card, Apple Pay, Google Pay; in
+     * PaymentSheet, no Link or bank), and give Apple Pay
+     * `payment_request` as its recurring payment request.
+     */
+    subscription: CartQuote.Subscription | null;
 }
 
 export namespace CartQuote {
@@ -117,5 +132,100 @@ export namespace CartQuote {
             BelowMinimum: "below_minimum",
         } as const;
         export type Code = (typeof Code)[keyof typeof Code];
+    }
+
+    /**
+     * For a cart holding a subscription line, once it has a store, a
+     * pickup time and its tax (51EAT-306); null otherwise. Show
+     * `disclosure.paragraphs` next to the card field, word for word and
+     * not collapsed, each `lead` in bold followed by its `body`, right
+     * above a separate, unticked checkbox labelled
+     * `disclosure.consent_label`.
+     * Send Pay `subscription_consent` (whether it's ticked) and
+     * `subscription_terms_digest` (`disclosure.digest`). Save the card
+     * with `allow_redisplay: limited`, offer only
+     * `payment_method_types` (card, Apple Pay, Google Pay; in
+     * PaymentSheet, no Link or bank), and give Apple Pay
+     * `payment_request` as its recurring payment request.
+     */
+    export interface Subscription {
+        frequency_weeks: number;
+        /** The subscriber's unit price, locked while subscribed. */
+        unit_price_cents: number;
+        /** The subscriber discount, in basis points (500 is 5%). */
+        discount_bps: number;
+        /** Each delivery's total at today's tax rate: the lines, the service fee and sales tax. */
+        per_delivery_cents: number;
+        fee_cents: number;
+        /** Sales tax on each delivery at today's rate. */
+        tax_cents: number;
+        /** What the buyer pays today, for the first pickup. */
+        today_cents: number;
+        /** How long before each pickup its delivery is charged. */
+        cutoff_hours: number;
+        /** The second pickup's local date; today's payment is for the first. */
+        next_pickup_on: string;
+        /** The only payment methods to offer: a card, with Apple Pay and Google Pay. No Link or bank; Pay refuses them. */
+        payment_method_types: Subscription.PaymentMethodTypes.Item[];
+        disclosure: Subscription.Disclosure;
+        /**
+         * Apple Pay's `recurringPaymentRequest`: `regularBilling` of `amount_cents` (at today's tax rate) every
+         * `interval_count` days. Apple Pay has no week unit, so every 2 weeks is 14 days.
+         */
+        payment_request: Subscription.PaymentRequest;
+    }
+
+    export namespace Subscription {
+        export type PaymentMethodTypes = PaymentMethodTypes.Item[];
+
+        export namespace PaymentMethodTypes {
+            export const Item = {
+                Card: "card",
+            } as const;
+            export type Item = (typeof Item)[keyof typeof Item];
+        }
+
+        export interface Disclosure {
+            version: string;
+            /** Each paragraph's first sentence, shown in bold, and the rest, shown after it. */
+            paragraphs: Disclosure.Paragraphs.Item[];
+            /** The same as plain text, paragraphs separated by blank lines. */
+            text: string;
+            consent_label: string;
+            /** Send to Pay as `subscription_terms_digest`. */
+            digest: string;
+        }
+
+        export namespace Disclosure {
+            export type Paragraphs = Paragraphs.Item[];
+
+            export namespace Paragraphs {
+                export interface Item {
+                    lead: string;
+                    body: string | null;
+                }
+            }
+        }
+
+        /**
+         * Apple Pay's `recurringPaymentRequest`: `regularBilling` of `amount_cents` (at today's tax rate) every
+         * `interval_count` days. Apple Pay has no week unit, so every 2 weeks is 14 days.
+         */
+        export interface PaymentRequest {
+            payment_description: string;
+            label: string;
+            amount_cents: number;
+            interval_unit: PaymentRequest.IntervalUnit;
+            interval_count: number;
+            /** Apple Pay's `managementURL`: My subscriptions, where the buyer skips, pauses, changes or cancels. */
+            management_url: string;
+        }
+
+        export namespace PaymentRequest {
+            export const IntervalUnit = {
+                Day: "day",
+            } as const;
+            export type IntervalUnit = (typeof IntervalUnit)[keyof typeof IntervalUnit];
+        }
     }
 }
