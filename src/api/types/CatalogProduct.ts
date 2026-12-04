@@ -4,6 +4,13 @@ export interface CatalogProduct {
     id: string;
     slug: string;
     name: string;
+    /**
+     * `standard`, or `bundle` (51EAT-403): a fixed set of items at one price. A bundle's stock status
+     * comes from its items.
+     */
+    kind: CatalogProduct.Kind;
+    /** What one bundle holds, in order; null for a product that isn't a bundle. */
+    parts: CatalogProduct.Parts.Item[] | null;
     /** Plain text: no HTML and no Markdown. It may hold line breaks. */
     description: string | null;
     /** What it's made of, as the seller wrote it. */
@@ -35,6 +42,24 @@ export interface CatalogProduct {
 }
 
 export namespace CatalogProduct {
+    /**
+     * `standard`, or `bundle` (51EAT-403): a fixed set of items at one price. A bundle's stock status
+     * comes from its items.
+     */
+    export const Kind = {
+        Standard: "standard",
+        Bundle: "bundle",
+    } as const;
+    export type Kind = (typeof Kind)[keyof typeof Kind];
+    export type Parts = Parts.Item[];
+
+    export namespace Parts {
+        export interface Item {
+            name: string;
+            quantity_label: string;
+        }
+    }
+
     export type Allergens = Allergens.Item[];
 
     export namespace Allergens {

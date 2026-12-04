@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.6.0
+
+Published to npm under the `next` dist-tag, not `latest`, like 2.4.0 and 2.5.0. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.6.0` or `@51eat/sdk@next`. `latest` moves forward only when these features merge into web after the relaunch.
+
+Everything in 2.5.0, plus fixed bundles. Generated from an integration of 51Eat/web (`sdk-integration-2.6.0` at c3076892: `sdk-integration-2.5.0` 0524d855 with `subscriptions-popups-merge` a8f9e1a8 and `51eat-403` 8289bd6f, which sits on `51eat-402`), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. **These endpoints exist only behind switched-off flags and are not on the production API yet** (weight units, discounts, tips, pop-ups, subscriptions, bundles). `a8f9e1a8` (a 422 when a cart holding a subscription is moved to a pop-up) changes no SDK type.
+
+Nothing was removed and no method, parameter or type was renamed: every export, client method and request type of 2.5.0 is still there. Upgrading from 2.5.0 needs no runtime changes. Type checking can flag the "Type corrections" below, and hand-built objects of response types that gained required fields (see "Added").
+
+### Added
+
+- Bundles (51EAT-402, 51EAT-403): `business.commerce.bundles` with `create`, `getOptions`, `previewTax` and `setComponents` (`PUT /business/commerce/products/{product}/bundle`), plus the `BusinessBundleFormOptions` and `BusinessBundleTaxPreview` types and the `./business/commerce/bundles` package export.
+- `ProductResource.kind` (`standard` or `bundle`) and, for a bundle, `ProductResource.bundle` (its `components`, `tax_code`, `tax_basis` and `packaged`). `ProductResource.tax_code` is the code a bundle is taxed under.
+- `CatalogProduct.kind` and `CatalogProduct.parts` (what one bundle holds; `null` for any other product), and `Cart.Lines.Item.parts` (each part with its stock at the cart's location; `null` when the line is not a bundle).
+- `CartQuote.blocker.code` can be `too_many_lines`: a cart holds at most 45 different lines. A `line_unavailable` refusal from `commerce.checkout.pay` carries `part` when a bundle's part ran out.
+
+These are required in the response types, so code that builds `ProductResource`, `CatalogProduct` or `Cart` objects by hand, such as test fixtures, needs `kind` and `parts` too.
+
+### Type corrections
+
+These change what TypeScript sees; the JSON the API returns for existing fields does not change.
+
+- `CartQuote.Blocker.Code` gains `"too_many_lines"` (also on `SubscriptionDelivery.quote` and the quote returned by `commerce.checkout.quote`). An exhaustive `switch` or a `Record<Code, ...>` over it needs the new case.
+- `business.commerce.products.update`: `UpdateProductRequest.tax_code` is now optional (it was required), because a bundle's tax code is worked out from its parts and none is sent for a bundle. Code that sends it is unchanged; code that reads `tax_code` off the request type, such as one derived with `Omit<UpdateProductRequest, ...>`, needs to handle `undefined`.
+
+### Other
+
+- `fern/overrides.yml` (in web) already groups the bundle operations under `business.commerce.bundles`, so none of them is a top-level client.
+
 ## 2.5.0
 
 Published to npm under the `next` dist-tag, not `latest`, like 2.4.0. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.5.0` or `@51eat/sdk@next`. `latest` moves forward only when these features merge into web after the relaunch.
