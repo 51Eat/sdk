@@ -1,3 +1,6 @@
+export * from "./bundles/client/requests/index.js";
+export * as bundles from "./bundles/index.js";
+export * from "./bundles/types/index.js";
 export * as catalog from "./catalog/index.js";
 export * from "./catalog/types/index.js";
 export * from "./discounts/client/requests/index.js";

@@ -128,6 +128,11 @@ export namespace Cart {
             product: Item.Product;
             /** The options chosen; empty at relaunch. */
             options: Record<string, string>;
+            /**
+             * What one of a bundle holds, with its stock at the cart's location: a part
+             * `sold_out` is what the bundle can't be bought for. Null for a product that isn't a bundle.
+             */
+            parts: Item.Parts.Item[] | null;
             unit: Item.Unit;
             /** A decimal string without trailing zeros, such as "2" or "1.5". */
             quantity: string;
@@ -162,6 +167,25 @@ export namespace Cart {
                     url: string;
                     srcset: string;
                     alt_text: string | null;
+                }
+            }
+
+            export type Parts = Parts.Item[];
+
+            export namespace Parts {
+                export interface Item {
+                    name: string;
+                    quantity_label: string;
+                    stock_status: Item.StockStatus | null;
+                }
+
+                export namespace Item {
+                    export const StockStatus = {
+                        InStock: "in_stock",
+                        SoldOut: "sold_out",
+                        Backorder: "backorder",
+                    } as const;
+                    export type StockStatus = (typeof StockStatus)[keyof typeof StockStatus];
                 }
             }
 

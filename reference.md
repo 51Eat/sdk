@@ -5275,6 +5275,280 @@ await client.business.bulletins.comments.create({
 </dl>
 </details>
 
+## Business Commerce Bundles
+<details><summary><code>client.business.commerce.bundles.<a href="/src/api/resources/business/resources/commerce/resources/bundles/client/Client.ts">setComponents</a>({ ...params }) -> FiveOneEat.SetComponentsBundlesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replaces the bundle's items with `components`, and takes the packaging
+answer again. Its price is the product option's, set as for any
+option.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.bundles.setComponents({
+    product: "product",
+    components: [{
+            variant_id: "variant_id",
+            quantity: 1.1
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.SetBundleComponentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BundlesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.bundles.<a href="/src/api/resources/business/resources/commerce/resources/bundles/client/Client.ts">getOptions</a>() -> FiveOneEat.GetOptionsBundlesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The items a bundle can hold, the most it holds, whether bundles are
+switched on for the business, and the approved words for the form: the
+packaging question and the help beside it. Show the words as written.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.bundles.getOptions();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `BundlesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.bundles.<a href="/src/api/resources/business/resources/commerce/resources/bundles/client/Client.ts">previewTax</a>({ ...params }) -> FiveOneEat.PreviewTaxBundlesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Which tax code the whole bundle goes under, and why, for the items so
+far and the packaging answer. Nothing is saved. The code is worked out
+from the items every time the bundle is sold, so the preview is what
+checkout will use.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.bundles.previewTax({
+    components: [{
+            variant_id: "variant_id"
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.PreviewBundleTaxRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BundlesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.bundles.<a href="/src/api/resources/business/resources/commerce/resources/bundles/client/Client.ts">create</a>({ ...params }) -> FiveOneEat.CreateBundlesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Answers 201 with the product as `GET /products/{product}` shows it,
+with its `bundle` parts and tax code. It's one product with one option
+at `price` for the whole bundle. The tax code isn't sent: it's worked
+out from the items, and `packaged` (yes: a basket, tin or reusable
+container, or a platter) makes the whole bundle taxable.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.bundles.create({
+    "Idempotency-Key": "Idempotency-Key",
+    name: "name",
+    price: 1.1,
+    components: [{
+            variant_id: "variant_id",
+            quantity: 1.1
+        }]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.StoreBundleRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BundlesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Business Commerce ProductCategories
 <details><summary><code>client.business.commerce.productCategories.<a href="/src/api/resources/business/resources/commerce/resources/productCategories/client/Client.ts">list</a>() -> FiveOneEat.ListProductCategoriesResponse</code></summary>
 <dl>
@@ -7774,8 +8048,7 @@ offered; left out, that stays as it is.
 ```typescript
 await client.business.commerce.products.update({
     product: "product",
-    name: "name",
-    tax_code: "tax_code"
+    name: "name"
 });
 
 ```
@@ -14422,7 +14695,8 @@ A refusal has a `code` and a `message`: `selling_paused`,
 `checkout_off` (the cart's checkout surface is switched off) and
 `selling_blocked` (with `blocker`) 422, `total_changed` 409 (with the
 new `quote`), `discount_unavailable` 409 (the discount ran out or
-ended; with `reason` and the new `quote`), `line_unavailable` 409 (with `line_ids`), `sold_out` 409
+ended; with `reason` and the new `quote`), `line_unavailable` 409 (with `line_ids`, and
+`part` when a bundle's part ran out), `sold_out` 409
 (with `line_id` and `available`), `slot_full` and `slot_unavailable`
 409, `tax_not_collected` 422, `tax_unavailable` 503, `below_minimum`
 422, `payment_in_progress` 409, `captcha_required` 428 (render

@@ -15,6 +15,7 @@ describe("ProductsClient", () => {
                     id: "id",
                     name: "name",
                     slug: "slug",
+                    kind: "standard",
                     description: "description",
                     is_active: true,
                     published_at: "2024-01-15T09:30:00Z",
@@ -27,6 +28,23 @@ describe("ProductsClient", () => {
                     product_category_id: "product_category_id",
                     tax_code: "tax_code",
                     category: { id: "id", name: "name", slug: "slug", sort_order: 1, parent_id: null },
+                    bundle: {
+                        components: [
+                            {
+                                variant_id: "variant_id",
+                                product_id: "product_id",
+                                product_name: "product_name",
+                                variant_name: "variant_name",
+                                label: "label",
+                                quantity: "quantity",
+                                unit: { key: "key", singular: "singular", plural: "plural" },
+                                quantity_label: "quantity_label",
+                            },
+                        ],
+                        tax_code: null,
+                        tax_basis: "prepared_food",
+                        packaged: true,
+                    },
                     images: [{ id: "id", url: null, srcset: null, alt_text: null, sort_order: 1 }],
                     variants: [
                         {
@@ -188,6 +206,7 @@ describe("ProductsClient", () => {
                 id: "id",
                 name: "name",
                 slug: "slug",
+                kind: "standard",
                 description: "description",
                 is_active: true,
                 published_at: "2024-01-15T09:30:00Z",
@@ -206,6 +225,23 @@ describe("ProductsClient", () => {
                     sort_order: 1,
                     parent_id: "parent_id",
                     products_count: 1,
+                },
+                bundle: {
+                    components: [
+                        {
+                            variant_id: "variant_id",
+                            product_id: "product_id",
+                            product_name: "product_name",
+                            variant_name: "variant_name",
+                            label: "label",
+                            quantity: "quantity",
+                            unit: { key: "key", singular: "singular", plural: "plural" },
+                            quantity_label: "quantity_label",
+                        },
+                    ],
+                    tax_code: "tax_code",
+                    tax_basis: "prepared_food",
+                    packaged: true,
                 },
                 images: [{ id: "id", url: null, srcset: null, alt_text: null, sort_order: 1 }],
                 variants: [
@@ -390,6 +426,7 @@ describe("ProductsClient", () => {
                 id: "id",
                 name: "name",
                 slug: "slug",
+                kind: "standard",
                 description: "description",
                 is_active: true,
                 published_at: "2024-01-15T09:30:00Z",
@@ -408,6 +445,23 @@ describe("ProductsClient", () => {
                     sort_order: 1,
                     parent_id: "parent_id",
                     products_count: 1,
+                },
+                bundle: {
+                    components: [
+                        {
+                            variant_id: "variant_id",
+                            product_id: "product_id",
+                            product_name: "product_name",
+                            variant_name: "variant_name",
+                            label: "label",
+                            quantity: "quantity",
+                            unit: { key: "key", singular: "singular", plural: "plural" },
+                            quantity_label: "quantity_label",
+                        },
+                    ],
+                    tax_code: "tax_code",
+                    tax_basis: "prepared_food",
+                    packaged: true,
                 },
                 images: [{ id: "id", url: null, srcset: null, alt_text: null, sort_order: 1 }],
                 variants: [
@@ -570,12 +624,13 @@ describe("ProductsClient", () => {
     test("update (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", tax_code: "tax_code" };
+        const rawRequestBody = { name: "name" };
         const rawResponseBody = {
             data: {
                 id: "id",
                 name: "name",
                 slug: "slug",
+                kind: "standard",
                 description: "description",
                 is_active: true,
                 published_at: "2024-01-15T09:30:00Z",
@@ -594,6 +649,23 @@ describe("ProductsClient", () => {
                     sort_order: 1,
                     parent_id: "parent_id",
                     products_count: 1,
+                },
+                bundle: {
+                    components: [
+                        {
+                            variant_id: "variant_id",
+                            product_id: "product_id",
+                            product_name: "product_name",
+                            variant_name: "variant_name",
+                            label: "label",
+                            quantity: "quantity",
+                            unit: { key: "key", singular: "singular", plural: "plural" },
+                            quantity_label: "quantity_label",
+                        },
+                    ],
+                    tax_code: "tax_code",
+                    tax_basis: "prepared_food",
+                    packaged: true,
                 },
                 images: [{ id: "id", url: null, srcset: null, alt_text: null, sort_order: 1 }],
                 variants: [
@@ -688,7 +760,6 @@ describe("ProductsClient", () => {
         const response = await client.business.commerce.products.update({
             product: "product",
             name: "name",
-            tax_code: "tax_code",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -696,7 +767,7 @@ describe("ProductsClient", () => {
     test("update (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", tax_code: "tax_code" };
+        const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -712,7 +783,6 @@ describe("ProductsClient", () => {
             return await client.business.commerce.products.update({
                 product: "product",
                 name: "name",
-                tax_code: "tax_code",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
     });
@@ -720,7 +790,7 @@ describe("ProductsClient", () => {
     test("update (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", tax_code: "tax_code" };
+        const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -736,7 +806,6 @@ describe("ProductsClient", () => {
             return await client.business.commerce.products.update({
                 product: "product",
                 name: "name",
-                tax_code: "tax_code",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
     });
@@ -744,7 +813,7 @@ describe("ProductsClient", () => {
     test("update (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", tax_code: "tax_code" };
+        const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -760,7 +829,6 @@ describe("ProductsClient", () => {
             return await client.business.commerce.products.update({
                 product: "product",
                 name: "name",
-                tax_code: "tax_code",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
     });
@@ -768,7 +836,7 @@ describe("ProductsClient", () => {
     test("update (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { name: "name", tax_code: "tax_code" };
+        const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -784,7 +852,6 @@ describe("ProductsClient", () => {
             return await client.business.commerce.products.update({
                 product: "product",
                 name: "name",
-                tax_code: "tax_code",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });

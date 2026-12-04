@@ -1,6 +1,6 @@
 {
     "name": "@51eat/sdk",
-    "version": "2.5.0",
+    "version": "2.6.0",
     "private": false,
     "repository": {
         "type": "git",
@@ -307,6 +307,17 @@
                 "default": "./dist/cjs/api/resources/business/resources/commerce/exports.js"
             },
             "default": "./dist/cjs/api/resources/business/resources/commerce/exports.js"
+        },
+        "./business/commerce/bundles": {
+            "import": {
+                "types": "./dist/esm/api/resources/business/resources/commerce/resources/bundles/exports.d.mts",
+                "default": "./dist/esm/api/resources/business/resources/commerce/resources/bundles/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/business/resources/commerce/resources/bundles/exports.d.ts",
+                "default": "./dist/cjs/api/resources/business/resources/commerce/resources/bundles/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/business/resources/commerce/resources/bundles/exports.js"
         },
         "./business/commerce/productCategories": {
             "import": {

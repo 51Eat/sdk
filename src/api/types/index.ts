@@ -32,6 +32,8 @@ export * from "./BusinessBulletin.js";
 export * from "./BusinessBulletinComment.js";
 export * from "./BusinessBulletinCommentReply.js";
 export * from "./BusinessBulletinCommentResponse.js";
+export * from "./BusinessBundleFormOptions.js";
+export * from "./BusinessBundleTaxPreview.js";
 export * from "./BusinessCategory.js";
 export * from "./BusinessCertification.js";
 export * from "./BusinessClaimRequest.js";

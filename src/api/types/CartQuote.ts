@@ -116,16 +116,17 @@ export namespace CartQuote {
      * Why the cart can't be paid as it stands, or null when it can.
      */
     export interface Blocker {
-        /** `empty`, `no_location`, `line_unavailable`, `tax_not_collected`, `seller_tax` or `below_minimum`. */
+        /** `empty`, `no_location`, `too_many_lines`, `line_unavailable`, `tax_not_collected`, `seller_tax` or `below_minimum`. */
         code: Blocker.Code;
         message: string;
     }
 
     export namespace Blocker {
-        /** `empty`, `no_location`, `line_unavailable`, `tax_not_collected`, `seller_tax` or `below_minimum`. */
+        /** `empty`, `no_location`, `too_many_lines`, `line_unavailable`, `tax_not_collected`, `seller_tax` or `below_minimum`. */
         export const Code = {
             Empty: "empty",
             NoLocation: "no_location",
+            TooManyLines: "too_many_lines",
             LineUnavailable: "line_unavailable",
             TaxNotCollected: "tax_not_collected",
             SellerTax: "seller_tax",

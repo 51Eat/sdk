@@ -114,7 +114,8 @@ export class CheckoutClient {
      * `checkout_off` (the cart's checkout surface is switched off) and
      * `selling_blocked` (with `blocker`) 422, `total_changed` 409 (with the
      * new `quote`), `discount_unavailable` 409 (the discount ran out or
-     * ended; with `reason` and the new `quote`), `line_unavailable` 409 (with `line_ids`), `sold_out` 409
+     * ended; with `reason` and the new `quote`), `line_unavailable` 409 (with `line_ids`, and
+     * `part` when a bundle's part ran out), `sold_out` 409
      * (with `line_id` and `available`), `slot_full` and `slot_unavailable`
      * 409, `tax_not_collected` 422, `tax_unavailable` 503, `below_minimum`
      * 422, `payment_in_progress` 409, `captcha_required` 428 (render
