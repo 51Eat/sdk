@@ -26,6 +26,7 @@ describe("OrdersClient", () => {
                         timezone: "timezone",
                         address: { line1: null, city: null, state: null, zipcode: null, country: null },
                     },
+                    event: { id: "id", title: "title", starts_at: "starts_at", cancelled_at: null },
                     pickup: { starts_at: "starts_at", local_date: "local_date", local_time: "local_time" },
                     buyer_name: "buyer_name",
                     line_count: 1,
@@ -136,6 +137,28 @@ describe("OrdersClient", () => {
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
                 restock_location_id: "restock_location_id",
+                event: { id: "id", title: "title", starts_at: "starts_at", cancelled_at: "cancelled_at" },
+                tickets: [
+                    {
+                        id: "id",
+                        ticket_number: "ticket_number",
+                        status: "valid",
+                        used_at: null,
+                        order_item_id: null,
+                        price_cents: 1,
+                        refundable: true,
+                        ticket_type: null,
+                    },
+                ],
+                ticket_refund: {
+                    refundable: true,
+                    blocked: "blocked",
+                    disputed: true,
+                    reasons: [{ value: "organizer_refund", label: "label", returns_fee: true }],
+                    event_cancelled: true,
+                    event_changed: true,
+                    change_rule: "change_rule",
+                },
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -278,6 +301,28 @@ describe("OrdersClient", () => {
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
                 restock_location_id: "restock_location_id",
+                event: { id: "id", title: "title", starts_at: "starts_at", cancelled_at: "cancelled_at" },
+                tickets: [
+                    {
+                        id: "id",
+                        ticket_number: "ticket_number",
+                        status: "valid",
+                        used_at: null,
+                        order_item_id: null,
+                        price_cents: 1,
+                        refundable: true,
+                        ticket_type: null,
+                    },
+                ],
+                ticket_refund: {
+                    refundable: true,
+                    blocked: "blocked",
+                    disputed: true,
+                    reasons: [{ value: "organizer_refund", label: "label", returns_fee: true }],
+                    event_cancelled: true,
+                    event_changed: true,
+                    change_rule: "change_rule",
+                },
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -451,6 +496,28 @@ describe("OrdersClient", () => {
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
                 restock_location_id: "restock_location_id",
+                event: { id: "id", title: "title", starts_at: "starts_at", cancelled_at: "cancelled_at" },
+                tickets: [
+                    {
+                        id: "id",
+                        ticket_number: "ticket_number",
+                        status: "valid",
+                        used_at: null,
+                        order_item_id: null,
+                        price_cents: 1,
+                        refundable: true,
+                        ticket_type: null,
+                    },
+                ],
+                ticket_refund: {
+                    refundable: true,
+                    blocked: "blocked",
+                    disputed: true,
+                    reasons: [{ value: "organizer_refund", label: "label", returns_fee: true }],
+                    event_cancelled: true,
+                    event_changed: true,
+                    change_rule: "change_rule",
+                },
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -633,6 +700,28 @@ describe("OrdersClient", () => {
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
                 restock_location_id: "restock_location_id",
+                event: { id: "id", title: "title", starts_at: "starts_at", cancelled_at: "cancelled_at" },
+                tickets: [
+                    {
+                        id: "id",
+                        ticket_number: "ticket_number",
+                        status: "valid",
+                        used_at: null,
+                        order_item_id: null,
+                        price_cents: 1,
+                        refundable: true,
+                        ticket_type: null,
+                    },
+                ],
+                ticket_refund: {
+                    refundable: true,
+                    blocked: "blocked",
+                    disputed: true,
+                    reasons: [{ value: "organizer_refund", label: "label", returns_fee: true }],
+                    event_cancelled: true,
+                    event_changed: true,
+                    change_rule: "change_rule",
+                },
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -820,6 +909,28 @@ describe("OrdersClient", () => {
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
                 restock_location_id: "restock_location_id",
+                event: { id: "id", title: "title", starts_at: "starts_at", cancelled_at: "cancelled_at" },
+                tickets: [
+                    {
+                        id: "id",
+                        ticket_number: "ticket_number",
+                        status: "valid",
+                        used_at: null,
+                        order_item_id: null,
+                        price_cents: 1,
+                        refundable: true,
+                        ticket_type: null,
+                    },
+                ],
+                ticket_refund: {
+                    refundable: true,
+                    blocked: "blocked",
+                    disputed: true,
+                    reasons: [{ value: "organizer_refund", label: "label", returns_fee: true }],
+                    event_cancelled: true,
+                    event_changed: true,
+                    change_rule: "change_rule",
+                },
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -993,6 +1104,28 @@ describe("OrdersClient", () => {
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
                 restock_location_id: "restock_location_id",
+                event: { id: "id", title: "title", starts_at: "starts_at", cancelled_at: "cancelled_at" },
+                tickets: [
+                    {
+                        id: "id",
+                        ticket_number: "ticket_number",
+                        status: "valid",
+                        used_at: null,
+                        order_item_id: null,
+                        price_cents: 1,
+                        refundable: true,
+                        ticket_type: null,
+                    },
+                ],
+                ticket_refund: {
+                    refundable: true,
+                    blocked: "blocked",
+                    disputed: true,
+                    reasons: [{ value: "organizer_refund", label: "label", returns_fee: true }],
+                    event_cancelled: true,
+                    event_changed: true,
+                    change_rule: "change_rule",
+                },
                 pickup: {
                     starts_at: "starts_at",
                     local_date: "local_date",
@@ -1279,6 +1412,31 @@ describe("OrdersClient", () => {
             .header("Idempotency-Key", "idempotencyKey")
             .jsonBody(rawRequestBody)
             .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.commerce.orders.refund({
+                "Idempotency-Key": "idempotencyKey",
+                order: "order",
+                reason: "oversell",
+            });
+        }).rejects.toThrow(FiveOneEat.ConflictError);
+    });
+
+    test("refund (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { reason: "oversell" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/commerce/orders/order/refunds")
+            .header("Idempotency-Key", "idempotencyKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
             .statusCode(422)
             .jsonBody(rawResponseBody)
             .build();
@@ -1290,5 +1448,30 @@ describe("OrdersClient", () => {
                 reason: "oversell",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
+
+    test("refund (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { reason: "oversell" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/commerce/orders/order/refunds")
+            .header("Idempotency-Key", "idempotencyKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.commerce.orders.refund({
+                "Idempotency-Key": "idempotencyKey",
+                order: "order",
+                reason: "oversell",
+            });
+        }).rejects.toThrow(FiveOneEat.BadGatewayError);
     });
 });

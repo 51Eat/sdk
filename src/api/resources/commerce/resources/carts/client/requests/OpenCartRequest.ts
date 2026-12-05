@@ -10,17 +10,20 @@
 export interface OpenCartRequest {
     /** The business's handle or ID. */
     business: string;
-    /** `online` (pickup) or `in_person` (at a stand, which `location_id` names). */
+    /** `online` (pickup), `in_person` (at a stand, which `location_id` names) or `tickets` (to the event `event_id` names). */
     channel: OpenCartRequest.Channel;
-    /** The store or stand to buy from. Required for `in_person`. */
+    /** The store or stand to buy from. Required for `in_person`; not taken for `tickets`, whose venue is the event's. */
     location_id?: string | null;
+    /** The event a `tickets` cart buys for. Required for `tickets` and not taken otherwise. */
+    event_id?: string | null;
 }
 
 export namespace OpenCartRequest {
-    /** `online` (pickup) or `in_person` (at a stand, which `location_id` names). */
+    /** `online` (pickup), `in_person` (at a stand, which `location_id` names) or `tickets` (to the event `event_id` names). */
     export const Channel = {
         Online: "online",
         InPerson: "in_person",
+        Tickets: "tickets",
     } as const;
     export type Channel = (typeof Channel)[keyof typeof Channel];
 }

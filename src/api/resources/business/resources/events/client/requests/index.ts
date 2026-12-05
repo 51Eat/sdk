@@ -1,3 +1,4 @@
+export type { CancelEventsRequest } from "./CancelEventsRequest.js";
 export type { DeleteEventsRequest } from "./DeleteEventsRequest.js";
 export type { DeleteImageEventsRequest } from "./DeleteImageEventsRequest.js";
 export type { GetEventsRequest } from "./GetEventsRequest.js";

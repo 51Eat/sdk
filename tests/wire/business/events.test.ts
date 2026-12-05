@@ -824,6 +824,171 @@ describe("EventsClient", () => {
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
 
+    test("cancel (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: {
+                id: "id",
+                business_id: "business_id",
+                title: "title",
+                description: "description",
+                starts_at: "2024-01-15T09:30:00Z",
+                ends_at: "2024-01-15T09:30:00Z",
+                location: "location",
+                venue_address: "venue_address",
+                venue_city: "venue_city",
+                venue_state: "venue_state",
+                venue_zipcode: "venue_zipcode",
+                venue_country: "venue_country",
+                latitude: 1.1,
+                longitude: 1.1,
+                is_all_day: true,
+                is_featured: true,
+                ticket_sales_enabled: true,
+                is_published: true,
+                published_at: "2024-01-15T09:30:00Z",
+                cancelled_at: "2024-01-15T09:30:00Z",
+                sort_order: 1,
+                image: "image",
+                ticket_types: [
+                    {
+                        id: "id",
+                        event_id: "event_id",
+                        name: "name",
+                        description: null,
+                        price: 1.1,
+                        tax_code: null,
+                        quantity_available: 1,
+                        quantity_sold: 1,
+                        remaining_quantity: "remaining_quantity",
+                        is_available_for_sale: true,
+                        sales_start_at: null,
+                        sales_end_at: null,
+                        is_active: true,
+                        sort_order: 1,
+                        created_at: null,
+                        updated_at: null,
+                    },
+                ],
+                rsvps_count: 1,
+                attendees_count: 1,
+                tickets_count: 1,
+                created_at: "2024-01-15T09:30:00Z",
+                updated_at: "2024-01-15T09:30:00Z",
+            },
+            orders_refunding: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/cancel")
+            .header("Idempotency-Key", "Idempotency-Key")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.business.events.cancel({
+            "Idempotency-Key": "Idempotency-Key",
+            event: "event",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("cancel (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/cancel")
+            .header("Idempotency-Key", "idempotencyKey")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.events.cancel({
+                "Idempotency-Key": "idempotencyKey",
+                event: "event",
+            });
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
+    test("cancel (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/cancel")
+            .header("Idempotency-Key", "idempotencyKey")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.events.cancel({
+                "Idempotency-Key": "idempotencyKey",
+                event: "event",
+            });
+        }).rejects.toThrow(FiveOneEat.ForbiddenError);
+    });
+
+    test("cancel (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/cancel")
+            .header("Idempotency-Key", "idempotencyKey")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.events.cancel({
+                "Idempotency-Key": "idempotencyKey",
+                event: "event",
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
+    });
+
+    test("cancel (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/cancel")
+            .header("Idempotency-Key", "idempotencyKey")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.events.cancel({
+                "Idempotency-Key": "idempotencyKey",
+                event: "event",
+            });
+        }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
+
     test("deleteImage (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });

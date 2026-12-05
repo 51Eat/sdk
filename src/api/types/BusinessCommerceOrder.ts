@@ -12,7 +12,7 @@ export interface BusinessCommerceOrder {
     payment_status: BusinessCommerceOrder.PaymentStatus;
     /** `unfulfilled`, `ready`, `partially_fulfilled` or `fulfilled`. */
     fulfillment_status: BusinessCommerceOrder.FulfillmentStatus;
-    /** `online` (pickup) or `in_person`. */
+    /** `online` (pickup), `in_person` or `tickets` (admission to an event). */
     channel: BusinessCommerceOrder.Channel | null;
     placed_at: string | null;
     location: BusinessCommerceOrder.Location;
@@ -22,6 +22,20 @@ export interface BusinessCommerceOrder {
      * that place keeps no stock, or the order's location is gone.
      */
     restock_location_id: string | null;
+    /** The event a ticket order admits to; null for every other order. */
+    event: BusinessCommerceOrder.Event | null;
+    /**
+     * A ticket order's tickets, by ticket number, each with whether a refund can still void it; null for
+     * every other order. Refund them by ticket with `POST /business/events/{event}/orders/{order}/refunds`.
+     */
+    tickets: BusinessCommerceOrder.Tickets.Item[] | null;
+    /**
+     * What refunding a ticket order looks like for the signed-in business: the `reasons` it may choose
+     * (`event_cancelled` is never one, and `event_changed` only once the event moved enough, `change_rule`
+     * in words), whether any ticket can be refunded now, why not when a dispute or a change of owner stops
+     * it, and whether the event was cancelled. Null for every other order.
+     */
+    ticket_refund: BusinessCommerceOrder.TicketRefund | null;
     pickup: BusinessCommerceOrder.Pickup | null;
     buyer: BusinessCommerceOrder.Buyer;
     customer_note: string | null;
@@ -49,7 +63,7 @@ export interface BusinessCommerceOrder {
     seller_tax_fee_cents: number;
     currency: BusinessCommerceOrder.Currency;
     payments: BusinessCommerceOrder.Payments.Item[];
-    /** Oldest first. */
+    /** Oldest first. A buyer's link opens, kept as dispute evidence, aren't listed. */
     events: BusinessCommerceOrder.Events.Item[];
 }
 
@@ -79,10 +93,11 @@ export namespace BusinessCommerceOrder {
         Fulfilled: "fulfilled",
     } as const;
     export type FulfillmentStatus = (typeof FulfillmentStatus)[keyof typeof FulfillmentStatus];
-    /** `online` (pickup) or `in_person`. */
+    /** `online` (pickup), `in_person` or `tickets` (admission to an event). */
     export const Channel = {
         Online: "online",
         InPerson: "in_person",
+        Tickets: "tickets",
     } as const;
     export type Channel = (typeof Channel)[keyof typeof Channel];
 
@@ -100,6 +115,84 @@ export namespace BusinessCommerceOrder {
             state: string | null;
             zipcode: string | null;
             country: string | null;
+        }
+    }
+
+    /**
+     * The event a ticket order admits to; null for every other order.
+     */
+    export interface Event {
+        id: string;
+        title: string;
+        starts_at: string;
+        /** When the event was cancelled; its orders are being refunded in full. Null while it's on. */
+        cancelled_at: string | null;
+    }
+
+    export type Tickets = Tickets.Item[];
+
+    export namespace Tickets {
+        export interface Item {
+            id: string;
+            ticket_number: string;
+            status: Item.Status;
+            used_at: string | null;
+            order_item_id: string | null;
+            price_cents: number;
+            refundable: boolean;
+            ticket_type: Item.TicketType | null;
+        }
+
+        export namespace Item {
+            export const Status = {
+                Valid: "valid",
+                Used: "used",
+                Refunded: "refunded",
+                Cancelled: "cancelled",
+            } as const;
+            export type Status = (typeof Status)[keyof typeof Status];
+
+            export interface TicketType {
+                id: string;
+                name: string;
+            }
+        }
+    }
+
+    /**
+     * What refunding a ticket order looks like for the signed-in business: the `reasons` it may choose
+     * (`event_cancelled` is never one, and `event_changed` only once the event moved enough, `change_rule`
+     * in words), whether any ticket can be refunded now, why not when a dispute or a change of owner stops
+     * it, and whether the event was cancelled. Null for every other order.
+     */
+    export interface TicketRefund {
+        refundable: boolean;
+        blocked: string | null;
+        disputed: boolean;
+        reasons: TicketRefund.Reasons.Item[];
+        event_cancelled: boolean;
+        event_changed: boolean;
+        change_rule: string;
+    }
+
+    export namespace TicketRefund {
+        export type Reasons = Reasons.Item[];
+
+        export namespace Reasons {
+            export interface Item {
+                value: Item.Value;
+                label: string;
+                returns_fee: boolean;
+            }
+
+            export namespace Item {
+                export const Value = {
+                    OrganizerRefund: "organizer_refund",
+                    DidNotAttend: "did_not_attend",
+                    EventChanged: "event_changed",
+                } as const;
+                export type Value = (typeof Value)[keyof typeof Value];
+            }
         }
     }
 

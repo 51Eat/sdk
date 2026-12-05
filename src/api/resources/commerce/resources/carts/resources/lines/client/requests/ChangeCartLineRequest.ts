@@ -15,5 +15,8 @@ export interface ChangeCartLineRequest {
     "X-Cart-Token": string;
     /** Not accepted: a line's variant can't change. */
     variant_id?: string;
+    /** Not accepted: a line's tier can't change. */
+    ticket_type_id?: string;
     quantity: string;
+    captcha_token?: string | null;
 }

@@ -26,6 +26,7 @@ describe("AuthClient", () => {
                     role: "role",
                     avatar_url: "avatar_url",
                     features: { markets: true, wholesale: true, subscriptions: true },
+                    terms: { upcoming: null },
                 },
             },
         };
@@ -96,6 +97,7 @@ describe("AuthClient", () => {
                     role: "role",
                     avatar_url: "avatar_url",
                     features: { markets: true, wholesale: true, subscriptions: true },
+                    terms: { upcoming: null },
                 },
             },
         };
@@ -256,6 +258,7 @@ describe("AuthClient", () => {
                 role: "role",
                 avatar_url: "avatar_url",
                 features: { markets: true, wholesale: true, subscriptions: true },
+                terms: { upcoming: { effective_at: "effective_at", url: "url" } },
             },
         };
 
@@ -291,6 +294,7 @@ describe("AuthClient", () => {
                 role: "role",
                 avatar_url: "avatar_url",
                 features: { markets: true, wholesale: true, subscriptions: true },
+                terms: { upcoming: { effective_at: "effective_at", url: "url" } },
             },
         };
 
@@ -425,6 +429,7 @@ describe("AuthClient", () => {
                 role: "role",
                 avatar_url: "avatar_url",
                 features: { markets: true, wholesale: true, subscriptions: true },
+                terms: { upcoming: { effective_at: "effective_at", url: "url" } },
             },
         };
 
@@ -500,6 +505,7 @@ describe("AuthClient", () => {
                 role: "role",
                 avatar_url: "avatar_url",
                 features: { markets: true, wholesale: true, subscriptions: true },
+                terms: { upcoming: { effective_at: "effective_at", url: "url" } },
             },
         };
 

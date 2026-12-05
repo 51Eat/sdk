@@ -115,6 +115,7 @@ describe("SubscribersClient", () => {
                         timezone: "timezone",
                         address: { line1: null, city: null, state: null, zipcode: null, country: null },
                     },
+                    event: { id: "id", title: "title", starts_at: "starts_at", cancelled_at: null },
                     pickup: { starts_at: "starts_at", local_date: "local_date", local_time: "local_time" },
                     buyer_name: "buyer_name",
                     line_count: 1,

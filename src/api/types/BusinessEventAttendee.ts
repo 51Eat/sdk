@@ -5,7 +5,8 @@ export interface BusinessEventAttendee {
     ticket_number: string;
     status: string;
     used_at: string;
-    order_id: string;
+    /** The ticket's order, whichever checkout placed it: an id the event's order endpoints take. */
+    order_id: string | null;
     ticket_type?: BusinessEventAttendee.TicketType | undefined;
     user?: BusinessEventAttendee.User | undefined;
     created_at: string;

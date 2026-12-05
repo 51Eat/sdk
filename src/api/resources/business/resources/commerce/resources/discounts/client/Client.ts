@@ -183,7 +183,8 @@ export class DiscountsClient {
     }
 
     /**
-     * The business's products and categories to limit a discount to, and the
+     * The business's products and categories to limit a discount to, its
+     * events and their ticket types when it has discounts on tickets, and the
      * clock its dates are read on.
      *
      * @param {DiscountsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -256,7 +257,8 @@ export class DiscountsClient {
     }
 
     /**
-     * With the products or categories it is limited to, as `product_ids` and `category_ids`.
+     * With the products, categories, events or ticket types it is limited to, as `product_ids`,
+     * `category_ids`, `event_ids` and `ticket_type_ids`.
      *
      * @param {FiveOneEat.business.commerce.GetDiscountsRequest} request
      * @param {DiscountsClient.RequestOptions} requestOptions - Request-specific configuration.

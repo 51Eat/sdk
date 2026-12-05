@@ -30,6 +30,8 @@ describe("SubscriptionDeliveriesClient", () => {
                 discount_cents: 1,
                 discount: { code: "code", name: "name", amount_cents: 1 },
                 discount_code_error: { code: "not_found", message: "message" },
+                all_in_prices: true,
+                tax_row: { label: "label", amount_cents: 1 },
                 fee_cents: 1,
                 fee_tax_cents: 1,
                 tax_cents: 1,
@@ -37,6 +39,7 @@ describe("SubscriptionDeliveriesClient", () => {
                 tip: { percent: 1, options: [{ percent: 1, amount_cents: 1 }], max_cents: 1 },
                 total_cents: 1,
                 currency: "USD",
+                clickwrap: { text: "text", terms_url: "terms_url", terms_version: "terms_version" },
                 blocker: { code: "empty", message: "message" },
                 subscription: {
                     frequency_weeks: 1,
