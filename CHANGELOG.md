@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.9.0
+
+Published to npm under the `next` dist-tag, not `latest`, like 2.4.0 to 2.8.0. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.9.0` or `@51eat/sdk@next`. `latest` moves forward only when these features merge into web after the relaunch.
+
+Everything in 2.8.0, plus the cancelled-event wording the web pages already show, so the apps no longer copy the strings or choose between them from the ticket tiers' `fee_cents`. Generated from an integration of 51Eat/web (`sdk-integration-2.9.0` at 764ef868: `sdk-integration-2.8.0` 8653d460 with `tickets-t10b` ae53f136). **These endpoints exist only behind switched-off flags and are not on the production API yet.**
+
+Additions only: no type, field, method, parameter or export of 2.8.0 was removed, renamed or changed. Type checking can flag hand-built `BusinessEvent` and cancel-response objects, which gained required fields.
+
+### Added
+
+- `BusinessEvent.refunded_in_full`: what cancelling gives buyers back, finishing "We're refunding the orders ...": `"in full, booking fee included"` when this business's buyers pay 51Eat's booking fee, otherwise `"in full"`. Show it as is.
+- `BusinessEvent.buyers_pay_fee`: whether this business's buyers pay 51Eat's booking fee (`false` when the business pays it).
+- `message` on the `business.events.cancel` response, next to `orders_refunding`: the sentence to show the organizer, the same as the dashboard's, e.g. `"Event cancelled. We're refunding 2 orders in full, booking fee included."`, `"Event cancelled. We're refunding 1 order in full."` or `"Event cancelled. No tickets had been sold."`. Required in the response type.
+- `CustomerEventDetail.cancelled_refund` (optional): what buyers of a cancelled event get back, e.g. `"everything they paid, including the booking fee"` or `"everything they paid"`. Present only when the event is cancelled.
+
 ## 2.8.0
 
 Published to npm under the `next` dist-tag, not `latest`, like 2.4.0 to 2.7.0. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.8.0` or `@51eat/sdk@next`. `latest` moves forward only when these features merge into web after the relaunch.

@@ -2520,7 +2520,8 @@ await client.business.events.togglePublished({
 
 Stops ticket sales and refunds every ticket order in full, 51Eat's booking fee included, one
 queued refund per order. `orders_refunding` is how many orders are being refunded; a free
-order's tickets are only cancelled. The event stays published, so buyers who open it read
+order's tickets are only cancelled. `message` is the sentence to show the organizer, the same as the
+dashboard's: it names the booking fee only when this business's buyers pay one. The event stays published, so buyers who open it read
 that it was cancelled. An order whose payment is disputed is refunded when its dispute closes.
 
 Refused (422) once a ticket has been checked in, since the event took place, and when it is

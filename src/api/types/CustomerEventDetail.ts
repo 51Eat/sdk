@@ -28,5 +28,10 @@ export interface CustomerEventDetail {
     ticket_price_from?: string | undefined;
     /** The organizer cancelled the event: tickets aren't sold and every buyer is refunded in full. */
     is_cancelled: boolean;
+    /**
+     * What buyers of a cancelled event get back, in words, e.g. "everything they paid, including the booking fee"
+     * (the fee is named only when buyers of this business pay one). Present only when the event is cancelled.
+     */
+    cancelled_refund?: string | undefined;
     ticket_types?: FiveOneEat.CustomerEventTicketType[] | undefined;
 }
