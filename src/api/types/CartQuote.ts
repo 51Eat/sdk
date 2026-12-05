@@ -20,11 +20,23 @@ export interface CartQuote {
      */
     all_in_prices: boolean;
     /**
+     * What a discount saves the buyer on a tickets cart before tax, to say on the screen: the discount row
+     * (`discount_cents`) plus what it also took off the booking fee, which is charged on the price after
+     * it. The sales tax on both is saved on top. 0 without a discount.
+     */
+    saved_cents: number;
+    /**
      * The sales tax as one row, labelled as it reads on the screen. On a tickets cart (`all_in_prices`) it's
      * the tax on the tickets plus the tax on the booking fee, labelled
-     * "Sales tax on the tickets and the booking fee"; elsewhere the sales tax on the items. Show this row in place of working it out.
+     * "Sales tax on the tickets and the booking fee", or "Sales tax on the tickets" when no booking fee is
+     * charged (the business pays it); elsewhere the sales tax on the items. Show this row in place of working it out.
      */
     tax_row: CartQuote.TaxRow;
+    /**
+     * The line to show under Pay on a tickets cart: what the buyer gets back if the event is cancelled, naming
+     * the booking fee only when they paid one. Null on any other cart.
+     */
+    cancellation_note: string | null;
     /** The service fee the buyer pays; 0 when the business pays it. */
     fee_cents: number;
     fee_tax_cents: number;
@@ -103,7 +115,8 @@ export namespace CartQuote {
     /**
      * The sales tax as one row, labelled as it reads on the screen. On a tickets cart (`all_in_prices`) it's
      * the tax on the tickets plus the tax on the booking fee, labelled
-     * "Sales tax on the tickets and the booking fee"; elsewhere the sales tax on the items. Show this row in place of working it out.
+     * "Sales tax on the tickets and the booking fee", or "Sales tax on the tickets" when no booking fee is
+     * charged (the business pays it); elsewhere the sales tax on the items. Show this row in place of working it out.
      */
     export interface TaxRow {
         label: string;

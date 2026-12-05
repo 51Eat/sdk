@@ -2741,6 +2741,8 @@ describe("PopUpsClient", () => {
                     event_cancelled: true,
                     event_changed: true,
                     change_rule: "change_rule",
+                    refunded_in_full: "refunded_in_full",
+                    moved_refund_note: "moved_refund_note",
                 },
                 pickup: {
                     starts_at: "starts_at",
@@ -2774,6 +2776,7 @@ describe("PopUpsClient", () => {
                 discount_cents: 1,
                 discount: { code: "code", name: "name", amount_cents: 1 },
                 tax_cents: 1,
+                tax_row: { label: "label", amount_cents: 1 },
                 fee_cents: 1,
                 fee_tax_cents: 1,
                 tip_cents: 1,

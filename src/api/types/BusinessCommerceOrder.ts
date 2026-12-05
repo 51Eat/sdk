@@ -48,6 +48,11 @@ export interface BusinessCommerceOrder {
     discount: BusinessCommerceOrder.Discount | null;
     /** Sales tax on the items. */
     tax_cents: number;
+    /**
+     * The sales tax as one row, labelled as the buyer reads it. On a ticket order it is the tax on the tickets
+     * plus the tax on the booking fee, and the label names the fee only when the buyer was charged one.
+     */
+    tax_row: BusinessCommerceOrder.TaxRow;
     /** The service fee, and the tax on it. */
     fee_cents: number;
     fee_tax_cents: number;
@@ -173,6 +178,8 @@ export namespace BusinessCommerceOrder {
         event_cancelled: boolean;
         event_changed: boolean;
         change_rule: string;
+        refunded_in_full: string;
+        moved_refund_note: string | null;
     }
 
     export namespace TicketRefund {
@@ -251,6 +258,15 @@ export namespace BusinessCommerceOrder {
     export interface Discount {
         code: string | null;
         name: string;
+        amount_cents: number;
+    }
+
+    /**
+     * The sales tax as one row, labelled as the buyer reads it. On a ticket order it is the tax on the tickets
+     * plus the tax on the booking fee, and the label names the fee only when the buyer was charged one.
+     */
+    export interface TaxRow {
+        label: string;
         amount_cents: number;
     }
 

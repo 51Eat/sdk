@@ -21,6 +21,11 @@ export interface Cart {
      * again either way.
      */
     hold_expires_at: string | null;
+    /**
+     * The server's clock when this answer was made; null on any other cart. Compare `hold_expires_at` with
+     * it, not with the device's clock, to tell whether a hold has lapsed: a device's clock can run slow.
+     */
+    server_time: string | null;
     /** The store, stand or pop-up chosen; null until an online cart's buyer chooses one. */
     location: Cart.Location | null;
     /** The pickup slot chosen, an online cart's only. */

@@ -87,6 +87,8 @@ export namespace BusinessEventOrderDetail {
         event_cancelled: boolean;
         event_changed: boolean;
         change_rule: string;
+        refunded_in_full: string;
+        moved_refund_note: string | null;
     }
 
     export namespace TicketRefund {
