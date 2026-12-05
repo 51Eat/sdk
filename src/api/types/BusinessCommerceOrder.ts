@@ -297,6 +297,13 @@ export namespace BusinessCommerceOrder {
             reason: string | null;
             /** True for a partial pickup. */
             partial: boolean;
+            /**
+             * True on the `picked_up` that closes a ticket order once its guests are in (51EAT-446): a door check-in,
+             * not a pickup. False on every other row, `checked_in` rows included, which say so by their type.
+             */
+            checked_in: boolean;
+            /** The ticket scanned, on a `checked_in` row. Null on every other row, the closing `picked_up` included. */
+            ticket_number: string | null;
         }
     }
 }
