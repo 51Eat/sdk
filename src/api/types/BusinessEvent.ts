@@ -24,6 +24,13 @@ export interface BusinessEvent {
     published_at: string | null;
     /** When the organizer cancelled the event; null while it's on. */
     cancelled_at: string | null;
+    /**
+     * What cancelling gives buyers back, finishing "We're refunding the orders …": "in full, booking fee included"
+     * when this business's buyers pay 51Eat's booking fee, otherwise "in full". Show it as is.
+     */
+    refunded_in_full: string;
+    /** Whether this business's buyers pay 51Eat's booking fee (false when the business pays it). */
+    buyers_pay_fee: boolean;
     sort_order: number;
     image?: string | undefined;
     ticket_types?: FiveOneEat.BusinessEventTicketType[] | undefined;

@@ -5,4 +5,5 @@ import type * as FiveOneEat from "../../../../../index.js";
 export interface CancelEventsResponse {
     data: FiveOneEat.BusinessEvent;
     orders_refunding: number;
+    message: string;
 }
