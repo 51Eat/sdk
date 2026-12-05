@@ -31,6 +31,11 @@ export interface BusinessEvent {
     refunded_in_full: string;
     /** Whether this business's buyers pay 51Eat's booking fee (false when the business pays it). */
     buyers_pay_fee: boolean;
+    /**
+     * Whether the signed-in user can cancel this event now: it isn't cancelled yet and the cancel policy allows it
+     * (not for ticket sales paid before the business changed owner on 51Eat). Cancelling is still refused (422) once a ticket was checked in.
+     */
+    can_cancel: boolean;
     sort_order: number;
     image?: string | undefined;
     ticket_types?: FiveOneEat.BusinessEventTicketType[] | undefined;

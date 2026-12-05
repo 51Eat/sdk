@@ -34,6 +34,7 @@ describe("EventsClient", () => {
                     cancelled_at: "2024-01-15T09:30:00Z",
                     refunded_in_full: "refunded_in_full",
                     buyers_pay_fee: true,
+                    can_cancel: true,
                     sort_order: 1,
                     image: "image",
                     ticket_types: [
@@ -139,6 +140,7 @@ describe("EventsClient", () => {
                 cancelled_at: "2024-01-15T09:30:00Z",
                 refunded_in_full: "refunded_in_full",
                 buyers_pay_fee: true,
+                can_cancel: true,
                 sort_order: 1,
                 image: "image",
                 ticket_types: [
@@ -287,6 +289,7 @@ describe("EventsClient", () => {
                 cancelled_at: "2024-01-15T09:30:00Z",
                 refunded_in_full: "refunded_in_full",
                 buyers_pay_fee: true,
+                can_cancel: true,
                 sort_order: 1,
                 image: "image",
                 ticket_types: [
@@ -444,6 +447,7 @@ describe("EventsClient", () => {
                 cancelled_at: "2024-01-15T09:30:00Z",
                 refunded_in_full: "refunded_in_full",
                 buyers_pay_fee: true,
+                can_cancel: true,
                 sort_order: 1,
                 image: "image",
                 ticket_types: [
@@ -710,6 +714,7 @@ describe("EventsClient", () => {
                 cancelled_at: "2024-01-15T09:30:00Z",
                 refunded_in_full: "refunded_in_full",
                 buyers_pay_fee: true,
+                can_cancel: true,
                 sort_order: 1,
                 image: "image",
                 ticket_types: [
@@ -867,6 +872,7 @@ describe("EventsClient", () => {
                 cancelled_at: "2024-01-15T09:30:00Z",
                 refunded_in_full: "refunded_in_full",
                 buyers_pay_fee: true,
+                can_cancel: true,
                 sort_order: 1,
                 image: "image",
                 ticket_types: [
