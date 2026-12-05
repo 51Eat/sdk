@@ -2459,6 +2459,21 @@ await client.business.events.delete({
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Refused (422) when it would publish a cancelled event: a cancelled event stays published so buyers
+read that it was cancelled, and unpublishing it is allowed.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>

@@ -72,6 +72,7 @@ export namespace StoreDiscountRequest {
         export const Item = {
             Online: "online",
             InPerson: "in_person",
+            Tickets: "tickets",
         } as const;
         export type Item = (typeof Item)[keyof typeof Item];
     }

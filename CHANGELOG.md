@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.9.1
+
+Published to npm under the `next` dist-tag, not `latest`, like 2.4.0 to 2.9.0. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.9.1` or `@51eat/sdk@next`.
+
+Everything in 2.9.0, plus what the business app's event screens were guessing. Generated from an integration of 51Eat/web (`sdk-integration-2.9.1` at eef395f0: `sdk-integration-2.9.0` 764ef868 with `tickets-t10b` 91320a08). **These endpoints exist only behind switched-off flags and are not on the production API yet.**
+
+Additions only: nothing of 2.9.0 was removed, renamed or changed. Type checking can flag hand-built `BusinessEvent` objects, which gained a required field.
+
+### Added
+
+- `BusinessEvent.can_cancel` (required boolean): whether the signed-in user can cancel the event now. It is false once the event is cancelled (`cancelled_at` was already there) and when the cancel policy refuses (ticket sales paid before the business changed owner on 51Eat). Cancelling is still refused with a 422 once a ticket was checked in.
+- `"tickets"` in the `channels` of `StoreDiscountRequest` and `UpdateDiscountRequest` (`business.commerce.discounts.create` and `update`). The API already accepted it for a business with ticket discounts (and `BusinessDiscount.channels` already returned it), but the request types listed `online` and `in_person` only, so an app had to cast. `StoreDiscountRequest.Channels.Tickets` and `UpdateDiscountRequest.Channels.Tickets` are new constants.
+- `business.events.togglePublished` documents its new refusal (below).
+
+### Behaviour change
+
+- Publishing a cancelled event is refused with a 422 (`errors.event`: "This event is cancelled, so it can't be published."), on the toggle, on `business.events.update` with `is_published: true`, and on the web dashboard alike. A cancelled event stays published when it is cancelled so buyers read that it was cancelled; unpublishing it still works, and asking to publish one that is still published changes nothing.
+
 ## 2.9.0
 
 Published to npm under the `next` dist-tag, not `latest`, like 2.4.0 to 2.8.0. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.9.0` or `@51eat/sdk@next`. `latest` moves forward only when these features merge into web after the relaunch.

@@ -440,6 +440,9 @@ export class EventsClient {
     }
 
     /**
+     * Refused (422) when it would publish a cancelled event: a cancelled event stays published so buyers
+     * read that it was cancelled, and unpublishing it is allowed.
+     *
      * @param {FiveOneEat.business.TogglePublishedEventsRequest} request
      * @param {EventsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
