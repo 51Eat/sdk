@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.8.0
+
+Published to npm under the `next` dist-tag, not `latest`, like 2.4.0 to 2.7.0. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.8.0` or `@51eat/sdk@next`. `latest` moves forward only when these features merge into web after the relaunch.
+
+Everything in 2.7.0, plus the fields the ticket screens need. Generated from an integration of 51Eat/web (`sdk-integration-2.8.0` at 8653d460: `sdk-integration-2.7.0` f75a9822 with `tickets-t10b` 6172eb81, whose docblock fix is now on the branch as 453aedb6). **These endpoints exist only behind switched-off flags and are not on the production API yet.**
+
+Additions only: no type, field, method, parameter or export of 2.7.0 was removed, renamed or changed. Type checking can flag hand-built objects of the response types below, which gained required fields.
+
+### Added
+
+- `fee_cents` on `CustomerEventTicketType` and on `BusinessEventTicketType`: the booking fee in one ticket's all-in price, in cents; 0 when the business pays it.
+- `Cart.server_time`: the server's clock on a tickets cart, to compare with `hold_expires_at` instead of the device's clock; `null` on any other cart.
+- `CartQuote.saved_cents` (what a discount saves on a tickets cart before tax, including what it took off the booking fee) and `CartQuote.cancellation_note` (the line under Pay on a tickets cart about what comes back if the event is cancelled; `null` otherwise).
+- `BuyerOrder.ticket_refunds.refunded_in_full` and `change_refund_note`: the server's wording for a refund and for a booking fee coming back after a change.
+- `BusinessCommerceOrder.tax_row` (the sales tax as one labelled row), and `refunded_in_full` and `moved_refund_note` on the business order's `ticket_refund`, on both `BusinessCommerceOrder` and `BusinessEventOrderDetail`. The API already sent the two `ticket_refund` fields; they were missing from the spec, so they were untyped.
+- Wording changes in doc comments: the tax row says "Sales tax on the tickets" when no booking fee was charged.
+
+Already in 2.7.0, now with a signed link that works signed out: `BuyerOrder.tickets[].wallet_url.apple`. No type change.
+
+### Notes
+
+- The new `ticket_hold_refused` analytics reasons are not part of the API, so nothing changes in the SDK for them.
+- A hold's refusals (`too_many_held_tickets`, `free_ticket_limit`, `checkout_off`) were already in 2.7.0.
+
 ## 2.7.0
 
 Published to npm under the `next` dist-tag, not `latest`, like 2.4.0 to 2.6.0. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.7.0` or `@51eat/sdk@next`. `latest` moves forward only when these features merge into web after the relaunch.

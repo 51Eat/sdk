@@ -50,7 +50,8 @@ export class LinesClient {
      * (with `max` and `claimed`), `checkout_off` 422 while Ticket
      * checkout is off, `selling_blocked` 422 when the organizer can't sell
      * tickets right now, and `tickets_not_on_checkout` 422 while the
-     * business's tickets are still on the older checkout.
+     * business's tickets are still on the older checkout. A hold's response
+     * carries `hold_expires_at` on the cart.
      *
      * @param {FiveOneEat.commerce.carts.CartLineRequest} request
      * @param {LinesClient.RequestOptions} requestOptions - Request-specific configuration.

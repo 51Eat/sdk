@@ -14592,8 +14592,8 @@ of the business (`event_id`), at its venue; a guest's needs Ticket
 checkout on, free tickets included. 404 for a business that isn't
 public or an event that isn't its. 422 `checkout_off` while the cart's
 checkout surface (web, app, stand or tickets) is switched off, and 422
-`tickets_not_on_checkout` for a `tickets` cart while the business's
-tickets are still on the older checkout (the web sends buyers there too).
+`tickets_not_on_checkout` for a `tickets` cart while the business's tickets
+are still on the older checkout (the web sends buyers there too).
 </dd>
 </dl>
 </dd>
@@ -15416,7 +15416,8 @@ or address holds as many seats as allowed), `free_ticket_limit` 422
 (with `max` and `claimed`), `checkout_off` 422 while Ticket
 checkout is off, `selling_blocked` 422 when the organizer can't sell
 tickets right now, and `tickets_not_on_checkout` 422 while the
-business's tickets are still on the older checkout.
+business's tickets are still on the older checkout. A hold's response
+carries `hold_expires_at` on the cart.
 </dd>
 </dl>
 </dd>

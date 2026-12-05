@@ -104,6 +104,7 @@ describe("EventsClient", () => {
                         description: null,
                         price: "price",
                         all_in_price: "all_in_price",
+                        fee_cents: 1,
                         remaining_quantity: null,
                         is_available_for_sale: true,
                         sales_start_at: null,

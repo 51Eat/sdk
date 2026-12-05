@@ -23,6 +23,7 @@ describe("LinesClient", () => {
                     cancelled_at: "cancelled_at",
                 },
                 hold_expires_at: "hold_expires_at",
+                server_time: "server_time",
                 location: {
                     id: "id",
                     kind: "store",
@@ -175,6 +176,7 @@ describe("LinesClient", () => {
                     cancelled_at: "cancelled_at",
                 },
                 hold_expires_at: "hold_expires_at",
+                server_time: "server_time",
                 location: {
                     id: "id",
                     kind: "store",
@@ -300,6 +302,7 @@ describe("LinesClient", () => {
                     cancelled_at: "cancelled_at",
                 },
                 hold_expires_at: "hold_expires_at",
+                server_time: "server_time",
                 location: {
                     id: "id",
                     kind: "store",

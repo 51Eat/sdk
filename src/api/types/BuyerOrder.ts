@@ -25,7 +25,9 @@ export interface BuyerOrder {
      * What a ticket order's refunds look like to its buyer: whether the event was cancelled, whether it
      * changed enough that the booking fee goes back with a refund for that (K11, `change_rule` in words,
      * decided by the server and never by the screen), and whether the buyer's dispute is what the refund
-     * of a cancelled event waits on. Null for every other order.
+     * of a cancelled event waits on. `refunded_in_full` finishes "You're being refunded …" ("in full, booking
+     *              * fee included", or "in full" when the buyer paid no fee), and `change_refund_note` is the sentence about the
+     * fee coming back for a change that counts, null when there was no fee. Null for every other order.
      */
     ticket_refunds: BuyerOrder.TicketRefunds | null;
     /**
@@ -35,7 +37,7 @@ export interface BuyerOrder {
     all_in_prices: boolean;
     /**
      * The sales tax as one row, labelled as it reads on the screen: on a ticket order the tax on the
-     * tickets plus the tax on the booking fee; elsewhere the sales tax on the items.
+     * tickets plus the tax on the booking fee ("Sales tax on the tickets" when no booking fee was charged); elsewhere the sales tax on the items.
      */
     tax_row: BuyerOrder.TaxRow;
     placed_at: string | null;
@@ -163,18 +165,22 @@ export namespace BuyerOrder {
      * What a ticket order's refunds look like to its buyer: whether the event was cancelled, whether it
      * changed enough that the booking fee goes back with a refund for that (K11, `change_rule` in words,
      * decided by the server and never by the screen), and whether the buyer's dispute is what the refund
-     * of a cancelled event waits on. Null for every other order.
+     * of a cancelled event waits on. `refunded_in_full` finishes "You're being refunded …" ("in full, booking
+     *              * fee included", or "in full" when the buyer paid no fee), and `change_refund_note` is the sentence about the
+     * fee coming back for a change that counts, null when there was no fee. Null for every other order.
      */
     export interface TicketRefunds {
         event_cancelled: boolean;
         event_changed: boolean;
         change_rule: string;
         refund_waits_on_dispute: boolean;
+        refunded_in_full: string;
+        change_refund_note: string | null;
     }
 
     /**
      * The sales tax as one row, labelled as it reads on the screen: on a ticket order the tax on the
-     * tickets plus the tax on the booking fee; elsewhere the sales tax on the items.
+     * tickets plus the tax on the booking fee ("Sales tax on the tickets" when no booking fee was charged); elsewhere the sales tax on the items.
      */
     export interface TaxRow {
         label: string;

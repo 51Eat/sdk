@@ -189,6 +189,8 @@ describe("OrdersClient", () => {
                     event_cancelled: true,
                     event_changed: true,
                     change_rule: "change_rule",
+                    refunded_in_full: "refunded_in_full",
+                    moved_refund_note: "moved_refund_note",
                 },
                 created_at: "2024-01-15T09:30:00Z",
                 updated_at: "2024-01-15T09:30:00Z",
