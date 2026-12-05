@@ -15,6 +15,14 @@ describe("CartsClient", () => {
                 token: "token",
                 business: { id: "id", handle: "handle", name: "name" },
                 channel: "online",
+                event: {
+                    id: "id",
+                    title: "title",
+                    starts_at: "starts_at",
+                    ends_at: "ends_at",
+                    cancelled_at: "cancelled_at",
+                },
+                hold_expires_at: "hold_expires_at",
                 location: {
                     id: "id",
                     kind: "store",
@@ -33,9 +41,10 @@ describe("CartsClient", () => {
                 lines: [
                     {
                         id: "id",
-                        variant_id: "variant_id",
+                        variant_id: null,
                         variant_name: null,
-                        product: { id: "id", slug: "slug", name: "name", image: null },
+                        product: null,
+                        ticket_type: null,
                         options: { key: "value" },
                         parts: null,
                         unit: { key: "key", singular: "singular", plural: "plural", price_suffix: "each" },
@@ -108,6 +117,14 @@ describe("CartsClient", () => {
                 token: "token",
                 business: { id: "id", handle: "handle", name: "name" },
                 channel: "online",
+                event: {
+                    id: "id",
+                    title: "title",
+                    starts_at: "starts_at",
+                    ends_at: "ends_at",
+                    cancelled_at: "cancelled_at",
+                },
+                hold_expires_at: "hold_expires_at",
                 location: {
                     id: "id",
                     kind: "store",
@@ -126,9 +143,10 @@ describe("CartsClient", () => {
                 lines: [
                     {
                         id: "id",
-                        variant_id: "variant_id",
+                        variant_id: null,
                         variant_name: null,
-                        product: { id: "id", slug: "slug", name: "name", image: null },
+                        product: null,
+                        ticket_type: null,
                         options: { key: "value" },
                         parts: null,
                         unit: { key: "key", singular: "singular", plural: "plural", price_suffix: "each" },
@@ -221,6 +239,14 @@ describe("CartsClient", () => {
                 token: "token",
                 business: { id: "id", handle: "handle", name: "name" },
                 channel: "online",
+                event: {
+                    id: "id",
+                    title: "title",
+                    starts_at: "starts_at",
+                    ends_at: "ends_at",
+                    cancelled_at: "cancelled_at",
+                },
+                hold_expires_at: "hold_expires_at",
                 location: {
                     id: "id",
                     kind: "store",
@@ -239,9 +265,10 @@ describe("CartsClient", () => {
                 lines: [
                     {
                         id: "id",
-                        variant_id: "variant_id",
+                        variant_id: null,
                         variant_name: null,
-                        product: { id: "id", slug: "slug", name: "name", image: null },
+                        product: null,
+                        ticket_type: null,
                         options: { key: "value" },
                         parts: null,
                         unit: { key: "key", singular: "singular", plural: "plural", price_suffix: "each" },

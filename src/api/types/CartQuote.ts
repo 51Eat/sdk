@@ -12,6 +12,19 @@ export interface CartQuote {
     discount: CartQuote.Discount | null;
     /** Why the code on the cart doesn't apply, or null. It blocks nothing; an automatic discount may apply instead. */
     discount_code_error: CartQuote.DiscountCodeError | null;
+    /**
+     * True on a tickets cart: show each line at `all_in_subtotal_cents`, saying it includes its `fee_cents`
+     * as a booking fee, and no service fee row; then the discount row (`discount_cents`) when there is one;
+     * the sales tax row is `tax_cents` plus `fee_tax_cents`. The rows add up to `total_cents`. A ticket's
+     * price never shows without its fee, and a code never raises a line's price. False: the usual rows.
+     */
+    all_in_prices: boolean;
+    /**
+     * The sales tax as one row, labelled as it reads on the screen. On a tickets cart (`all_in_prices`) it's
+     * the tax on the tickets plus the tax on the booking fee, labelled
+     * "Sales tax on the tickets and the booking fee"; elsewhere the sales tax on the items. Show this row in place of working it out.
+     */
+    tax_row: CartQuote.TaxRow;
     /** The service fee the buyer pays; 0 when the business pays it. */
     fee_cents: number;
     fee_tax_cents: number;
@@ -27,6 +40,11 @@ export interface CartQuote {
     tip: CartQuote.Tip | null;
     total_cents: number;
     currency: CartQuote.Currency;
+    /**
+     * The line to show right at the pay button (51EAT-443), linking `terms_url`, and the version to send to
+     * Pay as `terms_version`, which records it on the order. A guest can't pay for tickets without it.
+     */
+    clickwrap: CartQuote.Clickwrap;
     /** Why the cart can't be paid as it stands, or null when it can. */
     blocker: CartQuote.Blocker | null;
     /**
@@ -83,6 +101,16 @@ export namespace CartQuote {
     }
 
     /**
+     * The sales tax as one row, labelled as it reads on the screen. On a tickets cart (`all_in_prices`) it's
+     * the tax on the tickets plus the tax on the booking fee, labelled
+     * "Sales tax on the tickets and the booking fee"; elsewhere the sales tax on the items. Show this row in place of working it out.
+     */
+    export interface TaxRow {
+        label: string;
+        amount_cents: number;
+    }
+
+    /**
      * Null when the cart can't take a tip (its business doesn't take tips, or there's nothing to tip on);
      * then show no tip picker. Otherwise the picker: blank by default, the presets, or a custom amount
      * up to the subtotal after the discount.
@@ -111,6 +139,16 @@ export namespace CartQuote {
         Usd: "USD",
     } as const;
     export type Currency = (typeof Currency)[keyof typeof Currency];
+
+    /**
+     * The line to show right at the pay button (51EAT-443), linking `terms_url`, and the version to send to
+     * Pay as `terms_version`, which records it on the order. A guest can't pay for tickets without it.
+     */
+    export interface Clickwrap {
+        text: string;
+        terms_url: string;
+        terms_version: string;
+    }
 
     /**
      * Why the cart can't be paid as it stands, or null when it can.

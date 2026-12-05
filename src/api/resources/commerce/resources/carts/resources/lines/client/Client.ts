@@ -40,6 +40,18 @@ export class LinesClient {
      * offer the product that often. A cart holding a subscription takes
      * nothing else (422).
      *
+     * On a tickets cart, `ticket_type_id` holds that many seats of the tier
+     * for ten minutes, setting its line's quantity (1 to 10). A guest's
+     * cart needs its buyer email first, and a Turnstile token
+     * (`captcha_token`, action `ticket_hold`) on its first hold. Refusals:
+     * `sold_out` 409 (with `line_id`, `ticket_type_id` and `available`),
+     * `captcha_required` 428, `too_many_held_tickets` 429 (a guest's email
+     * or address holds as many seats as allowed), `free_ticket_limit` 422
+     * (with `max` and `claimed`), `checkout_off` 422 while Ticket
+     * checkout is off, `selling_blocked` 422 when the organizer can't sell
+     * tickets right now, and `tickets_not_on_checkout` 422 while the
+     * business's tickets are still on the older checkout.
+     *
      * @param {FiveOneEat.commerce.carts.CartLineRequest} request
      * @param {LinesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -50,7 +62,6 @@ export class LinesClient {
      * @example
      *     await client.commerce.carts.lines.add({
      *         "X-Cart-Token": "X-Cart-Token",
-     *         variant_id: "variant_id",
      *         quantity: "quantity"
      *     })
      */
@@ -207,7 +218,8 @@ export class LinesClient {
     }
 
     /**
-     * The quantity follows the same rules as adding. Answers with the cart.
+     * The quantity follows the same rules as adding. Answers with the cart. A ticket line's seats
+     * are held again for 10 minutes, and 409 `sold_out` when fewer are left.
      *
      * @param {FiveOneEat.commerce.carts.ChangeCartLineRequest} request
      * @param {LinesClient.RequestOptions} requestOptions - Request-specific configuration.

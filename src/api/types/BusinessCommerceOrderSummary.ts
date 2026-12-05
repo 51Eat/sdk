@@ -12,10 +12,12 @@ export interface BusinessCommerceOrderSummary {
     payment_status: BusinessCommerceOrderSummary.PaymentStatus;
     /** `unfulfilled`, `ready`, `partially_fulfilled` or `fulfilled`. */
     fulfillment_status: BusinessCommerceOrderSummary.FulfillmentStatus;
-    /** `online` (pickup) or `in_person`. */
+    /** `online` (pickup), `in_person` or `tickets` (admission to an event). */
     channel: BusinessCommerceOrderSummary.Channel | null;
     placed_at: string | null;
     location: BusinessCommerceOrderSummary.Location;
+    /** The event a ticket order admits to; null for every other order. */
+    event: BusinessCommerceOrderSummary.Event | null;
     pickup: BusinessCommerceOrderSummary.Pickup | null;
     buyer_name: string | null;
     line_count: number;
@@ -49,10 +51,11 @@ export namespace BusinessCommerceOrderSummary {
         Fulfilled: "fulfilled",
     } as const;
     export type FulfillmentStatus = (typeof FulfillmentStatus)[keyof typeof FulfillmentStatus];
-    /** `online` (pickup) or `in_person`. */
+    /** `online` (pickup), `in_person` or `tickets` (admission to an event). */
     export const Channel = {
         Online: "online",
         InPerson: "in_person",
+        Tickets: "tickets",
     } as const;
     export type Channel = (typeof Channel)[keyof typeof Channel];
 
@@ -71,6 +74,17 @@ export namespace BusinessCommerceOrderSummary {
             zipcode: string | null;
             country: string | null;
         }
+    }
+
+    /**
+     * The event a ticket order admits to; null for every other order.
+     */
+    export interface Event {
+        id: string;
+        title: string;
+        starts_at: string;
+        /** When the event was cancelled; its orders are being refunded in full. Null while it's on. */
+        cancelled_at: string | null;
     }
 
     export interface Pickup {

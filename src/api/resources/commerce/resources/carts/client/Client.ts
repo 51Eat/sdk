@@ -34,9 +34,13 @@ export class CartsClient {
      * The answer is the only one that shows the cart's `token`: send it as
      * `X-Cart-Token` on every other cart request. An `in_person` cart needs
      * a stand that sells in person; an `online` cart may name the store to
-     * pick up from now or later. 404 for a business that isn't public.
-     * 422 `checkout_off` while the cart's checkout surface (web, app or
-     * stand) is switched off.
+     * pick up from now or later. A `tickets` cart is at one published event
+     * of the business (`event_id`), at its venue; a guest's needs Ticket
+     * checkout on, free tickets included. 404 for a business that isn't
+     * public or an event that isn't its. 422 `checkout_off` while the cart's
+     * checkout surface (web, app, stand or tickets) is switched off, and 422
+     * `tickets_not_on_checkout` for a `tickets` cart while the business's
+     * tickets are still on the older checkout (the web sends buyers there too).
      *
      * @param {FiveOneEat.commerce.OpenCartRequest} request
      * @param {CartsClient.RequestOptions} requestOptions - Request-specific configuration.

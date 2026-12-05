@@ -5,6 +5,16 @@ export interface BusinessDiscountFormOptions {
     products: BusinessDiscountFormOptions.Products.Item[];
     /** Its categories, flat: a child names its parent. */
     categories: BusinessDiscountFormOptions.Categories.Item[];
+    /**
+     * Whether the business can make discounts on event tickets (`tickets` channel, `events` and `ticket_types`).
+     * False: offer none of them.
+     */
+    tickets: boolean;
+    /**
+     * Its events that haven't ended or been cancelled, soonest first, with their ticket types, to limit a discount on tickets
+     * to; empty when `tickets` is false.
+     */
+    events: BusinessDiscountFormOptions.Events.Item[];
     /** The clock a date without an offset is read on, such as `America/New_York`. */
     timezone: string;
 }
@@ -26,6 +36,28 @@ export namespace BusinessDiscountFormOptions {
             id: string;
             name: string;
             parent_id: string | null;
+        }
+    }
+
+    export type Events = Events.Item[];
+
+    export namespace Events {
+        export interface Item {
+            id: string;
+            title: string;
+            starts_at: string;
+            ticket_types: Item.TicketTypes.Item[];
+        }
+
+        export namespace Item {
+            export type TicketTypes = TicketTypes.Item[];
+
+            export namespace TicketTypes {
+                export interface Item {
+                    id: string;
+                    name: string;
+                }
+            }
         }
     }
 }

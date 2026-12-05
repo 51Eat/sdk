@@ -6,6 +6,11 @@ export interface TicketOrder {
     id: string;
     order_number: string;
     event?: TicketOrder.Event | undefined;
+    /**
+     * What the order's discount took off the tickets, in dollars; 0 without one. The transaction's `subtotal`
+     * is after it, so a build that knows no discount still adds its receipt up.
+     */
+    discount_amount: number;
     transaction?: FiveOneEat.Transaction | undefined;
     tickets?: FiveOneEat.Ticket[] | undefined;
 }

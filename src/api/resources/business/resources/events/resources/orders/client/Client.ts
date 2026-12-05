@@ -5,7 +5,7 @@ import {
     type NormalizedClientOptionsWithAuth,
     normalizeClientOptionsWithAuth,
 } from "../../../../../../../../BaseClient.js";
-import { mergeHeaders } from "../../../../../../../../core/headers.js";
+import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../../../../../core/headers.js";
 import * as core from "../../../../../../../../core/index.js";
 import * as environments from "../../../../../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../../../../../errors/handleNonStatusCodeError.js";
@@ -26,6 +26,8 @@ export class OrdersClient {
     }
 
     /**
+     * Lists every ticket order of the event, whether it was placed through the
+     * older ticket checkout or the commerce checkout (`commerce_order`).
      * Accepts an optional `status` query param (`pending`, `paid`, `failed`, `refunded`, `partially_refunded`).
      *
      * @param {FiveOneEat.business.events.ListOrdersRequest} request
@@ -113,6 +115,8 @@ export class OrdersClient {
     }
 
     /**
+     * Either kind of order: an id from the list.
+     *
      * @param {FiveOneEat.business.events.GetOrdersRequest} request
      * @param {OrdersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -195,6 +199,219 @@ export class OrdersClient {
             _response.rawResponse,
             "GET",
             "/business/events/{event}/orders/{order}",
+        );
+    }
+
+    /**
+     * Refunds the tickets named in `ticket_ids`, which have to be on the order, and voids them: a
+     * refunded ticket no longer checks in and its seat goes back on sale. `reason` is one of the
+     * order's `ticket_refund.reasons`: `organizer_refund` or `did_not_attend` (51Eat keeps its
+     * booking fee), or `event_changed` once the event moved materially after the order was placed
+     * (the booking fee goes back too). `event_cancelled` can't be chosen: cancel the event instead.
+     * Nothing can be refunded while the payment is disputed, or for money paid before the business
+     * changed owner on 51Eat.
+     *
+     * Does not refund a ticket that was checked in for `did_not_attend`; `organizer_refund` still can.
+     *
+     * A retry with the same `Idempotency-Key` returns the refund already made, with the same
+     * status, and never refunds twice. After a 502 (`refund_failed`) the same key answers 502
+     * again, so to try again send a new `Idempotency-Key`. After a 409 (`refund_unconfirmed`) don't
+     * refund again: the refund finishes on its own, and the same key returns it.
+     *
+     * @param {FiveOneEat.business.events.RefundOrdersRequest} request
+     * @param {OrdersClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
+     * @throws {@link FiveOneEat.ConflictError}
+     * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.BadGatewayError}
+     *
+     * @example
+     *     await client.business.events.orders.refund({
+     *         "Idempotency-Key": "Idempotency-Key",
+     *         event: "event",
+     *         order: "order",
+     *         body: {
+     *             ticket_ids: ["ticket_ids"],
+     *             reason: "organizer_refund"
+     *         }
+     *     })
+     */
+    public refund(
+        request: FiveOneEat.business.events.RefundOrdersRequest,
+        requestOptions?: OrdersClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.business.events.RefundOrdersResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__refund(request, requestOptions));
+    }
+
+    private async __refund(
+        request: FiveOneEat.business.events.RefundOrdersRequest,
+        requestOptions?: OrdersClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.business.events.RefundOrdersResponse>> {
+        const { event, order, "Idempotency-Key": idempotencyKey, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                `business/events/${core.url.encodePathParam(event)}/orders/${core.url.encodePathParam(order)}/refunds`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryParameters: requestOptions?.queryParams,
+            requestType: "json",
+            body: _body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.business.events.RefundOrdersResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new FiveOneEat.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new FiveOneEat.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new FiveOneEat.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/business/events/{event}/orders/{order}/refunds",
+        );
+    }
+
+    /**
+     * What refunding these tickets would give back, by the rules the refund itself uses, so the
+     * app can show it before the business confirms: what the buyer gets (split into the tickets, their tax and
+     * 51Eat's booking fee with its tax), and what leaves the business's balance. Changes nothing.
+     *
+     * @param {FiveOneEat.business.events.PreviewRefundOrdersRequest} request
+     * @param {OrdersClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
+     * @throws {@link FiveOneEat.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.business.events.orders.previewRefund({
+     *         event: "event",
+     *         order: "order",
+     *         body: {
+     *             ticket_ids: ["ticket_ids"],
+     *             reason: "organizer_refund"
+     *         }
+     *     })
+     */
+    public previewRefund(
+        request: FiveOneEat.business.events.PreviewRefundOrdersRequest,
+        requestOptions?: OrdersClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.business.events.PreviewRefundOrdersResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__previewRefund(request, requestOptions));
+    }
+
+    private async __previewRefund(
+        request: FiveOneEat.business.events.PreviewRefundOrdersRequest,
+        requestOptions?: OrdersClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.business.events.PreviewRefundOrdersResponse>> {
+        const { event, order, body: _body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                `business/events/${core.url.encodePathParam(event)}/orders/${core.url.encodePathParam(order)}/refunds/preview`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryParameters: requestOptions?.queryParams,
+            requestType: "json",
+            body: _body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.business.events.PreviewRefundOrdersResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new FiveOneEat.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/business/events/{event}/orders/{order}/refunds/preview",
         );
     }
 }

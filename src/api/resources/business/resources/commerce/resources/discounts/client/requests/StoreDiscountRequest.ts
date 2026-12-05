@@ -21,11 +21,16 @@ export interface StoreDiscountRequest {
     percent_off?: number | null;
     /** Dollars off, such as 5 or 2.50, never more than what it applies to. Required for `amount`, and left out for `percent`. */
     amount_off?: number | null;
+    /** `events` and `ticket_types` only for a business with discounts on tickets. */
     applies_to: StoreDiscountRequest.AppliesTo;
     /** The products a `products` discount applies to; left out for the other kinds. */
     product_ids?: string[];
     /** The categories a `categories` discount applies to, with their subcategories; left out for the other kinds. */
     category_ids?: string[];
+    /** The events an `events` discount applies to, every ticket type of each; left out for the other kinds. */
+    event_ids?: string[];
+    /** The ticket types a `ticket_types` discount applies to; left out for the other kinds. */
+    ticket_type_ids?: string[];
     /** Dollars the items must come to before the discount applies, such as 25. */
     min_subtotal?: number | null;
     /** When it starts. A time without an offset is the business's own clock. */
@@ -36,7 +41,11 @@ export interface StoreDiscountRequest {
     usage_limit?: number | null;
     /** How many orders one buyer can use it on, by email or account. A guest with another email gets around it. Null for no limit. */
     per_buyer_limit?: number | null;
-    /** Where it applies: `online` pickup, `in_person` at a stand. Both when left out. */
+    /**
+     * Where it applies: `online` pickup, `in_person` at a stand, or `tickets` alone, for event tickets (only
+     * for a business with discounts on tickets). When left out: `tickets` for `events` and `ticket_types`,
+     * else `online` and `in_person`.
+     */
     channels?: StoreDiscountRequest.Channels.Item[];
     /** Switched on; true when left out. */
     is_active?: boolean;
@@ -48,10 +57,13 @@ export namespace StoreDiscountRequest {
         Amount: "amount",
     } as const;
     export type Type = (typeof Type)[keyof typeof Type];
+    /** `events` and `ticket_types` only for a business with discounts on tickets. */
     export const AppliesTo = {
         Order: "order",
         Products: "products",
         Categories: "categories",
+        Events: "events",
+        TicketTypes: "ticket_types",
     } as const;
     export type AppliesTo = (typeof AppliesTo)[keyof typeof AppliesTo];
     export type Channels = Channels.Item[];

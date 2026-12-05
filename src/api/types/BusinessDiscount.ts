@@ -11,12 +11,17 @@ export interface BusinessDiscount {
     percent_off: number | null;
     /** Dollars off; null for a percentage. */
     amount_off: number | null;
+    /** `events` and `ticket_types` are discounts on event tickets. */
     applies_to: BusinessDiscount.AppliesTo;
     /** The products a `products` discount applies to; present when they're loaded. */
     product_ids?: string[] | undefined;
     /** The categories a `categories` discount applies to; present when they're loaded. */
     category_ids?: string[] | undefined;
-    /** How many products or categories it's limited to; present on the list. */
+    /** The events an `events` discount applies to; present when they're loaded. */
+    event_ids?: string[] | undefined;
+    /** The ticket types a `ticket_types` discount applies to; present when they're loaded. */
+    ticket_type_ids?: string[] | undefined;
+    /** How many products, categories, events or ticket types it's limited to (0 for the whole order); present on the list. */
     target_count?: number | undefined;
     /** Dollars the items must come to first; null for no minimum. */
     min_subtotal: number | null;
@@ -28,7 +33,7 @@ export interface BusinessDiscount {
     usage_limit: number | null;
     /** How many orders one buyer can use it on; null for no limit. */
     per_buyer_limit: number | null;
-    /** `online` and `in_person`. */
+    /** `online` and `in_person`, or `tickets` alone for a discount on event tickets. */
     channels: BusinessDiscount.Channels.Item[];
     is_active: boolean;
     /** Where it stands: `live`, `scheduled`, `ended`, `off` or `archived`. */
@@ -47,10 +52,13 @@ export namespace BusinessDiscount {
         Amount: "amount",
     } as const;
     export type Type = (typeof Type)[keyof typeof Type];
+    /** `events` and `ticket_types` are discounts on event tickets. */
     export const AppliesTo = {
         Order: "order",
         Products: "products",
         Categories: "categories",
+        Events: "events",
+        TicketTypes: "ticket_types",
     } as const;
     export type AppliesTo = (typeof AppliesTo)[keyof typeof AppliesTo];
     export type Channels = Channels.Item[];
@@ -59,6 +67,7 @@ export namespace BusinessDiscount {
         export const Item = {
             Online: "online",
             InPerson: "in_person",
+            Tickets: "tickets",
         } as const;
         export type Item = (typeof Item)[keyof typeof Item];
     }

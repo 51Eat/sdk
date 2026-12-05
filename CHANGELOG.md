@@ -1,5 +1,41 @@
 # Changelog
 
+## 2.7.0
+
+Published to npm under the `next` dist-tag, not `latest`, like 2.4.0 to 2.6.0. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.7.0` or `@51eat/sdk@next`. `latest` moves forward only when these features merge into web after the relaunch.
+
+Everything in 2.6.0, plus event tickets on the commerce core. Generated from an integration of 51Eat/web (`sdk-integration-2.7.0` at f75a9822: `sdk-integration-2.6.0` c3076892 with `tickets-t8` 0848f1fc, `tickets-t10a` 3989fb2c and `tickets-t7` cf94dea4, all on `tickets-t9`), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. **These endpoints exist only behind switched-off flags and are not on the production API yet** (weight units, discounts, tips, pop-ups, subscriptions, bundles, event tickets on the commerce core).
+
+No method, parameter, request type or response field of 2.6.0 was removed or renamed. One exported type, `DiscountScope`, is gone: it was unused (the `applies_to` fields use their own inline enums, `BusinessDiscount.AppliesTo` and so on) and only existed in the 2.4.0 to 2.6.0 prereleases. Type checking can also flag the "Type corrections" below, and hand-built objects of response types that gained required fields (see "Added").
+
+### Added
+
+- Ticket carts and checkout (51EAT-437 to 51EAT-446). A `tickets` cart (`channel: "tickets"` with `event_id`) holds seats for a tier and pays through the same cart, quote and `Pay` endpoints as products:
+  - `ticket_type_id` (instead of `variant_id`) on `commerce.carts.lines.add`; adding or changing a ticket line sets that tier's quantity and holds the seats for 10 minutes. `Cart.event` and `Cart.hold_expires_at`.
+  - Guest purchase (51EAT-443): `captcha_token` on lines (add and change), `CartQuote.clickwrap` on every quote (the terms the buyer agrees to at the pay button) and `terms_version` on `commerce.checkout.pay`. New refusals: `captcha_required` (428), `too_many_held_tickets` (429), `free_ticket_limit` (422) and `tickets_not_on_checkout` (422, while the business's tickets are still on the older checkout).
+  - Prices shown all-in: `CartQuote.all_in_prices` and `CartQuote.tax_row`, and on `BuyerOrder`: `all_in_prices`, `tax_row`, `event`, `tickets` and `ticket_refunds`.
+- Business API: `business.events.orders.refund` (refund tickets by ticket), `business.events.orders.previewRefund` and `business.events.cancel` (cancel an event and refund its orders), with `RefundOrderTicketsRequest` and a new `BadGatewayError` (502, a refund Stripe did not confirm). `BusinessCommerceOrder` gains `event`, `tickets` and `ticket_refund`; `BusinessCommerceOrderSummary` gains `event`; `BusinessEventOrder` gains `commerce_order`; `BusinessEventOrderDetail` gains `commerce_order`, `discount_amount`, `tip_amount` and `ticket_refund`; `BusinessEventCheckInTicket` gains `event_cancelled`; `TicketOrder` gains `discount_amount`.
+- Event discount codes (51EAT-444): `BusinessDiscount.applies_to` can be `events` or `ticket_types`, with `event_ids` and `ticket_type_ids`, and a discount's channels can include `tickets`; `BusinessDiscountFormOptions` gains `tickets` and `events`.
+- `CustomerUser.terms.upcoming` (buyer ToS section 13): when new terms take effect (`effective_at`) and where to read them, or `null`. It is on every login response that embeds the customer.
+- New refund reasons for tickets on `business.commerce.orders.refund`: `organizer_refund`, `did_not_attend` and `event_changed`.
+
+These are required in the response types, so code that builds `Cart`, `CartQuote`, `BuyerOrder`, `BusinessCommerceOrder`, `BusinessCommerceOrderSummary`, `BusinessEventOrder`, `BusinessEventOrderDetail`, `BusinessEventCheckInTicket`, `BusinessDiscountFormOptions`, `TicketOrder` or `CustomerUser` objects by hand, such as test fixtures, needs the new fields too.
+
+### Type corrections
+
+These change what TypeScript sees; the JSON the API returns for existing fields does not change.
+
+- `Cart.Channel`, `BusinessCommerceOrder.Channel`, `BusinessCommerceOrderSummary.Channel`, `BuyerOrder.Channel` and `OpenCartRequest.Channel` gain `"tickets"`. An exhaustive `switch` or a `Record<Channel, ...>` over them needs the new case. The apps' local channel types are one example. Orders on the `tickets` channel only exist while a business has tickets on the commerce core.
+- `BusinessDiscount.AppliesTo` (and the same enum on `StoreDiscountRequest` and `UpdateDiscountRequest`) gains `"events"` and `"ticket_types"`; `RefundOrderLinesRequest.Reason` gains the three ticket reasons above.
+- `BusinessEventAttendee.order_id` is now `string | null` (it was `string`): a ticket bought on the commerce core has no old-path order. Read it with a null check.
+- `business.events.orders.get`: `BusinessEventOrderDetail.tickets` is now a union of the old shape and the commerce shape, whose `ticket_type` is `{ id, name }` without `price`. Narrow it before reading `price`.
+- `commerce.carts.lines.add`: `CartLineRequest.variant_id` is now optional (and nullable), because a ticket line sends `ticket_type_id` instead; exactly one of the two is required. Code that sends `variant_id` is unchanged.
+- `DiscountScope` is removed: an unused type that only existed in the 2.4.0 to 2.6.0 prereleases. Against `latest` (2.3.0), which never had it, the move to 2.7.0 is additions and the corrections above only.
+
+### Other
+
+- Nothing changes in `.github/workflows/ci.yml` or `.fernignore`.
+
 ## 2.6.0
 
 Published to npm under the `next` dist-tag, not `latest`, like 2.4.0 and 2.5.0. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.6.0` or `@51eat/sdk@next`. `latest` moves forward only when these features merge into web after the relaunch.

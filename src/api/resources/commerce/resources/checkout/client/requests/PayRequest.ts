@@ -25,4 +25,9 @@ export interface PayRequest {
     subscription_consent?: boolean;
     /** For a cart holding a subscription: the quote's `subscription.disclosure.digest`, for the terms the buyer was shown. */
     subscription_terms_digest?: string | null;
+    /**
+     * The buyer Terms version the quote's `clickwrap` showed at the pay button. Required to pay for a guest's
+     * tickets cart (51EAT-443); recorded on the order whenever it's the current version.
+     */
+    terms_version?: string | null;
 }

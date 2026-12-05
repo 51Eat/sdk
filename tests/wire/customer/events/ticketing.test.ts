@@ -601,6 +601,7 @@ describe("TicketingClient", () => {
                     longitude: 1.1,
                     business: { id: "id", name: "name", handle: "handle" },
                 },
+                discount_amount: 1.1,
                 transaction: {
                     ulid: "ulid",
                     status: "status",
