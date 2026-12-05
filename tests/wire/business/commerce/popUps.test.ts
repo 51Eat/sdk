@@ -2785,7 +2785,18 @@ describe("PopUpsClient", () => {
                 seller_tax_fee_cents: 1,
                 currency: "USD",
                 payments: [{ status: "status", amount_cents: 1, refunded_cents: 1, paid_at: null }],
-                events: [{ type: "type", at: "at", actor: null, source: "source", reason: null, partial: true }],
+                events: [
+                    {
+                        type: "type",
+                        at: "at",
+                        actor: null,
+                        source: "source",
+                        reason: null,
+                        partial: true,
+                        checked_in: true,
+                        ticket_number: null,
+                    },
+                ],
             },
         };
 

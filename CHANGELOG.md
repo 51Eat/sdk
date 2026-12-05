@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.9.3
+
+Published to npm under the `next` dist-tag, not `latest`, like 2.4.0 to 2.9.2. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.9.3` or `@51eat/sdk@next`.
+
+Everything in 2.9.2, plus two fields on the business order history. Generated from an integration of 51Eat/web (`sdk-integration-2.9.3` at 4c7d9b69: `sdk-integration-2.9.2` 7f6084d0 with `tickets-r3` 12519ee7 cherry-picked). **These endpoints exist only behind switched-off flags and are not on the production API yet.**
+
+Additions only: nothing of 2.9.2 was removed, renamed or changed. Type checking can flag hand-built `BusinessCommerceOrder` objects, whose `events` rows gained required fields.
+
+### Added
+
+- `BusinessCommerceOrder.events[].checked_in` (required boolean): true on the `picked_up` that closes a ticket order once its guests are in, a door check-in rather than a pickup; false on every other row.
+- `BusinessCommerceOrder.events[].ticket_number` (required `string | null`): the ticket scanned, on a `checked_in` row; null on every other row.
+
 ## 2.9.2
 
 Published to npm under the `next` dist-tag, not `latest`, like 2.4.0 to 2.9.1. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.9.2` or `@51eat/sdk@next`.
