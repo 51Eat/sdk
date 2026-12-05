@@ -32,6 +32,11 @@ export interface BusinessEvent {
     /** Whether this business's buyers pay 51Eat's booking fee (false when the business pays it). */
     buyers_pay_fee: boolean;
     /**
+     * The text for the cancel confirmation: what buyers get back and that the refunds come out of the business's
+     * Stripe balance, with 51Eat giving its booking fee back when buyers paid one. Show it as is.
+     */
+    cancel_confirmation: string;
+    /**
      * Whether the signed-in user can cancel this event now: it isn't cancelled yet and the cancel policy allows it
      * (not for ticket sales paid before the business changed owner on 51Eat). Cancelling is still refused (422) once a ticket was checked in.
      */

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.9.2
+
+Published to npm under the `next` dist-tag, not `latest`, like 2.4.0 to 2.9.1. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.9.2` or `@51eat/sdk@next`.
+
+Everything in 2.9.1, plus the organizer's cancel-confirmation text. Generated from an integration of 51Eat/web (`sdk-integration-2.9.2` at 7f6084d0: `sdk-integration-2.9.1` eef395f0 with `tickets-t10b` 4a9d0c14). **These endpoints exist only behind switched-off flags and are not on the production API yet.**
+
+Additions only: nothing of 2.9.1 was removed, renamed or changed. Type checking can flag hand-built `BusinessEvent` objects, which gained a required field.
+
+### Added
+
+- `BusinessEvent.cancel_confirmation` (required string): the text for the "Cancel this event?" confirmation, the same the web dashboard shows. It says what buyers get back and that the refunds come out of the business's Stripe balance, and, only when buyers pay 51Eat's booking fee, that the fee is refunded too and that 51Eat gives it back to the business. Show it as is.
+
 ## 2.9.1
 
 Published to npm under the `next` dist-tag, not `latest`, like 2.4.0 to 2.9.0. `latest` stays the production line (2.3.0 and any 2.3.x patches); install this with `@51eat/sdk@2.9.1` or `@51eat/sdk@next`.
