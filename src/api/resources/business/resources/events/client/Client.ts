@@ -440,6 +440,9 @@ export class EventsClient {
     }
 
     /**
+     * Refused (422) when it would publish a cancelled event: a cancelled event stays published so buyers
+     * read that it was cancelled, and unpublishing it is allowed.
+     *
      * @param {FiveOneEat.business.TogglePublishedEventsRequest} request
      * @param {EventsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -521,6 +524,103 @@ export class EventsClient {
             _response.rawResponse,
             "PUT",
             "/business/events/{event}/toggle-published",
+        );
+    }
+
+    /**
+     * Stops ticket sales and refunds every ticket order in full, 51Eat's booking fee included, one
+     * queued refund per order. `orders_refunding` is how many orders are being refunded; a free
+     * order's tickets are only cancelled. `message` is the sentence to show the organizer, the same as the
+     * dashboard's: it names the booking fee only when this business's buyers pay one. The event stays published, so buyers who open it read
+     * that it was cancelled. An order whose payment is disputed is refunded when its dispute closes.
+     *
+     * Refused (422) once a ticket has been checked in, since the event took place, and when it is
+     * already cancelled. Refused (403) when ticket sales were paid before the business changed
+     * owner on 51Eat: 51Eat cancels those.
+     *
+     * @param {FiveOneEat.business.CancelEventsRequest} request
+     * @param {EventsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
+     * @throws {@link FiveOneEat.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.business.events.cancel({
+     *         "Idempotency-Key": "Idempotency-Key",
+     *         event: "event"
+     *     })
+     */
+    public cancel(
+        request: FiveOneEat.business.CancelEventsRequest,
+        requestOptions?: EventsClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.business.CancelEventsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__cancel(request, requestOptions));
+    }
+
+    private async __cancel(
+        request: FiveOneEat.business.CancelEventsRequest,
+        requestOptions?: EventsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.business.CancelEventsResponse>> {
+        const { event, "Idempotency-Key": idempotencyKey } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({ "Idempotency-Key": idempotencyKey }),
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                `business/events/${core.url.encodePathParam(event)}/cancel`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryParameters: requestOptions?.queryParams,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.business.CancelEventsResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new FiveOneEat.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/business/events/{event}/cancel",
         );
     }
 

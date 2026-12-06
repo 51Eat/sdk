@@ -5,6 +5,7 @@ import type * as FiveOneEat from "../index.js";
 export interface BusinessEventOrder {
     id: string;
     event_id: string;
+    commerce_order: boolean;
     order_number: string;
     transaction?: FiveOneEat.Transaction | undefined;
     tickets_count?: number | undefined;

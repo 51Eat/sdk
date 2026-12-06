@@ -104,7 +104,8 @@ export class OrdersClient {
      * One order, for its signed-in buyer, for whoever holds a signed link to
      * it (`signature` and the rest of the link's query, which never expires;
      * a guest's link shows only their own order), or for whoever holds the
-     * token of the cart it was placed from.
+     * token of the cart it was placed from. A ticket order read by its signed
+     * link, other than by its signed-in buyer, is logged as dispute evidence.
      *
      * @param {FiveOneEat.commerce.GetOrdersRequest} request
      * @param {OrdersClient.RequestOptions} requestOptions - Request-specific configuration.

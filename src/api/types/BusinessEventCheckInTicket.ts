@@ -6,6 +6,12 @@ export interface BusinessEventCheckInTicket {
     status: string;
     used_at: string;
     used_by: string;
+    /**
+     * True when the event was cancelled: none of its tickets get anyone in, whatever their own status
+     * says (a ticket refunded or cancelled with its event reads `refunded` or `cancelled`). Show that the
+     * event was cancelled.
+     */
+    event_cancelled: boolean;
     user?: BusinessEventCheckInTicket.User | undefined;
     ticket_type?: BusinessEventCheckInTicket.TicketType | undefined;
 }

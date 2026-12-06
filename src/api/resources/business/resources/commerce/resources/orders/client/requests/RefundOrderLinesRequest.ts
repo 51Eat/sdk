@@ -5,10 +5,6 @@
  *     {
  *         "Idempotency-Key": "Idempotency-Key",
  *         order: "order",
- *         lines: [{
- *                 order_item_id: "order_item_id",
- *                 quantity: "quantity"
- *             }],
  *         reason: "oversell"
  *     }
  */
@@ -17,10 +13,19 @@ export interface RefundOrderLinesRequest {
     order: string;
     /** Required, 1–255 characters, new for each refund you mean to make. Kept on the refund. */
     "Idempotency-Key": string;
-    lines: RefundOrderLinesRequest.Lines.Item[];
-    /** Why money went back to the buyer: `refunds.reason_code` (51EAT-286). Decision 29 decides 51Eat's fee: when 51Eat or the business is at fault (`oversell`, `business_cancelled`, `unavailable`, `platform_error`), the buyer also gets back the fee share of the refunded lines and its tax. For the rest, 51Eat keeps them. */
+    lines?: RefundOrderLinesRequest.Lines.Item[];
+    /**
+     * A product order takes `unavailable`, `oversell`, `business_cancelled`, `changed_mind`, `no_show` or
+     * `other`. A ticket order takes `organizer_refund`, `did_not_attend`, or `event_changed` once its event
+     * moved materially after the order (K11); only `event_changed` returns the booking fee.
+     */
     reason: RefundOrderLinesRequest.Reason;
     note?: string | null;
+    /**
+     * Give back what is left of the buyer's tip. It goes back anyway when the reason returns 51Eat's
+     * fee and nothing is left of the items once this refund is made. With it, `lines` may be empty.
+     */
+    include_tip?: boolean;
 }
 
 export namespace RefundOrderLinesRequest {
@@ -34,10 +39,19 @@ export namespace RefundOrderLinesRequest {
             restock_location_id?: (string | null) | undefined;
             /** A decimal string, such as "2" or "1.5". */
             restock_quantity?: (string | null) | undefined;
+            /**
+             * On a ticket order, the tickets this line refunds, as many as its quantity. Left out, that many
+             * tickets still standing are refunded, unused ones first.
+             */
+            ticket_ids?: (string[] | null) | undefined;
         }
     }
 
-    /** Why money went back to the buyer: `refunds.reason_code` (51EAT-286). Decision 29 decides 51Eat's fee: when 51Eat or the business is at fault (`oversell`, `business_cancelled`, `unavailable`, `platform_error`), the buyer also gets back the fee share of the refunded lines and its tax. For the rest, 51Eat keeps them. */
+    /**
+     * A product order takes `unavailable`, `oversell`, `business_cancelled`, `changed_mind`, `no_show` or
+     * `other`. A ticket order takes `organizer_refund`, `did_not_attend`, or `event_changed` once its event
+     * moved materially after the order (K11); only `event_changed` returns the booking fee.
+     */
     export const Reason = {
         Oversell: "oversell",
         BusinessCancelled: "business_cancelled",
@@ -45,6 +59,9 @@ export namespace RefundOrderLinesRequest {
         ChangedMind: "changed_mind",
         NoShow: "no_show",
         Other: "other",
+        OrganizerRefund: "organizer_refund",
+        DidNotAttend: "did_not_attend",
+        EventChanged: "event_changed",
     } as const;
     export type Reason = (typeof Reason)[keyof typeof Reason];
 }

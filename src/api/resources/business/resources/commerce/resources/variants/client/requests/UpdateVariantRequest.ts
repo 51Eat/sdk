@@ -10,7 +10,7 @@ import type * as FiveOneEat from "../../../../../../../../index.js";
  *         name: "name",
  *         price: 1.1,
  *         unit: "each",
- *         quantity_step: 1
+ *         quantity_step: 1.1
  *     }
  */
 export interface UpdateVariantRequest {
@@ -29,9 +29,16 @@ export interface UpdateVariantRequest {
     price: number;
     compare_at_price?: number | null;
     unit: FiveOneEat.Unit;
+    /** The step buyers add it in, in its unit: whole for counts, up to 3 decimals for a weight unit (lb, oz, kg, g), such as 0.25. */
     quantity_step: number;
     tracks_inventory?: boolean;
     allow_backorder?: boolean;
+    /** How much a pack holds, for display only, such as 24 (pints) or 20 (lb). Only an option priced per pack (not by weight) takes it, and only for a business that sells by weight. Left out, an update keeps the stored value; null clears it. */
+    pack_quantity?: number | null;
+    /** What `pack_quantity` is counted in: any unit value, such as pint or lb. Left out, an update keeps the stored value. */
+    pack_unit?: string | null;
+    /** True when the pack holds about that much, shown as "about 20 lb". Only for an option priced per pack. */
+    pack_is_estimate?: boolean;
 }
 
 export namespace UpdateVariantRequest {

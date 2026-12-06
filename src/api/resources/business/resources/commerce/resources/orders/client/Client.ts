@@ -668,7 +668,10 @@ export class OrdersClient {
      * Nothing can be refunded while the payment is disputed.
      *
      * A retry with the same `Idempotency-Key` returns the refund already
-     * made, with the same status, and never refunds twice.
+     * made, with the same status, and never refunds twice. After a 502
+     * (`refund_failed`) the same key answers 502 again, so to try again send a
+     * new `Idempotency-Key`. After a 409 (`refund_unconfirmed`) don't refund
+     * again: the refund finishes on its own, and the same key returns it.
      *
      * @param {FiveOneEat.business.commerce.RefundOrderLinesRequest} request
      * @param {OrdersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -676,16 +679,14 @@ export class OrdersClient {
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
      * @throws {@link FiveOneEat.NotFoundError}
+     * @throws {@link FiveOneEat.ConflictError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.BadGatewayError}
      *
      * @example
      *     await client.business.commerce.orders.refund({
      *         "Idempotency-Key": "Idempotency-Key",
      *         order: "order",
-     *         lines: [{
-     *                 order_item_id: "order_item_id",
-     *                 quantity: "quantity"
-     *             }],
      *         reason: "oversell"
      *     })
      */
@@ -742,11 +743,15 @@ export class OrdersClient {
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new FiveOneEat.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 502:
+                    throw new FiveOneEat.BadGatewayError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,

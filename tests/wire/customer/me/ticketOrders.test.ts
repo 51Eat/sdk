@@ -11,7 +11,7 @@ describe("TicketOrdersClient", () => {
 
         const rawResponseBody = {
             data: {
-                orders: [{ id: "id", order_number: "order_number" }],
+                orders: [{ id: "id", order_number: "order_number", discount_amount: 1.1 }],
                 pagination: { current_page: 1, per_page: 1, total: 1, has_more: true },
             },
         };
@@ -88,6 +88,7 @@ describe("TicketOrdersClient", () => {
                     longitude: 1.1,
                     business: { id: "id", name: "name", handle: "handle" },
                 },
+                discount_amount: 1.1,
                 transaction: {
                     ulid: "ulid",
                     status: "status",

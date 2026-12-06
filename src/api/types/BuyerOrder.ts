@@ -12,8 +12,34 @@ export interface BuyerOrder {
     payment_status: BuyerOrder.PaymentStatus;
     /** `unfulfilled`, `ready`, `partially_fulfilled` or `fulfilled`. */
     fulfillment_status: BuyerOrder.FulfillmentStatus;
-    /** `online` (pickup) or `in_person`. */
+    /** `online` (pickup), `in_person` or `tickets` (admission to an event). */
     channel: BuyerOrder.Channel | null;
+    /**
+     * The event a ticket order admits to, with where it is (the full address: this is the buyer's own
+     * order); null for every other order. `cancelled_at` is set once the organizer cancelled it.
+     */
+    event: BuyerOrder.Event | null;
+    /** A ticket order's tickets, by ticket number, each with its QR code; null for every other order. */
+    tickets: BuyerOrder.Tickets.Item[] | null;
+    /**
+     * What a ticket order's refunds look like to its buyer: whether the event was cancelled, whether it
+     * changed enough that the booking fee goes back with a refund for that (K11, `change_rule` in words,
+     * decided by the server and never by the screen), and whether the buyer's dispute is what the refund
+     * of a cancelled event waits on. `refunded_in_full` finishes "You're being refunded …" ("in full, booking
+     *              * fee included", or "in full" when the buyer paid no fee), and `change_refund_note` is the sentence about the
+     * fee coming back for a change that counts, null when there was no fee. Null for every other order.
+     */
+    ticket_refunds: BuyerOrder.TicketRefunds | null;
+    /**
+     * True on a ticket order: show each line at `all_in_total_cents`, saying it includes its
+     * `fee_included_cents` as a booking fee, and no service fee row; the sales tax row is `tax_row`.
+     */
+    all_in_prices: boolean;
+    /**
+     * The sales tax as one row, labelled as it reads on the screen: on a ticket order the tax on the
+     * tickets plus the tax on the booking fee ("Sales tax on the tickets" when no booking fee was charged); elsewhere the sales tax on the items.
+     */
+    tax_row: BuyerOrder.TaxRow;
     placed_at: string | null;
     business: BuyerOrder.Business;
     location: BuyerOrder.Location;
@@ -22,12 +48,19 @@ export interface BuyerOrder {
     buyer: BuyerOrder.Buyer;
     customer_note: string | null;
     lines: BuyerOrder.Lines.Item[];
+    /** The items before the discount. */
     subtotal_cents: number;
+    /** What the discount took off. */
+    discount_cents: number;
+    /** The discount's code (null for an automatic one) and name; null when it had none. */
+    discount: BuyerOrder.Discount | null;
     /** Sales tax on the items. */
     tax_cents: number;
     /** The service fee, and the tax on it. */
     fee_cents: number;
     fee_tax_cents: number;
+    /** Your tip, all of it the business's. 0 when there's none. */
+    tip_cents: number;
     total_cents: number;
     /** Gone back to the card so far. */
     refunded_cents: number;
@@ -64,12 +97,95 @@ export namespace BuyerOrder {
         Fulfilled: "fulfilled",
     } as const;
     export type FulfillmentStatus = (typeof FulfillmentStatus)[keyof typeof FulfillmentStatus];
-    /** `online` (pickup) or `in_person`. */
+    /** `online` (pickup), `in_person` or `tickets` (admission to an event). */
     export const Channel = {
         Online: "online",
         InPerson: "in_person",
+        Tickets: "tickets",
     } as const;
     export type Channel = (typeof Channel)[keyof typeof Channel];
+
+    /**
+     * The event a ticket order admits to, with where it is (the full address: this is the buyer's own
+     * order); null for every other order. `cancelled_at` is set once the organizer cancelled it.
+     */
+    export interface Event {
+        id: string;
+        title: string;
+        starts_at: string;
+        ends_at: string;
+        cancelled_at: string | null;
+        venue: Event.Venue;
+    }
+
+    export namespace Event {
+        export interface Venue {
+            location: string | null;
+            address: string | null;
+            city: string | null;
+            state: string | null;
+            zipcode: string | null;
+        }
+    }
+
+    export type Tickets = Tickets.Item[];
+
+    export namespace Tickets {
+        export interface Item {
+            id: string;
+            ticket_number: string;
+            status: Item.Status;
+            qr_code: string | null;
+            used_at: string | null;
+            ticket_type: Item.TicketType | null;
+            wallet_url: Item.WalletUrl;
+        }
+
+        export namespace Item {
+            export const Status = {
+                Valid: "valid",
+                Used: "used",
+                Refunded: "refunded",
+                Cancelled: "cancelled",
+            } as const;
+            export type Status = (typeof Status)[keyof typeof Status];
+
+            export interface TicketType {
+                id: string;
+                name: string;
+            }
+
+            export interface WalletUrl {
+                apple: string;
+            }
+        }
+    }
+
+    /**
+     * What a ticket order's refunds look like to its buyer: whether the event was cancelled, whether it
+     * changed enough that the booking fee goes back with a refund for that (K11, `change_rule` in words,
+     * decided by the server and never by the screen), and whether the buyer's dispute is what the refund
+     * of a cancelled event waits on. `refunded_in_full` finishes "You're being refunded …" ("in full, booking
+     *              * fee included", or "in full" when the buyer paid no fee), and `change_refund_note` is the sentence about the
+     * fee coming back for a change that counts, null when there was no fee. Null for every other order.
+     */
+    export interface TicketRefunds {
+        event_cancelled: boolean;
+        event_changed: boolean;
+        change_rule: string;
+        refund_waits_on_dispute: boolean;
+        refunded_in_full: string;
+        change_refund_note: string | null;
+    }
+
+    /**
+     * The sales tax as one row, labelled as it reads on the screen: on a ticket order the tax on the
+     * tickets plus the tax on the booking fee ("Sales tax on the tickets" when no booking fee was charged); elsewhere the sales tax on the items.
+     */
+    export interface TaxRow {
+        label: string;
+        amount_cents: number;
+    }
 
     export interface Business {
         id: string;
@@ -127,8 +243,20 @@ export namespace BuyerOrder {
             /** How much of the line was handed over, and how much was cancelled. */
             quantity_fulfilled: string;
             quantity_cancelled: string;
+            /** The line before its discount. */
+            subtotal_cents: number;
+            /** The line's share of the discount. */
+            discount_cents: number;
+            /** The line after its discount. */
             total_cents: number;
             tax_cents: number;
+            /**
+             * A ticket line's share of 51Eat's booking fee, which its `all_in_total_cents` includes; 0 on a product
+             * line, and when the business pays the fee.
+             */
+            fee_included_cents: number;
+            /** A ticket line before its discount with its booking fee in it, as a ticket is shown; the line's `subtotal_cents` on a product line. */
+            all_in_total_cents: number;
         }
 
         export namespace Item {
@@ -140,6 +268,15 @@ export namespace BuyerOrder {
 
             export type PriceSuffix = string | "each";
         }
+    }
+
+    /**
+     * The discount's code (null for an automatic one) and name; null when it had none.
+     */
+    export interface Discount {
+        code: string | null;
+        name: string;
+        amount_cents: number;
     }
 
     export const Currency = {

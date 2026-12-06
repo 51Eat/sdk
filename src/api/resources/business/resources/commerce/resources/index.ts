@@ -1,5 +1,8 @@
 export * as catalog from "./catalog/index.js";
 export * from "./catalog/types/index.js";
+export * from "./discounts/client/requests/index.js";
+export * as discounts from "./discounts/index.js";
+export * from "./discounts/types/index.js";
 export * from "./locations/client/requests/index.js";
 export * as locations from "./locations/index.js";
 export * from "./locations/types/index.js";

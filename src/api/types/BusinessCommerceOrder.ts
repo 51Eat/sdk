@@ -12,20 +12,48 @@ export interface BusinessCommerceOrder {
     payment_status: BusinessCommerceOrder.PaymentStatus;
     /** `unfulfilled`, `ready`, `partially_fulfilled` or `fulfilled`. */
     fulfillment_status: BusinessCommerceOrder.FulfillmentStatus;
-    /** `online` (pickup) or `in_person`. */
+    /** `online` (pickup), `in_person` or `tickets` (admission to an event). */
     channel: BusinessCommerceOrder.Channel | null;
     placed_at: string | null;
     location: BusinessCommerceOrder.Location;
+    /** The event a ticket order admits to; null for every other order. */
+    event: BusinessCommerceOrder.Event | null;
+    /**
+     * A ticket order's tickets, by ticket number, each with whether a refund can still void it; null for
+     * every other order. Refund them by ticket with `POST /business/events/{event}/orders/{order}/refunds`.
+     */
+    tickets: BusinessCommerceOrder.Tickets.Item[] | null;
+    /**
+     * What refunding a ticket order looks like for the signed-in business: the `reasons` it may choose
+     * (`event_cancelled` is never one, and `event_changed` only once the event moved enough, `change_rule`
+     * in words), whether any ticket can be refunded now, why not when a dispute or a change of owner stops
+     * it, and whether the event was cancelled. Null for every other order.
+     */
+    ticket_refund: BusinessCommerceOrder.TicketRefund | null;
     pickup: BusinessCommerceOrder.Pickup | null;
     buyer: BusinessCommerceOrder.Buyer;
     customer_note: string | null;
     lines: BusinessCommerceOrder.Lines.Item[];
+    /** The items before the discount. */
     subtotal_cents: number;
+    /** What the discount took off; the business funds it, and the fee and tax are on what's left. */
+    discount_cents: number;
+    /** The discount's code (null for an automatic one) and name, as at Pay; null when it had none. */
+    discount: BusinessCommerceOrder.Discount | null;
     /** Sales tax on the items. */
     tax_cents: number;
+    /**
+     * The sales tax as one row, labelled as the buyer reads it. On a ticket order it is the tax on the tickets
+     * plus the tax on the booking fee, and the label names the fee only when the buyer was charged one.
+     */
+    tax_row: BusinessCommerceOrder.TaxRow;
     /** The service fee, and the tax on it. */
     fee_cents: number;
     fee_tax_cents: number;
+    /** The buyer's tip, all of it the business's: untaxed and outside 51Eat's fee. 0 when there's none. */
+    tip_cents: number;
+    /** How much of the tip went back to the buyer so far. */
+    tip_refunded_cents: number;
     total_cents: number;
     /**
      * Sales tax service (Stripe Tax): withheld from the business's payout when it
@@ -34,7 +62,7 @@ export interface BusinessCommerceOrder {
     seller_tax_fee_cents: number;
     currency: BusinessCommerceOrder.Currency;
     payments: BusinessCommerceOrder.Payments.Item[];
-    /** Oldest first. */
+    /** Oldest first. A buyer's link opens, kept as dispute evidence, aren't listed. */
     events: BusinessCommerceOrder.Events.Item[];
 }
 
@@ -64,10 +92,11 @@ export namespace BusinessCommerceOrder {
         Fulfilled: "fulfilled",
     } as const;
     export type FulfillmentStatus = (typeof FulfillmentStatus)[keyof typeof FulfillmentStatus];
-    /** `online` (pickup) or `in_person`. */
+    /** `online` (pickup), `in_person` or `tickets` (admission to an event). */
     export const Channel = {
         Online: "online",
         InPerson: "in_person",
+        Tickets: "tickets",
     } as const;
     export type Channel = (typeof Channel)[keyof typeof Channel];
 
@@ -85,6 +114,86 @@ export namespace BusinessCommerceOrder {
             state: string | null;
             zipcode: string | null;
             country: string | null;
+        }
+    }
+
+    /**
+     * The event a ticket order admits to; null for every other order.
+     */
+    export interface Event {
+        id: string;
+        title: string;
+        starts_at: string;
+        /** When the event was cancelled; its orders are being refunded in full. Null while it's on. */
+        cancelled_at: string | null;
+    }
+
+    export type Tickets = Tickets.Item[];
+
+    export namespace Tickets {
+        export interface Item {
+            id: string;
+            ticket_number: string;
+            status: Item.Status;
+            used_at: string | null;
+            order_item_id: string | null;
+            price_cents: number;
+            refundable: boolean;
+            ticket_type: Item.TicketType | null;
+        }
+
+        export namespace Item {
+            export const Status = {
+                Valid: "valid",
+                Used: "used",
+                Refunded: "refunded",
+                Cancelled: "cancelled",
+            } as const;
+            export type Status = (typeof Status)[keyof typeof Status];
+
+            export interface TicketType {
+                id: string;
+                name: string;
+            }
+        }
+    }
+
+    /**
+     * What refunding a ticket order looks like for the signed-in business: the `reasons` it may choose
+     * (`event_cancelled` is never one, and `event_changed` only once the event moved enough, `change_rule`
+     * in words), whether any ticket can be refunded now, why not when a dispute or a change of owner stops
+     * it, and whether the event was cancelled. Null for every other order.
+     */
+    export interface TicketRefund {
+        refundable: boolean;
+        blocked: string | null;
+        disputed: boolean;
+        reasons: TicketRefund.Reasons.Item[];
+        event_cancelled: boolean;
+        event_changed: boolean;
+        change_rule: string;
+        refunded_in_full: string;
+        moved_refund_note: string | null;
+    }
+
+    export namespace TicketRefund {
+        export type Reasons = Reasons.Item[];
+
+        export namespace Reasons {
+            export interface Item {
+                value: Item.Value;
+                label: string;
+                returns_fee: boolean;
+            }
+
+            export namespace Item {
+                export const Value = {
+                    OrganizerRefund: "organizer_refund",
+                    DidNotAttend: "did_not_attend",
+                    EventChanged: "event_changed",
+                } as const;
+                export type Value = (typeof Value)[keyof typeof Value];
+            }
         }
     }
 
@@ -123,6 +232,11 @@ export namespace BusinessCommerceOrder {
             quantity_open: string;
             /** Null for an old order that refunds by amount, not by line. */
             quantity_refunded: string | null;
+            /** The line before its discount. */
+            subtotal_cents: number;
+            /** The line's share of the order's discount, which the business funds. */
+            discount_cents: number;
+            /** The line after its discount: what the buyer paid for it before tax. */
             total_cents: number;
             tax_cents: number;
         }
@@ -130,6 +244,24 @@ export namespace BusinessCommerceOrder {
         export namespace Item {
             export type PriceSuffix = string | "each";
         }
+    }
+
+    /**
+     * The discount's code (null for an automatic one) and name, as at Pay; null when it had none.
+     */
+    export interface Discount {
+        code: string | null;
+        name: string;
+        amount_cents: number;
+    }
+
+    /**
+     * The sales tax as one row, labelled as the buyer reads it. On a ticket order it is the tax on the tickets
+     * plus the tax on the booking fee, and the label names the fee only when the buyer was charged one.
+     */
+    export interface TaxRow {
+        label: string;
+        amount_cents: number;
     }
 
     export const Currency = {
@@ -151,6 +283,11 @@ export namespace BusinessCommerceOrder {
 
     export namespace Events {
         export interface Item {
+            /**
+             * `placed`, `paid`, `payment_failed`, `ready`, `picked_up`, `cancelled`, `no_show`, `payment_kept`, `refunded`, `late_payment`,
+             * `disputed`, `dispute_closed`, `inquiry_refunded`, `note`, or `checked_in`: one ticket admitted at the door, not a pickup.
+             * A ticket order whose guests are all in is then closed with a `picked_up` whose `checked_in` is true.
+             */
             type: string;
             at: string;
             actor: string | null;
@@ -159,6 +296,13 @@ export namespace BusinessCommerceOrder {
             reason: string | null;
             /** True for a partial pickup. */
             partial: boolean;
+            /**
+             * True on the `picked_up` that closes a ticket order once its guests are in (51EAT-446): a door check-in,
+             * not a pickup. False on every other row, `checked_in` rows included, which say so by their type.
+             */
+            checked_in: boolean;
+            /** The ticket scanned, on a `checked_in` row. Null on every other row, the closing `picked_up` included. */
+            ticket_number: string | null;
         }
     }
 }

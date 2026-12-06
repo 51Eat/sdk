@@ -4,38 +4,165 @@ export interface CartQuote {
     cart_id: string;
     location_id: string | null;
     lines: unknown[];
+    /** The items before the discount. */
     subtotal_cents: number;
+    /** What the discount takes off the subtotal; the fee and tax are on what's left. */
+    discount_cents: number;
+    /** The one discount that applies: the buyer's code or an automatic one, whichever takes off more. Null when none does. */
+    discount: CartQuote.Discount | null;
+    /** Why the code on the cart doesn't apply, or null. It blocks nothing; an automatic discount may apply instead. */
+    discount_code_error: CartQuote.DiscountCodeError | null;
+    /**
+     * True on a tickets cart: show each line at `all_in_subtotal_cents`, saying it includes its `fee_cents`
+     * as a booking fee, and no service fee row; then the discount row (`discount_cents`) when there is one;
+     * the sales tax row is `tax_cents` plus `fee_tax_cents`. The rows add up to `total_cents`. A ticket's
+     * price never shows without its fee, and a code never raises a line's price. False: the usual rows.
+     */
+    all_in_prices: boolean;
+    /**
+     * What a discount saves the buyer on a tickets cart before tax, to say on the screen: the discount row
+     * (`discount_cents`) plus what it also took off the booking fee, which is charged on the price after
+     * it. The sales tax on both is saved on top. 0 without a discount.
+     */
+    saved_cents: number;
+    /**
+     * The sales tax as one row, labelled as it reads on the screen. On a tickets cart (`all_in_prices`) it's
+     * the tax on the tickets plus the tax on the booking fee, labelled
+     * "Sales tax on the tickets and the booking fee", or "Sales tax on the tickets" when no booking fee is
+     * charged (the business pays it); elsewhere the sales tax on the items. Show this row in place of working it out.
+     */
+    tax_row: CartQuote.TaxRow;
+    /**
+     * The line to show under Pay on a tickets cart: what the buyer gets back if the event is cancelled, naming
+     * the booking fee only when they paid one. Null on any other cart.
+     */
+    cancellation_note: string | null;
     /** The service fee the buyer pays; 0 when the business pays it. */
     fee_cents: number;
     fee_tax_cents: number;
     /** Sales tax on the items. */
     tax_cents: number;
+    /** The buyer's tip, all of it the business's: in the total, untaxed, and outside the service fee. 0 when there's none. */
+    tip_cents: number;
+    /**
+     * Null when the cart can't take a tip (its business doesn't take tips, or there's nothing to tip on);
+     * then show no tip picker. Otherwise the picker: blank by default, the presets, or a custom amount
+     * up to the subtotal after the discount.
+     */
+    tip: CartQuote.Tip | null;
     total_cents: number;
     currency: CartQuote.Currency;
+    /**
+     * The line to show right at the pay button (51EAT-443), linking `terms_url`, and the version to send to
+     * Pay as `terms_version`, which records it on the order. Tickets can't be paid for without it.
+     */
+    clickwrap: CartQuote.Clickwrap;
     /** Why the cart can't be paid as it stands, or null when it can. */
     blocker: CartQuote.Blocker | null;
 }
 
 export namespace CartQuote {
+    /**
+     * The one discount that applies: the buyer's code or an automatic one, whichever takes off more. Null when none does.
+     */
+    export interface Discount {
+        /** The code, or null for an automatic discount. */
+        code: string | null;
+        name: string;
+        amount_cents: number;
+    }
+
+    /**
+     * Why the code on the cart doesn't apply, or null. It blocks nothing; an automatic discount may apply instead.
+     */
+    export interface DiscountCodeError {
+        code: DiscountCodeError.Code;
+        message: string;
+    }
+
+    export namespace DiscountCodeError {
+        export const Code = {
+            NotFound: "not_found",
+            Unavailable: "unavailable",
+            Inactive: "inactive",
+            NotStarted: "not_started",
+            Ended: "ended",
+            WrongChannel: "wrong_channel",
+            NotForCart: "not_for_cart",
+            UsedUp: "used_up",
+            AlreadyUsed: "already_used",
+            BelowMinimum: "below_minimum",
+            NoEligibleItems: "no_eligible_items",
+        } as const;
+        export type Code = (typeof Code)[keyof typeof Code];
+    }
+
+    /**
+     * The sales tax as one row, labelled as it reads on the screen. On a tickets cart (`all_in_prices`) it's
+     * the tax on the tickets plus the tax on the booking fee, labelled
+     * "Sales tax on the tickets and the booking fee", or "Sales tax on the tickets" when no booking fee is
+     * charged (the business pays it); elsewhere the sales tax on the items. Show this row in place of working it out.
+     */
+    export interface TaxRow {
+        label: string;
+        amount_cents: number;
+    }
+
+    /**
+     * Null when the cart can't take a tip (its business doesn't take tips, or there's nothing to tip on);
+     * then show no tip picker. Otherwise the picker: blank by default, the presets, or a custom amount
+     * up to the subtotal after the discount.
+     */
+    export interface Tip {
+        /** The preset the buyer chose, or null for a custom tip or none. */
+        percent: number | null;
+        /** Each preset with its amount on this cart, as a share of the subtotal after the discount. */
+        options: Tip.Options.Item[];
+        /** The most a custom tip can be: the subtotal after the discount. */
+        max_cents: number;
+    }
+
+    export namespace Tip {
+        export type Options = Options.Item[];
+
+        export namespace Options {
+            export interface Item {
+                percent: number;
+                amount_cents: number;
+            }
+        }
+    }
+
     export const Currency = {
         Usd: "USD",
     } as const;
     export type Currency = (typeof Currency)[keyof typeof Currency];
 
     /**
+     * The line to show right at the pay button (51EAT-443), linking `terms_url`, and the version to send to
+     * Pay as `terms_version`, which records it on the order. Tickets can't be paid for without it.
+     */
+    export interface Clickwrap {
+        text: string;
+        terms_url: string;
+        terms_version: string;
+    }
+
+    /**
      * Why the cart can't be paid as it stands, or null when it can.
      */
     export interface Blocker {
-        /** `empty`, `no_location`, `line_unavailable`, `tax_not_collected`, `seller_tax` or `below_minimum`. */
+        /** `empty`, `no_location`, `too_many_lines`, `line_unavailable`, `tax_not_collected`, `seller_tax` or `below_minimum`. */
         code: Blocker.Code;
         message: string;
     }
 
     export namespace Blocker {
-        /** `empty`, `no_location`, `line_unavailable`, `tax_not_collected`, `seller_tax` or `below_minimum`. */
+        /** `empty`, `no_location`, `too_many_lines`, `line_unavailable`, `tax_not_collected`, `seller_tax` or `below_minimum`. */
         export const Code = {
             Empty: "empty",
             NoLocation: "no_location",
+            TooManyLines: "too_many_lines",
             LineUnavailable: "line_unavailable",
             TaxNotCollected: "tax_not_collected",
             SellerTax: "seller_tax",

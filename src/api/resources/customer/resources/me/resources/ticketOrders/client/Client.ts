@@ -26,7 +26,10 @@ export class TicketOrdersClient {
     }
 
     /**
-     * Retrieve the authenticated user's ticket orders with pagination.
+     * Retrieve the authenticated user's ticket orders with pagination, newest
+     * first. Tickets bought at checkout on either path come back in this one
+     * shape, so a build of the app from before the commerce checkout still
+     * shows their QR codes.
      *
      * @param {FiveOneEat.customer.me.ListTicketOrdersRequest} request
      * @param {TicketOrdersClient.RequestOptions} requestOptions - Request-specific configuration.

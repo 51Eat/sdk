@@ -97,6 +97,7 @@ describe("EventsClient", () => {
                 user_has_tickets: true,
                 ticket_price_from: "ticket_price_from",
                 is_cancelled: true,
+                cancelled_refund: "cancelled_refund",
                 ticket_types: [
                     {
                         id: "id",
@@ -104,6 +105,7 @@ describe("EventsClient", () => {
                         description: null,
                         price: "price",
                         all_in_price: "all_in_price",
+                        fee_cents: 1,
                         remaining_quantity: null,
                         is_available_for_sale: true,
                         sales_start_at: null,

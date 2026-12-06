@@ -21,4 +21,9 @@ export interface PayRequest {
     save_card?: boolean;
     /** The Turnstile token, once Pay answered `captcha_required`. */
     captcha_token?: string | null;
+    /**
+     * The buyer Terms version the quote's `clickwrap` showed at the pay button. Required to pay for any
+     * tickets cart (51EAT-448); recorded on the order whenever it's the current version.
+     */
+    terms_version?: string | null;
 }
