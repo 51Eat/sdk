@@ -4,14 +4,18 @@
  * @example
  *     {
  *         "X-Cart-Token": "X-Cart-Token",
- *         variant_id: "variant_id",
  *         quantity: "quantity"
  *     }
  */
 export interface CartLineRequest {
     /** The token from opening the cart */
     "X-Cart-Token": string;
-    variant_id: string;
-    /** In the variant's unit, a whole number of its steps: "2", or "1.5" in steps of 0.5. */
+    /** The product variant to add. Exactly one of this and `ticket_type_id`. */
+    variant_id?: string | null;
+    /** On a tickets cart: the ticket tier to hold. Its line's quantity is set to `quantity`, not added to. */
+    ticket_type_id?: string | null;
+    /** In the variant's unit, a whole number of its steps: "2", or "1.5" in steps of 0.5. Tickets: a whole number. */
     quantity: string;
+    /** A guest's Turnstile token (action `ticket_hold`), needed for the first tickets held on a guest cart. */
+    captcha_token?: string | null;
 }

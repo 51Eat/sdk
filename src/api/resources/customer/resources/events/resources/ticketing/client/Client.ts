@@ -33,6 +33,11 @@ export class TicketingClient {
      * can't be held while selling is paused or ticket checkout is switched off: 422 with
      * `code: selling_paused` and a `message` to show. Free tickets are unaffected.
      *
+     * Once the event's business sells its tickets through the commerce cart
+     * (a `tickets` cart, `/commerce/carts`), this older checkout answers every
+     * hold, free tickets included, with 422 `code: update_app_for_tickets` and
+     * a `message` telling the buyer to update the app.
+     *
      * @param {FiveOneEat.customer.events.StoreTicketHoldRequest} request
      * @param {TicketingClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -299,11 +304,20 @@ export class TicketingClient {
      * `{status: "processing", message}` means the payment is still in flight. A 422 with
      * `code: selling_paused` means selling is paused or ticket checkout is switched off.
      *
+     * Once the event's business sells its tickets through the commerce cart
+     * (a `tickets` cart, `/commerce/carts`), this older checkout answers 422
+     * `code: update_app_for_tickets` with a `message` telling the buyer to
+     * update the app, unless the buyer's cart already started a payment:
+     * that one keeps its answers above (its intent, or 409 `paid` or
+     * `processing`), and finishes through `confirmTicketOrder` and the
+     * payment webhook.
+     *
      * @param {FiveOneEat.customer.events.CreatePaymentIntentRequest} request
      * @param {TicketingClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.ConflictError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
@@ -370,6 +384,8 @@ export class TicketingClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
                     throw new FiveOneEat.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:

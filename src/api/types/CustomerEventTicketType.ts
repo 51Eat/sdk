@@ -12,6 +12,12 @@ export interface CustomerEventTicketType {
      * more than this times the quantity, plus tax.
      */
     all_in_price: string;
+    /**
+     * The booking fee in `all_in_price`, in cents; 0 when the business pays it (show no fee line then).
+     * Say "Includes up to $X booking fee" when above 0: the fixed part of the fee is charged once per
+     * order, so a cart of several carries less per ticket, never more (NY ACA §25.07(4)).
+     */
+    fee_cents: number;
     remaining_quantity: number | null;
     is_available_for_sale: boolean;
     sales_start_at: string | null;

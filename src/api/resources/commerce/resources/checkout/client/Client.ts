@@ -28,7 +28,8 @@ export class CheckoutClient {
      * as `shown_total_cents`. `blocker` says why the cart can't be paid as
      * it stands. 503 `tax_unavailable` when sales tax can't be worked out
      * right now. 422 `checkout_off` while the cart's checkout surface (web,
-     * app or stand) is switched off.
+     * app or stand) is switched off, and 422 `tickets_not_on_checkout` for a tickets cart whose
+     * business's tickets are still on the older checkout.
      *
      * @param {FiveOneEat.commerce.QuoteCheckoutRequest} request
      * @param {CheckoutClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -111,14 +112,22 @@ export class CheckoutClient {
      * `message`).
      *
      * A refusal has a `code` and a `message`: `selling_paused`,
-     * `checkout_off` (the cart's checkout surface is switched off) and
-     * `selling_blocked` (with `blocker`) 422, `total_changed` 409 (with the
-     * new `quote`), `line_unavailable` 409 (with `line_ids`), `sold_out` 409
+     * `checkout_off` (the cart's checkout surface is switched off),
+     * `tickets_not_on_checkout` (a tickets cart whose business's tickets are still on
+     * the older checkout) and `selling_blocked` (with `blocker`) 422, `total_changed` 409 (with the
+     * new `quote`), `discount_unavailable` 409 (the discount ran out or
+     * ended, or the business stopped offering discounts, `reason`
+     * `unavailable`; with `reason` and the new `quote`), `line_unavailable` 409 (with `line_ids`, and
+     * `part` when a bundle's part ran out), `sold_out` 409
      * (with `line_id` and `available`), `slot_full` and `slot_unavailable`
      * 409, `tax_not_collected` 422, `tax_unavailable` 503, `below_minimum`
      * 422, `payment_in_progress` 409, `captcha_required` 428 (render
      * Turnstile with action `checkout` and send `captcha_token`),
-     * `too_many_unfinished_orders` 429, and `payment_failed` 402.
+     * `too_many_unfinished_orders` 429, `payment_failed` 402, and
+     * `guest_cart_signed_in` 403 (a signed-in buyer sent a guest's tickets
+     * cart token; open their own cart). A tickets cart needs the quote's
+     * `clickwrap.terms_version` sent as `terms_version`, or answers 422 with
+     * a `terms_version` validation error.
      *
      * Send a new `Idempotency-Key` for each tap: a retry with the same key
      * gets the first answer back.

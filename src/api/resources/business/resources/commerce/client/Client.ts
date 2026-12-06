@@ -3,6 +3,7 @@
 import type { BaseClientOptions } from "../../../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../../../BaseClient.js";
 import { CatalogClient } from "../resources/catalog/client/Client.js";
+import { DiscountsClient } from "../resources/discounts/client/Client.js";
 import { LocationsClient } from "../resources/locations/client/Client.js";
 import { OrdersClient } from "../resources/orders/client/Client.js";
 import { ProductCategoriesClient } from "../resources/productCategories/client/Client.js";
@@ -19,6 +20,7 @@ export declare namespace CommerceClient {
 export class CommerceClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<CommerceClient.Options>;
     protected _productCategories: ProductCategoriesClient | undefined;
+    protected _discounts: DiscountsClient | undefined;
     protected _locations: LocationsClient | undefined;
     protected _orders: OrdersClient | undefined;
     protected _products: ProductsClient | undefined;
@@ -34,6 +36,10 @@ export class CommerceClient {
 
     public get productCategories(): ProductCategoriesClient {
         return (this._productCategories ??= new ProductCategoriesClient(this._options));
+    }
+
+    public get discounts(): DiscountsClient {
+        return (this._discounts ??= new DiscountsClient(this._options));
     }
 
     public get locations(): LocationsClient {

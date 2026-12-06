@@ -10,6 +10,12 @@ export interface CustomerUser {
     avatar_url: string | null;
     /** Release flags (Laravel Pennant), the same as the web's. */
     features: CustomerUser.Features;
+    /**
+     * The Terms of Service, for an in-app notice before a change (buyer ToS §13). `upcoming` is null
+     * unless new terms are set to take effect: then `effective_at` is when (an ISO 8601 instant) and
+     * `url` is where to read them.
+     */
+    terms: CustomerUser.Terms;
 }
 
 export namespace CustomerUser {
@@ -19,5 +25,21 @@ export namespace CustomerUser {
     export interface Features {
         markets: boolean;
         wholesale: boolean;
+    }
+
+    /**
+     * The Terms of Service, for an in-app notice before a change (buyer ToS §13). `upcoming` is null
+     * unless new terms are set to take effect: then `effective_at` is when (an ISO 8601 instant) and
+     * `url` is where to read them.
+     */
+    export interface Terms {
+        upcoming: Terms.Upcoming | null;
+    }
+
+    export namespace Terms {
+        export interface Upcoming {
+            effective_at: string;
+            url: string;
+        }
     }
 }

@@ -16,6 +16,14 @@ export interface UpdateCartRequest {
     buyer?: UpdateCartRequest.Buyer;
     /** For the business, such as "Ring the bell". */
     customer_note?: string | null;
+    /** A discount code to use, or null to take it off. A code that can't apply to this cart is refused (422); one that needs more in the cart is kept, and the quote says why it doesn't apply yet. */
+    discount_code?: string | null;
+    /**
+     * The buyer's tip: a preset (`percent`) or a custom amount (`amount_cents`), or null to take it
+     * off. Refused (422) when the cart can't take a tip. A custom amount over the subtotal after the
+     * discount is quoted at that subtotal.
+     */
+    tip?: UpdateCartRequest.Tip | null;
 }
 
 export namespace UpdateCartRequest {
@@ -23,5 +31,16 @@ export namespace UpdateCartRequest {
         email: string | null;
         name: string | null;
         phone: string | null;
+    }
+
+    /**
+     * The buyer's tip: a preset (`percent`) or a custom amount (`amount_cents`), or null to take it
+     * off. Refused (422) when the cart can't take a tip. A custom amount over the subtotal after the
+     * discount is quoted at that subtotal.
+     */
+    export interface Tip {
+        /** A preset: 10, 15 or 20% of the subtotal after the discount. */
+        percent?: (number | null) | undefined;
+        amount_cents?: (number | null) | undefined;
     }
 }

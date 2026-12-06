@@ -14,6 +14,7 @@ describe("OrdersClient", () => {
                 {
                     id: "id",
                     event_id: "event_id",
+                    commerce_order: true,
                     order_number: "order_number",
                     transaction: {
                         ulid: "ulid",
@@ -145,6 +146,7 @@ describe("OrdersClient", () => {
             data: {
                 id: "id",
                 event_id: "event_id",
+                commerce_order: true,
                 order_number: "order_number",
                 transaction: {
                     ulid: "ulid",
@@ -162,12 +164,34 @@ describe("OrdersClient", () => {
                     refunded_at: "2024-01-15T09:30:00Z",
                     refund_reason: "refund_reason",
                 },
+                discount_amount: 1.1,
+                tip_amount: 1.1,
                 seller_tax_fee_cents: 1,
                 seller_tax_fee_returned_cents: 1,
                 user: { id: "id", name: "name", email: "email" },
                 tickets: [
-                    { id: "id", ticket_number: "ticket_number", status: "status", used_at: null, ticket_type: null },
+                    {
+                        id: "id",
+                        ticket_number: "ticket_number",
+                        status: "status",
+                        used_at: null,
+                        order_item_id: null,
+                        price_cents: 1,
+                        refundable: true,
+                        ticket_type: null,
+                    },
                 ],
+                ticket_refund: {
+                    refundable: true,
+                    blocked: "blocked",
+                    disputed: true,
+                    reasons: [{ value: "organizer_refund", label: "label", returns_fee: true }],
+                    event_cancelled: true,
+                    event_changed: true,
+                    change_rule: "change_rule",
+                    refunded_in_full: "refunded_in_full",
+                    moved_refund_note: "moved_refund_note",
+                },
                 created_at: "2024-01-15T09:30:00Z",
                 updated_at: "2024-01-15T09:30:00Z",
             },
@@ -272,6 +296,374 @@ describe("OrdersClient", () => {
             return await client.business.events.orders.get({
                 event: "event",
                 order: "order",
+            });
+        }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
+
+    test("refund (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { ticket_ids: ["ticket_ids"], reason: "organizer_refund" };
+        const rawResponseBody = {
+            data: {
+                id: "id",
+                status: "status",
+                amount_cents: 1,
+                reason_code: "reason_code",
+                note: "note",
+                returns_fee: true,
+                created_at: "created_at",
+                tip_cents: 1,
+                lines: [
+                    {
+                        order_item_id: null,
+                        quantity: null,
+                        amount_cents: 1,
+                        tax_cents: 1,
+                        fee_share_cents: 1,
+                        fee_tax_cents: 1,
+                        restock_location_id: null,
+                        restock_quantity: null,
+                    },
+                ],
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/orders/order/refunds")
+            .header("Idempotency-Key", "Idempotency-Key")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.business.events.orders.refund({
+            "Idempotency-Key": "Idempotency-Key",
+            event: "event",
+            order: "order",
+            body: {
+                ticket_ids: ["ticket_ids"],
+                reason: "organizer_refund",
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("refund (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { ticket_ids: ["ticket_ids", "ticket_ids"], reason: "organizer_refund" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/orders/order/refunds")
+            .header("Idempotency-Key", "idempotencyKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.events.orders.refund({
+                "Idempotency-Key": "idempotencyKey",
+                event: "event",
+                order: "order",
+                body: {
+                    ticket_ids: ["ticket_ids", "ticket_ids"],
+                    reason: "organizer_refund",
+                },
+            });
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
+    test("refund (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { ticket_ids: ["ticket_ids", "ticket_ids"], reason: "organizer_refund" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/orders/order/refunds")
+            .header("Idempotency-Key", "idempotencyKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.events.orders.refund({
+                "Idempotency-Key": "idempotencyKey",
+                event: "event",
+                order: "order",
+                body: {
+                    ticket_ids: ["ticket_ids", "ticket_ids"],
+                    reason: "organizer_refund",
+                },
+            });
+        }).rejects.toThrow(FiveOneEat.ForbiddenError);
+    });
+
+    test("refund (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { ticket_ids: ["ticket_ids", "ticket_ids"], reason: "organizer_refund" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/orders/order/refunds")
+            .header("Idempotency-Key", "idempotencyKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.events.orders.refund({
+                "Idempotency-Key": "idempotencyKey",
+                event: "event",
+                order: "order",
+                body: {
+                    ticket_ids: ["ticket_ids", "ticket_ids"],
+                    reason: "organizer_refund",
+                },
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
+    });
+
+    test("refund (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { ticket_ids: ["ticket_ids", "ticket_ids"], reason: "organizer_refund" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/orders/order/refunds")
+            .header("Idempotency-Key", "idempotencyKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.events.orders.refund({
+                "Idempotency-Key": "idempotencyKey",
+                event: "event",
+                order: "order",
+                body: {
+                    ticket_ids: ["ticket_ids", "ticket_ids"],
+                    reason: "organizer_refund",
+                },
+            });
+        }).rejects.toThrow(FiveOneEat.ConflictError);
+    });
+
+    test("refund (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { ticket_ids: ["ticket_ids", "ticket_ids"], reason: "organizer_refund" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/orders/order/refunds")
+            .header("Idempotency-Key", "idempotencyKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.events.orders.refund({
+                "Idempotency-Key": "idempotencyKey",
+                event: "event",
+                order: "order",
+                body: {
+                    ticket_ids: ["ticket_ids", "ticket_ids"],
+                    reason: "organizer_refund",
+                },
+            });
+        }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
+
+    test("refund (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { ticket_ids: ["ticket_ids", "ticket_ids"], reason: "organizer_refund" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/orders/order/refunds")
+            .header("Idempotency-Key", "idempotencyKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.events.orders.refund({
+                "Idempotency-Key": "idempotencyKey",
+                event: "event",
+                order: "order",
+                body: {
+                    ticket_ids: ["ticket_ids", "ticket_ids"],
+                    reason: "organizer_refund",
+                },
+            });
+        }).rejects.toThrow(FiveOneEat.BadGatewayError);
+    });
+
+    test("previewRefund (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { ticket_ids: ["ticket_ids"], reason: "organizer_refund" };
+        const rawResponseBody = {
+            total_cents: 1,
+            items_cents: 1,
+            tax_cents: 1,
+            fee_cents: 1,
+            fee_returned: true,
+            business_cents: 1,
+            tip_cents: 1,
+            lines: [{ order_item_id: "order_item_id", total_cents: 1 }],
+        };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/orders/order/refunds/preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.business.events.orders.previewRefund({
+            event: "event",
+            order: "order",
+            body: {
+                ticket_ids: ["ticket_ids"],
+                reason: "organizer_refund",
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("previewRefund (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { ticket_ids: ["ticket_ids", "ticket_ids"], reason: "organizer_refund" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/orders/order/refunds/preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.events.orders.previewRefund({
+                event: "event",
+                order: "order",
+                body: {
+                    ticket_ids: ["ticket_ids", "ticket_ids"],
+                    reason: "organizer_refund",
+                },
+            });
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
+    test("previewRefund (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { ticket_ids: ["ticket_ids", "ticket_ids"], reason: "organizer_refund" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/orders/order/refunds/preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.events.orders.previewRefund({
+                event: "event",
+                order: "order",
+                body: {
+                    ticket_ids: ["ticket_ids", "ticket_ids"],
+                    reason: "organizer_refund",
+                },
+            });
+        }).rejects.toThrow(FiveOneEat.ForbiddenError);
+    });
+
+    test("previewRefund (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { ticket_ids: ["ticket_ids", "ticket_ids"], reason: "organizer_refund" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/orders/order/refunds/preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.events.orders.previewRefund({
+                event: "event",
+                order: "order",
+                body: {
+                    ticket_ids: ["ticket_ids", "ticket_ids"],
+                    reason: "organizer_refund",
+                },
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
+    });
+
+    test("previewRefund (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { ticket_ids: ["ticket_ids", "ticket_ids"], reason: "organizer_refund" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/events/event/orders/order/refunds/preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.events.orders.previewRefund({
+                event: "event",
+                order: "order",
+                body: {
+                    ticket_ids: ["ticket_ids", "ticket_ids"],
+                    reason: "organizer_refund",
+                },
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });

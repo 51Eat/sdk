@@ -8,6 +8,11 @@ export interface BusinessEventTicketType {
     price: number;
     /** Stripe tax code (txcd_…); one of EventTaxCodes::ALLOWED. Null for free tiers. */
     tax_code: string | null;
+    /**
+     * The booking fee 51Eat adds to one ticket of this tier, in cents; 0 when the business pays it. It is in the
+     * `all_in_price` buyers see (price + fee), at most this per ticket: an order carries the fixed part once.
+     */
+    fee_cents: number;
     quantity_available: number;
     quantity_sold: number;
     remaining_quantity: string;

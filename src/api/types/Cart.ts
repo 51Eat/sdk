@@ -8,14 +8,39 @@ export interface Cart {
      */
     token?: string | undefined;
     business: Cart.Business;
-    /** `online` (pickup) or `in_person` (at a stand). */
+    /** `online` (pickup), `in_person` (at a stand) or `tickets` (admission to an event). */
     channel: Cart.Channel;
+    /**
+     * The event a `tickets` cart is at; null on any other cart. `cancelled_at` is set once the organizer
+     * cancelled it: its tickets can't be bought.
+     */
+    event: Cart.Event | null;
+    /**
+     * When the earliest of a `tickets` cart's seat holds lapses (10 minutes after the latest change to
+     * its lines); null on any other cart, and on a ticket cart with no live hold. Pay checks capacity
+     * again either way.
+     */
+    hold_expires_at: string | null;
+    /**
+     * The server's clock when this answer was made; null on any other cart. Compare `hold_expires_at` with
+     * it, not with the device's clock, to tell whether a hold has lapsed: a device's clock can run slow.
+     */
+    server_time: string | null;
     /** The store or stand chosen; null until an online cart's buyer chooses one. */
     location: Cart.Location | null;
     /** The pickup slot chosen, an online cart's only. */
     pickup: Cart.Pickup | null;
     buyer: Cart.Buyer;
     customer_note: string | null;
+    /** The discount code the buyer entered, or null. The quote says whether it applies. */
+    discount_code: string | null;
+    /** Whether the cart takes a discount code: the business offers discounts (on a tickets cart, discounts on tickets too) and the cart is a kind discounts apply to. When false, show no code field. */
+    accepts_discount_code: boolean;
+    /**
+     * The tip the buyer chose, or null for none (the default). The quote says what it comes to,
+     * and whether the cart can take one.
+     */
+    tip: Cart.Tip | null;
     lines: Cart.Lines.Item[];
     line_count: number;
     /** The lines' totals added up, before 51Eat's fee and tax. */
@@ -33,19 +58,32 @@ export namespace Cart {
         name: string;
     }
 
-    /** `online` (pickup) or `in_person` (at a stand). */
+    /** `online` (pickup), `in_person` (at a stand) or `tickets` (admission to an event). */
     export const Channel = {
         Online: "online",
         InPerson: "in_person",
+        Tickets: "tickets",
     } as const;
     export type Channel = (typeof Channel)[keyof typeof Channel];
+
+    /**
+     * The event a `tickets` cart is at; null on any other cart. `cancelled_at` is set once the organizer
+     * cancelled it: its tickets can't be bought.
+     */
+    export interface Event {
+        id: string;
+        title: string;
+        starts_at: string;
+        ends_at: string;
+        cancelled_at: string | null;
+    }
 
     /**
      * The store or stand chosen; null until an online cart's buyer chooses one.
      */
     export interface Location {
         id: string;
-        /** `store` or `stand`. */
+        /** `store` or `stand`, or for a tickets cart the event's `venue` (51EAT-439). */
         kind: Location.Kind;
         is_main: boolean;
         name: string;
@@ -54,10 +92,11 @@ export namespace Cart {
     }
 
     export namespace Location {
-        /** `store` or `stand`. */
+        /** `store` or `stand`, or for a tickets cart the event's `venue` (51EAT-439). */
         export const Kind = {
             Store: "store",
             Stand: "stand",
+            Venue: "venue",
         } as const;
         export type Kind = (typeof Kind)[keyof typeof Kind];
 
@@ -85,14 +124,28 @@ export namespace Cart {
         phone: string | null;
     }
 
+    /**
+     * The tip the buyer chose, or null for none (the default). The quote says what it comes to,
+     * and whether the cart can take one.
+     */
+    export interface Tip {
+        percent: number | null;
+        amount_cents: number | null;
+    }
+
     export type Lines = Lines.Item[];
 
     export namespace Lines {
         export interface Item {
             id: string;
-            variant_id: string;
+            /** Null on a ticket line. */
+            variant_id: string | null;
+            /** The variant's name, or a ticket line's tier name. */
             variant_name: string | null;
-            product: Item.Product;
+            /** Null on a ticket line. */
+            product: Item.Product | null;
+            /** The ticket tier a ticket line buys (51EAT-439); null on a product line. */
+            ticket_type: Item.TicketType | null;
             /** The options chosen; empty at relaunch. */
             options: Record<string, string>;
             unit: Item.Unit;
@@ -107,13 +160,16 @@ export namespace Cart {
             price_source: string;
             /** Whether the product is offered at the cart's location, the cart's way; null before a location is chosen. */
             offered_here: boolean | null;
-            /** False when the variant is archived or unpriced, or the product unpublished or without a tax code: remove the line. */
+            /** False when the variant is archived or unpriced, or the product unpublished or without a tax code, or a ticket's tier is off sale: remove the line. */
             purchasable: boolean;
-            /** At the cart's location: `in_stock`, `sold_out` or `backorder`; null before a location is chosen. */
+            /** At the cart's location: `in_stock`, `sold_out` or `backorder`; null before a location is chosen, and on a ticket line. */
             stock_status: Item.StockStatus | null;
         }
 
         export namespace Item {
+            /**
+             * Null on a ticket line.
+             */
             export interface Product {
                 id: string;
                 slug: string;
@@ -124,9 +180,18 @@ export namespace Cart {
             export namespace Product {
                 export interface Image {
                     url: string;
-                    srcset: string;
-                    alt_text: string | null;
+                    srcset: string | null;
+                    alt_text: string;
                 }
+            }
+
+            /**
+             * The ticket tier a ticket line buys (51EAT-439); null on a product line.
+             */
+            export interface TicketType {
+                id: string;
+                name: string;
+                event_id: string;
             }
 
             export interface Unit {
@@ -140,7 +205,7 @@ export namespace Cart {
                 export type PriceSuffix = string | "each";
             }
 
-            /** At the cart's location: `in_stock`, `sold_out` or `backorder`; null before a location is chosen. */
+            /** At the cart's location: `in_stock`, `sold_out` or `backorder`; null before a location is chosen, and on a ticket line. */
             export const StockStatus = {
                 InStock: "in_stock",
                 SoldOut: "sold_out",

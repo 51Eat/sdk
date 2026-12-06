@@ -5,8 +5,13 @@ import type * as FiveOneEat from "../index.js";
 export interface BusinessEventOrderDetail {
     id: string;
     event_id: string;
+    commerce_order: boolean;
     order_number: string;
     transaction?: (FiveOneEat.Transaction | null) | undefined;
+    /** What the buyer's discount took off the subtotal, in dollars; 0 without one, and on an order from the older ticket checkout. */
+    discount_amount: number;
+    /** The buyer's tip, in dollars, which the total includes and all of which is the business's; 0 without one. */
+    tip_amount: number;
     /**
      * The sales tax service fee 51Eat withheld from the organizer's share
      * of this order for Stripe Tax (seller terms v2 §8A), in cents; 0 when
@@ -17,7 +22,17 @@ export interface BusinessEventOrderDetail {
     /** The part of that fee 51Eat gave back to the organizer because a refund of this order was 51Eat's error, in cents. Null on an order with no payment. */
     seller_tax_fee_returned_cents?: number | undefined;
     user?: BusinessEventOrderDetail.User | undefined;
-    tickets?: BusinessEventOrderDetail.Tickets.Item[] | undefined;
+    /**
+     * The tickets, in one shape with the commerce order's (`BusinessCommerceOrder.tickets`) on a commerce
+     * order: with `refundable`, `price_cents` and `order_item_id`. An older ticket order's keep their own.
+     */
+    tickets?: BusinessEventOrderDetail.Tickets | undefined;
+    /**
+     * Only on an order placed through the commerce checkout: what refunding its tickets looks like for the
+     * signed-in business (the `reasons` it may choose, whether any ticket can be refunded now, why not, and
+     * what changed about the event). Refund them by ticket with `POST /business/events/{event}/orders/{order}/refunds`.
+     */
+    ticket_refund: BusinessEventOrderDetail.TicketRefund | null;
     created_at: string | null;
     updated_at: string | null;
 }
@@ -29,22 +44,70 @@ export namespace BusinessEventOrderDetail {
         email: string;
     }
 
-    export type Tickets = Tickets.Item[];
+    /**
+     * The tickets, in one shape with the commerce order's (`BusinessCommerceOrder.tickets`) on a commerce
+     * order: with `refundable`, `price_cents` and `order_item_id`. An older ticket order's keep their own.
+     */
+    export type Tickets =
+        | {
+              id: string;
+              ticket_number: string;
+              status: string;
+              used_at: string | null;
+              order_item_id: string | null;
+              price_cents: number;
+              refundable: boolean;
+              ticket_type: {
+                  id: string;
+                  name: string;
+              } | null;
+          }[]
+        | {
+              id: string;
+              ticket_number: string;
+              status: string;
+              used_at: string | null;
+              ticket_type: {
+                  id: string;
+                  name: string;
+                  price: string;
+              } | null;
+          }[];
 
-    export namespace Tickets {
-        export interface Item {
-            id: string;
-            ticket_number: string;
-            status: string;
-            used_at: string | null;
-            ticket_type: Item.TicketType | null;
-        }
+    /**
+     * Only on an order placed through the commerce checkout: what refunding its tickets looks like for the
+     * signed-in business (the `reasons` it may choose, whether any ticket can be refunded now, why not, and
+     * what changed about the event). Refund them by ticket with `POST /business/events/{event}/orders/{order}/refunds`.
+     */
+    export interface TicketRefund {
+        refundable: boolean;
+        blocked: string | null;
+        disputed: boolean;
+        reasons: TicketRefund.Reasons.Item[];
+        event_cancelled: boolean;
+        event_changed: boolean;
+        change_rule: string;
+        refunded_in_full: string;
+        moved_refund_note: string | null;
+    }
 
-        export namespace Item {
-            export interface TicketType {
-                id: string;
-                name: string;
-                price: string;
+    export namespace TicketRefund {
+        export type Reasons = Reasons.Item[];
+
+        export namespace Reasons {
+            export interface Item {
+                value: Item.Value;
+                label: string;
+                returns_fee: boolean;
+            }
+
+            export namespace Item {
+                export const Value = {
+                    OrganizerRefund: "organizer_refund",
+                    DidNotAttend: "did_not_attend",
+                    EventChanged: "event_changed",
+                } as const;
+                export type Value = (typeof Value)[keyof typeof Value];
             }
         }
     }

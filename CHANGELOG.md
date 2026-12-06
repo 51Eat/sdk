@@ -1,5 +1,28 @@
 # Changelog
 
+## 2.10.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at b8ce2d04 (the commit production runs), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches a fresh export (sha256 28028f9f...).
+
+No method, parameter, request field, type or package export of 2.3.0 was removed or renamed, and every 2.3.0 request type still fits the new one. Type checking can flag the "Type corrections" below and hand-built objects of response types that gained required fields.
+
+### Added
+
+- Event tickets: `business.events.orders.refund`, `business.events.orders.previewRefund` and `business.events.cancel`, with `RefundOrderTicketsRequest` and `BadGatewayErrorBody` (502, a refund Stripe did not confirm). `BusinessEvent` gains `refunded_in_full`, `buyers_pay_fee`, `can_cancel` and `cancel_confirmation`; the cancel response gains `message`; `CustomerEventDetail` gains optional `cancelled_refund`; `BusinessCommerceOrder.events[]` gains `checked_in` and `ticket_number`; ticket tiers gain `fee_cents`; carts and quotes gain the ticket fields (`event`, `hold_expires_at`, `server_time`, `saved_cents`, `cancellation_note`, `all_in_prices`, `tax_row`).
+- Discounts: the `business.commerce.discounts` client (list, create, get, update, archive, form options) with `BusinessDiscount`, `BusinessDiscountFormOptions` and `DiscountType`; `channels` accepts `tickets`. `business.commerce.selling.updateTips`.
+
+### Type corrections
+
+Responses now describe what the API returns; the runtime is unchanged. Code that read them under the old types may need a type fix.
+
+- `channel` on `Cart`, `BuyerOrder` and `BusinessCommerceOrder` can be `"tickets"`; `Unit` includes `"lb"`.
+- `BusinessEventAttendee.order_id` is `string | null`; `ticket_type` on `BusinessEventOrderDetail.tickets[]` is nullable.
+- `RefundOrderLinesRequest.lines` is optional.
+
+### Not in this release
+
+Features still only on the `next` line (2.4.0 to 2.9.3) are absent: bundles, pop-ups, subscribers and customer subscriptions, `commerce.subscriptionDeliveries`, recurring offers and subscription fields on carts, quotes, products and catalog items, `PayRequest.subscription_consent`, and `restock_location_id`.
+
 ## 2.3.0
 
 Generated from 51Eat/web `staging` at fcba59e0 (includes web #601 and #604), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. Nothing was removed and no method, parameter, or type was renamed. Upgrading from 2.2.0 needs no runtime changes. Type checking can flag the "Type corrections" below, and hand-built objects of response types that gained required fields (see "Added").

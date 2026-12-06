@@ -14,9 +14,17 @@ export interface UpdateProductRequest {
     name: string;
     description?: string | null;
     is_active?: boolean;
+    /** Required, except for a bundle, which takes none: its code comes from what's in it. */
     tax_code: string;
     product_category_id?: string | null;
     metadata?: Record<string, unknown> | null;
+    ingredients?: string | null;
+    seo_title?: string | null;
+    seo_description?: string | null;
+    /** The allergens the product contains, as the seller lists them (ids from the catalog options). Left out, what is saved stays; an empty list clears it. */
+    allergen_ids?: string[];
+    /** The certifications it carries: only ones the business itself holds (ids from the catalog options). Left out, what is saved stays; an empty list clears it. */
+    certification_ids?: number[];
     /** Where it's offered: one entry per store or stand and way of buying. `online` needs one that takes pickup orders, `in_person` one that sells in person. */
     availability?: UpdateProductRequest.Availability.Item[] | null;
 }

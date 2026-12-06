@@ -24,6 +24,23 @@ export interface BusinessEvent {
     published_at: string | null;
     /** When the organizer cancelled the event; null while it's on. */
     cancelled_at: string | null;
+    /**
+     * What cancelling gives buyers back, finishing "We're refunding the orders …": "in full, booking fee included"
+     * when this business's buyers pay 51Eat's booking fee, otherwise "in full". Show it as is.
+     */
+    refunded_in_full: string;
+    /** Whether this business's buyers pay 51Eat's booking fee (false when the business pays it). */
+    buyers_pay_fee: boolean;
+    /**
+     * The text for the cancel confirmation: what buyers get back and that the refunds come out of the business's
+     * Stripe balance, with 51Eat giving its booking fee back when buyers paid one. Show it as is.
+     */
+    cancel_confirmation: string;
+    /**
+     * Whether the signed-in user can cancel this event now: it isn't cancelled yet and the cancel policy allows it
+     * (not for ticket sales paid before the business changed owner on 51Eat). Cancelling is still refused (422) once a ticket was checked in.
+     */
+    can_cancel: boolean;
     sort_order: number;
     image?: string | undefined;
     ticket_types?: FiveOneEat.BusinessEventTicketType[] | undefined;

@@ -19,6 +19,8 @@ export interface OrderResource {
     pickup_time: string | null;
     subtotal_cents: number;
     discount_cents: number;
+    /** The buyer's tip, all of it the business's (51EAT-399). */
+    tip_cents: number;
     shipping_cents: number;
     tax_cents: number;
     platform_fee_cents: number;

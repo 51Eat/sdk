@@ -126,7 +126,7 @@ export class VariantsClient {
      *         name: "name",
      *         price: 1.1,
      *         unit: "each",
-     *         quantity_step: 1
+     *         quantity_step: 1.1
      *     })
      */
     public create(
@@ -309,7 +309,7 @@ export class VariantsClient {
      *         name: "name",
      *         price: 1.1,
      *         unit: "each",
-     *         quantity_step: 1
+     *         quantity_step: 1.1
      *     })
      */
     public update(

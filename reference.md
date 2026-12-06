@@ -2459,6 +2459,21 @@ await client.business.events.delete({
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Refused (422) when it would publish a cancelled event: a cancelled event stays published so buyers
+read that it was cancelled, and unpublishing it is allowed.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -2487,6 +2502,80 @@ await client.business.events.togglePublished({
 <dd>
 
 **request:** `FiveOneEat.business.TogglePublishedEventsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EventsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.events.<a href="/src/api/resources/business/resources/events/client/Client.ts">cancel</a>({ ...params }) -> FiveOneEat.CancelEventsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stops ticket sales and refunds every ticket order in full, 51Eat's booking fee included, one
+queued refund per order. `orders_refunding` is how many orders are being refunded; a free
+order's tickets are only cancelled. `message` is the sentence to show the organizer, the same as the
+dashboard's: it names the booking fee only when this business's buyers pay one. The event stays published, so buyers who open it read
+that it was cancelled. An order whose payment is disputed is refunded when its dispute closes.
+
+Refused (422) once a ticket has been checked in, since the event took place, and when it is
+already cancelled. Refused (403) when ticket sales were paid before the business changed
+owner on 51Eat: 51Eat cancels those.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.events.cancel({
+    "Idempotency-Key": "Idempotency-Key",
+    event: "event"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.CancelEventsRequest` 
     
 </dd>
 </dl>
@@ -5473,6 +5562,396 @@ await client.business.commerce.productCategories.delete({
 </dl>
 </details>
 
+## Business Commerce Discounts
+<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">list</a>() -> FiveOneEat.ListDiscountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Those it hasn't archived first, newest first, then the archived ones.
+Each carries `uses`, `target_count` and its `status`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.discounts.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `DiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">create</a>({ ...params }) -> FiveOneEat.CreateDiscountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Answers 201. Money is in dollars and the percentage in percent. A
+`code` makes it a code buyers enter; without one it applies by itself
+when it is the best discount for the order. At most one discount
+applies to an order.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.discounts.create({
+    "Idempotency-Key": "Idempotency-Key",
+    name: "name",
+    type: "percent",
+    applies_to: "order"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.StoreDiscountRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">getFormOptions</a>() -> FiveOneEat.GetFormOptionsDiscountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The business's products and categories to limit a discount to, its
+events and their ticket types when it has discounts on tickets, and the
+clock its dates are read on.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.discounts.getFormOptions();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `DiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">get</a>({ ...params }) -> FiveOneEat.GetDiscountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+With the products, categories, events or ticket types it is limited to, as `product_ids`,
+`category_ids`, `event_ids` and `ticket_type_ids`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.discounts.get({
+    discount: "discount"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.GetDiscountsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">update</a>({ ...params }) -> FiveOneEat.UpdateDiscountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Send the whole discount again, as the web form does. A buyer who was
+shown a total before the change is asked to check the new one at Pay.
+403 for an archived discount.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.discounts.update({
+    discount: "discount",
+    name: "name",
+    type: "percent",
+    applies_to: "order",
+    channels: ["online"],
+    is_active: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.UpdateDiscountRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">archive</a>({ ...params }) -> FiveOneEat.ArchiveDiscountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Buyers can't use it any more and its code is free again. Orders that
+used it keep their record of it. Archiving an archived discount changes
+nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.discounts.archive({
+    discount: "discount"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.ArchiveDiscountsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DiscountsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Business Commerce Locations
 <details><summary><code>client.business.commerce.locations.<a href="/src/api/resources/business/resources/commerce/resources/locations/client/Client.ts">list</a>() -> FiveOneEat.ListLocationsResponse</code></summary>
 <dl>
@@ -7051,7 +7530,10 @@ back too; for `changed_mind`, `no_show` and `other` 51Eat keeps it.
 Nothing can be refunded while the payment is disputed.
 
 A retry with the same `Idempotency-Key` returns the refund already
-made, with the same status, and never refunds twice.
+made, with the same status, and never refunds twice. After a 502
+(`refund_failed`) the same key answers 502 again, so to try again send a
+new `Idempotency-Key`. After a 409 (`refund_unconfirmed`) don't refund
+again: the refund finishes on its own, and the same key returns it.
 </dd>
 </dl>
 </dd>
@@ -7069,10 +7551,6 @@ made, with the same status, and never refunds twice.
 await client.business.commerce.orders.refund({
     "Idempotency-Key": "Idempotency-Key",
     order: "order",
-    lines: [{
-            order_item_id: "order_item_id",
-            quantity: "quantity"
-        }],
     reason: "oversell"
 });
 
@@ -7464,7 +7942,8 @@ await client.business.commerce.products.delete({
 <dl>
 <dd>
 
-The units an option is sold in, the tax codes the business's products
+The units an option is sold in (weight units only for a business that
+sells by weight, from a build that understands them), the tax codes the business's products
 may use (a restaurant seller's are food and drink, with
 `prepared_food_tax_code` as the default; everyone else's are general
 goods), its categories and unarchived locations, and whether it can
@@ -7612,7 +8091,7 @@ await client.business.commerce.variants.create({
     name: "name",
     price: 1.1,
     unit: "each",
-    quantity_step: 1
+    quantity_step: 1.1
 });
 
 ```
@@ -7753,7 +8232,7 @@ await client.business.commerce.variants.update({
     name: "name",
     price: 1.1,
     unit: "each",
-    quantity_step: 1
+    quantity_step: 1.1
 });
 
 ```
@@ -8344,6 +8823,75 @@ await client.business.commerce.selling.update({
 <dd>
 
 **request:** `FiveOneEat.business.commerce.UpdateSellingRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `SellingClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.commerce.selling.<a href="/src/api/resources/business/resources/commerce/resources/selling/client/Client.ts">updateTips</a>({ ...params }) -> FiveOneEat.UpdateTipsSellingResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Whether buyers can add a tip to an online pickup order, off until the
+owner opts in. The tip is the buyer's choice, all of it the business's,
+and outside 51Eat's fee. Turning it on is refused (422 on `accepts_tips`)
+until tips are switched on for the business; turning it off always works.
+`tips` in the answer says where it stands.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.commerce.selling.updateTips({
+    accepts_tips: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.UpdateTipsRequest` 
     
 </dd>
 </dl>
@@ -8966,6 +9514,8 @@ await client.business.events.ticketTypes.delete({
 <dl>
 <dd>
 
+Lists every ticket order of the event, whether it was placed through the
+older ticket checkout or the commerce checkout (`commerce_order`).
 Accepts an optional `status` query param (`pending`, `paid`, `failed`, `refunded`, `partially_refunded`).
 </dd>
 </dl>
@@ -9023,6 +9573,20 @@ await client.business.events.orders.list({
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Either kind of order: an id from the list.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -9052,6 +9616,162 @@ await client.business.events.orders.get({
 <dd>
 
 **request:** `FiveOneEat.business.events.GetOrdersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `OrdersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.events.orders.<a href="/src/api/resources/business/resources/events/resources/orders/client/Client.ts">refund</a>({ ...params }) -> FiveOneEat.RefundOrdersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Refunds the tickets named in `ticket_ids`, which have to be on the order, and voids them: a
+refunded ticket no longer checks in and its seat goes back on sale. `reason` is one of the
+order's `ticket_refund.reasons`: `organizer_refund` or `did_not_attend` (51Eat keeps its
+booking fee), or `event_changed` once the event moved materially after the order was placed
+(the booking fee goes back too). `event_cancelled` can't be chosen: cancel the event instead.
+Nothing can be refunded while the payment is disputed, or for money paid before the business
+changed owner on 51Eat.
+
+Does not refund a ticket that was checked in for `did_not_attend`; `organizer_refund` still can.
+
+A retry with the same `Idempotency-Key` returns the refund already made, with the same
+status, and never refunds twice. After a 502 (`refund_failed`) the same key answers 502
+again, so to try again send a new `Idempotency-Key`. After a 409 (`refund_unconfirmed`) don't
+refund again: the refund finishes on its own, and the same key returns it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.events.orders.refund({
+    "Idempotency-Key": "Idempotency-Key",
+    event: "event",
+    order: "order",
+    body: {
+        ticket_ids: ["ticket_ids"],
+        reason: "organizer_refund"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.events.RefundOrdersRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `OrdersClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.events.orders.<a href="/src/api/resources/business/resources/events/resources/orders/client/Client.ts">previewRefund</a>({ ...params }) -> FiveOneEat.PreviewRefundOrdersResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+What refunding these tickets would give back, by the rules the refund itself uses, so the
+app can show it before the business confirms: what the buyer gets (split into the tickets, their tax and
+51Eat's booking fee with its tax), and what leaves the business's balance. Changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.events.orders.previewRefund({
+    event: "event",
+    order: "order",
+    body: {
+        ticket_ids: ["ticket_ids"],
+        reason: "organizer_refund"
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.events.PreviewRefundOrdersRequest` 
     
 </dd>
 </dl>
@@ -11661,9 +12381,16 @@ channel, made when they have none. A guest always gets a new cart.
 The answer is the only one that shows the cart's `token`: send it as
 `X-Cart-Token` on every other cart request. An `in_person` cart needs
 a stand that sells in person; an `online` cart may name the store to
-pick up from now or later. 404 for a business that isn't public.
-422 `checkout_off` while the cart's checkout surface (web, app or
-stand) is switched off.
+pick up from now or later. A `tickets` cart is at one published event
+of the business (`event_id`), at its venue; a guest's needs Ticket
+checkout on, free tickets included, and is for guests only: once the
+buyer signs in, every cart request with its token is refused (403
+`guest_cart_signed_in`, with a `message`): drop the token and open
+their own here. 404 for a business that isn't
+public or an event that isn't its. 422 `checkout_off` while the cart's
+checkout surface (web, app, stand or tickets) is switched off, and 422
+`tickets_not_on_checkout` for a `tickets` cart while the business's tickets
+are still on the older checkout (the web sends buyers there too).
 </dd>
 </dl>
 </dd>
@@ -11800,7 +12527,8 @@ await client.commerce.carts.getCurrent({
 Any of: the store or stand (`location_id`), which clears the pickup
 time when it changes and leaves lines not offered there flagged; the
 pickup time (`pickup_at`, a slot's `starts_at`, or null); the buyer's
-details; the note. Applied in that order. An online cart takes a
+details; the note; the discount code (`discount_code`, or null to take
+it off); the tip (`tip`, or null to take it off). Applied in that order. An online cart takes a
 location that offers pickup now, an in-person cart a stand that sells
 in person now.
 </dd>
@@ -11942,7 +12670,8 @@ worked out at the chosen store. Show `total_cents` and send it to Pay
 as `shown_total_cents`. `blocker` says why the cart can't be paid as
 it stands. 503 `tax_unavailable` when sales tax can't be worked out
 right now. 422 `checkout_off` while the cart's checkout surface (web,
-app or stand) is switched off.
+app or stand) is switched off, and 422 `tickets_not_on_checkout` for a tickets cart whose
+business's tickets are still on the older checkout.
 </dd>
 </dl>
 </dd>
@@ -12015,14 +12744,22 @@ is still taking the money) or `unconfirmed` (Stripe didn't answer; show
 `message`).
 
 A refusal has a `code` and a `message`: `selling_paused`,
-`checkout_off` (the cart's checkout surface is switched off) and
-`selling_blocked` (with `blocker`) 422, `total_changed` 409 (with the
-new `quote`), `line_unavailable` 409 (with `line_ids`), `sold_out` 409
+`checkout_off` (the cart's checkout surface is switched off),
+`tickets_not_on_checkout` (a tickets cart whose business's tickets are still on
+the older checkout) and `selling_blocked` (with `blocker`) 422, `total_changed` 409 (with the
+new `quote`), `discount_unavailable` 409 (the discount ran out or
+ended, or the business stopped offering discounts, `reason`
+`unavailable`; with `reason` and the new `quote`), `line_unavailable` 409 (with `line_ids`, and
+`part` when a bundle's part ran out), `sold_out` 409
 (with `line_id` and `available`), `slot_full` and `slot_unavailable`
 409, `tax_not_collected` 422, `tax_unavailable` 503, `below_minimum`
 422, `payment_in_progress` 409, `captcha_required` 428 (render
 Turnstile with action `checkout` and send `captcha_token`),
-`too_many_unfinished_orders` 429, and `payment_failed` 402.
+`too_many_unfinished_orders` 429, `payment_failed` 402, and
+`guest_cart_signed_in` 403 (a signed-in buyer sent a guest's tickets
+cart token; open their own cart). A tickets cart needs the quote's
+`clickwrap.terms_version` sent as `terms_version`, or answers 422 with
+a `terms_version` validation error.
 
 Send a new `Idempotency-Key` for each tap: a retry with the same key
 gets the first answer back.
@@ -12230,7 +12967,8 @@ await client.commerce.orders.list();
 One order, for its signed-in buyer, for whoever holds a signed link to
 it (`signature` and the rest of the link's query, which never expires;
 a guest's link shows only their own order), or for whoever holds the
-token of the cart it was placed from.
+token of the cart it was placed from. A ticket order read by its signed
+link, other than by its signed-in buyer, is logged as dispute evidence.
 </dd>
 </dl>
 </dd>
@@ -12306,6 +13044,18 @@ store that offers it), and a cart with no items drops its store, so
 `location` is null and the buyer chooses one. The quantity is in the
 variant's unit, a whole number of its `quantity_step`, from 1 to 1000
 steps. Answers with the cart.
+
+On a tickets cart, `ticket_type_id` holds that many seats of the tier
+for ten minutes, setting its line's quantity (1 to 10). A guest's
+cart needs its buyer email first, and a Turnstile token
+(`captcha_token`, action `ticket_hold`) on its first hold. Refusals:
+`sold_out` 409 (with `line_id`, `ticket_type_id` and `available`),
+`captcha_required` 428, `too_many_held_tickets` 429 (a guest's email
+or address holds as many seats as allowed), `free_ticket_limit` 422
+(with `max` and `claimed`), and `checkout_off` 422 while Ticket
+checkout is off, and `tickets_not_on_checkout` 422 while the business's
+tickets are still on the older checkout. A hold's response carries
+`hold_expires_at` on the cart.
 </dd>
 </dl>
 </dd>
@@ -12322,7 +13072,6 @@ steps. Answers with the cart.
 ```typescript
 await client.commerce.carts.lines.add({
     "X-Cart-Token": "X-Cart-Token",
-    variant_id: "variant_id",
     quantity: "quantity"
 });
 
@@ -12438,7 +13187,8 @@ await client.commerce.carts.lines.remove({
 <dl>
 <dd>
 
-The quantity follows the same rules as adding. Answers with the cart.
+The quantity follows the same rules as adding. Answers with the cart. A ticket line's seats
+are held again for 10 minutes, and 409 `sold_out` when fewer are left.
 </dd>
 </dl>
 </dd>
@@ -16428,6 +17178,11 @@ sales window). A sold-out
 event answers 422, like any hold that asks for more tickets than are left. Paid tickets
 can't be held while selling is paused or ticket checkout is switched off: 422 with
 `code: selling_paused` and a `message` to show. Free tickets are unaffected.
+
+Once the event's business sells its tickets through the commerce cart
+(a `tickets` cart, `/commerce/carts`), this older checkout answers every
+hold, free tickets included, with 422 `code: update_app_for_tickets` and
+a `message` telling the buyer to update the app.
 </dd>
 </dl>
 </dd>
@@ -16639,6 +17394,14 @@ A 409 `{status: "paid", message, payment_intent_id}` means these tickets
 are already paid for (the webhook issues them; never pay twice). A 409
 `{status: "processing", message}` means the payment is still in flight. A 422 with
 `code: selling_paused` means selling is paused or ticket checkout is switched off.
+
+Once the event's business sells its tickets through the commerce cart
+(a `tickets` cart, `/commerce/carts`), this older checkout answers 422
+`code: update_app_for_tickets` with a `message` telling the buyer to
+update the app, unless the buyer's cart already started a payment:
+that one keeps its answers above (its intent, or 409 `paid` or
+`processing`), and finishes through `confirmTicketOrder` and the
+payment webhook.
 </dd>
 </dl>
 </dd>
@@ -17366,7 +18129,10 @@ await client.customer.me.tickets.appleWalletPass({
 <dl>
 <dd>
 
-Retrieve the authenticated user's ticket orders with pagination.
+Retrieve the authenticated user's ticket orders with pagination, newest
+first. Tickets bought at checkout on either path come back in this one
+shape, so a build of the app from before the commerce checkout still
+shows their QR codes.
 </dd>
 </dl>
 </dd>

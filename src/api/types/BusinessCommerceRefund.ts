@@ -12,6 +12,9 @@ export interface BusinessCommerceRefund {
     /** Whether 51Eat's fee share on these lines went back too. */
     returns_fee: boolean;
     created_at: string | null;
+    /** The buyer's tip this refund gave back, all of it from the business; 0 when none. */
+    tip_cents: number;
+    /** The order lines refunded; the tip is `tip_cents`, on no line. */
     lines: BusinessCommerceRefund.Lines.Item[];
 }
 

@@ -8,13 +8,22 @@ describe("LinesClient", () => {
     test("add (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { variant_id: "variant_id", quantity: "quantity" };
+        const rawRequestBody = { quantity: "quantity" };
         const rawResponseBody = {
             data: {
                 id: "id",
                 token: "token",
                 business: { id: "id", handle: "handle", name: "name" },
                 channel: "online",
+                event: {
+                    id: "id",
+                    title: "title",
+                    starts_at: "starts_at",
+                    ends_at: "ends_at",
+                    cancelled_at: "cancelled_at",
+                },
+                hold_expires_at: "hold_expires_at",
+                server_time: "server_time",
                 location: {
                     id: "id",
                     kind: "store",
@@ -26,12 +35,16 @@ describe("LinesClient", () => {
                 pickup: { starts_at: "starts_at", local_date: "local_date", local_time: "local_time" },
                 buyer: { email: "email", name: "name", phone: "phone" },
                 customer_note: "customer_note",
+                discount_code: "discount_code",
+                accepts_discount_code: true,
+                tip: { percent: 1, amount_cents: 1 },
                 lines: [
                     {
                         id: "id",
-                        variant_id: "variant_id",
+                        variant_id: null,
                         variant_name: null,
-                        product: { id: "id", slug: "slug", name: "name", image: null },
+                        product: null,
+                        ticket_type: null,
                         options: { key: "value" },
                         unit: { key: "key", singular: "singular", plural: "plural", price_suffix: "each" },
                         quantity: "quantity",
@@ -65,7 +78,6 @@ describe("LinesClient", () => {
 
         const response = await client.commerce.carts.lines.add({
             "X-Cart-Token": "X-Cart-Token",
-            variant_id: "variant_id",
             quantity: "quantity",
         });
         expect(response).toEqual(rawResponseBody);
@@ -74,7 +86,7 @@ describe("LinesClient", () => {
     test("add (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { variant_id: "variant_id", quantity: "quantity" };
+        const rawRequestBody = { quantity: "quantity" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -90,7 +102,6 @@ describe("LinesClient", () => {
         await expect(async () => {
             return await client.commerce.carts.lines.add({
                 "X-Cart-Token": "cartToken",
-                variant_id: "variant_id",
                 quantity: "quantity",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
@@ -99,7 +110,7 @@ describe("LinesClient", () => {
     test("add (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { variant_id: "variant_id", quantity: "quantity" };
+        const rawRequestBody = { quantity: "quantity" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -115,7 +126,6 @@ describe("LinesClient", () => {
         await expect(async () => {
             return await client.commerce.carts.lines.add({
                 "X-Cart-Token": "cartToken",
-                variant_id: "variant_id",
                 quantity: "quantity",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
@@ -124,7 +134,7 @@ describe("LinesClient", () => {
     test("add (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { variant_id: "variant_id", quantity: "quantity" };
+        const rawRequestBody = { quantity: "quantity" };
         const rawResponseBody = { key: "value" };
 
         server
@@ -140,7 +150,6 @@ describe("LinesClient", () => {
         await expect(async () => {
             return await client.commerce.carts.lines.add({
                 "X-Cart-Token": "cartToken",
-                variant_id: "variant_id",
                 quantity: "quantity",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
@@ -156,6 +165,15 @@ describe("LinesClient", () => {
                 token: "token",
                 business: { id: "id", handle: "handle", name: "name" },
                 channel: "online",
+                event: {
+                    id: "id",
+                    title: "title",
+                    starts_at: "starts_at",
+                    ends_at: "ends_at",
+                    cancelled_at: "cancelled_at",
+                },
+                hold_expires_at: "hold_expires_at",
+                server_time: "server_time",
                 location: {
                     id: "id",
                     kind: "store",
@@ -167,12 +185,16 @@ describe("LinesClient", () => {
                 pickup: { starts_at: "starts_at", local_date: "local_date", local_time: "local_time" },
                 buyer: { email: "email", name: "name", phone: "phone" },
                 customer_note: "customer_note",
+                discount_code: "discount_code",
+                accepts_discount_code: true,
+                tip: { percent: 1, amount_cents: 1 },
                 lines: [
                     {
                         id: "id",
-                        variant_id: "variant_id",
+                        variant_id: null,
                         variant_name: null,
-                        product: { id: "id", slug: "slug", name: "name", image: null },
+                        product: null,
+                        ticket_type: null,
                         options: { key: "value" },
                         unit: { key: "key", singular: "singular", plural: "plural", price_suffix: "each" },
                         quantity: "quantity",
@@ -266,6 +288,15 @@ describe("LinesClient", () => {
                 token: "token",
                 business: { id: "id", handle: "handle", name: "name" },
                 channel: "online",
+                event: {
+                    id: "id",
+                    title: "title",
+                    starts_at: "starts_at",
+                    ends_at: "ends_at",
+                    cancelled_at: "cancelled_at",
+                },
+                hold_expires_at: "hold_expires_at",
+                server_time: "server_time",
                 location: {
                     id: "id",
                     kind: "store",
@@ -277,12 +308,16 @@ describe("LinesClient", () => {
                 pickup: { starts_at: "starts_at", local_date: "local_date", local_time: "local_time" },
                 buyer: { email: "email", name: "name", phone: "phone" },
                 customer_note: "customer_note",
+                discount_code: "discount_code",
+                accepts_discount_code: true,
+                tip: { percent: 1, amount_cents: 1 },
                 lines: [
                     {
                         id: "id",
-                        variant_id: "variant_id",
+                        variant_id: null,
                         variant_name: null,
-                        product: { id: "id", slug: "slug", name: "name", image: null },
+                        product: null,
+                        ticket_type: null,
                         options: { key: "value" },
                         unit: { key: "key", singular: "singular", plural: "plural", price_suffix: "each" },
                         quantity: "quantity",
