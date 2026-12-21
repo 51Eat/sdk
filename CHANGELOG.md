@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.3.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at 9aa69607 (through #655, hours phase 1 PR 3), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 7a981a69...). Minor version: no method, parameter, request type, response field or package export of 3.2.0 was removed or renamed, and no request type changed. The three new required fields are on response types only.
+
+### Added
+
+- `pickup_overlaps` on `BusinessLocationPickup` (#655), the store's pickup schedule. Required in the response type; empty for a stand, a store that does not take pickup, or one the plan does not cover. Each item is `{ starts_on, ends_on, applies, opens_at, closes_at }`: the dates from today through a year on that a pickup exception and the store's special hours or an all-day closure both cover. `applies` is `"closed"` (closed all day, so no pickup), `"pickup_closed"` (the pickup exception closes pickup), `"special_hours"` (special hours that started later limit pickup to `opens_at` to `closes_at`; null times mean none fits, so there is no pickup) or `"pickup_hours"` (the pickup exception's hours apply). Consecutive dates that resolve the same way are one range, and `ends_on` is null when it runs on past a year. Times are `HH:MM` in New York time, with "24:00" meaning midnight.
+- `pickup_overlaps` on `BusinessHoursResource` (#655): the main store's overlaps, in the same shape. Optional in the response type; empty without a main store that takes pickup.
+- `state` on `BusinessHoursResource` (#655): the schedule now, in New York time, on the business hours resource. Required in the response type. It has the same shape as `schedule` on `DiscoveryBusiness`: `state` (`"open"`, `"closed"` or `"unknown"`), `reason` (`"hours"`, `"stand"`, `"window"`, `"holiday"`, `"out_of_season"` or null when unknown), `closes_at`, `next_open_at` and `today[]`. It is named `state` because `schedule` on this resource is the weekly list.
+- `schedule` on `CustomerBusinessProfile` (#655): the schedule now, in New York time, in the same shape. Required in the response type.
+
+Code that builds `BusinessLocationPickup`, `BusinessHoursResource` or `CustomerBusinessProfile` itself, such as test fixtures, now needs the new required fields.
+
+### Doc comments
+
+- `window` is added to the `reason` list for `schedule` on `DiscoveryBusiness` and `ExploreBusiness`. The enum already had it.
+- `is_open_now` and `next_open_at` on `BusinessHoursResource`, `CustomerBusinessProfile.hours` and `BusinessProfile.hours` now say "in New York time" and that the next opening is the earliest within 14 days, skipping out-of-season dates.
+
 ## 3.2.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at fa4103c4 (through #656 and #657), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 60749bff...). Minor version: no method, parameter, request type, response type or package export of 3.1.0 was removed or renamed, and no request type changed.

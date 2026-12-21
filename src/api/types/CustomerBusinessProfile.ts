@@ -32,6 +32,13 @@ export interface CustomerBusinessProfile {
     logo: string | null;
     cover_photo?: (string | null) | undefined;
     hours: CustomerBusinessProfile.Hours;
+    /**
+     * The schedule now, in New York time: `state` open, closed or unknown; `reason` hours,
+     * stand, window, holiday or out_of_season (null when unknown); `closes_at` when it next closes,
+     * open by its hours; `next_open_at` when it next opens, closed; and `today`'s windows.
+     * Instants are ISO 8601 with New York's offset.
+     */
+    schedule: CustomerBusinessProfile.Schedule;
     seasonal: boolean;
     operating_months: string[];
     founding_partner: boolean;
@@ -46,10 +53,58 @@ export interface CustomerBusinessProfile {
 
 export namespace CustomerBusinessProfile {
     export interface Hours {
+        /**
+         * Open right now, in New York time: by its own hours, or because it has an always-open
+         * stand. Closed when out of season. False when nothing is on file; `schedule.state`
+         * says "unknown" then.
+         */
         is_open_now: boolean;
+        /**
+         * When it next opens, closed: the earliest opening within 14 days, skipping
+         * out-of-season dates. Null when open or when nothing opens in that time.
+         */
         next_open_at: string | null;
         schedule: FiveOneEat.BusinessScheduleDayResource[];
         exceptions: FiveOneEat.BusinessHourExceptionResource[];
+    }
+
+    /**
+     * The schedule now, in New York time: `state` open, closed or unknown; `reason` hours,
+     * stand, window, holiday or out_of_season (null when unknown); `closes_at` when it next closes,
+     * open by its hours; `next_open_at` when it next opens, closed; and `today`'s windows.
+     * Instants are ISO 8601 with New York's offset.
+     */
+    export interface Schedule {
+        state: Schedule.State;
+        reason: Schedule.Reason | null;
+        closes_at: string | null;
+        next_open_at: string | null;
+        today: Schedule.Today.Item[];
+    }
+
+    export namespace Schedule {
+        export const State = {
+            Open: "open",
+            Closed: "closed",
+            Unknown: "unknown",
+        } as const;
+        export type State = (typeof State)[keyof typeof State];
+        export const Reason = {
+            Hours: "hours",
+            Stand: "stand",
+            Window: "window",
+            Holiday: "holiday",
+            OutOfSeason: "out_of_season",
+        } as const;
+        export type Reason = (typeof Reason)[keyof typeof Reason];
+        export type Today = Today.Item[];
+
+        export namespace Today {
+            export interface Item {
+                opens_at: string;
+                closes_at: string;
+            }
+        }
     }
 
     export type Cuisines = Cuisines.Item[];

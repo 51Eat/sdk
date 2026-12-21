@@ -23,10 +23,10 @@ export interface ExploreBusiness {
     open_reason?: (ExploreBusiness.OpenReason | null) | undefined;
     /**
      * The schedule at the instant the list was filtered at, in New York time: `state` open,
-     * closed or unknown; `reason` hours, stand, holiday or out_of_season (null when unknown);
-     * `closes_at` when it next closes, open by its hours; `next_open_at` when it next opens,
-     * closed; and `today`'s windows. Instants are ISO 8601 with New York's offset. Sent with
-     * `is_open_now`.
+     * closed or unknown; `reason` hours, stand, window, holiday or out_of_season (null when
+     * unknown); `closes_at` when it next closes, open by its hours; `next_open_at` when it next
+     * opens, closed; and `today`'s windows. Instants are ISO 8601 with New York's offset. Sent
+     * with `is_open_now`.
      */
     schedule?: ExploreBusiness.Schedule | undefined;
     has_bulletins: boolean;
@@ -45,10 +45,10 @@ export namespace ExploreBusiness {
 
     /**
      * The schedule at the instant the list was filtered at, in New York time: `state` open,
-     * closed or unknown; `reason` hours, stand, holiday or out_of_season (null when unknown);
-     * `closes_at` when it next closes, open by its hours; `next_open_at` when it next opens,
-     * closed; and `today`'s windows. Instants are ISO 8601 with New York's offset. Sent with
-     * `is_open_now`.
+     * closed or unknown; `reason` hours, stand, window, holiday or out_of_season (null when
+     * unknown); `closes_at` when it next closes, open by its hours; `next_open_at` when it next
+     * opens, closed; and `today`'s windows. Instants are ISO 8601 with New York's offset. Sent
+     * with `is_open_now`.
      */
     export interface Schedule {
         state: Schedule.State;
