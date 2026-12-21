@@ -12809,7 +12809,8 @@ is still taking the money) or `unconfirmed` (Stripe didn't answer; show
 A refusal has a `code` and a `message`: `selling_paused`,
 `checkout_off` (the cart's checkout surface is switched off),
 `tickets_not_on_checkout` (a tickets cart whose business's tickets are still on
-the older checkout) and `selling_blocked` (with `blocker`) 422, `total_changed` 409 (with the
+the older checkout), `event_ended` (a tickets cart whose event has ended; its holds
+are let go) and `selling_blocked` (with `blocker`) 422, `total_changed` 409 (with the
 new `quote`), `discount_unavailable` 409 (the discount ran out or
 ended, or the business stopped offering discounts, `reason`
 `unavailable`; with `reason` and the new `quote`), `line_unavailable` 409 (with `line_ids`, and
@@ -13116,8 +13117,9 @@ cart needs its buyer email first, and a Turnstile token
 `captcha_required` 428, `too_many_held_tickets` 429 (a guest's email
 or address holds as many seats as allowed), `free_ticket_limit` 422
 (with `max` and `claimed`), and `checkout_off` 422 while Ticket
-checkout is off, and `tickets_not_on_checkout` 422 while the business's
-tickets are still on the older checkout. A hold's response carries
+checkout is off, `tickets_not_on_checkout` 422 while the business's
+tickets are still on the older checkout, and `event_ended` 422 once the
+event has ended (the event's `has_ended`). A hold's response carries
 `hold_expires_at` on the cart.
 </dd>
 </dl>
@@ -16803,7 +16805,13 @@ await client.customer.businesses.events.list({
 <dl>
 <dd>
 
-Retrieve full details for a single upcoming event belonging to the business.
+Retrieve full details for a single published event belonging to the business.
+Events in progress and past events resolve too, as on the web event page, so
+an old link or a reminder says the event has happened rather than 404ing:
+compare `starts_at` and `ends_at` with the clock to tell upcoming, under way
+and finished apart. A finished event takes no RSVP (404), so a client shows
+it as finished with no RSVP or ticket action. Unknown, unpublished and
+other-business events are 404.
 </dd>
 </dl>
 </dd>
@@ -17274,8 +17282,8 @@ await client.customer.businesses.bulletins.comments.reply({
 <dd>
 
 Place a temporary hold on tickets for the specified event. Holds expire after 10 minutes.
-A 403 means no ticket type is on sale, or a requested one isn't (inactive, or outside its
-sales window). A sold-out
+A 403 means the event has ended, no ticket type is on sale, or a requested one isn't (inactive,
+or outside its sales window). A sold-out
 event answers 422, like any hold that asks for more tickets than are left. Paid tickets
 can't be held while selling is paused or ticket checkout is switched off: 422 with
 `code: selling_paused` and a `message` to show. Free tickets are unaffected.
@@ -17493,7 +17501,8 @@ Returns a client_secret for the mobile app to confirm payment with Stripe.
 
 A 409 `{status: "paid", message, payment_intent_id}` means these tickets
 are already paid for (the webhook issues them; never pay twice). A 409
-`{status: "processing", message}` means the payment is still in flight. A 422 with
+`{status: "processing", message}` means the payment is still in flight; both stand once
+sales close, so a 403 (the event ended or was cancelled, say) means no payment started. A 422 with
 `code: selling_paused` means selling is paused or ticket checkout is switched off.
 
 Once the event's business sells its tickets through the commerce cart

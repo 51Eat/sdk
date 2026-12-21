@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.2.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at fa4103c4 (through #656 and #657), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 60749bff...). Minor version: no method, parameter, request type, response type or package export of 3.1.0 was removed or renamed, and no request type changed.
+
+### Added
+
+- `has_ended` (`boolean`) on `CustomerEventDetail`, the customer event detail response (#657). It is required in the response type. It is true once the event is over by the rule the server sells tickets and takes RSVPs by: an event under way has not ended, and an all-day event runs to the end of its last day in New York. Once true, tickets cannot be held or paid for and RSVPs are refused, so show the event as finished with no RSVP or ticket action. Code that builds a `CustomerEventDetail` itself, such as test fixtures, now needs the field.
+
+### Doc comments
+
+- A new `event_ended` refusal (422) is named for `commerce.carts.lines.add` and `commerce.checkout.pay` (a tickets cart whose event has ended; its holds are let go), and for `customer.events.ticketing.holdTickets` (#657). Its 403 now includes an event that has ended. `createPaymentIntent` says a 403 (the event ended or was cancelled, say) means no payment started.
+- `customer.businesses.events.get` (`getBusinessEvent`) describes a published event of any date: events in progress and past events now resolve, as on the web event page, instead of 404ing. A finished event takes no RSVP (404). Unknown, unpublished and other-business events are 404 (#656). The endpoint, parameters and types are unchanged.
+
 ## 3.1.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at cb30128b (through #651 and #653), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit has sha256 08c6fbb8... Minor version: no method, parameter, type or package export of 3.0.0 was removed or renamed, and the one new field is optional.
