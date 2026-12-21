@@ -7,6 +7,19 @@ export interface BusinessLocationPickup {
     schedule: FiveOneEat.BusinessPickupSchedule;
     /** A stand's pickup comes with Pro (51EAT-273). */
     can_offer_pickup: boolean;
+    /**
+     * The dates from today through a year on that a pickup exception and the store's special
+     * hours or an all-day closure both cover, and which decides pickup, as checkout does:
+     * `closed` (closed all day, so no pickup), `pickup_closed` (the pickup exception closes
+     * pickup), `special_hours` (special hours that started later limit pickup to
+     * `opens_at`–`closes_at`, from the start of the first pickup slot that fits inside them
+     * to the end of the last; null times when none fits, so there's no pickup) or
+     * `pickup_hours` (the pickup exception's hours apply). Consecutive dates that resolve the same way are one range; `ends_on` is
+     * null when it runs on past a year. Times are `HH:MM` in New York time, "24:00" meaning
+     * midnight. Empty for a stand, a store that doesn't take pickup, or one the plan doesn't
+     * cover.
+     */
+    pickup_overlaps: BusinessLocationPickup.PickupOverlaps.Item[];
 }
 
 export namespace BusinessLocationPickup {
@@ -26,5 +39,27 @@ export namespace BusinessLocationPickup {
             Stand: "stand",
         } as const;
         export type Kind = (typeof Kind)[keyof typeof Kind];
+    }
+
+    export type PickupOverlaps = PickupOverlaps.Item[];
+
+    export namespace PickupOverlaps {
+        export interface Item {
+            starts_on: string;
+            ends_on: string | null;
+            applies: Item.Applies;
+            opens_at: string | null;
+            closes_at: string | null;
+        }
+
+        export namespace Item {
+            export const Applies = {
+                Closed: "closed",
+                PickupClosed: "pickup_closed",
+                SpecialHours: "special_hours",
+                PickupHours: "pickup_hours",
+            } as const;
+            export type Applies = (typeof Applies)[keyof typeof Applies];
+        }
     }
 }

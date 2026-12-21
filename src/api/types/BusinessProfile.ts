@@ -51,6 +51,10 @@ export interface BusinessProfile {
 export namespace BusinessProfile {
     export interface Hours {
         is_open_now: boolean;
+        /**
+         * When it next opens by its hours, closed: the earliest opening within 14 days,
+         * skipping out-of-season dates.
+         */
         next_open_at: string | null;
         schedule: FiveOneEat.BusinessScheduleDayResource[];
         exceptions: FiveOneEat.BusinessHourExceptionResource[];

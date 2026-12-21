@@ -3,8 +3,86 @@
 import type * as FiveOneEat from "../index.js";
 
 export interface BusinessHoursResource {
+    /** Open right now, in New York time. False when nothing is on file; `state.state` says "unknown" then. */
     is_open_now: boolean;
+    /** When it next opens, closed: the earliest opening within 14 days, skipping out-of-season dates. */
     next_open_at: string | null;
+    /**
+     * The schedule now, in New York time: `state` open, closed or unknown; `reason` hours, stand,
+     * window, holiday or out_of_season (null when unknown); `closes_at` when it next closes, open by its
+     * hours; `next_open_at` when it next opens, closed; and `today`'s windows. Instants are ISO 8601
+     * with New York's offset. Named `state` because `schedule` here is the weekly list.
+     */
+    state: BusinessHoursResource.State;
     schedule: FiveOneEat.BusinessScheduleDayResource[];
     exceptions: FiveOneEat.BusinessHourExceptionResource[];
+    /**
+     * The main store's dates on which special hours or a closure and a pickup exception
+     * overlap, and which decides pickup, as on the store's pickup schedule
+     * (`BusinessLocationPickup.pickup_overlaps`). Empty without a main store that takes pickup.
+     */
+    pickup_overlaps?: BusinessHoursResource.PickupOverlaps.Item[] | undefined;
+}
+
+export namespace BusinessHoursResource {
+    /**
+     * The schedule now, in New York time: `state` open, closed or unknown; `reason` hours, stand,
+     * window, holiday or out_of_season (null when unknown); `closes_at` when it next closes, open by its
+     * hours; `next_open_at` when it next opens, closed; and `today`'s windows. Instants are ISO 8601
+     * with New York's offset. Named `state` because `schedule` here is the weekly list.
+     */
+    export interface State {
+        state: State.State;
+        reason: State.Reason | null;
+        closes_at: string | null;
+        next_open_at: string | null;
+        today: State.Today.Item[];
+    }
+
+    export namespace State {
+        export const State = {
+            Open: "open",
+            Closed: "closed",
+            Unknown: "unknown",
+        } as const;
+        export type State = (typeof State)[keyof typeof State];
+        export const Reason = {
+            Hours: "hours",
+            Stand: "stand",
+            Window: "window",
+            Holiday: "holiday",
+            OutOfSeason: "out_of_season",
+        } as const;
+        export type Reason = (typeof Reason)[keyof typeof Reason];
+        export type Today = Today.Item[];
+
+        export namespace Today {
+            export interface Item {
+                opens_at: string;
+                closes_at: string;
+            }
+        }
+    }
+
+    export type PickupOverlaps = PickupOverlaps.Item[];
+
+    export namespace PickupOverlaps {
+        export interface Item {
+            starts_on: string;
+            ends_on: string | null;
+            applies: Item.Applies;
+            opens_at: string | null;
+            closes_at: string | null;
+        }
+
+        export namespace Item {
+            export const Applies = {
+                Closed: "closed",
+                PickupClosed: "pickup_closed",
+                SpecialHours: "special_hours",
+                PickupHours: "pickup_hours",
+            } as const;
+            export type Applies = (typeof Applies)[keyof typeof Applies];
+        }
+    }
 }

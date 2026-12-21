@@ -13,6 +13,13 @@ describe("HoursClient", () => {
             data: {
                 is_open_now: true,
                 next_open_at: "next_open_at",
+                state: {
+                    state: "open",
+                    reason: "hours",
+                    closes_at: "closes_at",
+                    next_open_at: "next_open_at",
+                    today: [{ opens_at: "opens_at", closes_at: "closes_at" }],
+                },
                 schedule: [
                     {
                         day: "day",
@@ -30,6 +37,9 @@ describe("HoursClient", () => {
                         label: null,
                         message: null,
                     },
+                ],
+                pickup_overlaps: [
+                    { starts_on: "starts_on", ends_on: null, applies: "closed", opens_at: null, closes_at: null },
                 ],
             },
         };
@@ -61,6 +71,13 @@ describe("HoursClient", () => {
             data: {
                 is_open_now: true,
                 next_open_at: "next_open_at",
+                state: {
+                    state: "open",
+                    reason: "hours",
+                    closes_at: "closes_at",
+                    next_open_at: "next_open_at",
+                    today: [{ opens_at: "opens_at", closes_at: "closes_at" }],
+                },
                 schedule: [
                     {
                         day: "day",
@@ -78,6 +95,9 @@ describe("HoursClient", () => {
                         label: null,
                         message: null,
                     },
+                ],
+                pickup_overlaps: [
+                    { starts_on: "starts_on", ends_on: null, applies: "closed", opens_at: null, closes_at: null },
                 ],
             },
         };

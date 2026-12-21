@@ -99,6 +99,13 @@ describe("EditorialsClient", () => {
                             },
                         ],
                     },
+                    schedule: {
+                        state: "open",
+                        reason: null,
+                        closes_at: null,
+                        next_open_at: null,
+                        today: [{ opens_at: "opens_at", closes_at: "closes_at" }],
+                    },
                     seasonal: true,
                     operating_months: ["operating_months"],
                     founding_partner: true,

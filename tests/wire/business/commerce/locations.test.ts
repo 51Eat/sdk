@@ -1276,6 +1276,9 @@ describe("LocationsClient", () => {
                     ],
                 },
                 can_offer_pickup: true,
+                pickup_overlaps: [
+                    { starts_on: "starts_on", ends_on: null, applies: "closed", opens_at: null, closes_at: null },
+                ],
             },
         };
 
@@ -1405,6 +1408,9 @@ describe("LocationsClient", () => {
                     ],
                 },
                 can_offer_pickup: true,
+                pickup_overlaps: [
+                    { starts_on: "starts_on", ends_on: null, applies: "closed", opens_at: null, closes_at: null },
+                ],
             },
         };
 

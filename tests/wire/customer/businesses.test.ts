@@ -56,6 +56,13 @@ describe("BusinessesClient", () => {
                         },
                     ],
                 },
+                schedule: {
+                    state: "open",
+                    reason: "hours",
+                    closes_at: "closes_at",
+                    next_open_at: "next_open_at",
+                    today: [{ opens_at: "opens_at", closes_at: "closes_at" }],
+                },
                 seasonal: true,
                 operating_months: ["operating_months"],
                 founding_partner: true,
