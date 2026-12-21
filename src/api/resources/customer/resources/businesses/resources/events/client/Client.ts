@@ -108,7 +108,13 @@ export class EventsClient {
     }
 
     /**
-     * Retrieve full details for a single upcoming event belonging to the business.
+     * Retrieve full details for a single published event belonging to the business.
+     * Events in progress and past events resolve too, as on the web event page, so
+     * an old link or a reminder says the event has happened rather than 404ing:
+     * compare `starts_at` and `ends_at` with the clock to tell upcoming, under way
+     * and finished apart. A finished event takes no RSVP (404), so a client shows
+     * it as finished with no RSVP or ticket action. Unknown, unpublished and
+     * other-business events are 404.
      *
      * @param {FiveOneEat.customer.businesses.GetEventsRequest} request
      * @param {EventsClient.RequestOptions} requestOptions - Request-specific configuration.

@@ -27,8 +27,8 @@ export class TicketingClient {
 
     /**
      * Place a temporary hold on tickets for the specified event. Holds expire after 10 minutes.
-     * A 403 means no ticket type is on sale, or a requested one isn't (inactive, or outside its
-     * sales window). A sold-out
+     * A 403 means the event has ended, no ticket type is on sale, or a requested one isn't (inactive,
+     * or outside its sales window). A sold-out
      * event answers 422, like any hold that asks for more tickets than are left. Paid tickets
      * can't be held while selling is paused or ticket checkout is switched off: 422 with
      * `code: selling_paused` and a `message` to show. Free tickets are unaffected.
@@ -301,7 +301,8 @@ export class TicketingClient {
      *
      * A 409 `{status: "paid", message, payment_intent_id}` means these tickets
      * are already paid for (the webhook issues them; never pay twice). A 409
-     * `{status: "processing", message}` means the payment is still in flight. A 422 with
+     * `{status: "processing", message}` means the payment is still in flight; both stand once
+     * sales close, so a 403 (the event ended or was cancelled, say) means no payment started. A 422 with
      * `code: selling_paused` means selling is paused or ticket checkout is switched off.
      *
      * Once the event's business sells its tickets through the commerce cart

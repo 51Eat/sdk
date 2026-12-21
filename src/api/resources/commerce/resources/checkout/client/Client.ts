@@ -114,7 +114,8 @@ export class CheckoutClient {
      * A refusal has a `code` and a `message`: `selling_paused`,
      * `checkout_off` (the cart's checkout surface is switched off),
      * `tickets_not_on_checkout` (a tickets cart whose business's tickets are still on
-     * the older checkout) and `selling_blocked` (with `blocker`) 422, `total_changed` 409 (with the
+     * the older checkout), `event_ended` (a tickets cart whose event has ended; its holds
+     * are let go) and `selling_blocked` (with `blocker`) 422, `total_changed` 409 (with the
      * new `quote`), `discount_unavailable` 409 (the discount ran out or
      * ended, or the business stopped offering discounts, `reason`
      * `unavailable`; with `reason` and the new `quote`), `line_unavailable` 409 (with `line_ids`, and

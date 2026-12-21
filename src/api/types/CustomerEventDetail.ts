@@ -29,6 +29,13 @@ export interface CustomerEventDetail {
     /** The organizer cancelled the event: tickets aren't sold and every buyer is refunded in full. */
     is_cancelled: boolean;
     /**
+     * The event is over, by the rule the server sells tickets and takes RSVPs by: an event under way
+     * hasn't ended, and an all-day event runs to the end of its last day in New York. Once true, tickets
+     * can't be held or paid for (`event_ended`) and RSVPs are refused, so show the event as finished
+     * with no RSVP or ticket action.
+     */
+    has_ended: boolean;
+    /**
      * What buyers of a cancelled event get back, in words, e.g. "everything they paid, including the booking fee"
      * (the fee is named only when buyers of this business pay one). Present only when the event is cancelled.
      */
