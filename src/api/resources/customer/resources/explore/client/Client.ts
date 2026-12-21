@@ -26,6 +26,12 @@ export class ExploreClient {
      * Retrieve businesses within the specified map bounds for map view.
      * Results are optimized for map display with essential business information.
      *
+     * Takes the same filters as the discovery feed, and a filter means the same thing on both:
+     * a business that passes on the feed passes here. Pop-ups, events and stands are filtered
+     * through their business by `categories`, `cuisines` and `certifications`. With `open_now`,
+     * businesses follow the feed's open-now rule, stands must be set to always open, pop-ups
+     * must be live right now, and events must be in progress.
+     *
      * @param {FiveOneEat.customer.BusinessesExploreRequest} request
      * @param {ExploreClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -47,11 +53,14 @@ export class ExploreClient {
         request: FiveOneEat.customer.BusinessesExploreRequest,
         requestOptions?: ExploreClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.customer.BusinessesExploreResponse>> {
-        const { bounds, zoom_level: zoomLevel, categories } = request;
+        const { bounds, zoom_level: zoomLevel, categories, cuisines, certifications, open_now: openNow } = request;
         const _queryParams: Record<string, unknown> = {
             bounds,
             zoom_level: zoomLevel,
             categories,
+            cuisines,
+            certifications,
+            open_now: openNow,
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({

@@ -14,6 +14,19 @@ export interface DiscoveryBusiness {
     photos?: DiscoveryBusiness.Photos.Item[] | undefined;
     has_bulletins?: boolean | undefined;
     latest_bulletin?: (DiscoveryBusiness.LatestBulletin | null) | undefined;
+    /**
+     * Open right now: by the business's own hours, on its own clock (overnight slots, closures
+     * and special hours included), or because it has an always-open stand. Null when no hours
+     * are on file and there is no always-open stand ("hours not confirmed"), which is not the
+     * same as closed. Present on Discover feed and category cards, where it is read when the
+     * response is built and never from a cache.
+     */
+    is_open_now?: (boolean | null) | undefined;
+    /**
+     * Why it is open: `hours` when its own hours say open (also when a stand is open too),
+     * `stand` when only an always-open stand is. Null when closed or unconfirmed. Sent with `is_open_now`.
+     */
+    open_reason?: (DiscoveryBusiness.OpenReason | null) | undefined;
     badges: DiscoveryBusiness.Badges;
     created_at: string;
     editorial?: (DiscoveryBusiness.Editorial | null) | undefined;
@@ -40,6 +53,16 @@ export namespace DiscoveryBusiness {
         content: string | null;
         published_at?: unknown | undefined;
     }
+
+    /**
+     * Why it is open: `hours` when its own hours say open (also when a stand is open too),
+     * `stand` when only an always-open stand is. Null when closed or unconfirmed. Sent with `is_open_now`.
+     */
+    export const OpenReason = {
+        Hours: "hours",
+        Stand: "stand",
+    } as const;
+    export type OpenReason = (typeof OpenReason)[keyof typeof OpenReason];
 
     export interface Badges {
         founding_partner: boolean;

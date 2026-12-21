@@ -6,12 +6,19 @@ export interface DiscoveryResponse {
     businesses: FiveOneEat.DiscoveryBusiness[];
     category: string;
     pagination: FiveOneEat.PaginationResource;
+    /** The filters this page was built with. */
     filters: DiscoveryResponse.Filters;
 }
 
 export namespace DiscoveryResponse {
+    /**
+     * The filters this page was built with.
+     */
     export interface Filters {
         category: string;
-        search: string;
+        search: string | null;
+        cuisine_ids: number[];
+        certification_ids: number[];
+        open_now: boolean;
     }
 }

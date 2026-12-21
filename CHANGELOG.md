@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.11.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at d85d93a6 (the merge of #643, Discover filters), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches a fresh export (sha256 0ee779f0...). Nothing else is in this release.
+
+No method, parameter, type or package export of 2.10.0 was removed or renamed. Every new request field is optional.
+
+### Added
+
+- `customer.discovery.feed` and `customer.discovery.categoryBusinesses`: optional `open_now`; the feed also takes `category_ids[]`, and `categoryBusinesses` takes `cuisine_ids[]` and `certification_ids[]`. Filters apply before paging, so `meta.total`, `meta.has_more` and `total_businesses` count only matching rows.
+- `customer.explore.businesses`: optional `cuisines`, `certifications` and `open_now`, applied to pop-ups, events and stands through their business.
+- `is_open_now` (`boolean | null`, null when no hours are on file) and `open_reason` (`"hours" | "stand" | null`) on `DiscoveryBusiness` and `ExploreBusiness`. Both are optional in the response type.
+- `DiscoveryResponse.filters` gains `cuisine_ids`, `certification_ids` and `open_now` (required in the response type).
+
+### Type corrections
+
+- `DiscoveryResponse.filters.search` is `string | null`.
+
 ## 2.10.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at b8ce2d04 (the commit production runs), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches a fresh export (sha256 28028f9f...).
