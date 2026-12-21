@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.1.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at cb30128b (through #651 and #653), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit has sha256 08c6fbb8... Minor version: no method, parameter, type or package export of 3.0.0 was removed or renamed, and the one new field is optional.
+
+### Added
+
+- `schedule` on `DiscoveryBusiness` and `ExploreBusiness` (#653), so on the Discover feed, the category list and the map. It is optional in the response type and sent with `is_open_now`. Fields: `state` (`"open"`, `"closed"` or `"unknown"`), `reason` (`"hours"`, `"stand"`, `"window"`, `"holiday"`, `"out_of_season"` or null when unknown), `closes_at` (when it next closes, when open by its hours), `next_open_at` (when it next opens, when closed) and `today[]` (each with `opens_at` and `closes_at`). Instants are ISO 8601 with New York's offset. The schema text lists `reason` without `window`, but the spec's enum has it.
+
+### Doc comments
+
+- `open_now` on `customer.discovery.feed`, `customer.discovery.categoryBusinesses` and `customer.explore.businesses`, and `is_open_now` on `DiscoveryBusiness` and `ExploreBusiness`, now say "in New York time" instead of "on its own clock" (#651). `is_open_now` also says a business is closed when out of season.
+- `UpdateLocationRequest` no longer says the main store reads its timezone from the business.
+
 ## 3.0.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at db353d56 (through #644, #645, #646, #648, #649 and #650), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 18cbb8a2...). Major version because of the first two breaking changes below.

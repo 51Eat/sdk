@@ -2,7 +2,7 @@
 
 /**
  * Editing a store or stand. The main store's form has only its name: it
- * reads its address, timezone and phone from the business.
+ * reads its address and phone from the business.
  */
 export interface UpdateLocationRequest {
     name: string;
