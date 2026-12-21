@@ -25,7 +25,13 @@ export class DiscoveryClient {
     /**
      * Returns a paginated list of populated business categories, each with up to 10 businesses
      * embedded. Use `total_businesses` to link to the full paginated category view.
-     * Supports optional filtering by search term, cuisines, and certifications.
+     * Supports optional filtering by search term, cuisines, certifications, categories, and
+     * whether a business is open right now.
+     *
+     * Filters apply before paging: a category none of whose businesses match is not a row,
+     * and `meta.total` and `meta.has_more` count only the rows that are. `total_businesses`
+     * counts only the matching businesses, so it equals the total on the category's own
+     * listing when called with the same filters.
      *
      * @param {FiveOneEat.customer.FeedDiscoveryRequest} request
      * @param {DiscoveryClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -50,15 +56,19 @@ export class DiscoveryClient {
             page,
             per_page: perPage,
             search,
+            open_now: openNow,
             "cuisine_ids[]": cuisineIdsArray,
             "certification_ids[]": certificationIdsArray,
+            "category_ids[]": categoryIdsArray,
         } = request;
         const _queryParams: Record<string, unknown> = {
             page,
             per_page: perPage,
             search,
+            open_now: openNow,
             "cuisine_ids[]": cuisineIdsArray,
             "certification_ids[]": certificationIdsArray,
+            "category_ids[]": categoryIdsArray,
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({
@@ -163,7 +173,8 @@ export class DiscoveryClient {
 
     /**
      * Retrieve a list of all business categories with their business counts.
-     * This endpoint is used to populate category filters and navigation.
+     * This endpoint is used to populate category filters and navigation. Counts and
+     * `with_businesses` cover only the businesses Discover shows: public, with a handle.
      *
      * @param {FiveOneEat.customer.CategoriesDiscoveryRequest} request
      * @param {DiscoveryClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -397,7 +408,9 @@ export class DiscoveryClient {
 
     /**
      * Retrieve businesses for a specific category with pagination support.
-     * Results are optimized for list display.
+     * Results are optimized for list display. Takes the same search, cuisine, certification and
+     * open-now filters as the discovery feed, so `pagination.total` here equals the feed's
+     * `total_businesses` for that category when called with the same filters.
      *
      * @param {FiveOneEat.customer.CategoryBusinessesDiscoveryRequest} request
      * @param {DiscoveryClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -420,11 +433,22 @@ export class DiscoveryClient {
         request: FiveOneEat.customer.CategoryBusinessesDiscoveryRequest,
         requestOptions?: DiscoveryClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.customer.CategoryBusinessesDiscoveryResponse>> {
-        const { category, page, per_page: perPage, search } = request;
+        const {
+            category,
+            page,
+            per_page: perPage,
+            search,
+            open_now: openNow,
+            "cuisine_ids[]": cuisineIdsArray,
+            "certification_ids[]": certificationIdsArray,
+        } = request;
         const _queryParams: Record<string, unknown> = {
             page,
             per_page: perPage,
             search,
+            open_now: openNow,
+            "cuisine_ids[]": cuisineIdsArray,
+            "certification_ids[]": certificationIdsArray,
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({

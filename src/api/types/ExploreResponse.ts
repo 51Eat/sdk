@@ -8,8 +8,9 @@ export interface ExploreResponse {
     events: FiveOneEat.ExploreEvent[];
     stands: FiveOneEat.ExploreStand[];
     /**
-     * More businesses matched than were returned; only the most-saved
-     * came back. Zooming in narrows the bounds.
+     * More businesses or events matched than were returned; only the
+     * most-saved businesses and the soonest events came back. Zooming in
+     * narrows the bounds.
      */
     truncated: boolean;
     bounds: ExploreResponse.Bounds;

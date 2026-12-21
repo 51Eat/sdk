@@ -10,5 +10,28 @@ export interface ExploreBusiness {
     latitude: number | null;
     longitude: number | null;
     logo: string | null;
+    /**
+     * Open right now: by the business's own hours, on its own clock, or because it has an
+     * always-open stand. Null when no hours are on file and there is no always-open stand
+     * ("hours not confirmed"), which is not the same as closed.
+     */
+    is_open_now?: (boolean | null) | undefined;
+    /**
+     * Why it is open: `hours` when its own hours say open (also when a stand is open too),
+     * `stand` when only an always-open stand is. Null when closed or unconfirmed.
+     */
+    open_reason?: (ExploreBusiness.OpenReason | null) | undefined;
     has_bulletins: boolean;
+}
+
+export namespace ExploreBusiness {
+    /**
+     * Why it is open: `hours` when its own hours say open (also when a stand is open too),
+     * `stand` when only an always-open stand is. Null when closed or unconfirmed.
+     */
+    export const OpenReason = {
+        Hours: "hours",
+        Stand: "stand",
+    } as const;
+    export type OpenReason = (typeof OpenReason)[keyof typeof OpenReason];
 }

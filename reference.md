@@ -15054,7 +15054,13 @@ await client.customer.catalog.listPickupSlots({
 
 Returns a paginated list of populated business categories, each with up to 10 businesses
 embedded. Use `total_businesses` to link to the full paginated category view.
-Supports optional filtering by search term, cuisines, and certifications.
+Supports optional filtering by search term, cuisines, certifications, categories, and
+whether a business is open right now.
+
+Filters apply before paging: a category none of whose businesses match is not a row,
+and `meta.total` and `meta.has_more` count only the rows that are. `total_businesses`
+counts only the matching businesses, so it equals the total on the category's own
+listing when called with the same filters.
 </dd>
 </dl>
 </dd>
@@ -15175,7 +15181,8 @@ await client.customer.discovery.highlights();
 <dd>
 
 Retrieve a list of all business categories with their business counts.
-This endpoint is used to populate category filters and navigation.
+This endpoint is used to populate category filters and navigation. Counts and
+`with_businesses` cover only the businesses Discover shows: public, with a handle.
 </dd>
 </dl>
 </dd>
@@ -15407,7 +15414,9 @@ await client.customer.discovery.allergens();
 <dd>
 
 Retrieve businesses for a specific category with pagination support.
-Results are optimized for list display.
+Results are optimized for list display. Takes the same search, cuisine, certification and
+open-now filters as the discovery feed, so `pagination.total` here equals the feed's
+`total_businesses` for that category when called with the same filters.
 </dd>
 </dl>
 </dd>
@@ -15475,6 +15484,12 @@ await client.customer.discovery.categoryBusinesses({
 
 Retrieve businesses within the specified map bounds for map view.
 Results are optimized for map display with essential business information.
+
+Takes the same filters as the discovery feed, and a filter means the same thing on both:
+a business that passes on the feed passes here. Pop-ups, events and stands are filtered
+through their business by `categories`, `cuisines` and `certifications`. With `open_now`,
+businesses follow the feed's open-now rule, stands must be set to always open, pop-ups
+must be live right now, and events must be in progress.
 </dd>
 </dl>
 </dd>

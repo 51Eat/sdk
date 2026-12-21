@@ -8,8 +8,12 @@ export interface FeedDiscoveryRequest {
     page?: number | null;
     per_page?: number | null;
     search?: string | null;
+    /** Only businesses that are open right now, by their own clock and their own business hours, including overnight slots, closures, and special hours. A business is open when its own hours say so, or when it has a stand that is switched on, not archived, and set to always open. A business with neither is left out. The hours of extra stores are not considered. Results with this filter are never cached. A business can read open because of an always-open stand that has no pin on the map: stand pins are only for stands a customer can pay at in the app. */
+    open_now?: boolean | null;
     /** Filter businesses by cuisine IDs */
     "cuisine_ids[]"?: number | number[];
     /** Filter businesses by certification IDs */
     "certification_ids[]"?: number | number[];
+    /** Show only these categories, by ID. Each must exist. Only the chosen categories come back as rows. */
+    "category_ids[]"?: number | number[];
 }

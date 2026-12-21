@@ -220,7 +220,13 @@ describe("DiscoveryClient", () => {
                 ],
                 category: "category",
                 pagination: { current_page: 1, per_page: 1, total: 1, has_more: true },
-                filters: { category: "category", search: "search" },
+                filters: {
+                    category: "category",
+                    search: "search",
+                    cuisine_ids: [1],
+                    certification_ids: [1],
+                    open_now: true,
+                },
             },
         };
 
