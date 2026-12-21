@@ -182,6 +182,7 @@ export * from "./Transaction.js";
 export * from "./UnauthorizedErrorBody.js";
 export * from "./Unit.js";
 export * from "./UnprocessableEntityErrorBody.js";
+export * from "./UpcomingPurchase.js";
 export * from "./UpdateLocationRequest.js";
 export * from "./VariantInventoryLevelResource.js";
 export * from "./VariantResource.js";

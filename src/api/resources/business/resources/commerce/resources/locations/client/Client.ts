@@ -116,8 +116,7 @@ export class LocationsClient {
      *         city: "city",
      *         state: "state",
      *         zipcode: "zipcode",
-     *         country: "country",
-     *         timezone: "America/Adak"
+     *         country: "country"
      *     })
      */
     public create(
@@ -450,11 +449,12 @@ export class LocationsClient {
     }
 
     /**
-     * The main store saves only its `name`: its address, timezone and phone
-     * are the business's, and any of those sent for it are ignored. An extra
-     * store or a stand needs its address, city, state, zipcode and timezone
-     * as well (422 on the one missing), and keeps every field it is sent
-     * as its new value, so send the whole form.
+     * The main store saves only its `name`: its address and phone are the
+     * business's, and any of those sent for it are ignored. An extra store or
+     * a stand needs its address, city, state and zipcode as well (422 on the
+     * one missing), and keeps every field it is sent as its new value, so
+     * send the whole form. Every location is on New York time, so a
+     * `timezone` is ignored.
      * `CommerceRequestBodiesDocumentedTest` keeps the fields below in step
      * with `StoreLocationRequest::detailRules()`.
      *

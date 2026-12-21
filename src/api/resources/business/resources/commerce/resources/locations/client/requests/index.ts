@@ -9,7 +9,7 @@ export type { OfferMainStoreProductsLocationsRequest } from "./OfferMainStorePro
 export type { PreviewPickupScheduleRequest } from "./PreviewPickupScheduleRequest.js";
 export type { SetLocationActiveRequest } from "./SetLocationActiveRequest.js";
 export type { SetLocationProductsRequest } from "./SetLocationProductsRequest.js";
-export { StoreLocationRequest } from "./StoreLocationRequest.js";
+export type { StoreLocationRequest } from "./StoreLocationRequest.js";
 export type { UpdateLocationsRequest } from "./UpdateLocationsRequest.js";
 export type { UpdateOpeningHoursRequest } from "./UpdateOpeningHoursRequest.js";
 export type { UpdatePickupScheduleRequest } from "./UpdatePickupScheduleRequest.js";

@@ -87,7 +87,7 @@ export namespace Cart {
         kind: Location.Kind;
         is_main: boolean;
         name: string;
-        timezone: string;
+        timezone: Location.Timezone;
         address: Location.Address;
     }
 
@@ -99,6 +99,10 @@ export namespace Cart {
             Venue: "venue",
         } as const;
         export type Kind = (typeof Kind)[keyof typeof Kind];
+        export const Timezone = {
+            AmericaNewYork: "America/New_York",
+        } as const;
+        export type Timezone = (typeof Timezone)[keyof typeof Timezone];
 
         export interface Address {
             line1: string | null;

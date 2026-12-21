@@ -22,7 +22,7 @@ describe("CatalogClient", () => {
                     latitude: 1.1,
                     longitude: 1.1,
                     phone: "phone",
-                    timezone: "timezone",
+                    timezone: "America/New_York",
                     always_open: true,
                     opening_hours: {
                         schedule: [

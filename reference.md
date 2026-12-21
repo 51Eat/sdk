@@ -142,6 +142,69 @@ await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms(
 </dl>
 </details>
 
+## Customer: My Account
+<details><summary><code>client.customerMyAccount.<a href="/src/api/resources/customerMyAccount/client/Client.ts">getMyUpcoming</a>() -> FiveOneEat.GetMyUpcomingResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The authenticated user's upcoming ticket orders and open pickup orders in
+one list, soonest first, at most 10. Backs the "Coming up" row on the
+home screen; an empty list means the row is hidden.
+
+A ticket order is listed while it has valid or used tickets for an event
+that hasn't ended or been cancelled. A pickup order is listed while it is
+open and not refunded, until two days after its slot ends. While selling
+is paused there are no pickup orders.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerMyAccount.getMyUpcoming();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerMyAccountClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Customer
 <details><summary><code>client.customer.<a href="/src/api/resources/customer/client/Client.ts">search</a>({ ...params }) -> FiveOneEat.SearchCustomerResponse</code></summary>
 <dl>
@@ -6048,8 +6111,7 @@ await client.business.commerce.locations.create({
     city: "city",
     state: "state",
     zipcode: "zipcode",
-    country: "country",
-    timezone: "America/Adak"
+    country: "country"
 });
 
 ```
@@ -6290,11 +6352,12 @@ await client.business.commerce.locations.get({
 <dl>
 <dd>
 
-The main store saves only its `name`: its address, timezone and phone
-are the business's, and any of those sent for it are ignored. An extra
-store or a stand needs its address, city, state, zipcode and timezone
-as well (422 on the one missing), and keeps every field it is sent
-as its new value, so send the whole form.
+The main store saves only its `name`: its address and phone are the
+business's, and any of those sent for it are ignored. An extra store or
+a stand needs its address, city, state and zipcode as well (422 on the
+one missing), and keeps every field it is sent as its new value, so
+send the whole form. Every location is on New York time, so a
+`timezone` is ignored.
 `CommerceRequestBodiesDocumentedTest` keeps the fields below in step
 with `StoreLocationRequest::detailRules()`.
 </dd>
@@ -15985,9 +16048,24 @@ await client.customer.me.rsvps();
 </details>
 
 ## Customer ProductOrders
-<details><summary><code>client.customer.productOrders.<a href="/src/api/resources/customer/resources/productOrders/client/Client.ts">list</a>() -> FiveOneEat.ListProductOrdersResponse</code></summary>
+<details><summary><code>client.customer.productOrders.<a href="/src/api/resources/customer/resources/productOrders/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListProductOrdersResponse</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The signed-in buyer's orders, newest first, 24 to a page. An order
+whose payment is still in flight or never went through isn't listed.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -16010,6 +16088,14 @@ await client.customer.productOrders.list();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.customer.ListProductOrdersRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>

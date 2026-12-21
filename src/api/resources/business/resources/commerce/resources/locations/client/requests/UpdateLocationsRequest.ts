@@ -24,8 +24,8 @@ export interface UpdateLocationsRequest extends FiveOneEat.UpdateLocationRequest
     country?: string;
     latitude?: number | null;
     longitude?: number | null;
-    /** A US time zone, such as America/New_York. Required for an extra store or a stand. */
-    timezone?: string;
+    /** Ignored: every location is on New York time. */
+    timezone?: string | null;
     phone?: string | null;
     notes?: string | null;
     /** Stands only. */
