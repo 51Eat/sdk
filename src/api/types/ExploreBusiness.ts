@@ -11,9 +11,9 @@ export interface ExploreBusiness {
     longitude: number | null;
     logo: string | null;
     /**
-     * Open right now: by the business's own hours, on its own clock, or because it has an
-     * always-open stand. Null when no hours are on file and there is no always-open stand
-     * ("hours not confirmed"), which is not the same as closed.
+     * Open right now: by the business's own hours, in New York time, or because it has an
+     * always-open stand. Closed when out of season. Null when no hours are on file and there
+     * is no always-open stand ("hours not confirmed"), which is not the same as closed.
      */
     is_open_now?: (boolean | null) | undefined;
     /**
@@ -21,6 +21,14 @@ export interface ExploreBusiness {
      * `stand` when only an always-open stand is. Null when closed or unconfirmed.
      */
     open_reason?: (ExploreBusiness.OpenReason | null) | undefined;
+    /**
+     * The schedule at the instant the list was filtered at, in New York time: `state` open,
+     * closed or unknown; `reason` hours, stand, holiday or out_of_season (null when unknown);
+     * `closes_at` when it next closes, open by its hours; `next_open_at` when it next opens,
+     * closed; and `today`'s windows. Instants are ISO 8601 with New York's offset. Sent with
+     * `is_open_now`.
+     */
+    schedule?: ExploreBusiness.Schedule | undefined;
     has_bulletins: boolean;
 }
 
@@ -34,4 +42,44 @@ export namespace ExploreBusiness {
         Stand: "stand",
     } as const;
     export type OpenReason = (typeof OpenReason)[keyof typeof OpenReason];
+
+    /**
+     * The schedule at the instant the list was filtered at, in New York time: `state` open,
+     * closed or unknown; `reason` hours, stand, holiday or out_of_season (null when unknown);
+     * `closes_at` when it next closes, open by its hours; `next_open_at` when it next opens,
+     * closed; and `today`'s windows. Instants are ISO 8601 with New York's offset. Sent with
+     * `is_open_now`.
+     */
+    export interface Schedule {
+        state: Schedule.State;
+        reason: Schedule.Reason | null;
+        closes_at: string | null;
+        next_open_at: string | null;
+        today: Schedule.Today.Item[];
+    }
+
+    export namespace Schedule {
+        export const State = {
+            Open: "open",
+            Closed: "closed",
+            Unknown: "unknown",
+        } as const;
+        export type State = (typeof State)[keyof typeof State];
+        export const Reason = {
+            Hours: "hours",
+            Stand: "stand",
+            Window: "window",
+            Holiday: "holiday",
+            OutOfSeason: "out_of_season",
+        } as const;
+        export type Reason = (typeof Reason)[keyof typeof Reason];
+        export type Today = Today.Item[];
+
+        export namespace Today {
+            export interface Item {
+                opens_at: string;
+                closes_at: string;
+            }
+        }
+    }
 }

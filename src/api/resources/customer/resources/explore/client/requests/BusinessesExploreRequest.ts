@@ -15,6 +15,6 @@ export interface BusinessesExploreRequest {
     cuisines?: string | null;
     /** Comma-separated certification slugs to filter results, for businesses and, through their business, for pop-ups, events and stands. */
     certifications?: string | null;
-    /** Only what is open right now. A business is open when its own hours say so, on its own clock (overnight slots, closures and special hours included), or when it has a stand that is switched on, not archived, and set to always open; a business with neither is left out. Stands appear only when set to always open, pop-ups only while live, and events only while in progress. A business can read open because of an always-open stand that has no pin on the map: stand pins are only for stands a customer can pay at in the app. */
+    /** Only what is open right now, in New York time. A business is open when its own hours say so (overnight slots, closures and special hours included), or when it has a stand that is switched on, not archived, and set to always open; a business with neither, or out of season, is left out. Stands appear only when set to always open and their business is in season, pop-ups only while live, and events only while in progress. Cancelled events never appear. A business can read open because of an always-open stand that has no pin on the map: stand pins are only for stands a customer can pay at in the app. */
     open_now?: boolean | null;
 }
