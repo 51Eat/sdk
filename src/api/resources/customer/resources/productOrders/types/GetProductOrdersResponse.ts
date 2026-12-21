@@ -3,5 +3,5 @@
 import type * as FiveOneEat from "../../../../../index.js";
 
 export interface GetProductOrdersResponse {
-    data: FiveOneEat.OrderResource;
+    data: FiveOneEat.BuyerOrder;
 }

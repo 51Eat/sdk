@@ -97,7 +97,6 @@ describe("LocationsClient", () => {
             state: "state",
             zipcode: "zipcode",
             country: "country",
-            timezone: "America/Adak",
         };
         const rawResponseBody = {
             data: {
@@ -120,7 +119,7 @@ describe("LocationsClient", () => {
                 longitude: 1.1,
                 country: "country",
                 phone: "phone",
-                timezone: "timezone",
+                timezone: "America/New_York",
             },
         };
 
@@ -143,7 +142,6 @@ describe("LocationsClient", () => {
             state: "state",
             zipcode: "zipcode",
             country: "country",
-            timezone: "America/Adak",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -159,7 +157,6 @@ describe("LocationsClient", () => {
             state: "state",
             zipcode: "zipcode",
             country: "xy",
-            timezone: "America/Adak",
         };
         const rawResponseBody = { key: "value" };
 
@@ -183,7 +180,6 @@ describe("LocationsClient", () => {
                 state: "state",
                 zipcode: "zipcode",
                 country: "xy",
-                timezone: "America/Adak",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
     });
@@ -199,7 +195,6 @@ describe("LocationsClient", () => {
             state: "state",
             zipcode: "zipcode",
             country: "xy",
-            timezone: "America/Adak",
         };
         const rawResponseBody = { key: "value" };
 
@@ -223,7 +218,6 @@ describe("LocationsClient", () => {
                 state: "state",
                 zipcode: "zipcode",
                 country: "xy",
-                timezone: "America/Adak",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
     });
@@ -239,7 +233,6 @@ describe("LocationsClient", () => {
             state: "state",
             zipcode: "zipcode",
             country: "xy",
-            timezone: "America/Adak",
         };
         const rawResponseBody = { key: "value" };
 
@@ -263,7 +256,6 @@ describe("LocationsClient", () => {
                 state: "state",
                 zipcode: "zipcode",
                 country: "xy",
-                timezone: "America/Adak",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
@@ -520,7 +512,7 @@ describe("LocationsClient", () => {
                 longitude: 1.1,
                 country: "country",
                 phone: "phone",
-                timezone: "timezone",
+                timezone: "America/New_York",
             },
         };
 
@@ -626,7 +618,7 @@ describe("LocationsClient", () => {
                 longitude: 1.1,
                 country: "country",
                 phone: "phone",
-                timezone: "timezone",
+                timezone: "America/New_York",
             },
         };
 

@@ -13,7 +13,7 @@ export interface CatalogLocation {
     latitude: number | null;
     longitude: number | null;
     phone: string | null;
-    timezone: string;
+    timezone: CatalogLocation.Timezone;
     /** Open 24 hours, unless an exception closes it. */
     always_open: boolean;
     /** Null for a stand, and for a store with no hours entered yet. */
@@ -44,6 +44,11 @@ export namespace CatalogLocation {
         zipcode: string | null;
         country: string | null;
     }
+
+    export const Timezone = {
+        AmericaNewYork: "America/New_York",
+    } as const;
+    export type Timezone = (typeof Timezone)[keyof typeof Timezone];
 
     /**
      * Null for a stand, and for a store with no hours entered yet.

@@ -23,6 +23,10 @@ export class ProductOrdersClient {
     }
 
     /**
+     * The signed-in buyer's orders, newest first, 24 to a page. An order
+     * whose payment is still in flight or never went through isn't listed.
+     *
+     * @param {FiveOneEat.customer.ListProductOrdersRequest} request
      * @param {ProductOrdersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
@@ -31,14 +35,20 @@ export class ProductOrdersClient {
      *     await client.customer.productOrders.list()
      */
     public list(
+        request: FiveOneEat.customer.ListProductOrdersRequest = {},
         requestOptions?: ProductOrdersClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.customer.ListProductOrdersResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__list(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
     }
 
     private async __list(
+        request: FiveOneEat.customer.ListProductOrdersRequest = {},
         requestOptions?: ProductOrdersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.customer.ListProductOrdersResponse>> {
+        const { page } = request;
+        const _queryParams: Record<string, unknown> = {
+            page,
+        };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -54,7 +64,12 @@ export class ProductOrdersClient {
             ),
             method: "GET",
             headers: _headers,
-            queryParameters: requestOptions?.queryParams,
+            queryParameters: { ..._queryParams, ...requestOptions?.queryParams },
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,

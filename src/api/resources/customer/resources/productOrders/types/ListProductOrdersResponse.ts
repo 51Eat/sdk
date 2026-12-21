@@ -3,5 +3,44 @@
 import type * as FiveOneEat from "../../../../../index.js";
 
 export interface ListProductOrdersResponse {
-    data: FiveOneEat.OrderResource[];
+    data: FiveOneEat.BuyerOrder[];
+    links: ListProductOrdersResponse.Links;
+    meta: ListProductOrdersResponse.Meta;
+}
+
+export namespace ListProductOrdersResponse {
+    export interface Links {
+        first: string | null;
+        last: string | null;
+        prev: string | null;
+        next: string | null;
+    }
+
+    export interface Meta {
+        current_page: number;
+        from: number | null;
+        last_page: number;
+        /** Generated paginator links. */
+        links: Meta.Links.Item[];
+        /** Base path for paginator generated URLs. */
+        path: string | null;
+        /** Number of items shown per page. */
+        per_page: number;
+        /** Number of the last item in the slice. */
+        to: number | null;
+        /** Total number of items being paginated. */
+        total: number;
+    }
+
+    export namespace Meta {
+        export type Links = Links.Item[];
+
+        export namespace Links {
+            export interface Item {
+                url: string | null;
+                label: string;
+                active: boolean;
+            }
+        }
+    }
 }

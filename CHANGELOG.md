@@ -1,5 +1,32 @@
 # Changelog
 
+## 3.0.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at db353d56 (through #644, #645, #646, #648, #649 and #650), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 18cbb8a2...). Major version because of the first two breaking changes below.
+
+### Breaking
+
+- `customer.productOrders.list` and `customer.productOrders.get` return `BuyerOrder` (`reference`, `state`, `payment_status`, `lines[]`, `payments[]` without Stripe IDs) instead of the business `OrderResource` (#646). The response `data` type changes from `OrderResource` / `OrderResource[]` to `BuyerOrder` / `BuyerOrder[]`. Migration: read the order through `BuyerOrder` fields, the same type `commerce.orders` already returns. `list` now takes an optional `page` (`ListProductOrdersRequest`), pages 24 orders, and its response gains `links` and `meta`.
+- `StoreLocationRequest` is now exported as a type only (#648). The `StoreLocationRequest.Timezone` constants are gone, and `timezone` is optional and ignored (every location is on New York time). Migration: stop reading `StoreLocationRequest.Timezone`, and omit `timezone` from the request; sending one still saves.
+
+### Added
+
+- `customerMyAccount.getMyUpcoming` (`GET /customer/upcoming`) and the `UpcomingPurchase` type: the buyer's Coming up list (#644). New package export `./customerMyAccount`.
+
+### Type corrections
+
+- `timezone` on `BusinessLocationDetails`, `Cart` location and `CatalogLocation` is now the literal `"America/New_York"` (a `Timezone` const) instead of `string` (and `string | null` for the main store on `BusinessLocationDetails`) (#648).
+- `UpdateLocationsRequest.timezone` is `string | null`, ignored.
+
+### No SDK change
+
+- The events feed `date_to` now covers the whole New York day (#645). The endpoint, parameters and types are unchanged; only the server behaviour differs.
+- Pickup slot length and special-hours changes (#649, #650) add nothing to the API spec.
+
+### Doc comments
+
+- Updated for `updateBusinessCommerceLocation` and `customer.productOrders.list`.
+
 ## 2.11.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at d85d93a6 (the merge of #643, Discover filters), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches a fresh export (sha256 0ee779f0...). Nothing else is in this release.

@@ -26,8 +26,8 @@ export interface BusinessLocationDetails {
     country: string | null;
     /** Null for the main store, which reads the business's. */
     phone: string | null;
-    /** Null for the main store, which reads the business's. */
-    timezone: string | null;
+    /** Always America/New_York: 51Eat is New York only. */
+    timezone: BusinessLocationDetails.Timezone;
 }
 
 export namespace BusinessLocationDetails {
@@ -36,4 +36,9 @@ export namespace BusinessLocationDetails {
         Stand: "stand",
     } as const;
     export type Kind = (typeof Kind)[keyof typeof Kind];
+    /** Always America/New_York: 51Eat is New York only. */
+    export const Timezone = {
+        AmericaNewYork: "America/New_York",
+    } as const;
+    export type Timezone = (typeof Timezone)[keyof typeof Timezone];
 }

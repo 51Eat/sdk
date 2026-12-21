@@ -12,8 +12,7 @@ import type * as FiveOneEat from "../../../../../../../../index.js";
  *         city: "city",
  *         state: "state",
  *         zipcode: "zipcode",
- *         country: "country",
- *         timezone: "America/Adak"
+ *         country: "country"
  *     }
  */
 export interface StoreLocationRequest {
@@ -28,45 +27,11 @@ export interface StoreLocationRequest {
     country: string;
     latitude?: number | null;
     longitude?: number | null;
-    timezone: StoreLocationRequest.Timezone;
+    /** Ignored: every location is on New York time. Accepted so older app builds that send one still save. */
+    timezone?: string | null;
     phone?: string | null;
     notes?: string | null;
     always_open?: boolean | null;
     is_active?: boolean | null;
     offer_main_store_products?: boolean | null;
-}
-
-export namespace StoreLocationRequest {
-    export const Timezone = {
-        AmericaAdak: "America/Adak",
-        AmericaAnchorage: "America/Anchorage",
-        AmericaBoise: "America/Boise",
-        AmericaChicago: "America/Chicago",
-        AmericaDenver: "America/Denver",
-        AmericaDetroit: "America/Detroit",
-        AmericaIndianaIndianapolis: "America/Indiana/Indianapolis",
-        AmericaIndianaKnox: "America/Indiana/Knox",
-        AmericaIndianaMarengo: "America/Indiana/Marengo",
-        AmericaIndianaPetersburg: "America/Indiana/Petersburg",
-        AmericaIndianaTellCity: "America/Indiana/Tell_City",
-        AmericaIndianaVevay: "America/Indiana/Vevay",
-        AmericaIndianaVincennes: "America/Indiana/Vincennes",
-        AmericaIndianaWinamac: "America/Indiana/Winamac",
-        AmericaJuneau: "America/Juneau",
-        AmericaKentuckyLouisville: "America/Kentucky/Louisville",
-        AmericaKentuckyMonticello: "America/Kentucky/Monticello",
-        AmericaLosAngeles: "America/Los_Angeles",
-        AmericaMenominee: "America/Menominee",
-        AmericaMetlakatla: "America/Metlakatla",
-        AmericaNewYork: "America/New_York",
-        AmericaNome: "America/Nome",
-        AmericaNorthDakotaBeulah: "America/North_Dakota/Beulah",
-        AmericaNorthDakotaCenter: "America/North_Dakota/Center",
-        AmericaNorthDakotaNewSalem: "America/North_Dakota/New_Salem",
-        AmericaPhoenix: "America/Phoenix",
-        AmericaSitka: "America/Sitka",
-        AmericaYakutat: "America/Yakutat",
-        PacificHonolulu: "Pacific/Honolulu",
-    } as const;
-    export type Timezone = (typeof Timezone)[keyof typeof Timezone];
 }
