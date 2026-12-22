@@ -16,6 +16,11 @@ export interface CartLineRequest {
     ticket_type_id?: string | null;
     /** In the variant's unit, a whole number of its steps: "2", or "1.5" in steps of 0.5. Tickets: a whole number. */
     quantity: string;
+    /**
+     * Subscribe for pickup every 1, 2 or 4 weeks instead of buying once (51EAT-306): signed-in buyers only, for a
+     * product the seller offers that often, in an online cart with nothing else in it.
+     */
+    subscription_frequency_weeks?: number | null;
     /** A guest's Turnstile token (action `ticket_hold`), needed for the first tickets held on a guest cart. */
     captcha_token?: string | null;
 }

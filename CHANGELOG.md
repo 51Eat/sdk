@@ -1,5 +1,43 @@
 # Changelog
 
+## 4.0.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at bed63f00 (Release C: pop-ups, store limit, subscriptions, bundles and the terms changes), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 ec59f6f8...). Major version because of the two type-level breaks below. Both are on response types: no method, parameter, request type or package export of 3.3.0 was removed or renamed, and no request type became stricter.
+
+### Breaking
+
+- `openTime` and `closeTime` in a day's `hours` entry are `string | null` instead of `string`, on `BusinessTemporaryLocation`, `CustomerTemporaryLocation` and `ExploreTemporaryLocation` (`hours` is `Record<string, { openTime, closeTime }>`). Code that formats or compares either value as a string no longer compiles. Migration: check for `null` before using them. The change carries into every type that embeds a temporary location: `BusinessProfile.active_temporary_locations`, `CustomerBusinessProfile.temporary_locations`, `Editorial.business.temporary_locations`, `RsvpEvent.business`, `RsvpItem`, `RsvpResponse`, `FavoriteResponse.businesses` and `ExploreResponse.temporary_locations`. Methods whose return type changes: `customer.businesses.listTemporaryLocations`, `customer.businesses.profile`, `customer.explore.businesses`, `customer.editorials.get`, `customer.me.favorites`, `customer.me.rsvps`, `business.businesses.list`, `.get` and `.update`, `business.profile.get`, `.update`, `.logo.upload`, `.logo.delete`, `.syncCuisines` and `.syncCertifications`, and `business.temporaryLocations.list`, `.create`, `.get` and `.update`.
+- A pop-up is a location kind. `Cart.Location.Kind` is `"store" | "stand" | "venue" | "pop_up"` (was `"store" | "stand" | "venue"`), and `CatalogLocation.Kind` is `"store" | "stand" | "pop_up"` (was `"store" | "stand"`). An exhaustive `switch`, or an assignment to the old union, no longer compiles. Migration: handle `"pop_up"`, and read the new `pop_up` object for its dates. Methods whose return type changes: `commerce.carts.open`, `.getCurrent` and `.updateCurrent`, `commerce.carts.lines.add`, `.change` and `.remove` (all return `Cart`), and `customer.catalog.listLocations`.
+
+### Not breaking, but visible in types
+
+- `UpdateProductRequest.tax_code` is optional (was required). Callers are unaffected.
+- `Cart.Lines.Item.price_source` is `"base" | "subscription"` (was `string`). Reading it is unaffected. A `Cart` built by hand, such as a test fixture, needs the literal.
+- New required fields on response types. A value of one of these types built by hand, such as a test fixture, needs them:
+  - `BusinessCommerceOrder.restock_location_id` (`string | null`).
+  - `BusinessMe.features.subscriptions` and `CustomerUser.features.subscriptions` (`boolean`), so also on `BusinessLoginResponse` and `CustomerLoginResponse`.
+  - `recurring` (`boolean`) on `BusinessTemporaryLocation`, `CustomerTemporaryLocation` and `ExploreTemporaryLocation`.
+  - `BuyerOrder.location.kind` (`"store" | "stand" | "pop_up" | null`).
+  - `Cart.lines[].parts` and `Cart.lines[].subscription_frequency_weeks`, and `Cart.location.pop_up`.
+  - `CartQuote.subscription`.
+  - `CatalogLocation.pop_up`.
+  - `CatalogProduct.kind`, `.parts` and `.subscription`, and `CatalogProduct.variants[].price.subscriber_unit_price_cents`.
+  - `ProductResource.kind` and `ProductResource.needs_pro`.
+  - `ExploreResponse.places`.
+
+### Added
+
+- **Pop-ups** (`business.commerce.popUps`, new package export `./business/commerce/popUps`): `list`, `create`, `get`, `update`, `delete`, `cancel`, `getUsualHours`, `setPreorders`, `getProducts`, `setProducts`, `getPackingList`, `listOrders`, `listMoveSlots`, `moveOrder`, `refundOrders`, and for series `listSeries`, `createSeries`, `getSeries`, `updateSeries`, `endSeries` and `setSeriesPreorders`. Types: `BusinessPopUp`, `BusinessPopUpDetails`, `BusinessPopUpSeries`, `BusinessPopUpSeriesSaved`, `BusinessPopUpUsualHours`, `BusinessPopUpProducts`, `BusinessPopUpPackingList`, `BusinessPopUpMoveSlot` and `PopUpTiming`. `preorders.available` (`boolean`) is on `BusinessPopUpDetails.Preorders` and `BusinessPopUpSeries.Preorders`: whether pre-orders at pop-ups are open on 51Eat yet.
+- **Pop-ups for buyers:** `pop_up` (`{ starts_at, ends_at, orders_close_at }`, or null for a store or stand) on `CatalogLocation` and `Cart.location`, `BuyerOrder.location.kind`, and `ExplorePlace` with `ExploreResponse.places`: every store beyond the main one, stand and pop-up as its own pin. `ExploreResponse.stands` still lists payable stands only.
+- **Subscriptions:** `customer.subscriptions` (`list`, `pause`, `resume`, `cancel`, `skipDelivery`, `getChangeOptions`, `change`, `startCardUpdate`, `updateCard`; export `./customer/subscriptions`), `commerce.subscriptionDeliveries` (`get`, `pay`; export `./commerce/subscriptionDeliveries`), `business.commerce.subscribers` (`list`, `listOrders`, `listFailedDeliveries`, `pause`, `resume`, `end`; export `./business/commerce/subscribers`) and `business.commerce.products.setRecurringOffer`. Types: `BuyerSubscription`, `SubscriptionCycle`, `SubscriptionDelivery`, `SubscriptionChangeOptions`, `SubscriptionCardOffer`, `SubscriptionStatus`, `BusinessSubscriber`, `BusinessFailedDelivery` and `RecurringOffer` (on `ProductResource.recurring_offer`, optional). A cart line takes `subscription_frequency_weeks` (`CartLineRequest`), and `PayRequest` takes `subscription_consent` and `subscription_terms_digest`.
+- **Bundles** (`business.commerce.bundles`: `create`, `getOptions`, `previewTax`, `setComponents`; export `./business/commerce/bundles`): `kind` (`"standard"` or `"bundle"`) on `ProductResource` and `CatalogProduct`, and `parts` on `CatalogProduct` and cart lines.
+
+### Doc comments
+
+- `business.temporaryLocations.list` is now described as the business's pop-ups, and the `update` and `delete` descriptions say a pop-up with open orders keeps its address and dates (409) and can only be archived (409).
+- `from` on the cart's and the catalog's pickup slots says a pop-up's first day applies when that is later.
+- `features` on `BusinessMe` and `CustomerUser`, `ExploreResponse.stands` and `UpdateProductRequest.tax_code` have updated descriptions.
+
 ## 3.3.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at 9aa69607 (through #655, hours phase 1 PR 3), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 7a981a69...). Minor version: no method, parameter, request type, response field or package export of 3.2.0 was removed or renamed, and no request type changed. The three new required fields are on response types only.

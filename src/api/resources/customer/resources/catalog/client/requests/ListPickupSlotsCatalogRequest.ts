@@ -9,7 +9,7 @@
 export interface ListPickupSlotsCatalogRequest {
     /** The location ID */
     location: string;
-    /** The first day, on the location's own clock. Today when left out. */
+    /** The first day, on the location's own clock. Today when left out, or a pop-up's first day when that's later. */
     from?: string | null;
     /** How many days from `from`, 7 when left out. */
     days?: number | null;

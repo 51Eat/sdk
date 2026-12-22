@@ -6,6 +6,8 @@ export interface ProductResource {
     id: string;
     name: string;
     slug: string;
+    /** `standard`, or `bundle`: a fixed set of other products' options sold at one price. A bundle's tax code and stock come from its parts. */
+    kind: ProductResource.Kind;
     description: string | null;
     is_active: boolean;
     published_at: string | null;
@@ -28,16 +30,72 @@ export interface ProductResource {
      */
     tax_code?: (string | null) | undefined;
     category?: FiveOneEat.ProductCategoryResource | undefined;
+    /** A bundle's parts and how it's taxed, when the controller loaded them (`GetProductDetails` does). */
+    bundle?: (ProductResource.Bundle | null) | undefined;
     images?: FiveOneEat.ImageResource[] | undefined;
     variants?: FiveOneEat.VariantResource[] | undefined;
     /** Where it's offered: each of the business's locations and a way of buying there. */
     availability?: ProductResource.Availability.Item[] | undefined;
     default_variant?: FiveOneEat.VariantResource | undefined;
+    recurring_offer?: (FiveOneEat.RecurringOffer | null) | undefined;
+    /** Whether to show the Pro upsell for subscriptions (51EAT-306): true when the `subscriptions` flag is on for the business (`features.subscriptions`) and its plan leaves them out, as on Free even while every feature is free. An offer can't be turned on then (422), existing subscribers pause at their next delivery, and buyers see no offer. Always false while the flag is off. */
+    needs_pro: boolean;
     created_at: string | null;
     updated_at: string | null;
 }
 
 export namespace ProductResource {
+    /** `standard`, or `bundle`: a fixed set of other products' options sold at one price. A bundle's tax code and stock come from its parts. */
+    export const Kind = {
+        Standard: "standard",
+        Bundle: "bundle",
+    } as const;
+    export type Kind = (typeof Kind)[keyof typeof Kind];
+
+    /**
+     * A bundle's parts and how it's taxed, when the controller loaded them (`GetProductDetails` does).
+     */
+    export interface Bundle {
+        components: Bundle.Components.Item[];
+        tax_code: string | null;
+        tax_basis: Bundle.TaxBasis;
+        packaged: boolean;
+    }
+
+    export namespace Bundle {
+        export type Components = Components.Item[];
+
+        export namespace Components {
+            export interface Item {
+                variant_id: string;
+                product_id: string;
+                product_name: string;
+                variant_name: string;
+                label: string;
+                quantity: string;
+                unit: Item.Unit;
+                quantity_label: string;
+            }
+
+            export namespace Item {
+                export interface Unit {
+                    key: string;
+                    singular: string;
+                    plural: string;
+                }
+            }
+        }
+
+        export const TaxBasis = {
+            PreparedFood: "prepared_food",
+            Override: "override",
+            SameCode: "same_code",
+            AllExempt: "all_exempt",
+            Mixed: "mixed",
+        } as const;
+        export type TaxBasis = (typeof TaxBasis)[keyof typeof TaxBasis];
+    }
+
     export type Availability = Availability.Item[];
 
     export namespace Availability {

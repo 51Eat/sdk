@@ -4,6 +4,13 @@ export interface CatalogProduct {
     id: string;
     slug: string;
     name: string;
+    /**
+     * `standard`, or `bundle` (51EAT-403): a fixed set of items at one price. A bundle's stock status
+     * comes from its items.
+     */
+    kind: CatalogProduct.Kind;
+    /** What one bundle holds, in order; null for a product that isn't a bundle. */
+    parts: CatalogProduct.Parts.Item[] | null;
     /** Plain text: no HTML and no Markdown. It may hold line breaks. */
     description: string | null;
     /** What it's made of, as the seller wrote it. */
@@ -25,10 +32,34 @@ export interface CatalogProduct {
      * too. The product page's and the "Pick up at" list's stores.
      */
     offers: CatalogProduct.Offers.Item[];
+    /**
+     * Whether a signed-in buyer may subscribe to it for pickup
+     * (51EAT-306), and how often; null when they can't. Add it to the
+     * cart with `subscription_frequency_weeks`.
+     */
+    subscription: CatalogProduct.Subscription | null;
     updated_at: string | null;
 }
 
 export namespace CatalogProduct {
+    /**
+     * `standard`, or `bundle` (51EAT-403): a fixed set of items at one price. A bundle's stock status
+     * comes from its items.
+     */
+    export const Kind = {
+        Standard: "standard",
+        Bundle: "bundle",
+    } as const;
+    export type Kind = (typeof Kind)[keyof typeof Kind];
+    export type Parts = Parts.Item[];
+
+    export namespace Parts {
+        export interface Item {
+            name: string;
+            quantity_label: string;
+        }
+    }
+
     export type Allergens = Allergens.Item[];
 
     export namespace Allergens {
@@ -125,6 +156,8 @@ export namespace CatalogProduct {
                 compare_at_cents: number | null;
                 currency: Price.Currency;
                 source: string | null;
+                /** A subscriber's unit price, with the subscription discount; null when it can't be subscribed to. */
+                subscriber_unit_price_cents: number | null;
             }
 
             export namespace Price {
@@ -186,5 +219,18 @@ export namespace CatalogProduct {
             pickup: boolean;
             in_person: boolean;
         }
+    }
+
+    /**
+     * Whether a signed-in buyer may subscribe to it for pickup
+     * (51EAT-306), and how often; null when they can't. Add it to the
+     * cart with `subscription_frequency_weeks`.
+     */
+    export interface Subscription {
+        frequencies: number[];
+        /** The subscriber discount, in basis points (500 is 5%). */
+        discount_bps: number;
+        /** How long before each pickup a delivery is charged, in hours. */
+        cutoff_hours: number;
     }
 }

@@ -51,6 +51,7 @@ describe("ProductOrdersClient", () => {
                     placed_at: "placed_at",
                     business: { id: "id", handle: "handle", name: "name" },
                     location: {
+                        kind: null,
                         name: null,
                         timezone: "timezone",
                         address: { line1: null, city: null, state: null, zipcode: null, country: null },
@@ -182,6 +183,7 @@ describe("ProductOrdersClient", () => {
                 placed_at: "placed_at",
                 business: { id: "id", handle: "handle", name: "name" },
                 location: {
+                    kind: "store",
                     name: "name",
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },

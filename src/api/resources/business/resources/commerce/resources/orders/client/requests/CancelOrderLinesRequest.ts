@@ -18,12 +18,12 @@ export interface CancelOrderLinesRequest {
      * Null or left out for everything still open.
      */
     lines: Record<string, string | null> | null;
-    /** Why a fulfillment was cancelled (51EAT-283). - `business_cancelled`: the business cancelled the lines. - `unavailable`: the business cancelled them because it couldn't supply   them, such as a sold-out or spoiled item. - `no_show`: the buyer didn't come in their slot. - `payment_failed`: reserved for an order whose payment failed. */
+    /** Why a fulfillment was cancelled (51EAT-283). - `business_cancelled`: the business cancelled the lines. - `unavailable`: the business cancelled them because it couldn't supply   them, such as a sold-out or spoiled item. - `no_show`: the buyer didn't come in their slot. - `payment_failed`: reserved for an order whose payment failed. - `subscription_cancelled`: a subscription delivery charged after the   buyer cancelled the subscription (51EAT-306), cancelled and refunded in   full. */
     reason: CancelOrderLinesRequest.Reason;
 }
 
 export namespace CancelOrderLinesRequest {
-    /** Why a fulfillment was cancelled (51EAT-283). - `business_cancelled`: the business cancelled the lines. - `unavailable`: the business cancelled them because it couldn't supply   them, such as a sold-out or spoiled item. - `no_show`: the buyer didn't come in their slot. - `payment_failed`: reserved for an order whose payment failed. */
+    /** Why a fulfillment was cancelled (51EAT-283). - `business_cancelled`: the business cancelled the lines. - `unavailable`: the business cancelled them because it couldn't supply   them, such as a sold-out or spoiled item. - `no_show`: the buyer didn't come in their slot. - `payment_failed`: reserved for an order whose payment failed. - `subscription_cancelled`: a subscription delivery charged after the   buyer cancelled the subscription (51EAT-306), cancelled and refunded in   full. */
     export const Reason = {
         BusinessCancelled: "business_cancelled",
         Unavailable: "unavailable",

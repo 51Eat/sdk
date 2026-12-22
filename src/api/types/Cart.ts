@@ -26,19 +26,22 @@ export interface Cart {
      * it, not with the device's clock, to tell whether a hold has lapsed: a device's clock can run slow.
      */
     server_time: string | null;
-    /** The store or stand chosen; null until an online cart's buyer chooses one. */
+    /** The store, stand or pop-up chosen; null until an online cart's buyer chooses one. */
     location: Cart.Location | null;
     /** The pickup slot chosen, an online cart's only. */
     pickup: Cart.Pickup | null;
     buyer: Cart.Buyer;
     customer_note: string | null;
-    /** The discount code the buyer entered, or null. The quote says whether it applies. */
+    /**
+     * The discount code the buyer entered, or null. The quote says whether it applies.
+     * Always null on a subscription's cart, which takes no discount.
+     */
     discount_code: string | null;
-    /** Whether the cart takes a discount code: the business offers discounts (on a tickets cart, discounts on tickets too) and the cart is a kind discounts apply to. When false, show no code field. */
+    /** Whether the cart takes a discount code: the business offers discounts (on a tickets cart, discounts on tickets too) and the cart is a kind discounts apply to: not a subscription's or a system cart. When false, show no code field. */
     accepts_discount_code: boolean;
     /**
      * The tip the buyer chose, or null for none (the default). The quote says what it comes to,
-     * and whether the cart can take one.
+     * and whether the cart can take one. Always null on a subscription's cart, which takes no tip.
      */
     tip: Cart.Tip | null;
     lines: Cart.Lines.Item[];
@@ -79,23 +82,26 @@ export namespace Cart {
     }
 
     /**
-     * The store or stand chosen; null until an online cart's buyer chooses one.
+     * The store, stand or pop-up chosen; null until an online cart's buyer chooses one.
      */
     export interface Location {
         id: string;
-        /** `store` or `stand`, or for a tickets cart the event's `venue` (51EAT-439). */
+        /** `store`, `stand` or `pop_up`, or for a tickets cart the event's `venue` (51EAT-439). */
         kind: Location.Kind;
         is_main: boolean;
         name: string;
         timezone: Location.Timezone;
+        /** A pop-up's dates, as the locations list gives them. Null for a store or stand. */
+        pop_up: Location.PopUp | null;
         address: Location.Address;
     }
 
     export namespace Location {
-        /** `store` or `stand`, or for a tickets cart the event's `venue` (51EAT-439). */
+        /** `store`, `stand` or `pop_up`, or for a tickets cart the event's `venue` (51EAT-439). */
         export const Kind = {
             Store: "store",
             Stand: "stand",
+            PopUp: "pop_up",
             Venue: "venue",
         } as const;
         export type Kind = (typeof Kind)[keyof typeof Kind];
@@ -103,6 +109,15 @@ export namespace Cart {
             AmericaNewYork: "America/New_York",
         } as const;
         export type Timezone = (typeof Timezone)[keyof typeof Timezone];
+
+        /**
+         * A pop-up's dates, as the locations list gives them. Null for a store or stand.
+         */
+        export interface PopUp {
+            starts_at: string;
+            ends_at: string;
+            orders_close_at: string | null;
+        }
 
         export interface Address {
             line1: string | null;
@@ -130,7 +145,7 @@ export namespace Cart {
 
     /**
      * The tip the buyer chose, or null for none (the default). The quote says what it comes to,
-     * and whether the cart can take one.
+     * and whether the cart can take one. Always null on a subscription's cart, which takes no tip.
      */
     export interface Tip {
         percent: number | null;
@@ -152,6 +167,11 @@ export namespace Cart {
             ticket_type: Item.TicketType | null;
             /** The options chosen; empty at relaunch. */
             options: Record<string, string>;
+            /**
+             * What one of a bundle holds, with its stock at the cart's location: a part
+             * `sold_out` is what the bundle can't be bought for. Null for a product that isn't a bundle, and on a ticket line.
+             */
+            parts: Item.Parts.Item[] | null;
             unit: Item.Unit;
             /** A decimal string without trailing zeros, such as "2" or "1.5". */
             quantity: string;
@@ -161,7 +181,10 @@ export namespace Cart {
             quantity_label: string;
             unit_price_cents: number;
             total_cents: number;
-            price_source: string;
+            /** `base`, or `subscription` for a subscriber's price. */
+            price_source: Item.PriceSource;
+            /** Set on a line the buyer subscribes to: pickup every this many weeks (51EAT-306). A cart holding one holds nothing else. */
+            subscription_frequency_weeks: number | null;
             /** Whether the product is offered at the cart's location, the cart's way; null before a location is chosen. */
             offered_here: boolean | null;
             /** False when the variant is archived or unpriced, or the product unpublished or without a tax code, or a ticket's tier is off sale: remove the line. */
@@ -198,6 +221,25 @@ export namespace Cart {
                 event_id: string;
             }
 
+            export type Parts = Parts.Item[];
+
+            export namespace Parts {
+                export interface Item {
+                    name: string;
+                    quantity_label: string;
+                    stock_status: Item.StockStatus | null;
+                }
+
+                export namespace Item {
+                    export const StockStatus = {
+                        InStock: "in_stock",
+                        SoldOut: "sold_out",
+                        Backorder: "backorder",
+                    } as const;
+                    export type StockStatus = (typeof StockStatus)[keyof typeof StockStatus];
+                }
+            }
+
             export interface Unit {
                 key: string;
                 singular: string;
@@ -209,6 +251,12 @@ export namespace Cart {
                 export type PriceSuffix = string | "each";
             }
 
+            /** `base`, or `subscription` for a subscriber's price. */
+            export const PriceSource = {
+                Base: "base",
+                Subscription: "subscription",
+            } as const;
+            export type PriceSource = (typeof PriceSource)[keyof typeof PriceSource];
             /** At the cart's location: `in_stock`, `sold_out` or `backorder`; null before a location is chosen, and on a ticket line. */
             export const StockStatus = {
                 InStock: "in_stock",

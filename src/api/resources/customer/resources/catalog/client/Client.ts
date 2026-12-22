@@ -26,7 +26,10 @@ export class CatalogClient {
      * The stores and stands buyers can use: the main store first, then the
      * other stores and the stands by name. Switched-off and archived
      * locations are left out, and so are extra stores the owner's plan
-     * doesn't cover. 404 unless the business is public.
+     * doesn't cover. Then the pop-ups taking pre-orders right now, soonest
+     * first (`kind` `pop_up`, with their dates in `pop_up`), except for app
+     * builds from before pop-up pre-orders. 404 unless the business is
+     * public.
      *
      * @param {FiveOneEat.customer.ListLocationsCatalogRequest} request
      * @param {CatalogClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -362,11 +365,12 @@ export class CatalogClient {
     }
 
     /**
-     * The pickup slots from a day, `days` of them (7 by default, 14 at most),
-     * each with whether every place is taken. Times are on the location's
-     * own clock. A location that doesn't take pickup orders at the moment
-     * has no slots. 404 unless the location is listed and its business is
-     * public.
+     * The pickup slots from a day (today, or a pop-up's first day when
+     * that's later), `days` of them (7 by default, 14 at most), each with
+     * whether every place is taken. Times are on the location's own clock. A
+     * location that doesn't take pickup orders at the moment has no slots.
+     * 404 unless the location is listed, or is a pop-up taking pre-orders,
+     * and its business is public.
      *
      * @param {FiveOneEat.customer.ListPickupSlotsCatalogRequest} request
      * @param {CatalogClient.RequestOptions} requestOptions - Request-specific configuration.

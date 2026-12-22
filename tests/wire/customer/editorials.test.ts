@@ -129,6 +129,7 @@ describe("EditorialsClient", () => {
                         {
                             id: "id",
                             title: "title",
+                            recurring: true,
                             notes: null,
                             address: null,
                             city: null,
@@ -137,7 +138,7 @@ describe("EditorialsClient", () => {
                             country: null,
                             latitude: null,
                             longitude: null,
-                            hours: { key: { isOpen: true, openTime: "openTime", closeTime: "closeTime" } },
+                            hours: { key: { isOpen: true, openTime: null, closeTime: null } },
                             starts_at: "2024-01-15T09:30:00Z",
                             ends_at: "2024-01-15T09:30:00Z",
                         },
