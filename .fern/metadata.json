@@ -5,10 +5,10 @@
     "generatorConfig": {
         "namespaceExport": "FiveOneEat"
     },
-    "originGitCommit": "bed63f00b39cb6dc1a87faef7a2197452bf5e2e4",
+    "originGitCommit": "615230b7f27ac1608c440e0327e8fbabe387f770",
     "originGitCommitIsDirty": false,
     "invokedBy": "manual",
-    "requestedVersion": "4.0.0",
+    "requestedVersion": "4.1.0",
     "ciProvider": null,
-    "sdkVersion": "4.0.0"
+    "sdkVersion": "4.1.0"
 }
