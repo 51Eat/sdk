@@ -26,6 +26,7 @@ describe("ExploreClient", () => {
                     {
                         id: "id",
                         title: "title",
+                        recurring: true,
                         notes: null,
                         address: null,
                         city: null,
@@ -34,7 +35,7 @@ describe("ExploreClient", () => {
                         country: null,
                         latitude: null,
                         longitude: null,
-                        hours: { key: { isOpen: true, openTime: "openTime", closeTime: "closeTime" } },
+                        hours: { key: { isOpen: true, openTime: null, closeTime: null } },
                         full_address: "full_address",
                         starts_at: "starts_at",
                         ends_at: "ends_at",
@@ -55,6 +56,21 @@ describe("ExploreClient", () => {
                 ],
                 stands: [
                     { id: "id", name: "name", address: null, city: null, state: null, latitude: 1.1, longitude: 1.1 },
+                ],
+                places: [
+                    {
+                        id: "id",
+                        kind: "store",
+                        name: "name",
+                        address: null,
+                        city: null,
+                        state: null,
+                        zipcode: null,
+                        latitude: 1.1,
+                        longitude: 1.1,
+                        starts_at: null,
+                        ends_at: null,
+                    },
                 ],
                 truncated: true,
                 bounds: { north: "north", south: "south", east: "east", west: "west" },

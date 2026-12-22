@@ -97,8 +97,8 @@ export class LocationsClient {
     }
 
     /**
-     * Answers 201. `kind` is `store` or `stand`. A Free plan has one store,
-     * the main one: a second is refused with a form error on `kind`.
+     * Answers 201. `kind` is `store` or `stand`. A store the owner's plan
+     * doesn't cover is refused with a form error on `kind`.
      *
      * @param {FiveOneEat.business.commerce.StoreLocationRequest} request
      * @param {LocationsClient.RequestOptions} requestOptions - Request-specific configuration.

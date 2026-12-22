@@ -22,6 +22,7 @@ import { MessagingClient } from "../resources/messaging/client/Client.js";
 import { ProductOrdersClient } from "../resources/productOrders/client/Client.js";
 import { PushNotificationsClient } from "../resources/pushNotifications/client/Client.js";
 import { StandsClient } from "../resources/stands/client/Client.js";
+import { SubscriptionsClient } from "../resources/subscriptions/client/Client.js";
 
 export declare namespace CustomerClient {
     export type Options = BaseClientOptions;
@@ -45,6 +46,7 @@ export class CustomerClient {
     protected _productOrders: ProductOrdersClient | undefined;
     protected _pushNotifications: PushNotificationsClient | undefined;
     protected _stands: StandsClient | undefined;
+    protected _subscriptions: SubscriptionsClient | undefined;
 
     constructor(options: CustomerClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
@@ -104,6 +106,10 @@ export class CustomerClient {
 
     public get stands(): StandsClient {
         return (this._stands ??= new StandsClient(this._options));
+    }
+
+    public get subscriptions(): SubscriptionsClient {
+        return (this._subscriptions ??= new SubscriptionsClient(this._options));
     }
 
     /**

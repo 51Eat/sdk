@@ -9,16 +9,17 @@ export interface BusinessMe {
     role: string;
     active_business?: FiveOneEat.BusinessSummary | undefined;
     businesses?: FiveOneEat.BusinessSummary[] | undefined;
-    /** Release flags (Laravel Pennant), the same as the web's. */
+    /** Release flags (Laravel Pennant), the same as the web's. `subscriptions` is whether the active business has buyer subscriptions switched on. */
     features: BusinessMe.Features;
 }
 
 export namespace BusinessMe {
     /**
-     * Release flags (Laravel Pennant), the same as the web's.
+     * Release flags (Laravel Pennant), the same as the web's. `subscriptions` is whether the active business has buyer subscriptions switched on.
      */
     export interface Features {
         markets: boolean;
         wholesale: boolean;
+        subscriptions: boolean;
     }
 }

@@ -2,15 +2,18 @@
 
 import type { BaseClientOptions } from "../../../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../../../BaseClient.js";
+import { BundlesClient } from "../resources/bundles/client/Client.js";
 import { CatalogClient } from "../resources/catalog/client/Client.js";
 import { DiscountsClient } from "../resources/discounts/client/Client.js";
 import { LocationsClient } from "../resources/locations/client/Client.js";
 import { OrdersClient } from "../resources/orders/client/Client.js";
+import { PopUpsClient } from "../resources/popUps/client/Client.js";
 import { ProductCategoriesClient } from "../resources/productCategories/client/Client.js";
 import { ProductImagesClient } from "../resources/productImages/client/Client.js";
 import { ProductsClient } from "../resources/products/client/Client.js";
 import { SellingClient } from "../resources/selling/client/Client.js";
 import { StockClient } from "../resources/stock/client/Client.js";
+import { SubscribersClient } from "../resources/subscribers/client/Client.js";
 import { VariantsClient } from "../resources/variants/client/Client.js";
 
 export declare namespace CommerceClient {
@@ -19,6 +22,7 @@ export declare namespace CommerceClient {
 
 export class CommerceClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<CommerceClient.Options>;
+    protected _bundles: BundlesClient | undefined;
     protected _productCategories: ProductCategoriesClient | undefined;
     protected _discounts: DiscountsClient | undefined;
     protected _locations: LocationsClient | undefined;
@@ -29,9 +33,15 @@ export class CommerceClient {
     protected _productImages: ProductImagesClient | undefined;
     protected _selling: SellingClient | undefined;
     protected _stock: StockClient | undefined;
+    protected _popUps: PopUpsClient | undefined;
+    protected _subscribers: SubscribersClient | undefined;
 
     constructor(options: CommerceClient.Options = {}) {
         this._options = normalizeClientOptionsWithAuth(options);
+    }
+
+    public get bundles(): BundlesClient {
+        return (this._bundles ??= new BundlesClient(this._options));
     }
 
     public get productCategories(): ProductCategoriesClient {
@@ -72,5 +82,13 @@ export class CommerceClient {
 
     public get stock(): StockClient {
         return (this._stock ??= new StockClient(this._options));
+    }
+
+    public get popUps(): PopUpsClient {
+        return (this._popUps ??= new PopUpsClient(this._options));
+    }
+
+    public get subscribers(): SubscribersClient {
+        return (this._subscribers ??= new SubscribersClient(this._options));
     }
 }

@@ -34,6 +34,12 @@ export class LinesClient {
      * variant's unit, a whole number of its `quantity_step`, from 1 to 1000
      * steps. Answers with the cart.
      *
+     * With `subscription_frequency_weeks`, the buyer subscribes to the
+     * variant for pickup every 1, 2 or 4 weeks, at the subscriber price: the
+     * buyer has to be signed in, the cart online and empty, and the seller
+     * offer the product that often. A cart holding a subscription takes
+     * nothing else (422).
+     *
      * On a tickets cart, `ticket_type_id` holds that many seats of the tier
      * for ten minutes, setting its line's quantity (1 to 10). A guest's
      * cart needs its buyer email first, and a Turnstile token

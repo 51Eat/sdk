@@ -124,11 +124,17 @@ export class CheckoutClient {
      * 409, `tax_not_collected` 422, `tax_unavailable` 503, `below_minimum`
      * 422, `payment_in_progress` 409, `captcha_required` 428 (render
      * Turnstile with action `checkout` and send `captcha_token`),
-     * `too_many_unfinished_orders` 429, `payment_failed` 402, and
+     * `too_many_unfinished_orders` 429, `payment_failed` 402,
      * `guest_cart_signed_in` 403 (a signed-in buyer sent a guest's tickets
-     * cart token; open their own cart). A tickets cart needs the quote's
-     * `clickwrap.terms_version` sent as `terms_version`, or answers 422 with
-     * a `terms_version` validation error.
+     * cart token; open their own cart), and, for a subscription,
+     * `subscription_terms_changed` 409 (with the new `quote`: show its
+     * disclosure and ask the buyer to agree again). A tickets cart needs the
+     * quote's `clickwrap.terms_version` sent as `terms_version`, or answers
+     * 422 with a `terms_version` validation error.
+     *
+     * A cart holding a subscription needs a signed-in buyer,
+     * `subscription_consent` true and `subscription_terms_digest` from the
+     * quote (422 otherwise); its card is saved for the deliveries.
      *
      * Send a new `Idempotency-Key` for each tap: a retry with the same key
      * gets the first answer back.

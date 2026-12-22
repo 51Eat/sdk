@@ -25,7 +25,7 @@ describe("AuthClient", () => {
                     phone: "phone",
                     role: "role",
                     avatar_url: "avatar_url",
-                    features: { markets: true, wholesale: true },
+                    features: { markets: true, wholesale: true, subscriptions: true },
                     terms: { upcoming: null },
                 },
             },
@@ -96,7 +96,7 @@ describe("AuthClient", () => {
                     phone: "phone",
                     role: "role",
                     avatar_url: "avatar_url",
-                    features: { markets: true, wholesale: true },
+                    features: { markets: true, wholesale: true, subscriptions: true },
                     terms: { upcoming: null },
                 },
             },
@@ -274,7 +274,7 @@ describe("AuthClient", () => {
                     ],
                 },
                 businesses: [{ id: "id", name: "name", handle: "handle", logo: null, logo_url: null }],
-                features: { markets: true, wholesale: true },
+                features: { markets: true, wholesale: true, subscriptions: true },
             },
         };
 
@@ -388,7 +388,7 @@ describe("AuthClient", () => {
                     ],
                 },
                 businesses: [{ id: "id", name: "name", handle: "handle", logo: null, logo_url: null }],
-                features: { markets: true, wholesale: true },
+                features: { markets: true, wholesale: true, subscriptions: true },
             },
         };
 

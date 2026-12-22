@@ -4,8 +4,7 @@
  * @example
  *     {
  *         product: "product",
- *         name: "name",
- *         tax_code: "tax_code"
+ *         name: "name"
  *     }
  */
 export interface UpdateProductRequest {
@@ -14,8 +13,8 @@ export interface UpdateProductRequest {
     name: string;
     description?: string | null;
     is_active?: boolean;
-    /** Required, except for a bundle, which takes none: its code comes from what's in it. */
-    tax_code: string;
+    /** What kind of item this is, for tax: a Stripe tax code from the catalog options. Required, except for a bundle, whose code is worked out from its items: send none for a bundle. */
+    tax_code?: string;
     product_category_id?: string | null;
     metadata?: Record<string, unknown> | null;
     ingredients?: string | null;

@@ -6,11 +6,21 @@ export interface ExploreResponse {
     businesses: FiveOneEat.ExploreBusiness[];
     temporary_locations: FiveOneEat.ExploreTemporaryLocation[];
     events: FiveOneEat.ExploreEvent[];
+    /** Payable stands only, as older builds expect. `places` has every stand. */
     stands: FiveOneEat.ExploreStand[];
     /**
-     * More businesses or events matched than were returned; only the
-     * most-saved businesses and the soonest events came back. Zooming in
-     * narrows the bounds.
+     * Every place a buyer can visit other than a business's own
+     * address, each its own pin: stores beyond the main one, stands
+     * and pop-ups (51EAT-436), under the same filters as the other
+     * pins. With `open_now`, only live pop-ups and always-open stands
+     * of businesses in season; extra stores are left out. Pop-ups are
+     * also in `temporary_locations`, and payable stands in `stands`.
+     */
+    places: FiveOneEat.ExplorePlace[];
+    /**
+     * More businesses, events or places matched than were returned;
+     * only the most-saved businesses, the soonest events and the
+     * soonest pop-ups came back. Zooming in narrows the bounds.
      */
     truncated: boolean;
     bounds: ExploreResponse.Bounds;

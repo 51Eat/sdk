@@ -8,7 +8,12 @@ export interface CustomerUser {
     phone: string | null;
     role: string;
     avatar_url: string | null;
-    /** Release flags (Laravel Pennant), the same as the web's. */
+    /**
+     * Release flags (Laravel Pennant), the same as the web's. `subscriptions` is whether to show My subscriptions:
+     * the active business has buyer subscriptions switched on, or the buyer has a subscription that hasn't ended
+     * (active or paused), so they can always manage or cancel it. It never opens signups; a product's offer says that.
+     * The web shows its My subscriptions link by the same rule (`my_subscriptions` in its features).
+     */
     features: CustomerUser.Features;
     /**
      * The Terms of Service, for an in-app notice before a change (buyer ToS §13). `upcoming` is null
@@ -20,11 +25,15 @@ export interface CustomerUser {
 
 export namespace CustomerUser {
     /**
-     * Release flags (Laravel Pennant), the same as the web's.
+     * Release flags (Laravel Pennant), the same as the web's. `subscriptions` is whether to show My subscriptions:
+     * the active business has buyer subscriptions switched on, or the buyer has a subscription that hasn't ended
+     * (active or paused), so they can always manage or cancel it. It never opens signups; a product's offer says that.
+     * The web shows its My subscriptions link by the same rule (`my_subscriptions` in its features).
      */
     export interface Features {
         markets: boolean;
         wholesale: boolean;
+        subscriptions: boolean;
     }
 
     /**

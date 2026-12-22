@@ -136,6 +136,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 event: { id: "id", title: "title", starts_at: "starts_at", cancelled_at: "cancelled_at" },
                 tickets: [
                     {
@@ -313,6 +314,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 event: { id: "id", title: "title", starts_at: "starts_at", cancelled_at: "cancelled_at" },
                 tickets: [
                     {
@@ -521,6 +523,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 event: { id: "id", title: "title", starts_at: "starts_at", cancelled_at: "cancelled_at" },
                 tickets: [
                     {
@@ -738,6 +741,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 event: { id: "id", title: "title", starts_at: "starts_at", cancelled_at: "cancelled_at" },
                 tickets: [
                     {
@@ -960,6 +964,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 event: { id: "id", title: "title", starts_at: "starts_at", cancelled_at: "cancelled_at" },
                 tickets: [
                     {
@@ -1168,6 +1173,7 @@ describe("OrdersClient", () => {
                     timezone: "timezone",
                     address: { line1: null, city: null, state: null, zipcode: null, country: null },
                 },
+                restock_location_id: "restock_location_id",
                 event: { id: "id", title: "title", starts_at: "starts_at", cancelled_at: "cancelled_at" },
                 tickets: [
                     {
