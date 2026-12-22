@@ -9,7 +9,12 @@ export interface CatalogProduct {
      * comes from its items.
      */
     kind: CatalogProduct.Kind;
-    /** What one bundle holds, in order; null for a product that isn't a bundle. */
+    /**
+     * What one bundle holds, in order; null for a product that isn't a bundle. Each part names its
+     * product, so a page can open it by `slug`; a part that isn't sold on its own there is a 404.
+     * `quantity` is one bundle's worth in the part's unit, a decimal string such as "2" or "0.5";
+     * `image` is the part's product's first photo, or null.
+     */
     parts: CatalogProduct.Parts.Item[] | null;
     /** Plain text: no HTML and no Markdown. It may hold line breaks. */
     description: string | null;
@@ -57,6 +62,20 @@ export namespace CatalogProduct {
         export interface Item {
             name: string;
             quantity_label: string;
+            product_id: string;
+            slug: string;
+            quantity: string;
+            image: Item.Image | null;
+        }
+
+        export namespace Item {
+            export interface Image {
+                url: string;
+                srcset: string | null;
+                width: number | null;
+                height: number | null;
+                alt_text: string;
+            }
         }
     }
 

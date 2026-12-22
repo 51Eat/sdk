@@ -36,6 +36,11 @@ export interface BuyerOrder {
      */
     all_in_prices: boolean;
     /**
+     * The subscription this order started at checkout (51EAT-306), so its page can say where to cancel
+     * (My subscriptions); null for any other order, a subscription delivery's included.
+     */
+    subscription: BuyerOrder.Subscription | null;
+    /**
      * The sales tax as one row, labelled as it reads on the screen: on a ticket order the tax on the
      * tickets plus the tax on the booking fee ("Sales tax on the tickets" when no booking fee was charged); elsewhere the sales tax on the items.
      */
@@ -176,6 +181,14 @@ export namespace BuyerOrder {
         refund_waits_on_dispute: boolean;
         refunded_in_full: string;
         change_refund_note: string | null;
+    }
+
+    /**
+     * The subscription this order started at checkout (51EAT-306), so its page can say where to cancel
+     * (My subscriptions); null for any other order, a subscription delivery's included.
+     */
+    export interface Subscription {
+        frequency_weeks: number;
     }
 
     /**

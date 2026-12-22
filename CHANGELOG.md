@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.1.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at 615230b7 (51Eat/web#669: bundle parts and the subscription an order started), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 43e83f51...). Additive only: no method, parameter, request type, response field or package export of 4.0.0 changed or was removed.
+
+### Added
+
+- Each `CatalogProduct.parts` item names its product: `product_id` and `slug` (`string`), `quantity` (`string`, one bundle's worth in the part's unit, such as `"2"` or `"0.5"`) and `image` (`CatalogProduct.Parts.Item.Image | null`, the product's first photo). A page can list a bundle's parts with their photos and open each part by `slug`. Methods whose return type gains them: `customer.catalog.listProducts` and `customer.catalog.getProduct`.
+- `BuyerOrder.subscription` (`{ frequency_weeks: number } | null`): the subscription the order started at checkout, so the order page can say where to cancel. It is null for any other order, a subscription delivery's included. Methods whose responses gain it: `commerce.orders.list` and `.get`, and `customer.productOrders.list` and `.get`.
+- A value of either type built by hand, such as a test fixture, needs the new fields.
+
 ## 4.0.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at bed63f00 (Release C: pop-ups, store limit, subscriptions, bundles and the terms changes), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 ec59f6f8...). Major version because of the two type-level breaks below. Both are on response types: no method, parameter, request type or package export of 3.3.0 was removed or renamed, and no request type became stricter.
