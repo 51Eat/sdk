@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         menu: "menu"
  *     }
  */
 export interface DeleteMenusRequest {
+    /** The business ID */
+    business: string;
     /** The menu ID */
     menu: string;
 }

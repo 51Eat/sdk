@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         conversation: "550e8400-e29b-41d4-a716-446655440000"
  *     }
  */
 export interface ListMessagesRequest {
+    /** The business ID */
+    business: string;
     /** The conversation ID */
     conversation: string;
     page?: number | null;

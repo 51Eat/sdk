@@ -2,9 +2,13 @@
 
 /**
  * @example
- *     {}
+ *     {
+ *         business: "business"
+ *     }
  */
 export interface ListProductOrdersRequest {
+    /** The business ID */
+    business: string;
     payment_status?: string;
     fulfillment_status?: string;
 }

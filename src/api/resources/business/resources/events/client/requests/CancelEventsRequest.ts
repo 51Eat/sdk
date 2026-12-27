@@ -4,10 +4,13 @@
  * @example
  *     {
  *         "Idempotency-Key": "Idempotency-Key",
+ *         business: "business",
  *         event: "event"
  *     }
  */
 export interface CancelEventsRequest {
+    /** The business ID */
+    business: string;
     /** The event ID */
     event: string;
     /** Required, 1–255 characters, new for each cancellation you mean to make. */

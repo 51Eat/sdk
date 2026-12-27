@@ -21,7 +21,7 @@ export declare namespace CheckInClient {
 export class CheckInClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<CheckInClient.Options>;
 
-    constructor(options: CheckInClient.Options = {}) {
+    constructor(options: CheckInClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -39,6 +39,7 @@ export class CheckInClient {
      *
      * @example
      *     await client.business.events.checkIn.lookup({
+     *         business: "business",
      *         event: "event",
      *         qr_data: "qr_data"
      *     })
@@ -54,7 +55,7 @@ export class CheckInClient {
         request: FiveOneEat.business.events.LookupTicketRequest,
         requestOptions?: CheckInClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.events.LookupCheckInResponse>> {
-        const { event, ..._body } = request;
+        const { business, event, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -66,7 +67,7 @@ export class CheckInClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(event)}/check-in/lookup`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(event)}/check-in/lookup`,
             ),
             method: "POST",
             headers: _headers,
@@ -113,7 +114,7 @@ export class CheckInClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/events/{event}/check-in/lookup",
+            "/businesses/{business}/events/{event}/check-in/lookup",
         );
     }
 
@@ -134,6 +135,7 @@ export class CheckInClient {
      *
      * @example
      *     await client.business.events.checkIn.scan({
+     *         business: "business",
      *         event: "event",
      *         qr_data: "qr_data"
      *     })
@@ -149,7 +151,7 @@ export class CheckInClient {
         request: FiveOneEat.business.events.ScanTicketRequest,
         requestOptions?: CheckInClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.events.ScanCheckInResponse>> {
-        const { event, ..._body } = request;
+        const { business, event, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -161,7 +163,7 @@ export class CheckInClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(event)}/check-in/scan`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(event)}/check-in/scan`,
             ),
             method: "POST",
             headers: _headers,
@@ -208,7 +210,7 @@ export class CheckInClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/events/{event}/check-in/scan",
+            "/businesses/{business}/events/{event}/check-in/scan",
         );
     }
 
@@ -225,6 +227,7 @@ export class CheckInClient {
      *
      * @example
      *     await client.business.events.checkIn.stats({
+     *         business: "business",
      *         event: "event"
      *     })
      */
@@ -239,7 +242,7 @@ export class CheckInClient {
         request: FiveOneEat.business.events.StatsCheckInRequest,
         requestOptions?: CheckInClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.events.StatsCheckInResponse>> {
-        const { event } = request;
+        const { business, event } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -251,7 +254,7 @@ export class CheckInClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(event)}/check-in/stats`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(event)}/check-in/stats`,
             ),
             method: "GET",
             headers: _headers,
@@ -295,7 +298,7 @@ export class CheckInClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/events/{event}/check-in/stats",
+            "/businesses/{business}/events/{event}/check-in/stats",
         );
     }
 
@@ -313,6 +316,7 @@ export class CheckInClient {
      *
      * @example
      *     await client.business.events.checkIn.recent({
+     *         business: "business",
      *         event: "event"
      *     })
      */
@@ -327,7 +331,7 @@ export class CheckInClient {
         request: FiveOneEat.business.events.RecentCheckInRequest,
         requestOptions?: CheckInClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.events.RecentCheckInResponse>> {
-        const { event } = request;
+        const { business, event } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -339,7 +343,7 @@ export class CheckInClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(event)}/check-in/recent`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(event)}/check-in/recent`,
             ),
             method: "GET",
             headers: _headers,
@@ -383,7 +387,7 @@ export class CheckInClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/events/{event}/check-in/recent",
+            "/businesses/{business}/events/{event}/check-in/recent",
         );
     }
 }

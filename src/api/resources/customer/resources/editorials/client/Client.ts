@@ -18,7 +18,7 @@ export declare namespace EditorialsClient {
 export class EditorialsClient {
     protected readonly _options: NormalizedClientOptions<EditorialsClient.Options>;
 
-    constructor(options: EditorialsClient.Options = {}) {
+    constructor(options: EditorialsClient.Options) {
         this._options = normalizeClientOptions(options);
     }
 

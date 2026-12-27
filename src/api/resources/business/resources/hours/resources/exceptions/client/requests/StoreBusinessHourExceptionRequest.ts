@@ -3,11 +3,14 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         starts_on: "2024-01-15T09:30:00Z",
  *         is_closed: true
  *     }
  */
 export interface StoreBusinessHourExceptionRequest {
+    /** The business ID */
+    business: string;
     starts_on: string;
     ends_on?: string | null;
     is_closed: boolean;

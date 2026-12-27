@@ -3,9 +3,12 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         certification_ids: [1]
  *     }
  */
 export interface SyncCertificationsRequest {
+    /** The business ID */
+    business: string;
     certification_ids: number[];
 }

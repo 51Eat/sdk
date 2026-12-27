@@ -18,7 +18,7 @@ export declare namespace AdsClient {
 export class AdsClient {
     protected readonly _options: NormalizedClientOptions<AdsClient.Options>;
 
-    constructor(options: AdsClient.Options = {}) {
+    constructor(options: AdsClient.Options) {
         this._options = normalizeClientOptions(options);
     }
 

@@ -7,7 +7,12 @@ import { mockServerPool } from "../mock-server/MockServerPool";
 describe("CustomerCommunitiesClient", () => {
     test("listCommunities (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: [
@@ -41,7 +46,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("listCommunities (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -60,7 +70,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("getCommunityFeed (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {
@@ -100,7 +115,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("getCommunityFeed (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -119,7 +139,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("listCommunityReportReasons", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { data: [{ value: "value", label: "label" }] };
 
@@ -137,7 +162,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("getCommunityPost (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {
@@ -174,7 +204,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("getCommunityPost (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -195,7 +230,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("deleteCommunityPost (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         server.mockEndpoint().delete("/customer/communities/posts/post").respondWith().statusCode(200).build();
 
@@ -207,7 +247,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("deleteCommunityPost (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -228,7 +273,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("deleteCommunityPost (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -249,7 +299,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("deleteCommunityPost (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -270,7 +325,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("updateCommunityPost (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { title: "title" };
         const rawResponseBody = {
             data: {
@@ -309,7 +369,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("updateCommunityPost (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { title: "foo" };
         const rawResponseBody = { key: "value" };
 
@@ -332,7 +397,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("updateCommunityPost (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { title: "foo" };
         const rawResponseBody = { key: "value" };
 
@@ -355,7 +425,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("updateCommunityPost (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { title: "foo" };
         const rawResponseBody = { key: "value" };
 
@@ -378,7 +453,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("updateCommunityPost (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { title: "foo" };
         const rawResponseBody = { key: "value" };
 
@@ -401,7 +481,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("updateCommunityPost (6)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { title: "foo" };
         const rawResponseBody = { key: "value" };
 
@@ -424,7 +509,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("listCommunityPostComments (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {
@@ -460,7 +550,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("listCommunityPostComments (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -481,7 +576,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("createCommunityPostComment (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { body: "body" };
         const rawResponseBody = {
             data: {
@@ -514,7 +614,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("createCommunityPostComment (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { body: "body" };
         const rawResponseBody = { key: "value" };
 
@@ -537,7 +642,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("createCommunityPostComment (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { body: "body" };
         const rawResponseBody = { key: "value" };
 
@@ -560,7 +670,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("createCommunityPostComment (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { body: "body" };
         const rawResponseBody = { key: "value" };
 
@@ -583,7 +698,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("createCommunityPostComment (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { body: "body" };
         const rawResponseBody = { key: "value" };
 
@@ -606,7 +726,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("createCommunityPostComment (6)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { body: "body" };
         const rawResponseBody = { key: "value" };
 
@@ -629,7 +754,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("setCommunityUsername (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { username: "username" };
         const rawResponseBody = { username: "username" };
 
@@ -650,7 +780,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("setCommunityUsername (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { username: "username" };
         const rawResponseBody = { key: "value" };
 
@@ -672,7 +807,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("setCommunityUsername (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { username: "username" };
         const rawResponseBody = { key: "value" };
 
@@ -694,7 +834,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("setCommunityUsername (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { username: "username" };
         const rawResponseBody = { key: "value" };
 
@@ -716,7 +861,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("listBlockedCommunityUsers (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { data: [{ id: "id", username: "username" }] };
 
@@ -734,7 +884,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("listBlockedCommunityUsers (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -753,7 +908,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("blockCommunityUser (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { user_id: "user_id" };
 
         server
@@ -772,7 +932,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("blockCommunityUser (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { user_id: "user_id" };
         const rawResponseBody = { key: "value" };
 
@@ -794,7 +959,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("blockCommunityUser (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { user_id: "user_id" };
         const rawResponseBody = { key: "value" };
 
@@ -816,7 +986,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("blockCommunityUser (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { user_id: "user_id" };
         const rawResponseBody = { key: "value" };
 
@@ -838,7 +1013,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("unblockCommunityUser (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         server.mockEndpoint().delete("/customer/communities/blocks/user").respondWith().statusCode(200).build();
 
@@ -850,7 +1030,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("unblockCommunityUser (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -871,7 +1056,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("unblockCommunityUser (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -892,7 +1082,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("reportCommunityContent (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { type: "post", id: "id", reason: "spam" };
         const rawResponseBody = { reported: true };
 
@@ -915,7 +1110,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("reportCommunityContent (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { type: "post", id: "id", reason: "spam" };
         const rawResponseBody = { key: "value" };
 
@@ -939,7 +1139,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("reportCommunityContent (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { type: "post", id: "id", reason: "spam" };
         const rawResponseBody = { key: "value" };
 
@@ -963,7 +1168,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("reportCommunityContent (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { type: "post", id: "id", reason: "spam" };
         const rawResponseBody = { key: "value" };
 
@@ -987,7 +1197,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("reportCommunityContent (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { type: "post", id: "id", reason: "spam" };
         const rawResponseBody = { key: "value" };
 
@@ -1011,7 +1226,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("voteOnCommunityPost (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { value: 1 };
         const rawResponseBody = { score: 1, my_vote: 1 };
 
@@ -1035,7 +1255,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("voteOnCommunityPost (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { value: 1 };
         const rawResponseBody = { key: "value" };
 
@@ -1060,7 +1285,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("voteOnCommunityPost (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { value: 1 };
         const rawResponseBody = { key: "value" };
 
@@ -1085,7 +1315,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("voteOnCommunityPost (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { value: 1 };
         const rawResponseBody = { key: "value" };
 
@@ -1110,7 +1345,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("voteOnCommunityPost (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { value: 1 };
         const rawResponseBody = { key: "value" };
 
@@ -1135,7 +1375,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("voteOnCommunityPost (6)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { value: 1 };
         const rawResponseBody = { key: "value" };
 
@@ -1160,7 +1405,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("moderateCommunityPost (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = {
             data: {
@@ -1198,7 +1448,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("moderateCommunityPost (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
@@ -1220,7 +1475,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("moderateCommunityPost (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
@@ -1242,7 +1502,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("moderateCommunityPost (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
@@ -1264,7 +1529,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("moderateCommunityPost (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
@@ -1286,7 +1556,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("voteOnCommunityComment (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { value: 1 };
         const rawResponseBody = { score: 1, my_vote: 1 };
 
@@ -1310,7 +1585,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("voteOnCommunityComment (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { value: 1 };
         const rawResponseBody = { key: "value" };
 
@@ -1335,7 +1615,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("voteOnCommunityComment (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { value: 1 };
         const rawResponseBody = { key: "value" };
 
@@ -1360,7 +1645,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("voteOnCommunityComment (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { value: 1 };
         const rawResponseBody = { key: "value" };
 
@@ -1385,7 +1675,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("voteOnCommunityComment (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { value: 1 };
         const rawResponseBody = { key: "value" };
 
@@ -1410,7 +1705,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("voteOnCommunityComment (6)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { value: 1 };
         const rawResponseBody = { key: "value" };
 
@@ -1435,7 +1735,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("deleteCommunityComment (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         server.mockEndpoint().delete("/customer/communities/comments/comment").respondWith().statusCode(200).build();
 
@@ -1447,7 +1752,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("deleteCommunityComment (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -1468,7 +1778,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("deleteCommunityComment (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -1489,7 +1804,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("deleteCommunityComment (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -1510,7 +1830,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("joinCommunity (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { is_member: true };
 
@@ -1530,7 +1855,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("joinCommunity (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -1551,7 +1881,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("joinCommunity (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -1572,7 +1907,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("leaveCommunity (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         server
             .mockEndpoint()
@@ -1589,7 +1929,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("leaveCommunity (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -1610,7 +1955,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("listCommunityPosts (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {
@@ -1652,7 +2002,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("listCommunityPosts (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -1673,7 +2028,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("banCommunityMember (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { user_id: "user_id" };
 
         server
@@ -1693,7 +2053,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("banCommunityMember (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { user_id: "user_id" };
         const rawResponseBody = { key: "value" };
 
@@ -1716,7 +2081,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("banCommunityMember (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { user_id: "user_id" };
         const rawResponseBody = { key: "value" };
 
@@ -1739,7 +2109,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("banCommunityMember (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { user_id: "user_id" };
         const rawResponseBody = { key: "value" };
 
@@ -1762,7 +2137,12 @@ describe("CustomerCommunitiesClient", () => {
 
     test("getCommunity", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {

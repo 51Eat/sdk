@@ -7,7 +7,12 @@ import { mockServerPool } from "../../mock-server/MockServerPool";
 describe("PushNotificationsClient", () => {
     test("register (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { token: "token" };
         const rawResponseBody = {
             id: "id",
@@ -34,7 +39,12 @@ describe("PushNotificationsClient", () => {
 
     test("register (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { token: "token" };
         const rawResponseBody = { key: "value" };
 
@@ -56,7 +66,12 @@ describe("PushNotificationsClient", () => {
 
     test("register (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { token: "token" };
         const rawResponseBody = { key: "value" };
 
@@ -78,7 +93,12 @@ describe("PushNotificationsClient", () => {
 
     test("unregister (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         server.mockEndpoint().delete("/business/push-tokens").respondWith().statusCode(200).build();
 
@@ -90,7 +110,12 @@ describe("PushNotificationsClient", () => {
 
     test("unregister (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -111,7 +136,12 @@ describe("PushNotificationsClient", () => {
 
     test("unregister (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 

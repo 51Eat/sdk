@@ -28,7 +28,7 @@ export class MeClient {
     protected _addresses: AddressesClient | undefined;
     protected _paymentMethods: PaymentMethodsClient | undefined;
 
-    constructor(options: MeClient.Options = {}) {
+    constructor(options: MeClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

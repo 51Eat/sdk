@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         photo: "photo"
  *     }
  */
 export interface UpdateGalleryPhotoRequest {
+    /** The business ID */
+    business: string;
     /** The photo ID */
     photo: string;
     alt_text?: string | null;

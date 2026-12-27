@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         event: "event"
  *     }
  */
 export interface UpdateEventRequest {
+    /** The business ID */
+    business: string;
     /** The event ID */
     event: string;
     title?: string;

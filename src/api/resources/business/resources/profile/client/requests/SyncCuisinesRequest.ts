@@ -3,9 +3,12 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         cuisine_ids: [1]
  *     }
  */
 export interface SyncCuisinesRequest {
+    /** The business ID */
+    business: string;
     cuisine_ids: number[];
 }

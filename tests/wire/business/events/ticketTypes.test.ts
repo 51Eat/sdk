@@ -7,7 +7,12 @@ import { mockServerPool } from "../../../mock-server/MockServerPool";
 describe("TicketTypesClient", () => {
     test("list (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: [
@@ -35,13 +40,14 @@ describe("TicketTypesClient", () => {
 
         server
             .mockEndpoint()
-            .get("/business/events/event/ticket-types")
+            .get("/businesses/business/events/event/ticket-types")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.business.events.ticketTypes.list({
+            business: "business",
             event: "event",
         });
         expect(response).toEqual(rawResponseBody);
@@ -49,13 +55,18 @@ describe("TicketTypesClient", () => {
 
     test("list (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/events/event/ticket-types")
+            .get("/businesses/business/events/event/ticket-types")
             .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
@@ -63,6 +74,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.list({
+                business: "business",
                 event: "event",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
@@ -70,13 +82,18 @@ describe("TicketTypesClient", () => {
 
     test("list (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/events/event/ticket-types")
+            .get("/businesses/business/events/event/ticket-types")
             .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
@@ -84,6 +101,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.list({
+                business: "business",
                 event: "event",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
@@ -91,13 +109,18 @@ describe("TicketTypesClient", () => {
 
     test("list (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/events/event/ticket-types")
+            .get("/businesses/business/events/event/ticket-types")
             .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
@@ -105,6 +128,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.list({
+                business: "business",
                 event: "event",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
@@ -112,13 +136,18 @@ describe("TicketTypesClient", () => {
 
     test("list (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/events/event/ticket-types")
+            .get("/businesses/business/events/event/ticket-types")
             .respondWith()
             .statusCode(422)
             .jsonBody(rawResponseBody)
@@ -126,6 +155,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.list({
+                business: "business",
                 event: "event",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
@@ -133,7 +163,12 @@ describe("TicketTypesClient", () => {
 
     test("create (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name", price: 1.1, quantity_available: 1 };
         const rawResponseBody = {
             data: {
@@ -159,7 +194,7 @@ describe("TicketTypesClient", () => {
 
         server
             .mockEndpoint()
-            .post("/business/events/event/ticket-types")
+            .post("/businesses/business/events/event/ticket-types")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
@@ -167,6 +202,7 @@ describe("TicketTypesClient", () => {
             .build();
 
         const response = await client.business.events.ticketTypes.create({
+            business: "business",
             event: "event",
             name: "name",
             price: 1.1,
@@ -177,13 +213,18 @@ describe("TicketTypesClient", () => {
 
     test("create (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name", price: 9999.99, quantity_available: 10000 };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/events/event/ticket-types")
+            .post("/businesses/business/events/event/ticket-types")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(401)
@@ -192,6 +233,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.create({
+                business: "business",
                 event: "event",
                 name: "name",
                 price: 9999.99,
@@ -202,13 +244,18 @@ describe("TicketTypesClient", () => {
 
     test("create (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name", price: 9999.99, quantity_available: 10000 };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/events/event/ticket-types")
+            .post("/businesses/business/events/event/ticket-types")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(403)
@@ -217,6 +264,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.create({
+                business: "business",
                 event: "event",
                 name: "name",
                 price: 9999.99,
@@ -227,13 +275,18 @@ describe("TicketTypesClient", () => {
 
     test("create (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name", price: 9999.99, quantity_available: 10000 };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/events/event/ticket-types")
+            .post("/businesses/business/events/event/ticket-types")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(404)
@@ -242,6 +295,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.create({
+                business: "business",
                 event: "event",
                 name: "name",
                 price: 9999.99,
@@ -252,13 +306,18 @@ describe("TicketTypesClient", () => {
 
     test("create (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name", price: 9999.99, quantity_available: 10000 };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/events/event/ticket-types")
+            .post("/businesses/business/events/event/ticket-types")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(422)
@@ -267,6 +326,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.create({
+                business: "business",
                 event: "event",
                 name: "name",
                 price: 9999.99,
@@ -277,7 +337,12 @@ describe("TicketTypesClient", () => {
 
     test("get (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {
@@ -303,13 +368,14 @@ describe("TicketTypesClient", () => {
 
         server
             .mockEndpoint()
-            .get("/business/ticket-types/ticketType")
+            .get("/businesses/business/ticket-types/ticketType")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.business.events.ticketTypes.get({
+            business: "business",
             ticketType: "ticketType",
         });
         expect(response).toEqual(rawResponseBody);
@@ -317,13 +383,18 @@ describe("TicketTypesClient", () => {
 
     test("get (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/ticket-types/ticketType")
+            .get("/businesses/business/ticket-types/ticketType")
             .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
@@ -331,6 +402,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.get({
+                business: "business",
                 ticketType: "ticketType",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
@@ -338,13 +410,18 @@ describe("TicketTypesClient", () => {
 
     test("get (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/ticket-types/ticketType")
+            .get("/businesses/business/ticket-types/ticketType")
             .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
@@ -352,6 +429,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.get({
+                business: "business",
                 ticketType: "ticketType",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
@@ -359,13 +437,18 @@ describe("TicketTypesClient", () => {
 
     test("get (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/ticket-types/ticketType")
+            .get("/businesses/business/ticket-types/ticketType")
             .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
@@ -373,6 +456,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.get({
+                business: "business",
                 ticketType: "ticketType",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
@@ -380,13 +464,18 @@ describe("TicketTypesClient", () => {
 
     test("get (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/ticket-types/ticketType")
+            .get("/businesses/business/ticket-types/ticketType")
             .respondWith()
             .statusCode(422)
             .jsonBody(rawResponseBody)
@@ -394,6 +483,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.get({
+                business: "business",
                 ticketType: "ticketType",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
@@ -401,7 +491,12 @@ describe("TicketTypesClient", () => {
 
     test("update (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = {
             data: {
@@ -427,7 +522,7 @@ describe("TicketTypesClient", () => {
 
         server
             .mockEndpoint()
-            .put("/business/ticket-types/ticketType")
+            .put("/businesses/business/ticket-types/ticketType")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
@@ -435,6 +530,7 @@ describe("TicketTypesClient", () => {
             .build();
 
         const response = await client.business.events.ticketTypes.update({
+            business: "business",
             ticketType: "ticketType",
         });
         expect(response).toEqual(rawResponseBody);
@@ -442,13 +538,18 @@ describe("TicketTypesClient", () => {
 
     test("update (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/ticket-types/ticketType")
+            .put("/businesses/business/ticket-types/ticketType")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(401)
@@ -457,6 +558,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.update({
+                business: "business",
                 ticketType: "ticketType",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
@@ -464,13 +566,18 @@ describe("TicketTypesClient", () => {
 
     test("update (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/ticket-types/ticketType")
+            .put("/businesses/business/ticket-types/ticketType")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(403)
@@ -479,6 +586,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.update({
+                business: "business",
                 ticketType: "ticketType",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
@@ -486,13 +594,18 @@ describe("TicketTypesClient", () => {
 
     test("update (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/ticket-types/ticketType")
+            .put("/businesses/business/ticket-types/ticketType")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(404)
@@ -501,6 +614,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.update({
+                business: "business",
                 ticketType: "ticketType",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
@@ -508,13 +622,18 @@ describe("TicketTypesClient", () => {
 
     test("update (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/ticket-types/ticketType")
+            .put("/businesses/business/ticket-types/ticketType")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(422)
@@ -523,6 +642,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.update({
+                business: "business",
                 ticketType: "ticketType",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
@@ -530,19 +650,25 @@ describe("TicketTypesClient", () => {
 
     test("delete (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { message: "Ticket type deleted successfully." };
 
         server
             .mockEndpoint()
-            .delete("/business/ticket-types/ticketType")
+            .delete("/businesses/business/ticket-types/ticketType")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.business.events.ticketTypes.delete({
+            business: "business",
             ticketType: "ticketType",
         });
         expect(response).toEqual(rawResponseBody);
@@ -550,13 +676,18 @@ describe("TicketTypesClient", () => {
 
     test("delete (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .delete("/business/ticket-types/ticketType")
+            .delete("/businesses/business/ticket-types/ticketType")
             .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
@@ -564,6 +695,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.delete({
+                business: "business",
                 ticketType: "ticketType",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
@@ -571,13 +703,18 @@ describe("TicketTypesClient", () => {
 
     test("delete (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .delete("/business/ticket-types/ticketType")
+            .delete("/businesses/business/ticket-types/ticketType")
             .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
@@ -585,6 +722,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.delete({
+                business: "business",
                 ticketType: "ticketType",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
@@ -592,13 +730,18 @@ describe("TicketTypesClient", () => {
 
     test("delete (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .delete("/business/ticket-types/ticketType")
+            .delete("/businesses/business/ticket-types/ticketType")
             .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
@@ -606,6 +749,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.delete({
+                business: "business",
                 ticketType: "ticketType",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
@@ -613,13 +757,18 @@ describe("TicketTypesClient", () => {
 
     test("delete (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .delete("/business/ticket-types/ticketType")
+            .delete("/businesses/business/ticket-types/ticketType")
             .respondWith()
             .statusCode(422)
             .jsonBody(rawResponseBody)
@@ -627,6 +776,7 @@ describe("TicketTypesClient", () => {
 
         await expect(async () => {
             return await client.business.events.ticketTypes.delete({
+                business: "business",
                 ticketType: "ticketType",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);

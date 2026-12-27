@@ -2,9 +2,13 @@
 
 /**
  * @example
- *     {}
+ *     {
+ *         business: "business"
+ *     }
  */
 export interface UpdateShippingAccountRequest {
+    /** The business ID */
+    business: string;
     ship_from_name?: string | null;
     ship_from_phone?: string | null;
     live_rates_enabled?: boolean;

@@ -21,7 +21,7 @@ export declare namespace SubscribersClient {
 export class SubscribersClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<SubscribersClient.Options>;
 
-    constructor(options: SubscribersClient.Options = {}) {
+    constructor(options: SubscribersClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -33,23 +33,26 @@ export class SubscribersClient {
      * @param {SubscribersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
-     *     await client.business.commerce.subscribers.list()
+     *     await client.business.commerce.subscribers.list({
+     *         business: "business"
+     *     })
      */
     public list(
-        request: FiveOneEat.business.commerce.ListSubscribersRequest = {},
+        request: FiveOneEat.business.commerce.ListSubscribersRequest,
         requestOptions?: SubscribersClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.commerce.ListSubscribersResponse> {
         return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
     }
 
     private async __list(
-        request: FiveOneEat.business.commerce.ListSubscribersRequest = {},
+        request: FiveOneEat.business.commerce.ListSubscribersRequest,
         requestOptions?: SubscribersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.ListSubscribersResponse>> {
-        const { product_id: productId, status, page } = request;
+        const { business, product_id: productId, status, page } = request;
         const _queryParams: Record<string, unknown> = {
             product_id: productId,
             status: status != null ? status : undefined,
@@ -66,7 +69,7 @@ export class SubscribersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/subscribers",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/subscribers`,
             ),
             method: "GET",
             headers: _headers,
@@ -93,6 +96,8 @@ export class SubscribersClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -111,7 +116,7 @@ export class SubscribersClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/subscribers",
+            "/businesses/{business}/commerce/subscribers",
         );
     }
 
@@ -124,23 +129,26 @@ export class SubscribersClient {
      * @param {SubscribersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
-     *     await client.business.commerce.subscribers.listOrders()
+     *     await client.business.commerce.subscribers.listOrders({
+     *         business: "business"
+     *     })
      */
     public listOrders(
-        request: FiveOneEat.business.commerce.ListOrdersSubscribersRequest = {},
+        request: FiveOneEat.business.commerce.ListOrdersSubscribersRequest,
         requestOptions?: SubscribersClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.commerce.ListOrdersSubscribersResponse> {
         return core.HttpResponsePromise.fromPromise(this.__listOrders(request, requestOptions));
     }
 
     private async __listOrders(
-        request: FiveOneEat.business.commerce.ListOrdersSubscribersRequest = {},
+        request: FiveOneEat.business.commerce.ListOrdersSubscribersRequest,
         requestOptions?: SubscribersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.ListOrdersSubscribersResponse>> {
-        const { product_id: productId, status, page } = request;
+        const { business, product_id: productId, status, page } = request;
         const _queryParams: Record<string, unknown> = {
             product_id: productId,
             status: status != null ? status : undefined,
@@ -157,7 +165,7 @@ export class SubscribersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/subscriber-orders",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/subscriber-orders`,
             ),
             method: "GET",
             headers: _headers,
@@ -184,6 +192,8 @@ export class SubscribersClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -202,7 +212,7 @@ export class SubscribersClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/subscriber-orders",
+            "/businesses/{business}/commerce/subscriber-orders",
         );
     }
 
@@ -216,23 +226,26 @@ export class SubscribersClient {
      * @param {SubscribersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
-     *     await client.business.commerce.subscribers.listFailedDeliveries()
+     *     await client.business.commerce.subscribers.listFailedDeliveries({
+     *         business: "business"
+     *     })
      */
     public listFailedDeliveries(
-        request: FiveOneEat.business.commerce.ListFailedDeliveriesSubscribersRequest = {},
+        request: FiveOneEat.business.commerce.ListFailedDeliveriesSubscribersRequest,
         requestOptions?: SubscribersClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.commerce.ListFailedDeliveriesSubscribersResponse> {
         return core.HttpResponsePromise.fromPromise(this.__listFailedDeliveries(request, requestOptions));
     }
 
     private async __listFailedDeliveries(
-        request: FiveOneEat.business.commerce.ListFailedDeliveriesSubscribersRequest = {},
+        request: FiveOneEat.business.commerce.ListFailedDeliveriesSubscribersRequest,
         requestOptions?: SubscribersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.ListFailedDeliveriesSubscribersResponse>> {
-        const { product_id: productId, status, page } = request;
+        const { business, product_id: productId, status, page } = request;
         const _queryParams: Record<string, unknown> = {
             product_id: productId,
             status: status != null ? status : undefined,
@@ -249,7 +262,7 @@ export class SubscribersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/subscriber-failures",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/subscriber-failures`,
             ),
             method: "GET",
             headers: _headers,
@@ -276,6 +289,8 @@ export class SubscribersClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -294,7 +309,7 @@ export class SubscribersClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/subscriber-failures",
+            "/businesses/{business}/commerce/subscriber-failures",
         );
     }
 
@@ -313,6 +328,7 @@ export class SubscribersClient {
      *
      * @example
      *     await client.business.commerce.subscribers.pause({
+     *         business: "business",
      *         subscription: "subscription"
      *     })
      */
@@ -327,7 +343,7 @@ export class SubscribersClient {
         request: FiveOneEat.business.commerce.PauseSubscribersRequest,
         requestOptions?: SubscribersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.PauseSubscribersResponse>> {
-        const { subscription } = request;
+        const { business, subscription } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -339,7 +355,7 @@ export class SubscribersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/subscribers/${core.url.encodePathParam(subscription)}/pause`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/subscribers/${core.url.encodePathParam(subscription)}/pause`,
             ),
             method: "POST",
             headers: _headers,
@@ -383,7 +399,7 @@ export class SubscribersClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/commerce/subscribers/{subscription}/pause",
+            "/businesses/{business}/commerce/subscribers/{subscription}/pause",
         );
     }
 
@@ -401,6 +417,7 @@ export class SubscribersClient {
      *
      * @example
      *     await client.business.commerce.subscribers.resume({
+     *         business: "business",
      *         subscription: "subscription"
      *     })
      */
@@ -415,7 +432,7 @@ export class SubscribersClient {
         request: FiveOneEat.business.commerce.ResumeSubscribersRequest,
         requestOptions?: SubscribersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.ResumeSubscribersResponse>> {
-        const { subscription } = request;
+        const { business, subscription } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -427,7 +444,7 @@ export class SubscribersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/subscribers/${core.url.encodePathParam(subscription)}/resume`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/subscribers/${core.url.encodePathParam(subscription)}/resume`,
             ),
             method: "POST",
             headers: _headers,
@@ -471,7 +488,7 @@ export class SubscribersClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/commerce/subscribers/{subscription}/resume",
+            "/businesses/{business}/commerce/subscribers/{subscription}/resume",
         );
     }
 
@@ -491,6 +508,7 @@ export class SubscribersClient {
      *
      * @example
      *     await client.business.commerce.subscribers.end({
+     *         business: "business",
      *         subscription: "subscription"
      *     })
      */
@@ -505,7 +523,7 @@ export class SubscribersClient {
         request: FiveOneEat.business.commerce.EndSubscriberRequest,
         requestOptions?: SubscribersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.EndSubscribersResponse>> {
-        const { subscription, ..._body } = request;
+        const { business, subscription, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -517,7 +535,7 @@ export class SubscribersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/subscribers/${core.url.encodePathParam(subscription)}/end`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/subscribers/${core.url.encodePathParam(subscription)}/end`,
             ),
             method: "POST",
             headers: _headers,
@@ -564,7 +582,7 @@ export class SubscribersClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/commerce/subscribers/{subscription}/end",
+            "/businesses/{business}/commerce/subscribers/{subscription}/end",
         );
     }
 }

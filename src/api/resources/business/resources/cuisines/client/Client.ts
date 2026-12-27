@@ -18,7 +18,7 @@ export declare namespace CuisinesClient {
 export class CuisinesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<CuisinesClient.Options>;
 
-    constructor(options: CuisinesClient.Options = {}) {
+    constructor(options: CuisinesClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

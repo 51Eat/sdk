@@ -7,19 +7,19 @@ export interface BusinessMe {
     name: string;
     email: string;
     role: string;
+    /** The business the user last worked in, where the app opens. Requests name their business in the URL. */
     active_business?: FiveOneEat.BusinessSummary | undefined;
     businesses?: FiveOneEat.BusinessSummary[] | undefined;
-    /** Release flags (Laravel Pennant), the same as the web's. `subscriptions` is whether the active business has buyer subscriptions switched on. */
+    /** The user's release flags (Laravel Pennant). Each business carries its own in `businesses[].features`. */
     features: BusinessMe.Features;
 }
 
 export namespace BusinessMe {
     /**
-     * Release flags (Laravel Pennant), the same as the web's. `subscriptions` is whether the active business has buyer subscriptions switched on.
+     * The user's release flags (Laravel Pennant). Each business carries its own in `businesses[].features`.
      */
     export interface Features {
         markets: boolean;
-        wholesale: boolean;
-        subscriptions: boolean;
+        communities: boolean;
     }
 }

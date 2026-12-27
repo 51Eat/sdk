@@ -3,11 +3,14 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         conversation: "550e8400-e29b-41d4-a716-446655440000",
  *         content: "content"
  *     }
  */
 export interface StoreMessageRequest {
+    /** The business ID */
+    business: string;
     /** The conversation ID */
     conversation: string;
     content: string;

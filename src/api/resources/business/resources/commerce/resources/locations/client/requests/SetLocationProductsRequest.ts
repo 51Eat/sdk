@@ -3,11 +3,14 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         location: "location",
  *         product_ids: ["product_ids"]
  *     }
  */
 export interface SetLocationProductsRequest {
+    /** The business ID */
+    business: string;
     /** The location ID */
     location: string;
     /** Every product sold here; an empty list takes them all off. */

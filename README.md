@@ -44,9 +44,10 @@ Instantiate and use the client with the following:
 ```typescript
 import { FiveOneEatClient } from "@51eat/sdk";
 
-const client = new FiveOneEatClient({ token: "YOUR_TOKEN" });
+const client = new FiveOneEatClient({ token: "YOUR_TOKEN", businessId: "YOUR_BUSINESS_ID" });
 await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     announcement: "announcement"
 });
 ```
@@ -104,7 +105,7 @@ You can upload files using the client:
 import { createReadStream } from "fs";
 import { FiveOneEatClient } from "@51eat/sdk";
 
-const client = new FiveOneEatClient({ token: "YOUR_TOKEN" });
+const client = new FiveOneEatClient({ token: "YOUR_TOKEN", businessId: "YOUR_BUSINESS_ID" });
 await client.customerCommunities.createCommunityPost({
     community: "breakfast-fiends",
     title: "title"

@@ -5,6 +5,7 @@ export type { GetHoursLocationsRequest } from "./GetHoursLocationsRequest.js";
 export type { GetLocationsRequest } from "./GetLocationsRequest.js";
 export type { GetPickupLocationsRequest } from "./GetPickupLocationsRequest.js";
 export type { GetProductsLocationsRequest } from "./GetProductsLocationsRequest.js";
+export type { ListLocationsRequest } from "./ListLocationsRequest.js";
 export type { OfferMainStoreProductsLocationsRequest } from "./OfferMainStoreProductsLocationsRequest.js";
 export type { PreviewPickupScheduleRequest } from "./PreviewPickupScheduleRequest.js";
 export type { SetLocationActiveRequest } from "./SetLocationActiveRequest.js";

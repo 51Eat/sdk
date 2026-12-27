@@ -7,7 +7,12 @@ import { mockServerPool } from "../../../mock-server/MockServerPool";
 describe("TicketingClient", () => {
     test("holdTickets (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { tickets: [{ ticket_type_id: "ticket_type_id", quantity: 1 }] };
         const rawResponseBody = {
             data: {
@@ -41,7 +46,12 @@ describe("TicketingClient", () => {
 
     test("holdTickets (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             tickets: [
                 { ticket_type_id: "ticket_type_id", quantity: 10 },
@@ -78,7 +88,12 @@ describe("TicketingClient", () => {
 
     test("holdTickets (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             tickets: [
                 { ticket_type_id: "ticket_type_id", quantity: 10 },
@@ -115,7 +130,12 @@ describe("TicketingClient", () => {
 
     test("holdTickets (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             tickets: [
                 { ticket_type_id: "ticket_type_id", quantity: 10 },
@@ -152,7 +172,12 @@ describe("TicketingClient", () => {
 
     test("holdTickets (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             tickets: [
                 { ticket_type_id: "ticket_type_id", quantity: 10 },
@@ -189,7 +214,12 @@ describe("TicketingClient", () => {
 
     test("releaseHold (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         server
             .mockEndpoint()
@@ -207,7 +237,12 @@ describe("TicketingClient", () => {
 
     test("releaseHold (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -229,7 +264,12 @@ describe("TicketingClient", () => {
 
     test("calculatePrice (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { tickets: [{ ticket_type_id: "ticket_type_id", quantity: 1 }] };
         const rawResponseBody = {
             data: {
@@ -271,7 +311,12 @@ describe("TicketingClient", () => {
 
     test("calculatePrice (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             tickets: [
                 { ticket_type_id: "ticket_type_id", quantity: 10 },
@@ -308,7 +353,12 @@ describe("TicketingClient", () => {
 
     test("calculatePrice (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             tickets: [
                 { ticket_type_id: "ticket_type_id", quantity: 10 },
@@ -345,7 +395,12 @@ describe("TicketingClient", () => {
 
     test("calculatePrice (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             tickets: [
                 { ticket_type_id: "ticket_type_id", quantity: 10 },
@@ -382,7 +437,12 @@ describe("TicketingClient", () => {
 
     test("createPaymentIntent (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             billing_address: {
                 line1: "line1",
@@ -433,7 +493,12 @@ describe("TicketingClient", () => {
 
     test("createPaymentIntent (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             billing_address: {
                 line1: "line1",
@@ -470,7 +535,12 @@ describe("TicketingClient", () => {
 
     test("createPaymentIntent (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             billing_address: {
                 line1: "line1",
@@ -507,7 +577,12 @@ describe("TicketingClient", () => {
 
     test("createPaymentIntent (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             billing_address: {
                 line1: "line1",
@@ -544,7 +619,12 @@ describe("TicketingClient", () => {
 
     test("createPaymentIntent (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             billing_address: {
                 line1: "line1",
@@ -581,7 +661,12 @@ describe("TicketingClient", () => {
 
     test("createPaymentIntent (6)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             billing_address: {
                 line1: "line1",
@@ -618,7 +703,12 @@ describe("TicketingClient", () => {
 
     test("confirmOrder (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { payment_intent_id: "payment_intent_id" };
         const rawResponseBody = {
             data: {
@@ -686,7 +776,12 @@ describe("TicketingClient", () => {
 
     test("confirmOrder (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { payment_intent_id: "payment_intent_id" };
         const rawResponseBody = { key: "value" };
 
@@ -709,7 +804,12 @@ describe("TicketingClient", () => {
 
     test("confirmOrder (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { payment_intent_id: "payment_intent_id" };
         const rawResponseBody = { key: "value" };
 
@@ -732,7 +832,12 @@ describe("TicketingClient", () => {
 
     test("confirmOrder (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { payment_intent_id: "payment_intent_id" };
         const rawResponseBody = { key: "value" };
 

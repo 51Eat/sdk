@@ -3,12 +3,15 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         item: "item",
  *         target_group_id: "target_group_id",
  *         new_sort_order: 1
  *     }
  */
 export interface MoveMenuItemRequest {
+    /** The business ID */
+    business: string;
     /** The item ID */
     item: string;
     target_group_id: string;

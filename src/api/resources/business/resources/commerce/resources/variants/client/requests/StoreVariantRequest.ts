@@ -6,6 +6,7 @@ import type * as FiveOneEat from "../../../../../../../../index.js";
  * @example
  *     {
  *         "Idempotency-Key": "Idempotency-Key",
+ *         business: "business",
  *         product: "product",
  *         name: "name",
  *         price: 1.1,
@@ -14,6 +15,8 @@ import type * as FiveOneEat from "../../../../../../../../index.js";
  *     }
  */
 export interface StoreVariantRequest {
+    /** The business ID */
+    business: string;
     /** The product ID */
     product: string;
     /** Required, 1–255 characters, new for each option you mean to add: a retry with the same key never adds twice. */

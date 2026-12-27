@@ -21,24 +21,26 @@ export declare namespace LogoClient {
 export class LogoClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<LogoClient.Options>;
 
-    constructor(options: LogoClient.Options = {}) {
+    constructor(options: LogoClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
     /**
-     * Upload and replace the logo for the authenticated user's active business. Any existing logo file will be deleted.
+     * Upload and replace the logo for the business. Any existing logo file will be deleted.
      *
      * @param {FiveOneEat.business.profile.UploadLogoRequest} request
      * @param {LogoClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     import { createReadStream } from "fs";
      *     await client.business.profile.logo.upload({
-     *         logo: fs.createReadStream("/path/to/your/file")
+     *         logo: fs.createReadStream("/path/to/your/file"),
+     *         business: "business"
      *     })
      */
     public upload(
@@ -67,7 +69,7 @@ export class LogoClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/profile/logo",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/profile/logo`,
             ),
             method: "POST",
             headers: _headers,
@@ -94,6 +96,8 @@ export class LogoClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -108,29 +112,41 @@ export class LogoClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/profile/logo");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/profile/logo",
+        );
     }
 
     /**
-     * Remove the logo for the authenticated user's active business, including the stored file.
+     * Remove the logo for the business, including the stored file.
      *
+     * @param {FiveOneEat.business.profile.DeleteLogoRequest} request
      * @param {LogoClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.profile.logo.delete()
+     *     await client.business.profile.logo.delete({
+     *         business: "business"
+     *     })
      */
     public delete(
+        request: FiveOneEat.business.profile.DeleteLogoRequest,
         requestOptions?: LogoClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.profile.DeleteLogoResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__delete(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__delete(request, requestOptions));
     }
 
     private async __delete(
+        request: FiveOneEat.business.profile.DeleteLogoRequest,
         requestOptions?: LogoClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.profile.DeleteLogoResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -142,7 +158,7 @@ export class LogoClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/profile/logo",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/profile/logo`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -166,6 +182,8 @@ export class LogoClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -175,6 +193,11 @@ export class LogoClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/business/profile/logo");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/businesses/{business}/profile/logo",
+        );
     }
 }

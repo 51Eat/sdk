@@ -3,12 +3,15 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         order: "order",
  *         carrier: "carrier",
  *         tracking_number: "tracking_number"
  *     }
  */
 export interface StoreTrackingRequest {
+    /** The business ID */
+    business: string;
     /** The order ID */
     order: string;
     carrier: string;

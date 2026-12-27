@@ -7,10 +7,13 @@ import type * as core from "../../../../../../../../../core/index.js";
  *     {
  *         image: fs.createReadStream("/path/to/your/file"),
  *         "Idempotency-Key": "Idempotency-Key",
+ *         business: "business",
  *         product: "product"
  *     }
  */
 export interface StoreProductImageRequest {
+    /** The business ID */
+    business: string;
     /** The product ID */
     product: string;
     /** Required, 1–255 characters, new for each photo you mean to add: a retry with the same key never adds twice. */

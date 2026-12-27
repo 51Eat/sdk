@@ -3,6 +3,7 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         event: "event",
  *         name: "name",
  *         price: 1.1,
@@ -10,6 +11,8 @@
  *     }
  */
 export interface StoreTicketTypeRequest {
+    /** The business ID */
+    business: string;
     /** The event ID */
     event: string;
     name: string;

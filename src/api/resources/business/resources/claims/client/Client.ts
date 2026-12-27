@@ -18,7 +18,7 @@ export declare namespace ClaimsClient {
 export class ClaimsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ClaimsClient.Options>;
 
-    constructor(options: ClaimsClient.Options = {}) {
+    constructor(options: ClaimsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

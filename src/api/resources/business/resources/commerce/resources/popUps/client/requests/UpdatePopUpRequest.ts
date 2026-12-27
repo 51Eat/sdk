@@ -3,6 +3,7 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         popUp: "popUp",
  *         name: "name",
  *         country: "country",
@@ -11,6 +12,8 @@
  *     }
  */
 export interface UpdatePopUpRequest {
+    /** The business ID */
+    business: string;
     /** The pop up ID */
     popUp: string;
     name: string;

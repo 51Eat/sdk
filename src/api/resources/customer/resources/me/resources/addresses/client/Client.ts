@@ -21,7 +21,7 @@ export declare namespace AddressesClient {
 export class AddressesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<AddressesClient.Options>;
 
-    constructor(options: AddressesClient.Options = {}) {
+    constructor(options: AddressesClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

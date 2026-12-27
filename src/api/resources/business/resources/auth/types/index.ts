@@ -5,4 +5,3 @@ export * from "./LogoutAuthResponse.js";
 export * from "./MeAuthResponse.js";
 export * from "./RegisterAuthResponse.js";
 export * from "./ResetPasswordAuthResponse.js";
-export * from "./SwitchBusinessAuthResponse.js";

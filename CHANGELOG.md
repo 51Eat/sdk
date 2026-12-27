@@ -1,5 +1,49 @@
 # Changelog
 
+## 6.0.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at [`e7aaac4d`](https://github.com/51Eat/web/commit/e7aaac4d9eda8db4e024f99800ffd134af4306ec) (51Eat/web#723), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 `b8ed990c`...).
+
+**Needs a web production release.** The business API's new addresses exist on web `staging` only. Against production today, every business method below answers 404, and on staging every 5.x business method answers 404. Point a business app on 6.0.0 at staging until the web release that ships 51Eat/web#723. The consumer API (`customer.*`, `commerce.*`, `customerCommunities`, `customerMyAccount`, `publicLists`) keeps its addresses and works on both, so a consumer app may move to 6.0.0 now.
+
+### Upgrade from 5.x
+
+Start here. Each item says what broke and what to do instead.
+
+**The client acts for one business.** The business API names the business in the URL: `/api/v1/business/X` moved to `/api/v1/businesses/{business}/X`, and listing and creating businesses are `GET` and `POST /api/v1/businesses`. The SDK fills `{business}` from a new client option:
+
+```ts
+// Account calls: me, login, claims, push tokens, the business list.
+const account = new FiveOneEatClient({ token, businessId: NO_BUSINESS });
+const { data: me } = await account.business.auth.me();
+
+// One client per business the user acts for. active_business is where the app opens.
+const businessId = me.active_business?.id ?? me.businesses?.[0]?.id;
+if (businessId == null) throw new Error("No business yet");
+const shop = new FiveOneEatClient({ token, businessId });
+await shop.business.menus.list({ business: businessId });
+```
+
+- `businessId` is **required** by the `FiveOneEatClient` constructor (`FiveOneEatClient.Options`), and `new FiveOneEatClient()` with no options no longer compiles. Every business method uses it. A client that makes only account or consumer calls still has to pass a value; use a named constant that says it's unused. A business method on such a client calls `/businesses/<that value>/...` and fails with a 404 or 403.
+- To act for another business, build a client with its `businessId`. One client per business keeps a request from reaching the wrong business.
+- **Every business method's request has a required `business` field that the SDK ignores.** The URL always uses the client's `businessId`. Pass the client's `businessId`. Passing a different ID does **not** act for that business: a create goes to the client's business, and a record of the other business answers 404. The pinned generator leaves the field in, so a later SDK may remove it. That is why a method with no parameters in 5.x, such as `business.menus.list()`, `business.profile.get()` or `business.stripeConnect.status()`, now takes `{ business }`.
+- `business.businesses.list` and `.create` moved to `/api/v1/businesses` and take no business. `business.businesses.get`, `.update` and `.delete` act for the client's business.
+- All 209 moved methods keep their names; only the address changed. That covers `business.businesses.*`, `.bulletins.*`, `.commerce.*`, `.events.*`, `.gallery.*`, `.hours.*`, `.menus.*`, `.messaging.conversations.*` and `.messages.*`, `.productOrders.*`, `.profile.*`, `.shipping.account.*`, `.stands.*`, `.stripeConnect.*` and `.temporaryLocations.*`, plus `businessCommerceSelling.getBusinessCommerceAnnouncedSellerTerms` and `.acceptBusinessCommerceAnnouncedSellerTerms`.
+- Account calls stay under `/api/v1/business` and take no business: `business.auth.*` (`register`, `login`, `forgotPassword`, `resetPassword`, `me`, `logout`, `logoutAll`), `business.auth.tokens.*`, `business.claims.*`, `business.pushNotifications.*`, `business.messaging.channelAuth`, and the taxonomy lists `business.allergens`, `.categories`, `.certifications` and `.cuisines`.
+
+**`business.auth.switchBusiness` is removed**, with `SwitchBusinessAuthRequest` and `SwitchBusinessAuthResponse`. Use a client for that business instead. The server remembers the business a user last acted for and returns it as `me().data.active_business`.
+
+**Errors for the wrong business.** A business the user doesn't own throws `FiveOneEat.ForbiddenError` (403). A record of another business named in the URL, such as another business's product, throws `FiveOneEat.NotFoundError` (404), even when the user owns both.
+
+**`BusinessMe` (`business.auth.me`).**
+- `active_business` is the business the user last worked in, where an app opens. It no longer decides which business a request acts for.
+- `features` is now `{ markets: boolean; communities: boolean }`. `features.wholesale` and `features.subscriptions` are gone from it.
+- Read wholesale and subscriptions per business: `BusinessSummary.features` (`{ wholesale: boolean; subscriptions: boolean }`, type `BusinessSummary.Features`) on `active_business` and on each of `businesses[]`. It's a new required field, so a `BusinessSummary` built by hand, such as a test fixture, needs it.
+
+### Changed docs only
+
+- `CartQuote`: the subscription management links' descriptions say the page names no business and opens as the buyer's last used business. No type change.
+
 ## 5.0.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at [`c7458a78`](https://github.com/51Eat/web/commit/c7458a789a295cc926a79befec321652ee82e21e) (after 51Eat/web#718), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 `d2c22b90`...).

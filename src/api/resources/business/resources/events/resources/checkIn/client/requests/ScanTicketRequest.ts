@@ -3,11 +3,14 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         event: "event",
  *         qr_data: "qr_data"
  *     }
  */
 export interface ScanTicketRequest {
+    /** The business ID */
+    business: string;
     /** The event ID */
     event: string;
     qr_data: string;

@@ -18,7 +18,7 @@ export declare namespace CategoriesClient {
 export class CategoriesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<CategoriesClient.Options>;
 
-    constructor(options: CategoriesClient.Options = {}) {
+    constructor(options: CategoriesClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

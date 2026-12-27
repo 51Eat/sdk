@@ -36,7 +36,7 @@ export class CommerceClient {
     protected _popUps: PopUpsClient | undefined;
     protected _subscribers: SubscribersClient | undefined;
 
-    constructor(options: CommerceClient.Options = {}) {
+    constructor(options: CommerceClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

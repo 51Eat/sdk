@@ -18,27 +18,34 @@ export declare namespace GalleryClient {
 export class GalleryClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<GalleryClient.Options>;
 
-    constructor(options: GalleryClient.Options = {}) {
+    constructor(options: GalleryClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
     /**
+     * @param {FiveOneEat.business.ListGalleryRequest} request
      * @param {GalleryClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.gallery.list()
+     *     await client.business.gallery.list({
+     *         business: "business"
+     *     })
      */
     public list(
+        request: FiveOneEat.business.ListGalleryRequest,
         requestOptions?: GalleryClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.ListGalleryResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__list(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
     }
 
     private async __list(
+        request: FiveOneEat.business.ListGalleryRequest,
         requestOptions?: GalleryClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.ListGalleryResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -50,7 +57,7 @@ export class GalleryClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/gallery",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/gallery`,
             ),
             method: "GET",
             headers: _headers,
@@ -72,6 +79,8 @@ export class GalleryClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -81,7 +90,12 @@ export class GalleryClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/gallery");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/businesses/{business}/gallery",
+        );
     }
 
     /**
@@ -89,12 +103,14 @@ export class GalleryClient {
      * @param {GalleryClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     import { createReadStream } from "fs";
      *     await client.business.gallery.upload({
-     *         photo: fs.createReadStream("/path/to/your/file")
+     *         photo: fs.createReadStream("/path/to/your/file"),
+     *         business: "business"
      *     })
      */
     public upload(
@@ -127,7 +143,7 @@ export class GalleryClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/gallery",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/gallery`,
             ),
             method: "POST",
             headers: _headers,
@@ -152,6 +168,8 @@ export class GalleryClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -166,7 +184,12 @@ export class GalleryClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/gallery");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/gallery",
+        );
     }
 
     /**
@@ -174,10 +197,12 @@ export class GalleryClient {
      * @param {GalleryClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.gallery.reorder({
+     *         business: "business",
      *         photos: [{
      *                 id: "id",
      *                 sort_order: 1
@@ -195,6 +220,7 @@ export class GalleryClient {
         request: FiveOneEat.business.ReorderGalleryRequest,
         requestOptions?: GalleryClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.ReorderGalleryResponse>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -206,14 +232,14 @@ export class GalleryClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/gallery/reorder",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/gallery/reorder`,
             ),
             method: "PUT",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -231,6 +257,8 @@ export class GalleryClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -245,7 +273,12 @@ export class GalleryClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/business/gallery/reorder");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/businesses/{business}/gallery/reorder",
+        );
     }
 
     /**
@@ -259,6 +292,7 @@ export class GalleryClient {
      *
      * @example
      *     await client.business.gallery.update({
+     *         business: "business",
      *         photo: "photo"
      *     })
      */
@@ -273,7 +307,7 @@ export class GalleryClient {
         request: FiveOneEat.business.UpdateGalleryPhotoRequest,
         requestOptions?: GalleryClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.UpdateGalleryResponse>> {
-        const { photo, ..._body } = request;
+        const { business, photo, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -285,7 +319,7 @@ export class GalleryClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/gallery/${core.url.encodePathParam(photo)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/gallery/${core.url.encodePathParam(photo)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -328,7 +362,12 @@ export class GalleryClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/business/gallery/{photo}");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/businesses/{business}/gallery/{photo}",
+        );
     }
 
     /**
@@ -341,6 +380,7 @@ export class GalleryClient {
      *
      * @example
      *     await client.business.gallery.delete({
+     *         business: "business",
      *         photo: "photo"
      *     })
      */
@@ -355,7 +395,7 @@ export class GalleryClient {
         request: FiveOneEat.business.DeleteGalleryRequest,
         requestOptions?: GalleryClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.DeleteGalleryResponse>> {
-        const { photo } = request;
+        const { business, photo } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -367,7 +407,7 @@ export class GalleryClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/gallery/${core.url.encodePathParam(photo)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/gallery/${core.url.encodePathParam(photo)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -402,6 +442,11 @@ export class GalleryClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/business/gallery/{photo}");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/businesses/{business}/gallery/{photo}",
+        );
     }
 }

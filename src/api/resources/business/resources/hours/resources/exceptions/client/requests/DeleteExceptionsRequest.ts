@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         exception: "exception"
  *     }
  */
 export interface DeleteExceptionsRequest {
+    /** The business ID */
+    business: string;
     /** The exception ID */
     exception: string;
 }

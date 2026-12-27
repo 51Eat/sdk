@@ -4,10 +4,13 @@
  * @example
  *     {
  *         "Idempotency-Key": "Idempotency-Key",
+ *         business: "business",
  *         order: "order"
  *     }
  */
 export interface MarkNoShowOrdersRequest {
+    /** The business ID */
+    business: string;
     /** The order ID */
     order: string;
     /** Required, 1–255 characters, new for each action you mean to take. */

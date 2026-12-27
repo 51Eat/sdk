@@ -3,12 +3,15 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         components: [{
  *                 variant_id: "variant_id"
  *             }]
  *     }
  */
 export interface PreviewBundleTaxRequest {
+    /** The business ID */
+    business: string;
     components: PreviewBundleTaxRequest.Components.Item[];
     packaged?: boolean;
 }

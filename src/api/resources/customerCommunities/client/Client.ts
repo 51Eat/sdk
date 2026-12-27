@@ -18,7 +18,7 @@ export declare namespace CustomerCommunitiesClient {
 export class CustomerCommunitiesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<CustomerCommunitiesClient.Options>;
 
-    constructor(options: CustomerCommunitiesClient.Options = {}) {
+    constructor(options: CustomerCommunitiesClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

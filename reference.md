@@ -32,6 +32,7 @@ by an owner change or a newer announcement).
 
 ```typescript
 await client.businessCommerceSelling.getBusinessCommerceAnnouncedSellerTerms({
+    business: "business",
     announcement: "announcement"
 });
 
@@ -105,6 +106,7 @@ current version. Accepting again changes nothing.
 ```typescript
 await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     announcement: "announcement"
 });
 
@@ -2177,7 +2179,7 @@ await client.business.auth.resetPassword({
 <dl>
 <dd>
 
-Retrieve the current authenticated business user with their active business and all owned businesses.
+Retrieve the current authenticated business user with all their businesses and the one they last worked in.
 </dd>
 </dl>
 </dd>
@@ -2330,23 +2332,10 @@ await client.business.auth.logoutAll();
 </dl>
 </details>
 
-<details><summary><code>client.business.auth.<a href="/src/api/resources/business/resources/auth/client/Client.ts">switchBusiness</a>({ ...params }) -> FiveOneEat.SwitchBusinessAuthResponse</code></summary>
+## Business Bulletins
+<details><summary><code>client.business.bulletins.<a href="/src/api/resources/business/resources/bulletins/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListBulletinsResponse</code></summary>
 <dl>
 <dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Set a different business as the active business for the authenticated user.
-</dd>
-</dl>
-</dd>
-</dl>
 
 #### 🔌 Usage
 
@@ -2357,7 +2346,7 @@ Set a different business as the active business for the authenticated user.
 <dd>
 
 ```typescript
-await client.business.auth.switchBusiness({
+await client.business.bulletins.list({
     business: "business"
 });
 
@@ -2375,52 +2364,10 @@ await client.business.auth.switchBusiness({
 <dl>
 <dd>
 
-**request:** `FiveOneEat.business.SwitchBusinessAuthRequest` 
+**request:** `FiveOneEat.business.ListBulletinsRequest` 
     
 </dd>
 </dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `AuthClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Business Bulletins
-<details><summary><code>client.business.bulletins.<a href="/src/api/resources/business/resources/bulletins/client/Client.ts">list</a>() -> FiveOneEat.ListBulletinsResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.business.bulletins.list();
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
 
 <dl>
 <dd>
@@ -2451,6 +2398,7 @@ await client.business.bulletins.list();
 
 ```typescript
 await client.business.bulletins.create({
+    business: "business",
     title: "title",
     content: "content",
     type: "post"
@@ -2504,6 +2452,7 @@ await client.business.bulletins.create({
 
 ```typescript
 await client.business.bulletins.get({
+    business: "business",
     bulletin: "bulletin"
 });
 
@@ -2555,6 +2504,7 @@ await client.business.bulletins.get({
 
 ```typescript
 await client.business.bulletins.update({
+    business: "business",
     bulletin: "bulletin",
     title: "title",
     content: "content",
@@ -2609,6 +2559,7 @@ await client.business.bulletins.update({
 
 ```typescript
 await client.business.bulletins.delete({
+    business: "business",
     bulletin: "bulletin"
 });
 
@@ -2660,6 +2611,7 @@ await client.business.bulletins.delete({
 
 ```typescript
 await client.business.bulletins.togglePinned({
+    business: "business",
     bulletin: "bulletin"
 });
 
@@ -2711,6 +2663,7 @@ await client.business.bulletins.togglePinned({
 
 ```typescript
 await client.business.bulletins.togglePublished({
+    business: "business",
     bulletin: "bulletin"
 });
 
@@ -2826,7 +2779,7 @@ await client.business.businesses.list();
 <dd>
 
 Create a new business owned by the authenticated user. The newly created
-business is automatically set as the user's active business.
+business becomes the one `/me` reports as last used.
 
 When the business matches unclaimed listings already on 51Eat (same
 phone, website domain, or name within 2 km), nothing is created and the
@@ -3295,7 +3248,9 @@ await client.business.claims.claimViaToken({
 <dd>
 
 ```typescript
-await client.business.productOrders.list();
+await client.business.productOrders.list({
+    business: "business"
+});
 
 ```
 </dd>
@@ -3345,6 +3300,7 @@ await client.business.productOrders.list();
 
 ```typescript
 await client.business.productOrders.get({
+    business: "business",
     order: "order"
 });
 
@@ -3413,6 +3369,7 @@ A farm-stand order is fulfilled at checkout and is refused here.
 
 ```typescript
 await client.business.productOrders.fulfill({
+    business: "business",
     order: "order"
 });
 
@@ -3478,6 +3435,7 @@ Only a pickup order, `unfulfilled` or `ready_for_pickup`; it becomes `fulfilled`
 
 ```typescript
 await client.business.productOrders.markPickedUp({
+    business: "business",
     order: "order"
 });
 
@@ -3544,6 +3502,7 @@ sent and sends the tracking to the customer.
 
 ```typescript
 await client.business.productOrders.addTracking({
+    business: "business",
     order: "order",
     carrier: "carrier",
     tracking_number: "tracking_number"
@@ -3619,6 +3578,7 @@ lost response may refund twice.
 
 ```typescript
 await client.business.productOrders.refund({
+    business: "business",
     order: "order"
 });
 
@@ -3686,6 +3646,7 @@ shipping account, or "Order has no shipping address."
 
 ```typescript
 await client.business.productOrders.getLabelRates({
+    business: "business",
     order: "order"
 });
 
@@ -3753,6 +3714,7 @@ when the order is refused.
 
 ```typescript
 await client.business.productOrders.purchaseLabel({
+    business: "business",
     order: "order",
     provider_rate_id: "provider_rate_id"
 });
@@ -3792,7 +3754,7 @@ await client.business.productOrders.purchaseLabel({
 </details>
 
 ## Business Events
-<details><summary><code>client.business.events.<a href="/src/api/resources/business/resources/events/client/Client.ts">list</a>() -> FiveOneEat.ListEventsResponse</code></summary>
+<details><summary><code>client.business.events.<a href="/src/api/resources/business/resources/events/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListEventsResponse</code></summary>
 <dl>
 <dd>
 
@@ -3819,7 +3781,9 @@ Accepts an optional `filter` query param: `upcoming`, `past`, or `all` (default 
 <dd>
 
 ```typescript
-await client.business.events.list();
+await client.business.events.list({
+    business: "business"
+});
 
 ```
 </dd>
@@ -3831,6 +3795,14 @@ await client.business.events.list();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.ListEventsRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -3861,6 +3833,7 @@ await client.business.events.list();
 
 ```typescript
 await client.business.events.create({
+    business: "business",
     title: "title",
     starts_at: "2024-01-15T09:30:00Z",
     ends_at: "2024-01-15T09:30:00Z"
@@ -3914,6 +3887,7 @@ await client.business.events.create({
 
 ```typescript
 await client.business.events.get({
+    business: "business",
     event: "event"
 });
 
@@ -3965,6 +3939,7 @@ await client.business.events.get({
 
 ```typescript
 await client.business.events.update({
+    business: "business",
     event: "event"
 });
 
@@ -4030,6 +4005,7 @@ An event with ticket sales can't be deleted (422); unpublish it instead.
 
 ```typescript
 await client.business.events.delete({
+    business: "business",
     event: "event"
 });
 
@@ -4096,6 +4072,7 @@ read that it was cancelled, and unpublishing it is allowed.
 
 ```typescript
 await client.business.events.togglePublished({
+    business: "business",
     event: "event"
 });
 
@@ -4170,6 +4147,7 @@ owner on 51Eat: 51Eat cancels those.
 ```typescript
 await client.business.events.cancel({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     event: "event"
 });
 
@@ -4236,6 +4214,7 @@ Upload and replace the image for the given event. Any existing image will be del
 ```typescript
 await client.business.events.uploadImage({
     image: fs.createReadStream("/path/to/your/file"),
+    business: "business",
     event: "event"
 });
 
@@ -4287,6 +4266,7 @@ await client.business.events.uploadImage({
 
 ```typescript
 await client.business.events.deleteImage({
+    business: "business",
     event: "event"
 });
 
@@ -4352,6 +4332,7 @@ Accepts an optional `status` query param: `attending`, `not_attending`, or `mayb
 
 ```typescript
 await client.business.events.listRsvps({
+    business: "business",
     event: "event"
 });
 
@@ -4418,6 +4399,7 @@ Accepts an optional `status` query param matching the ticket status
 
 ```typescript
 await client.business.events.listAttendees({
+    business: "business",
     event: "event"
 });
 
@@ -4486,6 +4468,7 @@ and so are the sales tax service fees 51Eat withheld from the organizer.
 
 ```typescript
 await client.business.events.salesSummary({
+    business: "business",
     event: "event"
 });
 
@@ -4524,7 +4507,7 @@ await client.business.events.salesSummary({
 </details>
 
 ## Business Gallery
-<details><summary><code>client.business.gallery.<a href="/src/api/resources/business/resources/gallery/client/Client.ts">list</a>() -> FiveOneEat.ListGalleryResponse</code></summary>
+<details><summary><code>client.business.gallery.<a href="/src/api/resources/business/resources/gallery/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListGalleryResponse</code></summary>
 <dl>
 <dd>
 
@@ -4537,7 +4520,9 @@ await client.business.events.salesSummary({
 <dd>
 
 ```typescript
-await client.business.gallery.list();
+await client.business.gallery.list({
+    business: "business"
+});
 
 ```
 </dd>
@@ -4549,6 +4534,14 @@ await client.business.gallery.list();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.ListGalleryRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -4579,7 +4572,8 @@ await client.business.gallery.list();
 
 ```typescript
 await client.business.gallery.upload({
-    photo: fs.createReadStream("/path/to/your/file")
+    photo: fs.createReadStream("/path/to/your/file"),
+    business: "business"
 });
 
 ```
@@ -4630,6 +4624,7 @@ await client.business.gallery.upload({
 
 ```typescript
 await client.business.gallery.reorder({
+    business: "business",
     photos: [{
             id: "id",
             sort_order: 1
@@ -4684,6 +4679,7 @@ await client.business.gallery.reorder({
 
 ```typescript
 await client.business.gallery.update({
+    business: "business",
     photo: "photo"
 });
 
@@ -4735,6 +4731,7 @@ await client.business.gallery.update({
 
 ```typescript
 await client.business.gallery.delete({
+    business: "business",
     photo: "photo"
 });
 
@@ -4773,7 +4770,7 @@ await client.business.gallery.delete({
 </details>
 
 ## Business Hours
-<details><summary><code>client.business.hours.<a href="/src/api/resources/business/resources/hours/client/Client.ts">get</a>() -> FiveOneEat.GetHoursResponse</code></summary>
+<details><summary><code>client.business.hours.<a href="/src/api/resources/business/resources/hours/client/Client.ts">get</a>({ ...params }) -> FiveOneEat.GetHoursResponse</code></summary>
 <dl>
 <dd>
 
@@ -4786,7 +4783,9 @@ await client.business.gallery.delete({
 <dd>
 
 ```typescript
-await client.business.hours.get();
+await client.business.hours.get({
+    business: "business"
+});
 
 ```
 </dd>
@@ -4798,6 +4797,14 @@ await client.business.hours.get();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.GetHoursRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -4828,6 +4835,7 @@ await client.business.hours.get();
 
 ```typescript
 await client.business.hours.update({
+    business: "business",
     slots: [{
             day_of_week: 1,
             opens_at: "opens_at",
@@ -4870,7 +4878,7 @@ await client.business.hours.update({
 </details>
 
 ## Business Menus
-<details><summary><code>client.business.menus.<a href="/src/api/resources/business/resources/menus/client/Client.ts">list</a>() -> FiveOneEat.ListMenusResponse</code></summary>
+<details><summary><code>client.business.menus.<a href="/src/api/resources/business/resources/menus/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListMenusResponse</code></summary>
 <dl>
 <dd>
 
@@ -4882,7 +4890,7 @@ await client.business.hours.update({
 <dl>
 <dd>
 
-Returns all menus with their full group/item hierarchy for the authenticated user's active business.
+Returns all menus with their full group/item hierarchy for the business.
 </dd>
 </dl>
 </dd>
@@ -4897,7 +4905,9 @@ Returns all menus with their full group/item hierarchy for the authenticated use
 <dd>
 
 ```typescript
-await client.business.menus.list();
+await client.business.menus.list({
+    business: "business"
+});
 
 ```
 </dd>
@@ -4909,6 +4919,14 @@ await client.business.menus.list();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.ListMenusRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -4939,6 +4957,7 @@ await client.business.menus.list();
 
 ```typescript
 await client.business.menus.create({
+    business: "business",
     name: "name"
 });
 
@@ -4990,6 +5009,7 @@ await client.business.menus.create({
 
 ```typescript
 await client.business.menus.get({
+    business: "business",
     menu: "menu"
 });
 
@@ -5041,6 +5061,7 @@ await client.business.menus.get({
 
 ```typescript
 await client.business.menus.update({
+    business: "business",
     menu: "menu",
     name: "name"
 });
@@ -5093,6 +5114,7 @@ await client.business.menus.update({
 
 ```typescript
 await client.business.menus.delete({
+    business: "business",
     menu: "menu"
 });
 
@@ -5145,7 +5167,8 @@ await client.business.menus.delete({
 
 This endpoint is used by the business companion mobile app to authenticate with
 Pusher channels. It validates that the authenticated business user has
-permission to access the requested channel, scoped to their active business.
+permission to access the requested channel: a conversation or business
+channel of a business they own.
 </dd>
 </dl>
 </dd>
@@ -5200,7 +5223,7 @@ await client.business.messaging.channelAuth({
 </details>
 
 ## Business Profile
-<details><summary><code>client.business.profile.<a href="/src/api/resources/business/resources/profile/client/Client.ts">get</a>() -> FiveOneEat.GetProfileResponse</code></summary>
+<details><summary><code>client.business.profile.<a href="/src/api/resources/business/resources/profile/client/Client.ts">get</a>({ ...params }) -> FiveOneEat.GetProfileResponse</code></summary>
 <dl>
 <dd>
 
@@ -5212,7 +5235,7 @@ await client.business.messaging.channelAuth({
 <dl>
 <dd>
 
-Retrieve the full editable profile for the authenticated user's active business.
+Retrieve the full editable profile for the business.
 </dd>
 </dl>
 </dd>
@@ -5227,7 +5250,9 @@ Retrieve the full editable profile for the authenticated user's active business.
 <dd>
 
 ```typescript
-await client.business.profile.get();
+await client.business.profile.get({
+    business: "business"
+});
 
 ```
 </dd>
@@ -5239,6 +5264,14 @@ await client.business.profile.get();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.GetProfileRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -5267,7 +5300,7 @@ await client.business.profile.get();
 <dl>
 <dd>
 
-Update core profile fields for the authenticated user's active business.
+Update core profile fields for the business.
 </dd>
 </dl>
 </dd>
@@ -5282,7 +5315,9 @@ Update core profile fields for the authenticated user's active business.
 <dd>
 
 ```typescript
-await client.business.profile.update();
+await client.business.profile.update({
+    business: "business"
+});
 
 ```
 </dd>
@@ -5330,7 +5365,7 @@ await client.business.profile.update();
 <dl>
 <dd>
 
-Replace the set of cuisines associated with the authenticated user's active business.
+Replace the set of cuisines associated with the business.
 </dd>
 </dl>
 </dd>
@@ -5346,6 +5381,7 @@ Replace the set of cuisines associated with the authenticated user's active busi
 
 ```typescript
 await client.business.profile.syncCuisines({
+    business: "business",
     cuisine_ids: [1]
 });
 
@@ -5395,7 +5431,7 @@ await client.business.profile.syncCuisines({
 <dl>
 <dd>
 
-Replace the set of certifications associated with the authenticated user's active business.
+Replace the set of certifications associated with the business.
 </dd>
 </dl>
 </dd>
@@ -5411,6 +5447,7 @@ Replace the set of certifications associated with the authenticated user's activ
 
 ```typescript
 await client.business.profile.syncCertifications({
+    business: "business",
     certification_ids: [1]
 });
 
@@ -5582,7 +5619,7 @@ await client.business.pushNotifications.unregister({
 </details>
 
 ## Business Stands
-<details><summary><code>client.business.stands.<a href="/src/api/resources/business/resources/stands/client/Client.ts">list</a>() -> FiveOneEat.ListStandsResponse</code></summary>
+<details><summary><code>client.business.stands.<a href="/src/api/resources/business/resources/stands/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListStandsResponse</code></summary>
 <dl>
 <dd>
 
@@ -5595,7 +5632,9 @@ await client.business.pushNotifications.unregister({
 <dd>
 
 ```typescript
-await client.business.stands.list();
+await client.business.stands.list({
+    business: "business"
+});
 
 ```
 </dd>
@@ -5607,6 +5646,14 @@ await client.business.stands.list();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.ListStandsRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -5637,6 +5684,7 @@ await client.business.stands.list();
 
 ```typescript
 await client.business.stands.create({
+    business: "business",
     name: "name"
 });
 
@@ -5688,6 +5736,7 @@ await client.business.stands.create({
 
 ```typescript
 await client.business.stands.get({
+    business: "business",
     stand: "stand"
 });
 
@@ -5739,6 +5788,7 @@ await client.business.stands.get({
 
 ```typescript
 await client.business.stands.update({
+    business: "business",
     stand: "stand"
 });
 
@@ -5790,6 +5840,7 @@ await client.business.stands.update({
 
 ```typescript
 await client.business.stands.delete({
+    business: "business",
     stand: "stand"
 });
 
@@ -5857,6 +5908,7 @@ authenticated business are accepted.
 
 ```typescript
 await client.business.stands.syncProducts({
+    business: "business",
     stand: "stand",
     product_ids: ["product_ids"]
 });
@@ -5896,7 +5948,7 @@ await client.business.stands.syncProducts({
 </details>
 
 ## Business StripeConnect
-<details><summary><code>client.business.stripeConnect.<a href="/src/api/resources/business/resources/stripeConnect/client/Client.ts">status</a>() -> FiveOneEat.StatusStripeConnectResponse</code></summary>
+<details><summary><code>client.business.stripeConnect.<a href="/src/api/resources/business/resources/stripeConnect/client/Client.ts">status</a>({ ...params }) -> FiveOneEat.StatusStripeConnectResponse</code></summary>
 <dl>
 <dd>
 
@@ -5909,7 +5961,7 @@ await client.business.stands.syncProducts({
 <dd>
 
 Connect with `POST /api/v1/business/stripe-connect` instead.
-This endpoint returns the active business's Stripe Connect connection,
+This endpoint returns the business's Stripe Connect connection,
 still creating a new Express account on Stripe if it has none, along with
 the publishable key and the flags the mobile client uses to decide whether
 to present onboarding or the management UI. Opening an account on a GET
@@ -5936,7 +5988,9 @@ yet; nothing is opened on Stripe until it has.
 <dd>
 
 ```typescript
-await client.business.stripeConnect.status();
+await client.business.stripeConnect.status({
+    business: "business"
+});
 
 ```
 </dd>
@@ -5948,6 +6002,14 @@ await client.business.stripeConnect.status();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.StatusStripeConnectRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -5964,7 +6026,7 @@ await client.business.stripeConnect.status();
 </dl>
 </details>
 
-<details><summary><code>client.business.stripeConnect.<a href="/src/api/resources/business/resources/stripeConnect/client/Client.ts">connect</a>() -> FiveOneEat.ConnectStripeConnectResponse</code></summary>
+<details><summary><code>client.business.stripeConnect.<a href="/src/api/resources/business/resources/stripeConnect/client/Client.ts">connect</a>({ ...params }) -> FiveOneEat.ConnectStripeConnectResponse</code></summary>
 <dl>
 <dd>
 
@@ -5976,7 +6038,7 @@ await client.business.stripeConnect.status();
 <dl>
 <dd>
 
-Opens a new Express account on Stripe for the active business when it
+Opens a new Express account on Stripe for the business when it
 has no live connection (none yet, or it was disconnected), and returns
 the connection in the same shape as the status endpoint. A business that
 is already connected gets its existing connection back, with its status
@@ -6002,7 +6064,9 @@ yet; nothing is opened on Stripe until it has.
 <dd>
 
 ```typescript
-await client.business.stripeConnect.connect();
+await client.business.stripeConnect.connect({
+    business: "business"
+});
 
 ```
 </dd>
@@ -6014,6 +6078,14 @@ await client.business.stripeConnect.connect();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.ConnectStripeConnectRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -6030,7 +6102,7 @@ await client.business.stripeConnect.connect();
 </dl>
 </details>
 
-<details><summary><code>client.business.stripeConnect.<a href="/src/api/resources/business/resources/stripeConnect/client/Client.ts">disconnect</a>() -> FiveOneEat.DisconnectStripeConnectResponse</code></summary>
+<details><summary><code>client.business.stripeConnect.<a href="/src/api/resources/business/resources/stripeConnect/client/Client.ts">disconnect</a>({ ...params }) -> FiveOneEat.DisconnectStripeConnectResponse</code></summary>
 <dl>
 <dd>
 
@@ -6059,7 +6131,9 @@ account.
 <dd>
 
 ```typescript
-await client.business.stripeConnect.disconnect();
+await client.business.stripeConnect.disconnect({
+    business: "business"
+});
 
 ```
 </dd>
@@ -6071,6 +6145,14 @@ await client.business.stripeConnect.disconnect();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.DisconnectStripeConnectRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -6119,6 +6201,7 @@ after the connected account has submitted their details.
 
 ```typescript
 await client.business.stripeConnect.createAccountSession({
+    business: "business",
     components: [{
             enabled: true
         }]
@@ -6158,7 +6241,7 @@ await client.business.stripeConnect.createAccountSession({
 </dl>
 </details>
 
-<details><summary><code>client.business.stripeConnect.<a href="/src/api/resources/business/resources/stripeConnect/client/Client.ts">refresh</a>() -> FiveOneEat.RefreshStripeConnectResponse</code></summary>
+<details><summary><code>client.business.stripeConnect.<a href="/src/api/resources/business/resources/stripeConnect/client/Client.ts">refresh</a>({ ...params }) -> FiveOneEat.RefreshStripeConnectResponse</code></summary>
 <dl>
 <dd>
 
@@ -6188,7 +6271,9 @@ freshness immediately after returning from an onboarding flow.
 <dd>
 
 ```typescript
-await client.business.stripeConnect.refresh();
+await client.business.stripeConnect.refresh({
+    business: "business"
+});
 
 ```
 </dd>
@@ -6200,6 +6285,14 @@ await client.business.stripeConnect.refresh();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.RefreshStripeConnectRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -6445,7 +6538,7 @@ await client.business.allergens.list();
 </details>
 
 ## Business TemporaryLocations
-<details><summary><code>client.business.temporaryLocations.<a href="/src/api/resources/business/resources/temporaryLocations/client/Client.ts">list</a>() -> FiveOneEat.ListTemporaryLocationsResponse</code></summary>
+<details><summary><code>client.business.temporaryLocations.<a href="/src/api/resources/business/resources/temporaryLocations/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListTemporaryLocationsResponse</code></summary>
 <dl>
 <dd>
 
@@ -6472,7 +6565,9 @@ The next date of each series, and nothing cancelled or archived.
 <dd>
 
 ```typescript
-await client.business.temporaryLocations.list();
+await client.business.temporaryLocations.list({
+    business: "business"
+});
 
 ```
 </dd>
@@ -6484,6 +6579,14 @@ await client.business.temporaryLocations.list();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.ListTemporaryLocationsRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -6514,6 +6617,7 @@ await client.business.temporaryLocations.list();
 
 ```typescript
 await client.business.temporaryLocations.create({
+    business: "business",
     title: "title",
     starts_at: "2024-01-15T09:30:00Z",
     ends_at: "2024-01-15T09:30:00Z"
@@ -6567,6 +6671,7 @@ await client.business.temporaryLocations.create({
 
 ```typescript
 await client.business.temporaryLocations.get({
+    business: "business",
     temporaryLocation: "temporaryLocation"
 });
 
@@ -6633,6 +6738,7 @@ address and dates (409).
 
 ```typescript
 await client.business.temporaryLocations.update({
+    business: "business",
     temporaryLocation: "temporaryLocation"
 });
 
@@ -6698,6 +6804,7 @@ A pop-up with orders can only be archived (409).
 
 ```typescript
 await client.business.temporaryLocations.delete({
+    business: "business",
     temporaryLocation: "temporaryLocation"
 });
 
@@ -6871,6 +6978,7 @@ await client.business.auth.tokens.revoke({
 
 ```typescript
 await client.business.bulletins.comments.list({
+    business: "business",
     bulletin: "bulletin"
 });
 
@@ -6937,6 +7045,7 @@ comment's id to post a one-level reply (replies to replies are not allowed).
 
 ```typescript
 await client.business.bulletins.comments.create({
+    business: "business",
     bulletin: "bulletin",
     body: "body"
 });
@@ -7006,6 +7115,7 @@ option.
 
 ```typescript
 await client.business.commerce.bundles.setComponents({
+    business: "business",
     product: "product",
     components: [{
             variant_id: "variant_id",
@@ -7047,7 +7157,7 @@ await client.business.commerce.bundles.setComponents({
 </dl>
 </details>
 
-<details><summary><code>client.business.commerce.bundles.<a href="/src/api/resources/business/resources/commerce/resources/bundles/client/Client.ts">getOptions</a>() -> FiveOneEat.GetOptionsBundlesResponse</code></summary>
+<details><summary><code>client.business.commerce.bundles.<a href="/src/api/resources/business/resources/commerce/resources/bundles/client/Client.ts">getOptions</a>({ ...params }) -> FiveOneEat.GetOptionsBundlesResponse</code></summary>
 <dl>
 <dd>
 
@@ -7076,7 +7186,9 @@ packaging question and the help beside it. Show the words as written.
 <dd>
 
 ```typescript
-await client.business.commerce.bundles.getOptions();
+await client.business.commerce.bundles.getOptions({
+    business: "business"
+});
 
 ```
 </dd>
@@ -7088,6 +7200,14 @@ await client.business.commerce.bundles.getOptions();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.GetOptionsBundlesRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -7136,6 +7256,7 @@ doesn't offer bundles (`GET /bundles/options` answers `offered: false`).
 
 ```typescript
 await client.business.commerce.bundles.previewTax({
+    business: "business",
     components: [{
             variant_id: "variant_id"
         }]
@@ -7208,6 +7329,7 @@ container, or a platter) makes the whole bundle taxable.
 ```typescript
 await client.business.commerce.bundles.create({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     name: "name",
     price: 1.1,
     components: [{
@@ -7251,7 +7373,7 @@ await client.business.commerce.bundles.create({
 </details>
 
 ## Business Commerce ProductCategories
-<details><summary><code>client.business.commerce.productCategories.<a href="/src/api/resources/business/resources/commerce/resources/productCategories/client/Client.ts">list</a>() -> FiveOneEat.ListProductCategoriesResponse</code></summary>
+<details><summary><code>client.business.commerce.productCategories.<a href="/src/api/resources/business/resources/commerce/resources/productCategories/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListProductCategoriesResponse</code></summary>
 <dl>
 <dd>
 
@@ -7279,7 +7401,9 @@ with `products_count`, the products filed directly under it.
 <dd>
 
 ```typescript
-await client.business.commerce.productCategories.list();
+await client.business.commerce.productCategories.list({
+    business: "business"
+});
 
 ```
 </dd>
@@ -7291,6 +7415,14 @@ await client.business.commerce.productCategories.list();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.ListProductCategoriesRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -7336,6 +7468,7 @@ Answers 201.
 ```typescript
 await client.business.commerce.productCategories.create({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     name: "name"
 });
 
@@ -7387,6 +7520,7 @@ await client.business.commerce.productCategories.create({
 
 ```typescript
 await client.business.commerce.productCategories.update({
+    business: "business",
     productCategory: "productCategory",
     name: "name"
 });
@@ -7454,6 +7588,7 @@ the products filed directly in it are left uncategorised.
 
 ```typescript
 await client.business.commerce.productCategories.delete({
+    business: "business",
     productCategory: "productCategory"
 });
 
@@ -7492,7 +7627,7 @@ await client.business.commerce.productCategories.delete({
 </details>
 
 ## Business Commerce Discounts
-<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">list</a>() -> FiveOneEat.ListDiscountsResponse</code></summary>
+<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListDiscountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -7520,7 +7655,9 @@ Each carries `uses`, `target_count` and its `status`.
 <dd>
 
 ```typescript
-await client.business.commerce.discounts.list();
+await client.business.commerce.discounts.list({
+    business: "business"
+});
 
 ```
 </dd>
@@ -7532,6 +7669,14 @@ await client.business.commerce.discounts.list();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.ListDiscountsRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -7580,6 +7725,7 @@ applies to an order.
 ```typescript
 await client.business.commerce.discounts.create({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     name: "name",
     type: "percent",
     applies_to: "order"
@@ -7619,7 +7765,7 @@ await client.business.commerce.discounts.create({
 </dl>
 </details>
 
-<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">getFormOptions</a>() -> FiveOneEat.GetFormOptionsDiscountsResponse</code></summary>
+<details><summary><code>client.business.commerce.discounts.<a href="/src/api/resources/business/resources/commerce/resources/discounts/client/Client.ts">getFormOptions</a>({ ...params }) -> FiveOneEat.GetFormOptionsDiscountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -7648,7 +7794,9 @@ clock its dates are read on.
 <dd>
 
 ```typescript
-await client.business.commerce.discounts.getFormOptions();
+await client.business.commerce.discounts.getFormOptions({
+    business: "business"
+});
 
 ```
 </dd>
@@ -7660,6 +7808,14 @@ await client.business.commerce.discounts.getFormOptions();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.GetFormOptionsDiscountsRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -7705,6 +7861,7 @@ With the products, categories, events or ticket types it is limited to, as `prod
 
 ```typescript
 await client.business.commerce.discounts.get({
+    business: "business",
     discount: "discount"
 });
 
@@ -7772,6 +7929,7 @@ shown a total before the change is asked to check the new one at Pay.
 
 ```typescript
 await client.business.commerce.discounts.update({
+    business: "business",
     discount: "discount",
     name: "name",
     type: "percent",
@@ -7844,6 +8002,7 @@ nothing.
 
 ```typescript
 await client.business.commerce.discounts.archive({
+    business: "business",
     discount: "discount"
 });
 
@@ -7882,7 +8041,7 @@ await client.business.commerce.discounts.archive({
 </details>
 
 ## Business Commerce Locations
-<details><summary><code>client.business.commerce.locations.<a href="/src/api/resources/business/resources/commerce/resources/locations/client/Client.ts">list</a>() -> FiveOneEat.ListLocationsResponse</code></summary>
+<details><summary><code>client.business.commerce.locations.<a href="/src/api/resources/business/resources/commerce/resources/locations/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListLocationsResponse</code></summary>
 <dl>
 <dd>
 
@@ -7913,7 +8072,9 @@ orders still to come (`affected_orders`), the same as the web's list.
 <dd>
 
 ```typescript
-await client.business.commerce.locations.list();
+await client.business.commerce.locations.list({
+    business: "business"
+});
 
 ```
 </dd>
@@ -7925,6 +8086,14 @@ await client.business.commerce.locations.list();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.ListLocationsRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -7971,6 +8140,7 @@ doesn't cover is refused with a form error on `kind`.
 ```typescript
 await client.business.commerce.locations.create({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     kind: "store",
     name: "name",
     address: "address",
@@ -8045,6 +8215,7 @@ doesn't sell that way at all, and nothing can be added there.
 
 ```typescript
 await client.business.commerce.locations.getProducts({
+    business: "business",
     location: "location"
 });
 
@@ -8117,6 +8288,7 @@ isn't the business's on `product_ids.*`.
 
 ```typescript
 await client.business.commerce.locations.setProducts({
+    business: "business",
     location: "location",
     product_ids: ["product_ids"]
 });
@@ -8169,6 +8341,7 @@ await client.business.commerce.locations.setProducts({
 
 ```typescript
 await client.business.commerce.locations.get({
+    business: "business",
     location: "location"
 });
 
@@ -8241,6 +8414,7 @@ with `StoreLocationRequest::detailRules()`.
 
 ```typescript
 await client.business.commerce.locations.update({
+    business: "business",
     location: "location",
     name: "name"
 });
@@ -8308,6 +8482,7 @@ and it is archived instead. The main store can't be deleted.
 
 ```typescript
 await client.business.commerce.locations.delete({
+    business: "business",
     location: "location"
 });
 
@@ -8359,6 +8534,7 @@ await client.business.commerce.locations.delete({
 
 ```typescript
 await client.business.commerce.locations.setActive({
+    business: "business",
     location: "location",
     active: true
 });
@@ -8427,6 +8603,7 @@ store can't be archived.
 
 ```typescript
 await client.business.commerce.locations.archive({
+    business: "business",
     location: "location"
 });
 
@@ -8493,6 +8670,7 @@ flyer is still being generated. Only a stand has a flyer.
 
 ```typescript
 await client.business.commerce.locations.flyer({
+    business: "business",
     location: "location"
 });
 
@@ -8560,6 +8738,7 @@ way. `added` is how many it added, so a second call adds none.
 
 ```typescript
 await client.business.commerce.locations.offerMainStoreProducts({
+    business: "business",
     location: "location"
 });
 
@@ -8627,6 +8806,7 @@ exceptions, and whether the plan lets it take pickup orders
 
 ```typescript
 await client.business.commerce.locations.getPickup({
+    business: "business",
     location: "location"
 });
 
@@ -8694,6 +8874,7 @@ Free plan is refused with a form error on `offers_pickup`.
 
 ```typescript
 await client.business.commerce.locations.updatePickup({
+    business: "business",
     location: "location",
     offers_pickup: true,
     preparation_minutes: 1,
@@ -8774,6 +8955,7 @@ and so, unlike the writes, takes no `Idempotency-Key`.
 
 ```typescript
 await client.business.commerce.locations.previewPickupAffectedOrders({
+    business: "business",
     location: "location",
     offers_pickup: true,
     preparation_minutes: 1,
@@ -8853,6 +9035,7 @@ hours.
 
 ```typescript
 await client.business.commerce.locations.getHours({
+    business: "business",
     location: "location"
 });
 
@@ -8920,6 +9103,7 @@ every slot and exception to keep; none to clear them.
 
 ```typescript
 await client.business.commerce.locations.updateHours({
+    business: "business",
     location: "location",
     slots: [{
             day_of_week: 1,
@@ -8997,7 +9181,9 @@ its store, the copy made when it was placed.
 <dd>
 
 ```typescript
-await client.business.commerce.orders.list();
+await client.business.commerce.orders.list({
+    business: "business"
+});
 
 ```
 </dd>
@@ -9063,6 +9249,7 @@ isn't listed.
 
 ```typescript
 await client.business.commerce.orders.get({
+    business: "business",
     order: "order"
 });
 
@@ -9129,6 +9316,7 @@ Only an open pickup order that isn't ready yet. The buyer is told.
 ```typescript
 await client.business.commerce.orders.markReady({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     order: "order"
 });
 
@@ -9197,6 +9385,7 @@ once nothing is left.
 ```typescript
 await client.business.commerce.orders.markPickedUp({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     order: "order"
 });
 
@@ -9266,6 +9455,7 @@ disputed the payment.
 ```typescript
 await client.business.commerce.orders.cancel({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     order: "order",
     reason: "business_cancelled"
 });
@@ -9335,6 +9525,7 @@ part or all of it, or keep the payment.
 ```typescript
 await client.business.commerce.orders.markNoShow({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     order: "order"
 });
 
@@ -9403,6 +9594,7 @@ later. Doing it twice changes nothing.
 ```typescript
 await client.business.commerce.orders.keepPayment({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     order: "order"
 });
 
@@ -9479,6 +9671,7 @@ again: the refund finishes on its own, and the same key returns it.
 ```typescript
 await client.business.commerce.orders.refund({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     order: "order",
     reason: "oversell"
 });
@@ -9549,7 +9742,9 @@ those filed in that category.
 <dd>
 
 ```typescript
-await client.business.commerce.products.list();
+await client.business.commerce.products.list({
+    business: "business"
+});
 
 ```
 </dd>
@@ -9619,6 +9814,7 @@ when it would go on sale before 51Eat approves the business to sell.
 ```typescript
 await client.business.commerce.products.create({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     name: "name",
     tax_code: "tax_code"
 });
@@ -9687,6 +9883,7 @@ and tax code.
 
 ```typescript
 await client.business.commerce.products.get({
+    business: "business",
     product: "product"
 });
 
@@ -9753,6 +9950,7 @@ offered; left out, that stays as it is.
 
 ```typescript
 await client.business.commerce.products.update({
+    business: "business",
     product: "product",
     name: "name"
 });
@@ -9820,6 +10018,7 @@ and stand.
 
 ```typescript
 await client.business.commerce.products.delete({
+    business: "business",
     product: "product"
 });
 
@@ -9890,6 +10089,7 @@ Pro.
 
 ```typescript
 await client.business.commerce.products.setRecurringOffer({
+    business: "business",
     product: "product",
     frequencies: [1],
     cutoff_hours: 1,
@@ -9931,7 +10131,7 @@ await client.business.commerce.products.setRecurringOffer({
 </details>
 
 ## Business Commerce Catalog
-<details><summary><code>client.business.commerce.catalog.<a href="/src/api/resources/business/resources/commerce/resources/catalog/client/Client.ts">getOptions</a>() -> FiveOneEat.GetOptionsCatalogResponse</code></summary>
+<details><summary><code>client.business.commerce.catalog.<a href="/src/api/resources/business/resources/commerce/resources/catalog/client/Client.ts">getOptions</a>({ ...params }) -> FiveOneEat.GetOptionsCatalogResponse</code></summary>
 <dl>
 <dd>
 
@@ -9963,7 +10163,9 @@ sell, take payments and put a product on sale (`readiness`).
 <dd>
 
 ```typescript
-await client.business.commerce.catalog.getOptions();
+await client.business.commerce.catalog.getOptions({
+    business: "business"
+});
 
 ```
 </dd>
@@ -9975,6 +10177,14 @@ await client.business.commerce.catalog.getOptions();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.GetOptionsCatalogRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -10021,6 +10231,7 @@ location, as `GET /products/{product}` shows them.
 
 ```typescript
 await client.business.commerce.variants.list({
+    business: "business",
     product: "product"
 });
 
@@ -10088,6 +10299,7 @@ starting from `starting_stock` at the locations that hold stock.
 ```typescript
 await client.business.commerce.variants.create({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     product: "product",
     name: "name",
     price: 1.1,
@@ -10160,6 +10372,7 @@ once stock or orders count in its unit, so the unit can't change.
 
 ```typescript
 await client.business.commerce.variants.get({
+    business: "business",
     product: "product",
     variant: "variant"
 });
@@ -10228,6 +10441,7 @@ they are.
 
 ```typescript
 await client.business.commerce.variants.update({
+    business: "business",
     product: "product",
     variant: "variant",
     name: "name",
@@ -10299,6 +10513,7 @@ a form error on `variant`, and it can only be archived.
 
 ```typescript
 await client.business.commerce.variants.delete({
+    business: "business",
     product: "product",
     variant: "variant"
 });
@@ -10365,6 +10580,7 @@ Just its price and "was" price, in dollars and cents.
 
 ```typescript
 await client.business.commerce.variants.setPrice({
+    business: "business",
     product: "product",
     variant: "variant",
     price: 1.1
@@ -10435,6 +10651,7 @@ product instead.
 
 ```typescript
 await client.business.commerce.variants.archive({
+    business: "business",
     product: "product",
     variant: "variant"
 });
@@ -10505,6 +10722,7 @@ Multipart, with the photo in `image` (up to 10 MB) and optional
 await client.business.commerce.productImages.upload({
     image: fs.createReadStream("/path/to/your/file"),
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     product: "product"
 });
 
@@ -10572,6 +10790,7 @@ all the product's photos in their new order.
 
 ```typescript
 await client.business.commerce.productImages.reorder({
+    business: "business",
     product: "product",
     images: [{
             id: "id",
@@ -10627,6 +10846,7 @@ await client.business.commerce.productImages.reorder({
 
 ```typescript
 await client.business.commerce.productImages.update({
+    business: "business",
     product: "product",
     image: "image"
 });
@@ -10679,6 +10899,7 @@ await client.business.commerce.productImages.update({
 
 ```typescript
 await client.business.commerce.productImages.delete({
+    business: "business",
     product: "product",
     image: "image"
 });
@@ -10718,7 +10939,7 @@ await client.business.commerce.productImages.delete({
 </details>
 
 ## Business Commerce Selling
-<details><summary><code>client.business.commerce.selling.<a href="/src/api/resources/business/resources/commerce/resources/selling/client/Client.ts">get</a>() -> FiveOneEat.GetSellingResponse</code></summary>
+<details><summary><code>client.business.commerce.selling.<a href="/src/api/resources/business/resources/commerce/resources/selling/client/Client.ts">get</a>({ ...params }) -> FiveOneEat.GetSellingResponse</code></summary>
 <dl>
 <dd>
 
@@ -10748,7 +10969,9 @@ stores and stands sell, and where 51Eat's approval stands.
 <dd>
 
 ```typescript
-await client.business.commerce.selling.get();
+await client.business.commerce.selling.get({
+    business: "business"
+});
 
 ```
 </dd>
@@ -10760,6 +10983,14 @@ await client.business.commerce.selling.get();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.GetSellingRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -10806,6 +11037,7 @@ current seller terms, is approved and has payments set up: `blocker` and
 
 ```typescript
 await client.business.commerce.selling.update({
+    business: "business",
     enabled: true
 });
 
@@ -10875,6 +11107,7 @@ until tips are switched on for the business; turning it off always works.
 
 ```typescript
 await client.business.commerce.selling.updateTips({
+    business: "business",
     accepts_tips: true
 });
 
@@ -10912,7 +11145,7 @@ await client.business.commerce.selling.updateTips({
 </dl>
 </details>
 
-<details><summary><code>client.business.commerce.selling.<a href="/src/api/resources/business/resources/commerce/resources/selling/client/Client.ts">getSellerTerms</a>() -> FiveOneEat.GetSellerTermsSellingResponse</code></summary>
+<details><summary><code>client.business.commerce.selling.<a href="/src/api/resources/business/resources/commerce/resources/selling/client/Client.ts">getSellerTerms</a>({ ...params }) -> FiveOneEat.GetSellerTermsSellingResponse</code></summary>
 <dl>
 <dd>
 
@@ -10940,7 +11173,9 @@ business has accepted it. 404 before 51Eat publishes the first version.
 <dd>
 
 ```typescript
-await client.business.commerce.selling.getSellerTerms();
+await client.business.commerce.selling.getSellerTerms({
+    business: "business"
+});
 
 ```
 </dd>
@@ -10952,6 +11187,14 @@ await client.business.commerce.selling.getSellerTerms();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.GetSellerTermsSellingRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -11000,6 +11243,7 @@ version the business is already on changes nothing.
 ```typescript
 await client.business.commerce.selling.acceptSellerTerms({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     version_id: "version_id"
 });
 
@@ -11068,6 +11312,7 @@ down can't ask again (422 on `selling_approval`).
 ```typescript
 await client.business.commerce.selling.requestApproval({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     sells_prepared_food: true
 });
 
@@ -11136,6 +11381,7 @@ An option nobody has counted here reads as zero.
 
 ```typescript
 await client.business.commerce.stock.list({
+    business: "business",
     location: "location"
 });
 
@@ -11205,6 +11451,7 @@ stock and not be archived.
 ```typescript
 await client.business.commerce.stock.adjust({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     location: "location",
     variant: "variant"
 });
@@ -11275,7 +11522,9 @@ be refunded or moved.
 <dd>
 
 ```typescript
-await client.business.commerce.popUps.list();
+await client.business.commerce.popUps.list({
+    business: "business"
+});
 
 ```
 </dd>
@@ -11342,6 +11591,7 @@ stock and takes no orders until you turn on its pre-orders.
 ```typescript
 await client.business.commerce.popUps.create({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     name: "name",
     country: "country",
     starts_at: "2024-01-15T09:30:00Z",
@@ -11382,7 +11632,7 @@ await client.business.commerce.popUps.create({
 </dl>
 </details>
 
-<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">getUsualHours</a>() -> FiveOneEat.GetUsualHoursPopUpsResponse</code></summary>
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">getUsualHours</a>({ ...params }) -> FiveOneEat.GetUsualHoursPopUpsResponse</code></summary>
 <dl>
 <dd>
 
@@ -11412,7 +11662,9 @@ null times.
 <dd>
 
 ```typescript
-await client.business.commerce.popUps.getUsualHours();
+await client.business.commerce.popUps.getUsualHours({
+    business: "business"
+});
 
 ```
 </dd>
@@ -11424,6 +11676,14 @@ await client.business.commerce.popUps.getUsualHours();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.GetUsualHoursPopUpsRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -11440,7 +11700,7 @@ await client.business.commerce.popUps.getUsualHours();
 </dl>
 </details>
 
-<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">listSeries</a>() -> FiveOneEat.ListSeriesPopUpsResponse</code></summary>
+<details><summary><code>client.business.commerce.popUps.<a href="/src/api/resources/business/resources/commerce/resources/popUps/client/Client.ts">listSeries</a>({ ...params }) -> FiveOneEat.ListSeriesPopUpsResponse</code></summary>
 <dl>
 <dd>
 
@@ -11468,7 +11728,9 @@ with how many dates are still to come and when the next starts.
 <dd>
 
 ```typescript
-await client.business.commerce.popUps.listSeries();
+await client.business.commerce.popUps.listSeries({
+    business: "business"
+});
 
 ```
 </dd>
@@ -11480,6 +11742,14 @@ await client.business.commerce.popUps.listSeries();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.commerce.ListSeriesPopUpsRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -11529,6 +11799,7 @@ date. 422 when no date is left to hold.
 ```typescript
 await client.business.commerce.popUps.createSeries({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     name: "name",
     country: "country",
     weekdays: [1],
@@ -11600,6 +11871,7 @@ With its dates that haven't ended, soonest first.
 
 ```typescript
 await client.business.commerce.popUps.getSeries({
+    business: "business",
     popUpSeries: "popUpSeries"
 });
 
@@ -11671,6 +11943,7 @@ Editing a series tells nobody.
 
 ```typescript
 await client.business.commerce.popUps.updateSeries({
+    business: "business",
     popUpSeries: "popUpSeries",
     name: "name",
     country: "country",
@@ -11745,6 +12018,7 @@ Dates that have started are left alone. Ending it again changes nothing.
 
 ```typescript
 await client.business.commerce.popUps.endSeries({
+    business: "business",
     popUpSeries: "popUpSeries"
 });
 
@@ -11815,6 +12089,7 @@ change would move it.
 
 ```typescript
 await client.business.commerce.popUps.setSeriesPreorders({
+    business: "business",
     popUpSeries: "popUpSeries",
     offers_pickup: true
 });
@@ -11882,6 +12157,7 @@ can order from it now and what stops them.
 
 ```typescript
 await client.business.commerce.popUps.get({
+    business: "business",
     popUp: "popUp"
 });
 
@@ -11949,6 +12225,7 @@ its address and dates can't change (409): cancel it or move its orders.
 
 ```typescript
 await client.business.commerce.popUps.update({
+    business: "business",
     popUp: "popUp",
     name: "name",
     country: "country",
@@ -12018,6 +12295,7 @@ Only one with no orders: otherwise 409, and it's archived instead.
 
 ```typescript
 await client.business.commerce.popUps.delete({
+    business: "business",
     popUp: "popUp"
 });
 
@@ -12087,6 +12365,7 @@ by one. Cancelling it again changes nothing and tells nobody.
 
 ```typescript
 await client.business.commerce.popUps.cancel({
+    business: "business",
     popUp: "popUp"
 });
 
@@ -12160,6 +12439,7 @@ location can't change while the pop-up has open orders (409).
 
 ```typescript
 await client.business.commerce.popUps.setPreorders({
+    business: "business",
     popUp: "popUp",
     offers_pickup: true
 });
@@ -12228,6 +12508,7 @@ open on 51Eat (`preorders.available` is false).
 
 ```typescript
 await client.business.commerce.popUps.getProducts({
+    business: "business",
     popUp: "popUp"
 });
 
@@ -12298,6 +12579,7 @@ on 51Eat.
 
 ```typescript
 await client.business.commerce.popUps.setProducts({
+    business: "business",
     popUp: "popUp",
     product_ids: ["product_ids"]
 });
@@ -12366,6 +12648,7 @@ are left alone. The pop-up has to be cancelled first (422).
 
 ```typescript
 await client.business.commerce.popUps.refundOrders({
+    business: "business",
     popUp: "popUp"
 });
 
@@ -12434,6 +12717,7 @@ aren't listed.
 
 ```typescript
 await client.business.commerce.popUps.listOrders({
+    business: "business",
     popUp: "popUp"
 });
 
@@ -12503,6 +12787,7 @@ cutoff, but not with less than 24 hours' notice.
 
 ```typescript
 await client.business.commerce.popUps.listMoveSlots({
+    business: "business",
     popUp: "popUp"
 });
 
@@ -12573,6 +12858,7 @@ or the date is elsewhere (422).
 
 ```typescript
 await client.business.commerce.popUps.moveOrder({
+    business: "business",
     popUp: "popUp",
     order: "order",
     pickup_at: "2024-01-15T09:30:00Z"
@@ -12644,6 +12930,7 @@ is now. Cancelled orders are left out. Every call is tracked as a view.
 
 ```typescript
 await client.business.commerce.popUps.getPackingList({
+    business: "business",
     popUp: "popUp"
 });
 
@@ -12710,7 +12997,9 @@ each one's product, status, next pickup and unpaid deliveries.
 <dd>
 
 ```typescript
-await client.business.commerce.subscribers.list();
+await client.business.commerce.subscribers.list({
+    business: "business"
+});
 
 ```
 </dd>
@@ -12775,7 +13064,9 @@ ready, hand over and refund them with the order endpoints.
 <dd>
 
 ```typescript
-await client.business.commerce.subscribers.listOrders();
+await client.business.commerce.subscribers.listOrders({
+    business: "business"
+});
 
 ```
 </dd>
@@ -12841,7 +13132,9 @@ their card.
 <dd>
 
 ```typescript
-await client.business.commerce.subscribers.listFailedDeliveries();
+await client.business.commerce.subscribers.listFailedDeliveries({
+    business: "business"
+});
 
 ```
 </dd>
@@ -12907,6 +13200,7 @@ when it isn't active.
 
 ```typescript
 await client.business.commerce.subscribers.pause({
+    business: "business",
     subscription: "subscription"
 });
 
@@ -12973,6 +13267,7 @@ isn't paused, or the buyer or the system paused it.
 
 ```typescript
 await client.business.commerce.subscribers.resume({
+    business: "business",
     subscription: "subscription"
 });
 
@@ -13041,6 +13336,7 @@ is already stopped.
 
 ```typescript
 await client.business.commerce.subscribers.end({
+    business: "business",
     subscription: "subscription"
 });
 
@@ -13093,6 +13389,7 @@ await client.business.commerce.subscribers.end({
 
 ```typescript
 await client.business.events.ticketTypes.list({
+    business: "business",
     event: "event"
 });
 
@@ -13144,6 +13441,7 @@ await client.business.events.ticketTypes.list({
 
 ```typescript
 await client.business.events.ticketTypes.create({
+    business: "business",
     event: "event",
     name: "name",
     price: 1.1,
@@ -13198,6 +13496,7 @@ await client.business.events.ticketTypes.create({
 
 ```typescript
 await client.business.events.ticketTypes.get({
+    business: "business",
     ticketType: "ticketType"
 });
 
@@ -13249,6 +13548,7 @@ await client.business.events.ticketTypes.get({
 
 ```typescript
 await client.business.events.ticketTypes.update({
+    business: "business",
     ticketType: "ticketType"
 });
 
@@ -13300,6 +13600,7 @@ await client.business.events.ticketTypes.update({
 
 ```typescript
 await client.business.events.ticketTypes.delete({
+    business: "business",
     ticketType: "ticketType"
 });
 
@@ -13368,6 +13669,7 @@ Accepts an optional `status` query param (`pending`, `paid`, `failed`, `refunded
 
 ```typescript
 await client.business.events.orders.list({
+    business: "business",
     event: "event"
 });
 
@@ -13433,6 +13735,7 @@ Either kind of order: an id from the list.
 
 ```typescript
 await client.business.events.orders.get({
+    business: "business",
     event: "event",
     order: "order"
 });
@@ -13513,6 +13816,7 @@ refund again: the refund finishes on its own, and the same key returns it.
 ```typescript
 await client.business.events.orders.refund({
     "Idempotency-Key": "Idempotency-Key",
+    business: "business",
     event: "event",
     order: "order",
     body: {
@@ -13585,6 +13889,7 @@ app can show it before the business confirms: what the buyer gets (split into th
 
 ```typescript
 await client.business.events.orders.previewRefund({
+    business: "business",
     event: "event",
     order: "order",
     body: {
@@ -13657,6 +13962,7 @@ Accepts either a `ticket_id` or `ticket_number` inside the QR payload.
 
 ```typescript
 await client.business.events.checkIn.lookup({
+    business: "business",
     event: "event",
     qr_data: "qr_data"
 });
@@ -13727,6 +14033,7 @@ invalid tickets.
 
 ```typescript
 await client.business.events.checkIn.scan({
+    business: "business",
     event: "event",
     qr_data: "qr_data"
 });
@@ -13793,6 +14100,7 @@ Returns ticket counts and check-in rate for the event dashboard.
 
 ```typescript
 await client.business.events.checkIn.stats({
+    business: "business",
     event: "event"
 });
 
@@ -13859,6 +14167,7 @@ Accepts an optional `limit` query param (default `20`, max `100`).
 
 ```typescript
 await client.business.events.checkIn.recent({
+    business: "business",
     event: "event"
 });
 
@@ -13911,6 +14220,7 @@ await client.business.events.checkIn.recent({
 
 ```typescript
 await client.business.hours.exceptions.create({
+    business: "business",
     starts_on: "2024-01-15T09:30:00Z",
     is_closed: true
 });
@@ -13963,6 +14273,7 @@ await client.business.hours.exceptions.create({
 
 ```typescript
 await client.business.hours.exceptions.delete({
+    business: "business",
     exception: "exception"
 });
 
@@ -14014,6 +14325,7 @@ await client.business.hours.exceptions.delete({
 
 ```typescript
 await client.business.hours.exceptions.update({
+    business: "business",
     exception: "exception",
     starts_on: "2024-01-15T09:30:00Z",
     is_closed: true
@@ -14068,6 +14380,7 @@ await client.business.hours.exceptions.update({
 
 ```typescript
 await client.business.menus.groups.list({
+    business: "business",
     menu: "menu"
 });
 
@@ -14119,6 +14432,7 @@ await client.business.menus.groups.list({
 
 ```typescript
 await client.business.menus.groups.create({
+    business: "business",
     menu: "menu",
     name: "name"
 });
@@ -14171,6 +14485,7 @@ await client.business.menus.groups.create({
 
 ```typescript
 await client.business.menus.groups.get({
+    business: "business",
     menu: "menu",
     group: "group"
 });
@@ -14223,6 +14538,7 @@ await client.business.menus.groups.get({
 
 ```typescript
 await client.business.menus.groups.update({
+    business: "business",
     menu: "menu",
     group: "group",
     name: "name"
@@ -14276,6 +14592,7 @@ await client.business.menus.groups.update({
 
 ```typescript
 await client.business.menus.groups.delete({
+    business: "business",
     menu: "menu",
     group: "group"
 });
@@ -14342,6 +14659,7 @@ Batch-update sort_order for groups. Groups not belonging to this menu are silent
 
 ```typescript
 await client.business.menus.groups.reorder({
+    business: "business",
     menu: "menu",
     groups: [{
             id: "id",
@@ -14398,6 +14716,7 @@ await client.business.menus.groups.reorder({
 
 ```typescript
 await client.business.menus.items.list({
+    business: "business",
     menu: "menu"
 });
 
@@ -14449,6 +14768,7 @@ await client.business.menus.items.list({
 
 ```typescript
 await client.business.menus.items.create({
+    business: "business",
     menu: "menu",
     name: "name",
     price: 1.1,
@@ -14503,6 +14823,7 @@ await client.business.menus.items.create({
 
 ```typescript
 await client.business.menus.items.get({
+    business: "business",
     menu: "menu",
     item: "item"
 });
@@ -14555,6 +14876,7 @@ await client.business.menus.items.get({
 
 ```typescript
 await client.business.menus.items.update({
+    business: "business",
     menu: "menu",
     item: "item",
     name: "name",
@@ -14609,6 +14931,7 @@ await client.business.menus.items.update({
 
 ```typescript
 await client.business.menus.items.delete({
+    business: "business",
     menu: "menu",
     item: "item"
 });
@@ -14675,6 +14998,7 @@ Batch-update sort_order for items. Items not belonging to this group are silentl
 
 ```typescript
 await client.business.menus.items.reorder({
+    business: "business",
     group: "group",
     items: [{
             id: "id",
@@ -14744,6 +15068,7 @@ Moves the item to the target group at the specified sort order, shifting existin
 
 ```typescript
 await client.business.menus.items.move({
+    business: "business",
     item: "item",
     target_group_id: "target_group_id",
     new_sort_order: 1
@@ -14798,6 +15123,7 @@ await client.business.menus.items.move({
 
 ```typescript
 await client.business.menus.items.variations.list({
+    business: "business",
     menuItem: "menuItem"
 });
 
@@ -14849,6 +15175,7 @@ await client.business.menus.items.variations.list({
 
 ```typescript
 await client.business.menus.items.variations.create({
+    business: "business",
     menuItem: "menuItem",
     name: "name",
     price: 1.1
@@ -14902,6 +15229,7 @@ await client.business.menus.items.variations.create({
 
 ```typescript
 await client.business.menus.items.variations.update({
+    business: "business",
     variation: "variation",
     name: "name",
     price: 1.1
@@ -14955,6 +15283,7 @@ await client.business.menus.items.variations.update({
 
 ```typescript
 await client.business.menus.items.variations.delete({
+    business: "business",
     variation: "variation"
 });
 
@@ -15007,6 +15336,7 @@ await client.business.menus.items.variations.delete({
 
 ```typescript
 await client.business.menus.items.modifiers.list({
+    business: "business",
     menuItem: "menuItem"
 });
 
@@ -15072,6 +15402,7 @@ Creates the modifier if it does not already exist (matched by name), then attach
 
 ```typescript
 await client.business.menus.items.modifiers.attach({
+    business: "business",
     menuItem: "menuItem",
     name: "name",
     price: 1.1
@@ -15139,6 +15470,7 @@ Removes the association between the modifier and the item. The modifier itself i
 
 ```typescript
 await client.business.menus.items.modifiers.detach({
+    business: "business",
     menuItem: "menuItem",
     modifier: "modifier"
 });
@@ -15206,7 +15538,9 @@ ordered by the most recent message first.
 <dd>
 
 ```typescript
-await client.business.messaging.conversations.list();
+await client.business.messaging.conversations.list({
+    business: "business"
+});
 
 ```
 </dd>
@@ -15256,6 +15590,7 @@ await client.business.messaging.conversations.list();
 
 ```typescript
 await client.business.messaging.conversations.search({
+    business: "business",
     q: "q"
 });
 
@@ -15322,6 +15657,7 @@ and the latest message.
 
 ```typescript
 await client.business.messaging.conversations.get({
+    business: "business",
     conversation: "550e8400-e29b-41d4-a716-446655440000"
 });
 
@@ -15389,6 +15725,7 @@ ordered by creation time (oldest first).
 
 ```typescript
 await client.business.messaging.messages.list({
+    business: "business",
     conversation: "550e8400-e29b-41d4-a716-446655440000"
 });
 
@@ -15454,6 +15791,7 @@ Send a new message to a specific conversation as the business.
 
 ```typescript
 await client.business.messaging.messages.send({
+    business: "business",
     conversation: "550e8400-e29b-41d4-a716-446655440000",
     content: "content"
 });
@@ -15520,6 +15858,7 @@ Mark all messages from the customer as read by the business user.
 
 ```typescript
 await client.business.messaging.messages.markAsRead({
+    business: "business",
     conversation: "550e8400-e29b-41d4-a716-446655440000"
 });
 
@@ -15585,6 +15924,7 @@ Get the count of unread messages from the customer in a specific conversation.
 
 ```typescript
 await client.business.messaging.messages.unreadCount({
+    business: "business",
     conversation: "550e8400-e29b-41d4-a716-446655440000"
 });
 
@@ -15635,7 +15975,7 @@ await client.business.messaging.messages.unreadCount({
 <dl>
 <dd>
 
-Upload and replace the logo for the authenticated user's active business. Any existing logo file will be deleted.
+Upload and replace the logo for the business. Any existing logo file will be deleted.
 </dd>
 </dl>
 </dd>
@@ -15651,7 +15991,8 @@ Upload and replace the logo for the authenticated user's active business. Any ex
 
 ```typescript
 await client.business.profile.logo.upload({
-    logo: fs.createReadStream("/path/to/your/file")
+    logo: fs.createReadStream("/path/to/your/file"),
+    business: "business"
 });
 
 ```
@@ -15688,7 +16029,7 @@ await client.business.profile.logo.upload({
 </dl>
 </details>
 
-<details><summary><code>client.business.profile.logo.<a href="/src/api/resources/business/resources/profile/resources/logo/client/Client.ts">delete</a>() -> FiveOneEat.DeleteLogoResponse</code></summary>
+<details><summary><code>client.business.profile.logo.<a href="/src/api/resources/business/resources/profile/resources/logo/client/Client.ts">delete</a>({ ...params }) -> FiveOneEat.DeleteLogoResponse</code></summary>
 <dl>
 <dd>
 
@@ -15700,7 +16041,7 @@ await client.business.profile.logo.upload({
 <dl>
 <dd>
 
-Remove the logo for the authenticated user's active business, including the stored file.
+Remove the logo for the business, including the stored file.
 </dd>
 </dl>
 </dd>
@@ -15715,7 +16056,9 @@ Remove the logo for the authenticated user's active business, including the stor
 <dd>
 
 ```typescript
-await client.business.profile.logo.delete();
+await client.business.profile.logo.delete({
+    business: "business"
+});
 
 ```
 </dd>
@@ -15727,6 +16070,14 @@ await client.business.profile.logo.delete();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.profile.DeleteLogoRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -15744,7 +16095,7 @@ await client.business.profile.logo.delete();
 </details>
 
 ## Business Shipping Account
-<details><summary><code>client.business.shipping.account.<a href="/src/api/resources/business/resources/shipping/resources/account/client/Client.ts">get</a>() -> FiveOneEat.GetAccountResponse</code></summary>
+<details><summary><code>client.business.shipping.account.<a href="/src/api/resources/business/resources/shipping/resources/account/client/Client.ts">get</a>({ ...params }) -> FiveOneEat.GetAccountResponse</code></summary>
 <dl>
 <dd>
 
@@ -15757,7 +16108,9 @@ await client.business.profile.logo.delete();
 <dd>
 
 ```typescript
-await client.business.shipping.account.get();
+await client.business.shipping.account.get({
+    business: "business"
+});
 
 ```
 </dd>
@@ -15769,6 +16122,14 @@ await client.business.shipping.account.get();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.shipping.GetAccountRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -15785,7 +16146,7 @@ await client.business.shipping.account.get();
 </dl>
 </details>
 
-<details><summary><code>client.business.shipping.account.<a href="/src/api/resources/business/resources/shipping/resources/account/client/Client.ts">setupIntent</a>() -> FiveOneEat.SetupIntentAccountResponse</code></summary>
+<details><summary><code>client.business.shipping.account.<a href="/src/api/resources/business/resources/shipping/resources/account/client/Client.ts">setupIntent</a>({ ...params }) -> FiveOneEat.SetupIntentAccountResponse</code></summary>
 <dl>
 <dd>
 
@@ -15814,7 +16175,9 @@ POST /shipping/account.
 <dd>
 
 ```typescript
-await client.business.shipping.account.setupIntent();
+await client.business.shipping.account.setupIntent({
+    business: "business"
+});
 
 ```
 </dd>
@@ -15826,6 +16189,14 @@ await client.business.shipping.account.setupIntent();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.shipping.SetupIntentAccountRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -15871,6 +16242,7 @@ use), attaches the provided payment method, and activates the account.
 
 ```typescript
 await client.business.shipping.account.setup({
+    business: "business",
     payment_method_id: "payment_method_id"
 });
 
@@ -15921,7 +16293,9 @@ await client.business.shipping.account.setup({
 <dd>
 
 ```typescript
-await client.business.shipping.account.update();
+await client.business.shipping.account.update({
+    business: "business"
+});
 
 ```
 </dd>
@@ -15957,7 +16331,7 @@ await client.business.shipping.account.update();
 </dl>
 </details>
 
-<details><summary><code>client.business.shipping.account.<a href="/src/api/resources/business/resources/shipping/resources/account/client/Client.ts">delete</a>() -> void</code></summary>
+<details><summary><code>client.business.shipping.account.<a href="/src/api/resources/business/resources/shipping/resources/account/client/Client.ts">delete</a>({ ...params }) -> void</code></summary>
 <dl>
 <dd>
 
@@ -15986,7 +16360,9 @@ is kept for the next setup.
 <dd>
 
 ```typescript
-await client.business.shipping.account.delete();
+await client.business.shipping.account.delete({
+    business: "business"
+});
 
 ```
 </dd>
@@ -15998,6 +16374,14 @@ await client.business.shipping.account.delete();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.shipping.DeleteAccountRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>

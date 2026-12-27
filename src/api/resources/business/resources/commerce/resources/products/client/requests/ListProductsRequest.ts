@@ -2,9 +2,13 @@
 
 /**
  * @example
- *     {}
+ *     {
+ *         business: "business"
+ *     }
  */
 export interface ListProductsRequest {
+    /** The business ID */
+    business: string;
     /** Only products whose name contains it, any case. */
     search?: string | null;
     /** Only products offered at this store or stand, either way of buying. */

@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         location: "location"
  *     }
  */
 export interface GetPickupLocationsRequest {
+    /** The business ID */
+    business: string;
     /** The location ID */
     location: string;
 }

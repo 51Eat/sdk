@@ -25,7 +25,7 @@ export class ItemsClient {
     protected _variations: VariationsClient | undefined;
     protected _modifiers: ModifiersClient | undefined;
 
-    constructor(options: ItemsClient.Options = {}) {
+    constructor(options: ItemsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -48,6 +48,7 @@ export class ItemsClient {
      *
      * @example
      *     await client.business.menus.items.list({
+     *         business: "business",
      *         menu: "menu"
      *     })
      */
@@ -62,7 +63,7 @@ export class ItemsClient {
         request: FiveOneEat.business.menus.ListItemsRequest,
         requestOptions?: ItemsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.menus.ListItemsResponse>> {
-        const { menu } = request;
+        const { business, menu } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -74,7 +75,7 @@ export class ItemsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/menus/${core.url.encodePathParam(menu)}/items`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/menus/${core.url.encodePathParam(menu)}/items`,
             ),
             method: "GET",
             headers: _headers,
@@ -114,7 +115,12 @@ export class ItemsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/menus/{menu}/items");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/businesses/{business}/menus/{menu}/items",
+        );
     }
 
     /**
@@ -128,6 +134,7 @@ export class ItemsClient {
      *
      * @example
      *     await client.business.menus.items.create({
+     *         business: "business",
      *         menu: "menu",
      *         name: "name",
      *         price: 1.1,
@@ -145,7 +152,7 @@ export class ItemsClient {
         request: FiveOneEat.business.menus.StoreMenuItemRequest,
         requestOptions?: ItemsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.menus.CreateItemsResponse>> {
-        const { menu, ..._body } = request;
+        const { business, menu, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -157,7 +164,7 @@ export class ItemsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/menus/${core.url.encodePathParam(menu)}/items`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/menus/${core.url.encodePathParam(menu)}/items`,
             ),
             method: "POST",
             headers: _headers,
@@ -200,7 +207,12 @@ export class ItemsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/menus/{menu}/items");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/menus/{menu}/items",
+        );
     }
 
     /**
@@ -214,6 +226,7 @@ export class ItemsClient {
      *
      * @example
      *     await client.business.menus.items.get({
+     *         business: "business",
      *         menu: "menu",
      *         item: "item"
      *     })
@@ -229,7 +242,7 @@ export class ItemsClient {
         request: FiveOneEat.business.menus.GetItemsRequest,
         requestOptions?: ItemsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.menus.GetItemsResponse>> {
-        const { menu, item } = request;
+        const { business, menu, item } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -241,7 +254,7 @@ export class ItemsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/menus/${core.url.encodePathParam(menu)}/items/${core.url.encodePathParam(item)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/menus/${core.url.encodePathParam(menu)}/items/${core.url.encodePathParam(item)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -285,7 +298,7 @@ export class ItemsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/menus/{menu}/items/{item}",
+            "/businesses/{business}/menus/{menu}/items/{item}",
         );
     }
 
@@ -300,6 +313,7 @@ export class ItemsClient {
      *
      * @example
      *     await client.business.menus.items.update({
+     *         business: "business",
      *         menu: "menu",
      *         item: "item",
      *         name: "name",
@@ -317,7 +331,7 @@ export class ItemsClient {
         request: FiveOneEat.business.menus.UpdateMenuItemRequest,
         requestOptions?: ItemsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.menus.UpdateItemsResponse>> {
-        const { menu, item, ..._body } = request;
+        const { business, menu, item, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -329,7 +343,7 @@ export class ItemsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/menus/${core.url.encodePathParam(menu)}/items/${core.url.encodePathParam(item)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/menus/${core.url.encodePathParam(menu)}/items/${core.url.encodePathParam(item)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -376,7 +390,7 @@ export class ItemsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/menus/{menu}/items/{item}",
+            "/businesses/{business}/menus/{menu}/items/{item}",
         );
     }
 
@@ -391,6 +405,7 @@ export class ItemsClient {
      *
      * @example
      *     await client.business.menus.items.delete({
+     *         business: "business",
      *         menu: "menu",
      *         item: "item"
      *     })
@@ -406,7 +421,7 @@ export class ItemsClient {
         request: FiveOneEat.business.menus.DeleteItemsRequest,
         requestOptions?: ItemsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.menus.DeleteItemsResponse>> {
-        const { menu, item } = request;
+        const { business, menu, item } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -418,7 +433,7 @@ export class ItemsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/menus/${core.url.encodePathParam(menu)}/items/${core.url.encodePathParam(item)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/menus/${core.url.encodePathParam(menu)}/items/${core.url.encodePathParam(item)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -462,7 +477,7 @@ export class ItemsClient {
             _response.error,
             _response.rawResponse,
             "DELETE",
-            "/business/menus/{menu}/items/{item}",
+            "/businesses/{business}/menus/{menu}/items/{item}",
         );
     }
 
@@ -479,6 +494,7 @@ export class ItemsClient {
      *
      * @example
      *     await client.business.menus.items.reorder({
+     *         business: "business",
      *         group: "group",
      *         items: [{
      *                 id: "id",
@@ -497,7 +513,7 @@ export class ItemsClient {
         request: FiveOneEat.business.menus.ReorderMenuItemsRequest,
         requestOptions?: ItemsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.menus.ReorderItemsResponse>> {
-        const { group, ..._body } = request;
+        const { business, group, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -509,7 +525,7 @@ export class ItemsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/groups/${core.url.encodePathParam(group)}/reorder-items`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/groups/${core.url.encodePathParam(group)}/reorder-items`,
             ),
             method: "PUT",
             headers: _headers,
@@ -556,7 +572,7 @@ export class ItemsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/groups/{group}/reorder-items",
+            "/businesses/{business}/groups/{group}/reorder-items",
         );
     }
 
@@ -573,6 +589,7 @@ export class ItemsClient {
      *
      * @example
      *     await client.business.menus.items.move({
+     *         business: "business",
      *         item: "item",
      *         target_group_id: "target_group_id",
      *         new_sort_order: 1
@@ -589,7 +606,7 @@ export class ItemsClient {
         request: FiveOneEat.business.menus.MoveMenuItemRequest,
         requestOptions?: ItemsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.menus.MoveItemsResponse>> {
-        const { item, ..._body } = request;
+        const { business, item, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -601,7 +618,7 @@ export class ItemsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/items/${core.url.encodePathParam(item)}/move`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/items/${core.url.encodePathParam(item)}/move`,
             ),
             method: "PUT",
             headers: _headers,
@@ -644,6 +661,11 @@ export class ItemsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/business/items/{item}/move");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/businesses/{business}/items/{item}/move",
+        );
     }
 }

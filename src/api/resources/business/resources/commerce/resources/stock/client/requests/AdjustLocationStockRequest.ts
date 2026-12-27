@@ -4,11 +4,14 @@
  * @example
  *     {
  *         "Idempotency-Key": "Idempotency-Key",
+ *         business: "business",
  *         location: "location",
  *         variant: "variant"
  *     }
  */
 export interface AdjustLocationStockRequest {
+    /** The business ID */
+    business: string;
     /** The location ID */
     location: string;
     /** The variant ID */

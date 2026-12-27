@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         popUpSeries: "popUpSeries"
  *     }
  */
 export interface GetSeriesPopUpsRequest {
+    /** The business ID */
+    business: string;
     /** The pop up series ID */
     popUpSeries: string;
 }

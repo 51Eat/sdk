@@ -3,11 +3,14 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         bulletin: "bulletin",
  *         body: "body"
  *     }
  */
 export interface StoreBulletinCommentRequest {
+    /** The business ID */
+    business: string;
     /** The bulletin ID */
     bulletin: string;
     body: string;

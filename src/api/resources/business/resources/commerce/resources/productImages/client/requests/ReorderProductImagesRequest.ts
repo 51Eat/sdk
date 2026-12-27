@@ -3,6 +3,7 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         product: "product",
  *         images: [{
  *                 id: "id",
@@ -11,6 +12,8 @@
  *     }
  */
 export interface ReorderProductImagesRequest {
+    /** The business ID */
+    business: string;
     /** The product ID */
     product: string;
     images: ReorderProductImagesRequest.Images.Item[];

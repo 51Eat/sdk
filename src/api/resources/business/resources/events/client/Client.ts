@@ -24,7 +24,7 @@ export class EventsClient {
     protected _orders: OrdersClient | undefined;
     protected _checkIn: CheckInClient | undefined;
 
-    constructor(options: EventsClient.Options = {}) {
+    constructor(options: EventsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -43,24 +43,31 @@ export class EventsClient {
     /**
      * Accepts an optional `filter` query param: `upcoming`, `past`, or `all` (default `all`).
      *
+     * @param {FiveOneEat.business.ListEventsRequest} request
      * @param {EventsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
-     *     await client.business.events.list()
+     *     await client.business.events.list({
+     *         business: "business"
+     *     })
      */
     public list(
+        request: FiveOneEat.business.ListEventsRequest,
         requestOptions?: EventsClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.ListEventsResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__list(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
     }
 
     private async __list(
+        request: FiveOneEat.business.ListEventsRequest,
         requestOptions?: EventsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.ListEventsResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -72,7 +79,7 @@ export class EventsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/events",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events`,
             ),
             method: "GET",
             headers: _headers,
@@ -96,6 +103,8 @@ export class EventsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -110,7 +119,7 @@ export class EventsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/events");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/businesses/{business}/events");
     }
 
     /**
@@ -119,10 +128,12 @@ export class EventsClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.events.create({
+     *         business: "business",
      *         title: "title",
      *         starts_at: "2024-01-15T09:30:00Z",
      *         ends_at: "2024-01-15T09:30:00Z"
@@ -139,6 +150,7 @@ export class EventsClient {
         request: FiveOneEat.business.StoreEventRequest,
         requestOptions?: EventsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.CreateEventsResponse>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -150,14 +162,14 @@ export class EventsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/events",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -177,6 +189,8 @@ export class EventsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -191,7 +205,12 @@ export class EventsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/events");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/events",
+        );
     }
 
     /**
@@ -205,6 +224,7 @@ export class EventsClient {
      *
      * @example
      *     await client.business.events.get({
+     *         business: "business",
      *         event: "event"
      *     })
      */
@@ -219,7 +239,7 @@ export class EventsClient {
         request: FiveOneEat.business.GetEventsRequest,
         requestOptions?: EventsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.GetEventsResponse>> {
-        const { event } = request;
+        const { business, event } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -231,7 +251,7 @@ export class EventsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(event)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(event)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -271,7 +291,12 @@ export class EventsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/events/{event}");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/businesses/{business}/events/{event}",
+        );
     }
 
     /**
@@ -285,6 +310,7 @@ export class EventsClient {
      *
      * @example
      *     await client.business.events.update({
+     *         business: "business",
      *         event: "event"
      *     })
      */
@@ -299,7 +325,7 @@ export class EventsClient {
         request: FiveOneEat.business.UpdateEventRequest,
         requestOptions?: EventsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.UpdateEventsResponse>> {
-        const { event, ..._body } = request;
+        const { business, event, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -311,7 +337,7 @@ export class EventsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(event)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(event)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -354,7 +380,12 @@ export class EventsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/business/events/{event}");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/businesses/{business}/events/{event}",
+        );
     }
 
     /**
@@ -370,6 +401,7 @@ export class EventsClient {
      *
      * @example
      *     await client.business.events.delete({
+     *         business: "business",
      *         event: "event"
      *     })
      */
@@ -384,7 +416,7 @@ export class EventsClient {
         request: FiveOneEat.business.DeleteEventsRequest,
         requestOptions?: EventsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.DeleteEventsResponse>> {
-        const { event } = request;
+        const { business, event } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -396,7 +428,7 @@ export class EventsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(event)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(event)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -436,7 +468,12 @@ export class EventsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/business/events/{event}");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/businesses/{business}/events/{event}",
+        );
     }
 
     /**
@@ -453,6 +490,7 @@ export class EventsClient {
      *
      * @example
      *     await client.business.events.togglePublished({
+     *         business: "business",
      *         event: "event"
      *     })
      */
@@ -467,7 +505,7 @@ export class EventsClient {
         request: FiveOneEat.business.TogglePublishedEventsRequest,
         requestOptions?: EventsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.TogglePublishedEventsResponse>> {
-        const { event } = request;
+        const { business, event } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -479,7 +517,7 @@ export class EventsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(event)}/toggle-published`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(event)}/toggle-published`,
             ),
             method: "PUT",
             headers: _headers,
@@ -523,7 +561,7 @@ export class EventsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/events/{event}/toggle-published",
+            "/businesses/{business}/events/{event}/toggle-published",
         );
     }
 
@@ -549,6 +587,7 @@ export class EventsClient {
      * @example
      *     await client.business.events.cancel({
      *         "Idempotency-Key": "Idempotency-Key",
+     *         business: "business",
      *         event: "event"
      *     })
      */
@@ -563,7 +602,7 @@ export class EventsClient {
         request: FiveOneEat.business.CancelEventsRequest,
         requestOptions?: EventsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.CancelEventsResponse>> {
-        const { event, "Idempotency-Key": idempotencyKey } = request;
+        const { business, event, "Idempotency-Key": idempotencyKey } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -576,7 +615,7 @@ export class EventsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(event)}/cancel`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(event)}/cancel`,
             ),
             method: "POST",
             headers: _headers,
@@ -620,7 +659,7 @@ export class EventsClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/events/{event}/cancel",
+            "/businesses/{business}/events/{event}/cancel",
         );
     }
 
@@ -639,6 +678,7 @@ export class EventsClient {
      *     import { createReadStream } from "fs";
      *     await client.business.events.uploadImage({
      *         image: fs.createReadStream("/path/to/your/file"),
+     *         business: "business",
      *         event: "event"
      *     })
      */
@@ -672,7 +712,7 @@ export class EventsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(request.event)}/image`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(request.event)}/image`,
             ),
             method: "POST",
             headers: _headers,
@@ -719,7 +759,7 @@ export class EventsClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/events/{event}/image",
+            "/businesses/{business}/events/{event}/image",
         );
     }
 
@@ -734,6 +774,7 @@ export class EventsClient {
      *
      * @example
      *     await client.business.events.deleteImage({
+     *         business: "business",
      *         event: "event"
      *     })
      */
@@ -748,7 +789,7 @@ export class EventsClient {
         request: FiveOneEat.business.DeleteImageEventsRequest,
         requestOptions?: EventsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.DeleteImageEventsResponse>> {
-        const { event } = request;
+        const { business, event } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -760,7 +801,7 @@ export class EventsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(event)}/image`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(event)}/image`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -804,7 +845,7 @@ export class EventsClient {
             _response.error,
             _response.rawResponse,
             "DELETE",
-            "/business/events/{event}/image",
+            "/businesses/{business}/events/{event}/image",
         );
     }
 
@@ -821,6 +862,7 @@ export class EventsClient {
      *
      * @example
      *     await client.business.events.listRsvps({
+     *         business: "business",
      *         event: "event"
      *     })
      */
@@ -835,7 +877,7 @@ export class EventsClient {
         request: FiveOneEat.business.ListRsvpsEventsRequest,
         requestOptions?: EventsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.ListRsvpsEventsResponse>> {
-        const { event } = request;
+        const { business, event } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -847,7 +889,7 @@ export class EventsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(event)}/rsvps`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(event)}/rsvps`,
             ),
             method: "GET",
             headers: _headers,
@@ -891,7 +933,7 @@ export class EventsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/events/{event}/rsvps",
+            "/businesses/{business}/events/{event}/rsvps",
         );
     }
 
@@ -909,6 +951,7 @@ export class EventsClient {
      *
      * @example
      *     await client.business.events.listAttendees({
+     *         business: "business",
      *         event: "event"
      *     })
      */
@@ -923,7 +966,7 @@ export class EventsClient {
         request: FiveOneEat.business.ListAttendeesEventsRequest,
         requestOptions?: EventsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.ListAttendeesEventsResponse>> {
-        const { event } = request;
+        const { business, event } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -935,7 +978,7 @@ export class EventsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(event)}/attendees`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(event)}/attendees`,
             ),
             method: "GET",
             headers: _headers,
@@ -979,7 +1022,7 @@ export class EventsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/events/{event}/attendees",
+            "/businesses/{business}/events/{event}/attendees",
         );
     }
 
@@ -999,6 +1042,7 @@ export class EventsClient {
      *
      * @example
      *     await client.business.events.salesSummary({
+     *         business: "business",
      *         event: "event"
      *     })
      */
@@ -1013,7 +1057,7 @@ export class EventsClient {
         request: FiveOneEat.business.SalesSummaryEventsRequest,
         requestOptions?: EventsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.SalesSummaryEventsResponse>> {
-        const { event } = request;
+        const { business, event } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1025,7 +1069,7 @@ export class EventsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(event)}/sales-summary`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(event)}/sales-summary`,
             ),
             method: "GET",
             headers: _headers,
@@ -1069,7 +1113,7 @@ export class EventsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/events/{event}/sales-summary",
+            "/businesses/{business}/events/{event}/sales-summary",
         );
     }
 }

@@ -21,7 +21,7 @@ export declare namespace StockClient {
 export class StockClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<StockClient.Options>;
 
-    constructor(options: StockClient.Options = {}) {
+    constructor(options: StockClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -39,6 +39,7 @@ export class StockClient {
      *
      * @example
      *     await client.business.commerce.stock.list({
+     *         business: "business",
      *         location: "location"
      *     })
      */
@@ -53,7 +54,7 @@ export class StockClient {
         request: FiveOneEat.business.commerce.ListStockRequest,
         requestOptions?: StockClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.ListStockResponse>> {
-        const { location, page } = request;
+        const { business, location, page } = request;
         const _queryParams: Record<string, unknown> = {
             page,
         };
@@ -68,7 +69,7 @@ export class StockClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/locations/${core.url.encodePathParam(location)}/stock`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/locations/${core.url.encodePathParam(location)}/stock`,
             ),
             method: "GET",
             headers: _headers,
@@ -112,7 +113,7 @@ export class StockClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/locations/{location}/stock",
+            "/businesses/{business}/commerce/locations/{location}/stock",
         );
     }
 
@@ -134,6 +135,7 @@ export class StockClient {
      * @example
      *     await client.business.commerce.stock.adjust({
      *         "Idempotency-Key": "Idempotency-Key",
+     *         business: "business",
      *         location: "location",
      *         variant: "variant"
      *     })
@@ -149,7 +151,7 @@ export class StockClient {
         request: FiveOneEat.business.commerce.AdjustLocationStockRequest,
         requestOptions?: StockClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.AdjustStockResponse>> {
-        const { location, variant, "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { business, location, variant, "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -162,7 +164,7 @@ export class StockClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/locations/${core.url.encodePathParam(location)}/stock/${core.url.encodePathParam(variant)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/locations/${core.url.encodePathParam(location)}/stock/${core.url.encodePathParam(variant)}`,
             ),
             method: "POST",
             headers: _headers,
@@ -211,7 +213,7 @@ export class StockClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/commerce/locations/{location}/stock/{variant}",
+            "/businesses/{business}/commerce/locations/{location}/stock/{variant}",
         );
     }
 }

@@ -18,7 +18,7 @@ export declare namespace BusinessCommerceSellingClient {
 export class BusinessCommerceSellingClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<BusinessCommerceSellingClient.Options>;
 
-    constructor(options: BusinessCommerceSellingClient.Options = {}) {
+    constructor(options: BusinessCommerceSellingClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -38,6 +38,7 @@ export class BusinessCommerceSellingClient {
      *
      * @example
      *     await client.businessCommerceSelling.getBusinessCommerceAnnouncedSellerTerms({
+     *         business: "business",
      *         announcement: "announcement"
      *     })
      */
@@ -54,7 +55,7 @@ export class BusinessCommerceSellingClient {
         request: FiveOneEat.GetBusinessCommerceAnnouncedSellerTermsRequest,
         requestOptions?: BusinessCommerceSellingClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.GetBusinessCommerceAnnouncedSellerTermsResponse>> {
-        const { announcement } = request;
+        const { business, announcement } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -66,7 +67,7 @@ export class BusinessCommerceSellingClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/seller-terms/announcements/${core.url.encodePathParam(announcement)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/seller-terms/announcements/${core.url.encodePathParam(announcement)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -105,7 +106,7 @@ export class BusinessCommerceSellingClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/seller-terms/announcements/{announcement}",
+            "/businesses/{business}/commerce/seller-terms/announcements/{announcement}",
         );
     }
 
@@ -130,6 +131,7 @@ export class BusinessCommerceSellingClient {
      * @example
      *     await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms({
      *         "Idempotency-Key": "Idempotency-Key",
+     *         business: "business",
      *         announcement: "announcement"
      *     })
      */
@@ -146,7 +148,7 @@ export class BusinessCommerceSellingClient {
         request: FiveOneEat.AcceptBusinessCommerceAnnouncedSellerTermsRequest,
         requestOptions?: BusinessCommerceSellingClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.AcceptBusinessCommerceAnnouncedSellerTermsResponse>> {
-        const { announcement, "Idempotency-Key": idempotencyKey } = request;
+        const { business, announcement, "Idempotency-Key": idempotencyKey } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -159,7 +161,7 @@ export class BusinessCommerceSellingClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/seller-terms/announcements/${core.url.encodePathParam(announcement)}/accept`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/seller-terms/announcements/${core.url.encodePathParam(announcement)}/accept`,
             ),
             method: "POST",
             headers: _headers,
@@ -203,7 +205,7 @@ export class BusinessCommerceSellingClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/commerce/seller-terms/announcements/{announcement}/accept",
+            "/businesses/{business}/commerce/seller-terms/announcements/{announcement}/accept",
         );
     }
 }

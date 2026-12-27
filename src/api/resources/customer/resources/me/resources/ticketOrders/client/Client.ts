@@ -21,7 +21,7 @@ export declare namespace TicketOrdersClient {
 export class TicketOrdersClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<TicketOrdersClient.Options>;
 
-    constructor(options: TicketOrdersClient.Options = {}) {
+    constructor(options: TicketOrdersClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

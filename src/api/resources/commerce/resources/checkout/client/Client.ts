@@ -18,7 +18,7 @@ export declare namespace CheckoutClient {
 export class CheckoutClient {
     protected readonly _options: NormalizedClientOptions<CheckoutClient.Options>;
 
-    constructor(options: CheckoutClient.Options = {}) {
+    constructor(options: CheckoutClient.Options) {
         this._options = normalizeClientOptions(options);
     }
 

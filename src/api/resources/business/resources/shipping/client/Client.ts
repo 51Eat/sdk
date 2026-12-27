@@ -14,7 +14,7 @@ export class ShippingClient {
     protected _account: AccountClient | undefined;
     protected _rates: RatesClient | undefined;
 
-    constructor(options: ShippingClient.Options = {}) {
+    constructor(options: ShippingClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

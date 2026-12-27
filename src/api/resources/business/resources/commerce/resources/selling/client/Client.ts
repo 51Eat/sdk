@@ -21,7 +21,7 @@ export declare namespace SellingClient {
 export class SellingClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<SellingClient.Options>;
 
-    constructor(options: SellingClient.Options = {}) {
+    constructor(options: SellingClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -31,23 +31,30 @@ export class SellingClient {
      * the seller terms it is on and whether a newer version is due, how many
      * stores and stands sell, and where 51Eat's approval stands.
      *
+     * @param {FiveOneEat.business.commerce.GetSellingRequest} request
      * @param {SellingClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.commerce.selling.get()
+     *     await client.business.commerce.selling.get({
+     *         business: "business"
+     *     })
      */
     public get(
+        request: FiveOneEat.business.commerce.GetSellingRequest,
         requestOptions?: SellingClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.commerce.GetSellingResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__get(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__get(request, requestOptions));
     }
 
     private async __get(
+        request: FiveOneEat.business.commerce.GetSellingRequest,
         requestOptions?: SellingClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.GetSellingResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -59,7 +66,7 @@ export class SellingClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/selling",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/selling`,
             ),
             method: "GET",
             headers: _headers,
@@ -83,6 +90,8 @@ export class SellingClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -92,7 +101,12 @@ export class SellingClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/commerce/selling");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/businesses/{business}/commerce/selling",
+        );
     }
 
     /**
@@ -105,10 +119,12 @@ export class SellingClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.commerce.selling.update({
+     *         business: "business",
      *         enabled: true
      *     })
      */
@@ -123,6 +139,7 @@ export class SellingClient {
         request: FiveOneEat.business.commerce.UpdateSellingRequest,
         requestOptions?: SellingClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.UpdateSellingResponse>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -134,14 +151,14 @@ export class SellingClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/selling",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/selling`,
             ),
             method: "PATCH",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -161,6 +178,8 @@ export class SellingClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -175,7 +194,12 @@ export class SellingClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PATCH", "/business/commerce/selling");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PATCH",
+            "/businesses/{business}/commerce/selling",
+        );
     }
 
     /**
@@ -190,10 +214,12 @@ export class SellingClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.commerce.selling.updateTips({
+     *         business: "business",
      *         accepts_tips: true
      *     })
      */
@@ -208,6 +234,7 @@ export class SellingClient {
         request: FiveOneEat.business.commerce.UpdateTipsRequest,
         requestOptions?: SellingClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.UpdateTipsSellingResponse>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -219,14 +246,14 @@ export class SellingClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/tips",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/tips`,
             ),
             method: "PATCH",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -246,6 +273,8 @@ export class SellingClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -260,13 +289,19 @@ export class SellingClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PATCH", "/business/commerce/tips");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PATCH",
+            "/businesses/{business}/commerce/tips",
+        );
     }
 
     /**
      * The current version with its text as safe HTML, and whether the
      * business has accepted it. 404 before 51Eat publishes the first version.
      *
+     * @param {FiveOneEat.business.commerce.GetSellerTermsSellingRequest} request
      * @param {SellingClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
@@ -274,17 +309,22 @@ export class SellingClient {
      * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.commerce.selling.getSellerTerms()
+     *     await client.business.commerce.selling.getSellerTerms({
+     *         business: "business"
+     *     })
      */
     public getSellerTerms(
+        request: FiveOneEat.business.commerce.GetSellerTermsSellingRequest,
         requestOptions?: SellingClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.commerce.GetSellerTermsSellingResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__getSellerTerms(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__getSellerTerms(request, requestOptions));
     }
 
     private async __getSellerTerms(
+        request: FiveOneEat.business.commerce.GetSellerTermsSellingRequest,
         requestOptions?: SellingClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.GetSellerTermsSellingResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -296,7 +336,7 @@ export class SellingClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/seller-terms",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/seller-terms`,
             ),
             method: "GET",
             headers: _headers,
@@ -335,7 +375,7 @@ export class SellingClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/seller-terms",
+            "/businesses/{business}/commerce/seller-terms",
         );
     }
 
@@ -350,11 +390,13 @@ export class SellingClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.commerce.selling.acceptSellerTerms({
      *         "Idempotency-Key": "Idempotency-Key",
+     *         business: "business",
      *         version_id: "version_id"
      *     })
      */
@@ -369,7 +411,7 @@ export class SellingClient {
         request: FiveOneEat.business.commerce.AcceptSellerTermsRequest,
         requestOptions?: SellingClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.AcceptSellerTermsSellingResponse>> {
-        const { "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { business, "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -382,7 +424,7 @@ export class SellingClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/seller-terms",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/seller-terms`,
             ),
             method: "POST",
             headers: _headers,
@@ -409,6 +451,8 @@ export class SellingClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -427,7 +471,7 @@ export class SellingClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/commerce/seller-terms",
+            "/businesses/{business}/commerce/seller-terms",
         );
     }
 
@@ -441,11 +485,13 @@ export class SellingClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.commerce.selling.requestApproval({
      *         "Idempotency-Key": "Idempotency-Key",
+     *         business: "business",
      *         sells_prepared_food: true
      *     })
      */
@@ -460,7 +506,7 @@ export class SellingClient {
         request: FiveOneEat.business.commerce.RequestSellingApprovalRequest,
         requestOptions?: SellingClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.RequestApprovalSellingResponse>> {
-        const { "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { business, "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -473,7 +519,7 @@ export class SellingClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/selling-approval",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/selling-approval`,
             ),
             method: "POST",
             headers: _headers,
@@ -500,6 +546,8 @@ export class SellingClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -518,7 +566,7 @@ export class SellingClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/commerce/selling-approval",
+            "/businesses/{business}/commerce/selling-approval",
         );
     }
 }

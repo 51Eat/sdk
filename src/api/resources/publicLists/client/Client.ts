@@ -18,7 +18,7 @@ export declare namespace PublicListsClient {
 export class PublicListsClient {
     protected readonly _options: NormalizedClientOptions<PublicListsClient.Options>;
 
-    constructor(options: PublicListsClient.Options = {}) {
+    constructor(options: PublicListsClient.Options) {
         this._options = normalizeClientOptions(options);
     }
 

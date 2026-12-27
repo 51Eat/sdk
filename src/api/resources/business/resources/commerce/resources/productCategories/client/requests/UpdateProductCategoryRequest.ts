@@ -3,11 +3,14 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         productCategory: "productCategory",
  *         name: "name"
  *     }
  */
 export interface UpdateProductCategoryRequest {
+    /** The business ID */
+    business: string;
     /** The product category ID */
     productCategory: string;
     name: string;

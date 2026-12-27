@@ -3,6 +3,7 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         discount: "discount",
  *         name: "name",
  *         type: "percent",
@@ -12,6 +13,8 @@
  *     }
  */
 export interface UpdateDiscountRequest {
+    /** The business ID */
+    business: string;
     /** The discount ID */
     discount: string;
     /** What the owner calls it; buyers see it on their order. */

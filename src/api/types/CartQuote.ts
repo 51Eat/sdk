@@ -159,6 +159,10 @@ export namespace CartQuote {
      */
     export interface Clickwrap {
         text: string;
+        /**
+         * Any business owner may open it, so it names no business: the account-level
+         * address opens it as the owner's last used business, the buyer.
+         */
         terms_url: string;
         terms_version: string;
     }
@@ -269,7 +273,11 @@ export namespace CartQuote {
             amount_cents: number;
             interval_unit: PaymentRequest.IntervalUnit;
             interval_count: number;
-            /** Apple Pay's `managementURL`: My subscriptions, where the buyer skips, pauses, changes or cancels. */
+            /**
+             * Apple Pay's `managementURL`: My subscriptions, where the buyer skips, pauses, changes or cancels.
+             * Any business owner may open it, so it names no business: the account-level
+             * address opens it as the owner's last used business, the buyer.
+             */
             management_url: string;
         }
 

@@ -3,6 +3,7 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         bulletin: "bulletin",
  *         title: "title",
  *         content: "content",
@@ -10,6 +11,8 @@
  *     }
  */
 export interface UpdateBulletinRequest {
+    /** The business ID */
+    business: string;
     /** The bulletin ID */
     bulletin: string;
     title: string;

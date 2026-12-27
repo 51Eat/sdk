@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         product: "product"
  *     }
  */
 export interface ListVariantsRequest {
+    /** The business ID */
+    business: string;
     /** The product ID */
     product: string;
 }

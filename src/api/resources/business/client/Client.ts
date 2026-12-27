@@ -52,7 +52,7 @@ export class BusinessClient {
     protected _commerce: CommerceClient | undefined;
     protected _shipping: ShippingClient | undefined;
 
-    constructor(options: BusinessClient.Options = {}) {
+    constructor(options: BusinessClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

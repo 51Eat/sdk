@@ -3,12 +3,15 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         title: "title",
  *         content: "content",
  *         type: "post"
  *     }
  */
 export interface StoreBulletinRequest {
+    /** The business ID */
+    business: string;
     title: string;
     content: string;
     type: StoreBulletinRequest.Type;

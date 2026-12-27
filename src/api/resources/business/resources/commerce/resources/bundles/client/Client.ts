@@ -21,7 +21,7 @@ export declare namespace BundlesClient {
 export class BundlesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<BundlesClient.Options>;
 
-    constructor(options: BundlesClient.Options = {}) {
+    constructor(options: BundlesClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -40,6 +40,7 @@ export class BundlesClient {
      *
      * @example
      *     await client.business.commerce.bundles.setComponents({
+     *         business: "business",
      *         product: "product",
      *         components: [{
      *                 variant_id: "variant_id",
@@ -58,7 +59,7 @@ export class BundlesClient {
         request: FiveOneEat.business.commerce.SetBundleComponentsRequest,
         requestOptions?: BundlesClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.SetComponentsBundlesResponse>> {
-        const { product, ..._body } = request;
+        const { business, product, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -70,7 +71,7 @@ export class BundlesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/products/${core.url.encodePathParam(product)}/bundle`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/products/${core.url.encodePathParam(product)}/bundle`,
             ),
             method: "PUT",
             headers: _headers,
@@ -117,7 +118,7 @@ export class BundlesClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/commerce/products/{product}/bundle",
+            "/businesses/{business}/commerce/products/{product}/bundle",
         );
     }
 
@@ -126,23 +127,30 @@ export class BundlesClient {
      * switched on for the business, and the approved words for the form: the
      * packaging question and the help beside it. Show the words as written.
      *
+     * @param {FiveOneEat.business.commerce.GetOptionsBundlesRequest} request
      * @param {BundlesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.commerce.bundles.getOptions()
+     *     await client.business.commerce.bundles.getOptions({
+     *         business: "business"
+     *     })
      */
     public getOptions(
+        request: FiveOneEat.business.commerce.GetOptionsBundlesRequest,
         requestOptions?: BundlesClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.commerce.GetOptionsBundlesResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__getOptions(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__getOptions(request, requestOptions));
     }
 
     private async __getOptions(
+        request: FiveOneEat.business.commerce.GetOptionsBundlesRequest,
         requestOptions?: BundlesClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.GetOptionsBundlesResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -154,7 +162,7 @@ export class BundlesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/bundles/options",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/bundles/options`,
             ),
             method: "GET",
             headers: _headers,
@@ -178,6 +186,8 @@ export class BundlesClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -191,7 +201,7 @@ export class BundlesClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/bundles/options",
+            "/businesses/{business}/commerce/bundles/options",
         );
     }
 
@@ -207,10 +217,12 @@ export class BundlesClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.commerce.bundles.previewTax({
+     *         business: "business",
      *         components: [{
      *                 variant_id: "variant_id"
      *             }]
@@ -227,6 +239,7 @@ export class BundlesClient {
         request: FiveOneEat.business.commerce.PreviewBundleTaxRequest,
         requestOptions?: BundlesClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.PreviewTaxBundlesResponse>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -238,14 +251,14 @@ export class BundlesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/bundles/tax-preview",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/bundles/tax-preview`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -265,6 +278,8 @@ export class BundlesClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -283,7 +298,7 @@ export class BundlesClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/commerce/bundles/tax-preview",
+            "/businesses/{business}/commerce/bundles/tax-preview",
         );
     }
 
@@ -299,11 +314,13 @@ export class BundlesClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.commerce.bundles.create({
      *         "Idempotency-Key": "Idempotency-Key",
+     *         business: "business",
      *         name: "name",
      *         price: 1.1,
      *         components: [{
@@ -323,7 +340,7 @@ export class BundlesClient {
         request: FiveOneEat.business.commerce.StoreBundleRequest,
         requestOptions?: BundlesClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.CreateBundlesResponse>> {
-        const { "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { business, "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -336,7 +353,7 @@ export class BundlesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/bundles",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/bundles`,
             ),
             method: "POST",
             headers: _headers,
@@ -363,6 +380,8 @@ export class BundlesClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -377,6 +396,11 @@ export class BundlesClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/commerce/bundles");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/commerce/bundles",
+        );
     }
 }

@@ -3,12 +3,15 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         title: "title",
  *         starts_at: "2024-01-15T09:30:00Z",
  *         ends_at: "2024-01-15T09:30:00Z"
  *     }
  */
 export interface StoreEventRequest {
+    /** The business ID */
+    business: string;
     title: string;
     description?: string | null;
     /** One of the business's stores or stands; null for somewhere else, and the main store saves as the business. */

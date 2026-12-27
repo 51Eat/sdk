@@ -21,7 +21,7 @@ export declare namespace DiscountsClient {
 export class DiscountsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<DiscountsClient.Options>;
 
-    constructor(options: DiscountsClient.Options = {}) {
+    constructor(options: DiscountsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -29,23 +29,30 @@ export class DiscountsClient {
      * Those it hasn't archived first, newest first, then the archived ones.
      * Each carries `uses`, `target_count` and its `status`.
      *
+     * @param {FiveOneEat.business.commerce.ListDiscountsRequest} request
      * @param {DiscountsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.commerce.discounts.list()
+     *     await client.business.commerce.discounts.list({
+     *         business: "business"
+     *     })
      */
     public list(
+        request: FiveOneEat.business.commerce.ListDiscountsRequest,
         requestOptions?: DiscountsClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.commerce.ListDiscountsResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__list(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
     }
 
     private async __list(
+        request: FiveOneEat.business.commerce.ListDiscountsRequest,
         requestOptions?: DiscountsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.ListDiscountsResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -57,7 +64,7 @@ export class DiscountsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/discounts",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/discounts`,
             ),
             method: "GET",
             headers: _headers,
@@ -81,6 +88,8 @@ export class DiscountsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -90,7 +99,12 @@ export class DiscountsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/commerce/discounts");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/businesses/{business}/commerce/discounts",
+        );
     }
 
     /**
@@ -104,11 +118,13 @@ export class DiscountsClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.commerce.discounts.create({
      *         "Idempotency-Key": "Idempotency-Key",
+     *         business: "business",
      *         name: "name",
      *         type: "percent",
      *         applies_to: "order"
@@ -125,7 +141,7 @@ export class DiscountsClient {
         request: FiveOneEat.business.commerce.StoreDiscountRequest,
         requestOptions?: DiscountsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.CreateDiscountsResponse>> {
-        const { "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { business, "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -138,7 +154,7 @@ export class DiscountsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/discounts",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/discounts`,
             ),
             method: "POST",
             headers: _headers,
@@ -165,6 +181,8 @@ export class DiscountsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -179,7 +197,12 @@ export class DiscountsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/commerce/discounts");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/commerce/discounts",
+        );
     }
 
     /**
@@ -187,23 +210,30 @@ export class DiscountsClient {
      * events and their ticket types when it has discounts on tickets, and the
      * clock its dates are read on.
      *
+     * @param {FiveOneEat.business.commerce.GetFormOptionsDiscountsRequest} request
      * @param {DiscountsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.commerce.discounts.getFormOptions()
+     *     await client.business.commerce.discounts.getFormOptions({
+     *         business: "business"
+     *     })
      */
     public getFormOptions(
+        request: FiveOneEat.business.commerce.GetFormOptionsDiscountsRequest,
         requestOptions?: DiscountsClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.commerce.GetFormOptionsDiscountsResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__getFormOptions(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__getFormOptions(request, requestOptions));
     }
 
     private async __getFormOptions(
+        request: FiveOneEat.business.commerce.GetFormOptionsDiscountsRequest,
         requestOptions?: DiscountsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.GetFormOptionsDiscountsResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -215,7 +245,7 @@ export class DiscountsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/discounts/options",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/discounts/options`,
             ),
             method: "GET",
             headers: _headers,
@@ -239,6 +269,8 @@ export class DiscountsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -252,7 +284,7 @@ export class DiscountsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/discounts/options",
+            "/businesses/{business}/commerce/discounts/options",
         );
     }
 
@@ -269,6 +301,7 @@ export class DiscountsClient {
      *
      * @example
      *     await client.business.commerce.discounts.get({
+     *         business: "business",
      *         discount: "discount"
      *     })
      */
@@ -283,7 +316,7 @@ export class DiscountsClient {
         request: FiveOneEat.business.commerce.GetDiscountsRequest,
         requestOptions?: DiscountsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.GetDiscountsResponse>> {
-        const { discount } = request;
+        const { business, discount } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -295,7 +328,7 @@ export class DiscountsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/discounts/${core.url.encodePathParam(discount)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/discounts/${core.url.encodePathParam(discount)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -334,7 +367,7 @@ export class DiscountsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/discounts/{discount}",
+            "/businesses/{business}/commerce/discounts/{discount}",
         );
     }
 
@@ -353,6 +386,7 @@ export class DiscountsClient {
      *
      * @example
      *     await client.business.commerce.discounts.update({
+     *         business: "business",
      *         discount: "discount",
      *         name: "name",
      *         type: "percent",
@@ -372,7 +406,7 @@ export class DiscountsClient {
         request: FiveOneEat.business.commerce.UpdateDiscountRequest,
         requestOptions?: DiscountsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.UpdateDiscountsResponse>> {
-        const { discount, ..._body } = request;
+        const { business, discount, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -384,7 +418,7 @@ export class DiscountsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/discounts/${core.url.encodePathParam(discount)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/discounts/${core.url.encodePathParam(discount)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -431,7 +465,7 @@ export class DiscountsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/commerce/discounts/{discount}",
+            "/businesses/{business}/commerce/discounts/{discount}",
         );
     }
 
@@ -449,6 +483,7 @@ export class DiscountsClient {
      *
      * @example
      *     await client.business.commerce.discounts.archive({
+     *         business: "business",
      *         discount: "discount"
      *     })
      */
@@ -463,7 +498,7 @@ export class DiscountsClient {
         request: FiveOneEat.business.commerce.ArchiveDiscountsRequest,
         requestOptions?: DiscountsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.ArchiveDiscountsResponse>> {
-        const { discount } = request;
+        const { business, discount } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -475,7 +510,7 @@ export class DiscountsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/discounts/${core.url.encodePathParam(discount)}/archive`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/discounts/${core.url.encodePathParam(discount)}/archive`,
             ),
             method: "POST",
             headers: _headers,
@@ -514,7 +549,7 @@ export class DiscountsClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/commerce/discounts/{discount}/archive",
+            "/businesses/{business}/commerce/discounts/{discount}/archive",
         );
     }
 }

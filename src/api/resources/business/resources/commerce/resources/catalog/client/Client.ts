@@ -21,7 +21,7 @@ export declare namespace CatalogClient {
 export class CatalogClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<CatalogClient.Options>;
 
-    constructor(options: CatalogClient.Options = {}) {
+    constructor(options: CatalogClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -33,23 +33,30 @@ export class CatalogClient {
      * goods), its categories and unarchived locations, and whether it can
      * sell, take payments and put a product on sale (`readiness`).
      *
+     * @param {FiveOneEat.business.commerce.GetOptionsCatalogRequest} request
      * @param {CatalogClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.commerce.catalog.getOptions()
+     *     await client.business.commerce.catalog.getOptions({
+     *         business: "business"
+     *     })
      */
     public getOptions(
+        request: FiveOneEat.business.commerce.GetOptionsCatalogRequest,
         requestOptions?: CatalogClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.commerce.GetOptionsCatalogResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__getOptions(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__getOptions(request, requestOptions));
     }
 
     private async __getOptions(
+        request: FiveOneEat.business.commerce.GetOptionsCatalogRequest,
         requestOptions?: CatalogClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.GetOptionsCatalogResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -61,7 +68,7 @@ export class CatalogClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/catalog/options",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/catalog/options`,
             ),
             method: "GET",
             headers: _headers,
@@ -85,6 +92,8 @@ export class CatalogClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -98,7 +107,7 @@ export class CatalogClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/catalog/options",
+            "/businesses/{business}/commerce/catalog/options",
         );
     }
 }

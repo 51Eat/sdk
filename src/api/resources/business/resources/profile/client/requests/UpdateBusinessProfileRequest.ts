@@ -2,9 +2,13 @@
 
 /**
  * @example
- *     {}
+ *     {
+ *         business: "business"
+ *     }
  */
 export interface UpdateBusinessProfileRequest {
+    /** The business ID */
+    business: string;
     name?: string;
     handle?: string;
     category_ids?: number[];

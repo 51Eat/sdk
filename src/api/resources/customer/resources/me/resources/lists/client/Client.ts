@@ -23,7 +23,7 @@ export class ListsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ListsClient.Options>;
     protected _items: ItemsClient | undefined;
 
-    constructor(options: ListsClient.Options = {}) {
+    constructor(options: ListsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

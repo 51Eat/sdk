@@ -21,7 +21,7 @@ export declare namespace ExceptionsClient {
 export class ExceptionsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ExceptionsClient.Options>;
 
-    constructor(options: ExceptionsClient.Options = {}) {
+    constructor(options: ExceptionsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -31,10 +31,12 @@ export class ExceptionsClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.hours.exceptions.create({
+     *         business: "business",
      *         starts_on: "2024-01-15T09:30:00Z",
      *         is_closed: true
      *     })
@@ -50,6 +52,7 @@ export class ExceptionsClient {
         request: FiveOneEat.business.hours.StoreBusinessHourExceptionRequest,
         requestOptions?: ExceptionsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.hours.CreateExceptionsResponse>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -61,14 +64,14 @@ export class ExceptionsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/hours/exceptions",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/hours/exceptions`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -88,6 +91,8 @@ export class ExceptionsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -102,7 +107,12 @@ export class ExceptionsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/hours/exceptions");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/hours/exceptions",
+        );
     }
 
     /**
@@ -115,6 +125,7 @@ export class ExceptionsClient {
      *
      * @example
      *     await client.business.hours.exceptions.delete({
+     *         business: "business",
      *         exception: "exception"
      *     })
      */
@@ -129,7 +140,7 @@ export class ExceptionsClient {
         request: FiveOneEat.business.hours.DeleteExceptionsRequest,
         requestOptions?: ExceptionsClient.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
-        const { exception } = request;
+        const { business, exception } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -141,7 +152,7 @@ export class ExceptionsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/hours/exceptions/${core.url.encodePathParam(exception)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/hours/exceptions/${core.url.encodePathParam(exception)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -177,7 +188,7 @@ export class ExceptionsClient {
             _response.error,
             _response.rawResponse,
             "DELETE",
-            "/business/hours/exceptions/{exception}",
+            "/businesses/{business}/hours/exceptions/{exception}",
         );
     }
 
@@ -192,6 +203,7 @@ export class ExceptionsClient {
      *
      * @example
      *     await client.business.hours.exceptions.update({
+     *         business: "business",
      *         exception: "exception",
      *         starts_on: "2024-01-15T09:30:00Z",
      *         is_closed: true
@@ -208,7 +220,7 @@ export class ExceptionsClient {
         request: FiveOneEat.business.hours.UpdateBusinessHourExceptionRequest,
         requestOptions?: ExceptionsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.hours.UpdateExceptionsResponse>> {
-        const { exception, ..._body } = request;
+        const { business, exception, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -220,7 +232,7 @@ export class ExceptionsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/hours/exceptions/${core.url.encodePathParam(exception)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/hours/exceptions/${core.url.encodePathParam(exception)}`,
             ),
             method: "PATCH",
             headers: _headers,
@@ -267,7 +279,7 @@ export class ExceptionsClient {
             _response.error,
             _response.rawResponse,
             "PATCH",
-            "/business/hours/exceptions/{exception}",
+            "/businesses/{business}/hours/exceptions/{exception}",
         );
     }
 }

@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         accepts_tips: true
  *     }
  */
 export interface UpdateTipsRequest {
+    /** The business ID */
+    business: string;
     /** Whether buyers can add a tip to an online pickup order. */
     accepts_tips: boolean;
 }

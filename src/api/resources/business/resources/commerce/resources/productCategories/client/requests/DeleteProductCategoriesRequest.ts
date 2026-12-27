@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         productCategory: "productCategory"
  *     }
  */
 export interface DeleteProductCategoriesRequest {
+    /** The business ID */
+    business: string;
     /** The product category ID */
     productCategory: string;
 }

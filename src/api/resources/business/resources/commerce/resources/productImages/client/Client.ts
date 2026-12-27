@@ -21,7 +21,7 @@ export declare namespace ProductImagesClient {
 export class ProductImagesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ProductImagesClient.Options>;
 
-    constructor(options: ProductImagesClient.Options = {}) {
+    constructor(options: ProductImagesClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -42,6 +42,7 @@ export class ProductImagesClient {
      *     await client.business.commerce.productImages.upload({
      *         image: fs.createReadStream("/path/to/your/file"),
      *         "Idempotency-Key": "Idempotency-Key",
+     *         business: "business",
      *         product: "product"
      *     })
      */
@@ -75,7 +76,7 @@ export class ProductImagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/products/${core.url.encodePathParam(request.product)}/images`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/products/${core.url.encodePathParam(request.product)}/images`,
             ),
             method: "POST",
             headers: _headers,
@@ -122,7 +123,7 @@ export class ProductImagesClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/commerce/products/{product}/images",
+            "/businesses/{business}/commerce/products/{product}/images",
         );
     }
 
@@ -141,6 +142,7 @@ export class ProductImagesClient {
      *
      * @example
      *     await client.business.commerce.productImages.reorder({
+     *         business: "business",
      *         product: "product",
      *         images: [{
      *                 id: "id",
@@ -159,7 +161,7 @@ export class ProductImagesClient {
         request: FiveOneEat.business.commerce.ReorderProductImagesRequest,
         requestOptions?: ProductImagesClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.ReorderProductImagesResponse>> {
-        const { product, ..._body } = request;
+        const { business, product, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -171,7 +173,7 @@ export class ProductImagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/products/${core.url.encodePathParam(product)}/images/reorder`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/products/${core.url.encodePathParam(product)}/images/reorder`,
             ),
             method: "PUT",
             headers: _headers,
@@ -218,7 +220,7 @@ export class ProductImagesClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/commerce/products/{product}/images/reorder",
+            "/businesses/{business}/commerce/products/{product}/images/reorder",
         );
     }
 
@@ -233,6 +235,7 @@ export class ProductImagesClient {
      *
      * @example
      *     await client.business.commerce.productImages.update({
+     *         business: "business",
      *         product: "product",
      *         image: "image"
      *     })
@@ -248,7 +251,7 @@ export class ProductImagesClient {
         request: FiveOneEat.business.commerce.UpdateProductImageRequest,
         requestOptions?: ProductImagesClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.UpdateProductImagesResponse>> {
-        const { product, image, ..._body } = request;
+        const { business, product, image, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -260,7 +263,7 @@ export class ProductImagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/products/${core.url.encodePathParam(product)}/images/${core.url.encodePathParam(image)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/products/${core.url.encodePathParam(product)}/images/${core.url.encodePathParam(image)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -307,7 +310,7 @@ export class ProductImagesClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/commerce/products/{product}/images/{image}",
+            "/businesses/{business}/commerce/products/{product}/images/{image}",
         );
     }
 
@@ -321,6 +324,7 @@ export class ProductImagesClient {
      *
      * @example
      *     await client.business.commerce.productImages.delete({
+     *         business: "business",
      *         product: "product",
      *         image: "image"
      *     })
@@ -336,7 +340,7 @@ export class ProductImagesClient {
         request: FiveOneEat.business.commerce.DeleteProductImagesRequest,
         requestOptions?: ProductImagesClient.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
-        const { product, image } = request;
+        const { business, product, image } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -348,7 +352,7 @@ export class ProductImagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/products/${core.url.encodePathParam(product)}/images/${core.url.encodePathParam(image)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/products/${core.url.encodePathParam(product)}/images/${core.url.encodePathParam(image)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -384,7 +388,7 @@ export class ProductImagesClient {
             _response.error,
             _response.rawResponse,
             "DELETE",
-            "/business/commerce/products/{product}/images/{image}",
+            "/businesses/{business}/commerce/products/{product}/images/{image}",
         );
     }
 }

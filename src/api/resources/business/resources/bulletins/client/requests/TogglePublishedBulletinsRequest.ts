@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         bulletin: "bulletin"
  *     }
  */
 export interface TogglePublishedBulletinsRequest {
+    /** The business ID */
+    business: string;
     /** The bulletin ID */
     bulletin: string;
 }

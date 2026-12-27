@@ -4,12 +4,15 @@
  * @example
  *     {
  *         "Idempotency-Key": "Idempotency-Key",
+ *         business: "business",
  *         name: "name",
  *         type: "percent",
  *         applies_to: "order"
  *     }
  */
 export interface StoreDiscountRequest {
+    /** The business ID */
+    business: string;
     /** Required, 1–255 characters, new for each discount you mean to add: a retry with the same key never adds twice. */
     "Idempotency-Key": string;
     /** What the owner calls it; buyers see it on their order. */

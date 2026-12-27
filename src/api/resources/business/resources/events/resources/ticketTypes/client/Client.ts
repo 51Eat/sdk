@@ -21,7 +21,7 @@ export declare namespace TicketTypesClient {
 export class TicketTypesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<TicketTypesClient.Options>;
 
-    constructor(options: TicketTypesClient.Options = {}) {
+    constructor(options: TicketTypesClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -36,6 +36,7 @@ export class TicketTypesClient {
      *
      * @example
      *     await client.business.events.ticketTypes.list({
+     *         business: "business",
      *         event: "event"
      *     })
      */
@@ -50,7 +51,7 @@ export class TicketTypesClient {
         request: FiveOneEat.business.events.ListTicketTypesRequest,
         requestOptions?: TicketTypesClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.events.ListTicketTypesResponse>> {
-        const { event } = request;
+        const { business, event } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -62,7 +63,7 @@ export class TicketTypesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(event)}/ticket-types`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(event)}/ticket-types`,
             ),
             method: "GET",
             headers: _headers,
@@ -106,7 +107,7 @@ export class TicketTypesClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/events/{event}/ticket-types",
+            "/businesses/{business}/events/{event}/ticket-types",
         );
     }
 
@@ -121,6 +122,7 @@ export class TicketTypesClient {
      *
      * @example
      *     await client.business.events.ticketTypes.create({
+     *         business: "business",
      *         event: "event",
      *         name: "name",
      *         price: 1.1,
@@ -138,7 +140,7 @@ export class TicketTypesClient {
         request: FiveOneEat.business.events.StoreTicketTypeRequest,
         requestOptions?: TicketTypesClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.events.CreateTicketTypesResponse>> {
-        const { event, ..._body } = request;
+        const { business, event, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -150,7 +152,7 @@ export class TicketTypesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/events/${core.url.encodePathParam(event)}/ticket-types`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/events/${core.url.encodePathParam(event)}/ticket-types`,
             ),
             method: "POST",
             headers: _headers,
@@ -197,7 +199,7 @@ export class TicketTypesClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/events/{event}/ticket-types",
+            "/businesses/{business}/events/{event}/ticket-types",
         );
     }
 
@@ -212,6 +214,7 @@ export class TicketTypesClient {
      *
      * @example
      *     await client.business.events.ticketTypes.get({
+     *         business: "business",
      *         ticketType: "ticketType"
      *     })
      */
@@ -226,7 +229,7 @@ export class TicketTypesClient {
         request: FiveOneEat.business.events.GetTicketTypesRequest,
         requestOptions?: TicketTypesClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.events.GetTicketTypesResponse>> {
-        const { ticketType } = request;
+        const { business, ticketType } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -238,7 +241,7 @@ export class TicketTypesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/ticket-types/${core.url.encodePathParam(ticketType)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/ticket-types/${core.url.encodePathParam(ticketType)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -282,7 +285,7 @@ export class TicketTypesClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/ticket-types/{ticketType}",
+            "/businesses/{business}/ticket-types/{ticketType}",
         );
     }
 
@@ -297,6 +300,7 @@ export class TicketTypesClient {
      *
      * @example
      *     await client.business.events.ticketTypes.update({
+     *         business: "business",
      *         ticketType: "ticketType"
      *     })
      */
@@ -311,7 +315,7 @@ export class TicketTypesClient {
         request: FiveOneEat.business.events.UpdateTicketTypeRequest,
         requestOptions?: TicketTypesClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.events.UpdateTicketTypesResponse>> {
-        const { ticketType, ..._body } = request;
+        const { business, ticketType, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -323,7 +327,7 @@ export class TicketTypesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/ticket-types/${core.url.encodePathParam(ticketType)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/ticket-types/${core.url.encodePathParam(ticketType)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -370,7 +374,7 @@ export class TicketTypesClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/ticket-types/{ticketType}",
+            "/businesses/{business}/ticket-types/{ticketType}",
         );
     }
 
@@ -385,6 +389,7 @@ export class TicketTypesClient {
      *
      * @example
      *     await client.business.events.ticketTypes.delete({
+     *         business: "business",
      *         ticketType: "ticketType"
      *     })
      */
@@ -399,7 +404,7 @@ export class TicketTypesClient {
         request: FiveOneEat.business.events.DeleteTicketTypesRequest,
         requestOptions?: TicketTypesClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.events.DeleteTicketTypesResponse>> {
-        const { ticketType } = request;
+        const { business, ticketType } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -411,7 +416,7 @@ export class TicketTypesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/ticket-types/${core.url.encodePathParam(ticketType)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/ticket-types/${core.url.encodePathParam(ticketType)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -455,7 +460,7 @@ export class TicketTypesClient {
             _response.error,
             _response.rawResponse,
             "DELETE",
-            "/business/ticket-types/{ticketType}",
+            "/businesses/{business}/ticket-types/{ticketType}",
         );
     }
 }

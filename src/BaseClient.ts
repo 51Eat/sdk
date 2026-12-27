@@ -9,6 +9,7 @@ export type BaseClientOptions = {
     environment?: core.Supplier<environments.FiveOneEatEnvironment | string>;
     /** Specify a custom URL to connect the client to. */
     baseUrl?: core.Supplier<string>;
+    businessId: string;
     /** Additional headers to include in requests. */
     headers?: Record<string, string | core.Supplier<string | null | undefined> | null | undefined>;
     /** The default maximum time to wait for a response in seconds. */
@@ -51,8 +52,8 @@ export function normalizeClientOptions<T extends BaseClientOptions = BaseClientO
         {
             "X-Fern-Language": "JavaScript",
             "X-Fern-SDK-Name": "@51eat/sdk",
-            "X-Fern-SDK-Version": "5.0.0",
-            "User-Agent": "@51eat/sdk/5.0.0",
+            "X-Fern-SDK-Version": "6.0.0",
+            "User-Agent": "@51eat/sdk/6.0.0",
             "X-Fern-Runtime": core.RUNTIME.type,
             "X-Fern-Runtime-Version": core.RUNTIME.version,
         },

@@ -20,7 +20,7 @@ export class BusinessSubmissionsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<BusinessSubmissionsClient.Options>;
     protected _photos: PhotosClient | undefined;
 
-    constructor(options: BusinessSubmissionsClient.Options = {}) {
+    constructor(options: BusinessSubmissionsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

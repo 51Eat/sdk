@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         subscription: "subscription"
  *     }
  */
 export interface PauseSubscribersRequest {
+    /** The business ID */
+    business: string;
     /** The subscription ID */
     subscription: string;
 }

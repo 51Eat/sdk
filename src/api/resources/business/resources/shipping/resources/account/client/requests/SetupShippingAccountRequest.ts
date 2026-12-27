@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         payment_method_id: "payment_method_id"
  *     }
  */
 export interface SetupShippingAccountRequest {
+    /** The business ID */
+    business: string;
     payment_method_id: string;
     ship_from_name?: string | null;
     ship_from_phone?: string | null;

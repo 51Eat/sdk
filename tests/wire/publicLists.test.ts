@@ -7,7 +7,12 @@ import { mockServerPool } from "../mock-server/MockServerPool";
 describe("PublicListsClient", () => {
     test("get (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {
@@ -54,7 +59,12 @@ describe("PublicListsClient", () => {
 
     test("get (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -81,6 +91,7 @@ describe("PublicListsClient", () => {
         const sentHeaders: Headers[] = [];
         const client = new FiveOneEatClient({
             maxRetries: 0,
+            businessId: "businessId",
             environment: server.baseUrl,
             fetch: async (input, init) => {
                 sentHeaders.push(new Headers(init?.headers));
@@ -122,6 +133,7 @@ describe("PublicListsClient", () => {
         const sent: unknown[] = [];
         const client = new FiveOneEatClient({
             maxRetries: 0,
+            businessId: "businessId",
             environment: server.baseUrl,
             fetch: async (input, init) => {
                 sent.push(input);

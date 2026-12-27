@@ -3,6 +3,7 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         photos: [{
  *                 id: "id",
  *                 sort_order: 1
@@ -10,6 +11,8 @@
  *     }
  */
 export interface ReorderGalleryRequest {
+    /** The business ID */
+    business: string;
     photos: ReorderGalleryRequest.Photos.Item[];
 }
 

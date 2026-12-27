@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         temporaryLocation: "temporaryLocation"
  *     }
  */
 export interface UpdateTemporaryLocationRequest {
+    /** The business ID */
+    business: string;
     /** The temporary location ID */
     temporaryLocation: string;
     title?: string;

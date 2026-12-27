@@ -21,7 +21,7 @@ export declare namespace MessagesClient {
 export class MessagesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<MessagesClient.Options>;
 
-    constructor(options: MessagesClient.Options = {}) {
+    constructor(options: MessagesClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -33,10 +33,12 @@ export class MessagesClient {
      * @param {MessagesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.messaging.messages.list({
+     *         business: "business",
      *         conversation: "550e8400-e29b-41d4-a716-446655440000"
      *     })
      */
@@ -51,7 +53,7 @@ export class MessagesClient {
         request: FiveOneEat.business.messaging.ListMessagesRequest,
         requestOptions?: MessagesClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.messaging.ListMessagesResponse>> {
-        const { conversation, page, per_page: perPage } = request;
+        const { business, conversation, page, per_page: perPage } = request;
         const _queryParams: Record<string, unknown> = {
             page,
             per_page: perPage,
@@ -67,7 +69,7 @@ export class MessagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/messaging/conversations/${core.url.encodePathParam(conversation)}/messages`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/messaging/conversations/${core.url.encodePathParam(conversation)}/messages`,
             ),
             method: "GET",
             headers: _headers,
@@ -94,6 +96,8 @@ export class MessagesClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -112,7 +116,7 @@ export class MessagesClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/messaging/conversations/{conversation}/messages",
+            "/businesses/{business}/messaging/conversations/{conversation}/messages",
         );
     }
 
@@ -124,11 +128,13 @@ export class MessagesClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.business.messaging.messages.send({
+     *         business: "business",
      *         conversation: "550e8400-e29b-41d4-a716-446655440000",
      *         content: "content"
      *     })
@@ -144,7 +150,7 @@ export class MessagesClient {
         request: FiveOneEat.business.messaging.StoreMessageRequest,
         requestOptions?: MessagesClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.messaging.SendMessagesResponse>> {
-        const { conversation, ..._body } = request;
+        const { business, conversation, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -156,7 +162,7 @@ export class MessagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/messaging/conversations/${core.url.encodePathParam(conversation)}/messages`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/messaging/conversations/${core.url.encodePathParam(conversation)}/messages`,
             ),
             method: "POST",
             headers: _headers,
@@ -183,6 +189,8 @@ export class MessagesClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -203,7 +211,7 @@ export class MessagesClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/messaging/conversations/{conversation}/messages",
+            "/businesses/{business}/messaging/conversations/{conversation}/messages",
         );
     }
 
@@ -215,9 +223,11 @@ export class MessagesClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
      *     await client.business.messaging.messages.markAsRead({
+     *         business: "business",
      *         conversation: "550e8400-e29b-41d4-a716-446655440000"
      *     })
      */
@@ -232,7 +242,7 @@ export class MessagesClient {
         request: FiveOneEat.business.messaging.MarkAsReadMessagesRequest,
         requestOptions?: MessagesClient.RequestOptions,
     ): Promise<core.WithRawResponse<number>> {
-        const { conversation } = request;
+        const { business, conversation } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -244,7 +254,7 @@ export class MessagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/messaging/conversations/${core.url.encodePathParam(conversation)}/messages/mark-read`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/messaging/conversations/${core.url.encodePathParam(conversation)}/messages/mark-read`,
             ),
             method: "POST",
             headers: _headers,
@@ -265,6 +275,8 @@ export class MessagesClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -278,7 +290,7 @@ export class MessagesClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/messaging/conversations/{conversation}/messages/mark-read",
+            "/businesses/{business}/messaging/conversations/{conversation}/messages/mark-read",
         );
     }
 
@@ -290,9 +302,11 @@ export class MessagesClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
      *     await client.business.messaging.messages.unreadCount({
+     *         business: "business",
      *         conversation: "550e8400-e29b-41d4-a716-446655440000"
      *     })
      */
@@ -307,7 +321,7 @@ export class MessagesClient {
         request: FiveOneEat.business.messaging.UnreadCountMessagesRequest,
         requestOptions?: MessagesClient.RequestOptions,
     ): Promise<core.WithRawResponse<number>> {
-        const { conversation } = request;
+        const { business, conversation } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -319,7 +333,7 @@ export class MessagesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/messaging/conversations/${core.url.encodePathParam(conversation)}/messages/unread-count`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/messaging/conversations/${core.url.encodePathParam(conversation)}/messages/unread-count`,
             ),
             method: "GET",
             headers: _headers,
@@ -340,6 +354,8 @@ export class MessagesClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -353,7 +369,7 @@ export class MessagesClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/messaging/conversations/{conversation}/messages/unread-count",
+            "/businesses/{business}/messaging/conversations/{conversation}/messages/unread-count",
         );
     }
 }

@@ -18,7 +18,7 @@ export declare namespace PushNotificationsClient {
 export class PushNotificationsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<PushNotificationsClient.Options>;
 
-    constructor(options: PushNotificationsClient.Options = {}) {
+    constructor(options: PushNotificationsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

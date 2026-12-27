@@ -3,9 +3,12 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         enabled: true
  *     }
  */
 export interface UpdateSellingRequest {
+    /** The business ID */
+    business: string;
     enabled: boolean;
 }

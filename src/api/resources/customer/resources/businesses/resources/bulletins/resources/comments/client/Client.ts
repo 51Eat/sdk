@@ -21,7 +21,7 @@ export declare namespace CommentsClient {
 export class CommentsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<CommentsClient.Options>;
 
-    constructor(options: CommentsClient.Options = {}) {
+    constructor(options: CommentsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

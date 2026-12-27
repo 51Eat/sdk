@@ -3,11 +3,14 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         product: "product",
  *         image: "image"
  *     }
  */
 export interface UpdateProductImageRequest {
+    /** The business ID */
+    business: string;
     /** The product ID */
     product: string;
     /** The image ID */

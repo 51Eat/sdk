@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         order: "order"
  *     }
  */
 export interface RefundOrderRequest {
+    /** The business ID */
+    business: string;
     /** The order ID */
     order: string;
     /** Optional, 1–255 characters. A retry with the same key returns the refund already made instead of refunding again. */

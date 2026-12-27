@@ -2,9 +2,13 @@
 
 /**
  * @example
- *     {}
+ *     {
+ *         business: "business"
+ *     }
  */
 export interface ListConversationsRequest {
+    /** The business ID */
+    business: string;
     page?: number | null;
     per_page?: number | null;
 }

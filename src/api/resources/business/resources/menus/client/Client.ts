@@ -22,7 +22,7 @@ export class MenusClient {
     protected _groups: GroupsClient | undefined;
     protected _items: ItemsClient | undefined;
 
-    constructor(options: MenusClient.Options = {}) {
+    constructor(options: MenusClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -35,26 +35,33 @@ export class MenusClient {
     }
 
     /**
-     * Returns all menus with their full group/item hierarchy for the authenticated user's active business.
+     * Returns all menus with their full group/item hierarchy for the business.
      *
+     * @param {FiveOneEat.business.ListMenusRequest} request
      * @param {MenusClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
-     *     await client.business.menus.list()
+     *     await client.business.menus.list({
+     *         business: "business"
+     *     })
      */
     public list(
+        request: FiveOneEat.business.ListMenusRequest,
         requestOptions?: MenusClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.ListMenusResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__list(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
     }
 
     private async __list(
+        request: FiveOneEat.business.ListMenusRequest,
         requestOptions?: MenusClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.ListMenusResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -66,7 +73,7 @@ export class MenusClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/menus",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/menus`,
             ),
             method: "GET",
             headers: _headers,
@@ -90,6 +97,8 @@ export class MenusClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -104,7 +113,7 @@ export class MenusClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/menus");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/businesses/{business}/menus");
     }
 
     /**
@@ -113,10 +122,12 @@ export class MenusClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.menus.create({
+     *         business: "business",
      *         name: "name"
      *     })
      */
@@ -131,6 +142,7 @@ export class MenusClient {
         request: FiveOneEat.business.StoreMenuRequest,
         requestOptions?: MenusClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.CreateMenusResponse>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -142,14 +154,14 @@ export class MenusClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/menus",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/menus`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -169,6 +181,8 @@ export class MenusClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -183,7 +197,7 @@ export class MenusClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/menus");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/businesses/{business}/menus");
     }
 
     /**
@@ -197,6 +211,7 @@ export class MenusClient {
      *
      * @example
      *     await client.business.menus.get({
+     *         business: "business",
      *         menu: "menu"
      *     })
      */
@@ -211,7 +226,7 @@ export class MenusClient {
         request: FiveOneEat.business.GetMenusRequest,
         requestOptions?: MenusClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.GetMenusResponse>> {
-        const { menu } = request;
+        const { business, menu } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -223,7 +238,7 @@ export class MenusClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/menus/${core.url.encodePathParam(menu)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/menus/${core.url.encodePathParam(menu)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -260,7 +275,12 @@ export class MenusClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/menus/{menu}");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/businesses/{business}/menus/{menu}",
+        );
     }
 
     /**
@@ -274,6 +294,7 @@ export class MenusClient {
      *
      * @example
      *     await client.business.menus.update({
+     *         business: "business",
      *         menu: "menu",
      *         name: "name"
      *     })
@@ -289,7 +310,7 @@ export class MenusClient {
         request: FiveOneEat.business.UpdateMenuRequest,
         requestOptions?: MenusClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.UpdateMenusResponse>> {
-        const { menu, ..._body } = request;
+        const { business, menu, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -301,7 +322,7 @@ export class MenusClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/menus/${core.url.encodePathParam(menu)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/menus/${core.url.encodePathParam(menu)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -344,7 +365,12 @@ export class MenusClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/business/menus/{menu}");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/businesses/{business}/menus/{menu}",
+        );
     }
 
     /**
@@ -358,6 +384,7 @@ export class MenusClient {
      *
      * @example
      *     await client.business.menus.delete({
+     *         business: "business",
      *         menu: "menu"
      *     })
      */
@@ -372,7 +399,7 @@ export class MenusClient {
         request: FiveOneEat.business.DeleteMenusRequest,
         requestOptions?: MenusClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.DeleteMenusResponse>> {
-        const { menu } = request;
+        const { business, menu } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -384,7 +411,7 @@ export class MenusClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/menus/${core.url.encodePathParam(menu)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/menus/${core.url.encodePathParam(menu)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -424,6 +451,11 @@ export class MenusClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/business/menus/{menu}");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/businesses/{business}/menus/{menu}",
+        );
     }
 }

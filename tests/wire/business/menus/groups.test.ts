@@ -7,7 +7,12 @@ import { mockServerPool } from "../../../mock-server/MockServerPool";
 describe("GroupsClient", () => {
     test("list (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {
@@ -32,13 +37,14 @@ describe("GroupsClient", () => {
 
         server
             .mockEndpoint()
-            .get("/business/menus/menu/groups")
+            .get("/businesses/business/menus/menu/groups")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.business.menus.groups.list({
+            business: "business",
             menu: "menu",
         });
         expect(response).toEqual(rawResponseBody);
@@ -46,13 +52,18 @@ describe("GroupsClient", () => {
 
     test("list (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/menus/menu/groups")
+            .get("/businesses/business/menus/menu/groups")
             .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
@@ -60,6 +71,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.list({
+                business: "business",
                 menu: "menu",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
@@ -67,13 +79,18 @@ describe("GroupsClient", () => {
 
     test("list (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/menus/menu/groups")
+            .get("/businesses/business/menus/menu/groups")
             .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
@@ -81,6 +98,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.list({
+                business: "business",
                 menu: "menu",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
@@ -88,13 +106,18 @@ describe("GroupsClient", () => {
 
     test("list (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/menus/menu/groups")
+            .get("/businesses/business/menus/menu/groups")
             .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
@@ -102,6 +125,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.list({
+                business: "business",
                 menu: "menu",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
@@ -109,13 +133,18 @@ describe("GroupsClient", () => {
 
     test("list (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/menus/menu/groups")
+            .get("/businesses/business/menus/menu/groups")
             .respondWith()
             .statusCode(422)
             .jsonBody(rawResponseBody)
@@ -123,6 +152,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.list({
+                business: "business",
                 menu: "menu",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
@@ -130,7 +160,12 @@ describe("GroupsClient", () => {
 
     test("create (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name" };
         const rawResponseBody = {
             data: {
@@ -155,7 +190,7 @@ describe("GroupsClient", () => {
 
         server
             .mockEndpoint()
-            .post("/business/menus/menu/groups")
+            .post("/businesses/business/menus/menu/groups")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
@@ -163,6 +198,7 @@ describe("GroupsClient", () => {
             .build();
 
         const response = await client.business.menus.groups.create({
+            business: "business",
             menu: "menu",
             name: "name",
         });
@@ -171,13 +207,18 @@ describe("GroupsClient", () => {
 
     test("create (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/menus/menu/groups")
+            .post("/businesses/business/menus/menu/groups")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(401)
@@ -186,6 +227,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.create({
+                business: "business",
                 menu: "menu",
                 name: "name",
             });
@@ -194,13 +236,18 @@ describe("GroupsClient", () => {
 
     test("create (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/menus/menu/groups")
+            .post("/businesses/business/menus/menu/groups")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(403)
@@ -209,6 +256,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.create({
+                business: "business",
                 menu: "menu",
                 name: "name",
             });
@@ -217,13 +265,18 @@ describe("GroupsClient", () => {
 
     test("create (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/menus/menu/groups")
+            .post("/businesses/business/menus/menu/groups")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(404)
@@ -232,6 +285,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.create({
+                business: "business",
                 menu: "menu",
                 name: "name",
             });
@@ -240,13 +294,18 @@ describe("GroupsClient", () => {
 
     test("create (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/menus/menu/groups")
+            .post("/businesses/business/menus/menu/groups")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(422)
@@ -255,6 +314,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.create({
+                business: "business",
                 menu: "menu",
                 name: "name",
             });
@@ -263,7 +323,12 @@ describe("GroupsClient", () => {
 
     test("get (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {
@@ -288,13 +353,14 @@ describe("GroupsClient", () => {
 
         server
             .mockEndpoint()
-            .get("/business/menus/menu/groups/group")
+            .get("/businesses/business/menus/menu/groups/group")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.business.menus.groups.get({
+            business: "business",
             menu: "menu",
             group: "group",
         });
@@ -303,13 +369,18 @@ describe("GroupsClient", () => {
 
     test("get (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/menus/menu/groups/group")
+            .get("/businesses/business/menus/menu/groups/group")
             .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
@@ -317,6 +388,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.get({
+                business: "business",
                 menu: "menu",
                 group: "group",
             });
@@ -325,13 +397,18 @@ describe("GroupsClient", () => {
 
     test("get (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/menus/menu/groups/group")
+            .get("/businesses/business/menus/menu/groups/group")
             .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
@@ -339,6 +416,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.get({
+                business: "business",
                 menu: "menu",
                 group: "group",
             });
@@ -347,13 +425,18 @@ describe("GroupsClient", () => {
 
     test("get (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/menus/menu/groups/group")
+            .get("/businesses/business/menus/menu/groups/group")
             .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
@@ -361,6 +444,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.get({
+                business: "business",
                 menu: "menu",
                 group: "group",
             });
@@ -369,13 +453,18 @@ describe("GroupsClient", () => {
 
     test("get (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/menus/menu/groups/group")
+            .get("/businesses/business/menus/menu/groups/group")
             .respondWith()
             .statusCode(422)
             .jsonBody(rawResponseBody)
@@ -383,6 +472,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.get({
+                business: "business",
                 menu: "menu",
                 group: "group",
             });
@@ -391,7 +481,12 @@ describe("GroupsClient", () => {
 
     test("update (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name" };
         const rawResponseBody = {
             data: {
@@ -416,7 +511,7 @@ describe("GroupsClient", () => {
 
         server
             .mockEndpoint()
-            .put("/business/menus/menu/groups/group")
+            .put("/businesses/business/menus/menu/groups/group")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
@@ -424,6 +519,7 @@ describe("GroupsClient", () => {
             .build();
 
         const response = await client.business.menus.groups.update({
+            business: "business",
             menu: "menu",
             group: "group",
             name: "name",
@@ -433,13 +529,18 @@ describe("GroupsClient", () => {
 
     test("update (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/menus/menu/groups/group")
+            .put("/businesses/business/menus/menu/groups/group")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(401)
@@ -448,6 +549,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.update({
+                business: "business",
                 menu: "menu",
                 group: "group",
                 name: "name",
@@ -457,13 +559,18 @@ describe("GroupsClient", () => {
 
     test("update (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/menus/menu/groups/group")
+            .put("/businesses/business/menus/menu/groups/group")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(403)
@@ -472,6 +579,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.update({
+                business: "business",
                 menu: "menu",
                 group: "group",
                 name: "name",
@@ -481,13 +589,18 @@ describe("GroupsClient", () => {
 
     test("update (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/menus/menu/groups/group")
+            .put("/businesses/business/menus/menu/groups/group")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(404)
@@ -496,6 +609,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.update({
+                business: "business",
                 menu: "menu",
                 group: "group",
                 name: "name",
@@ -505,13 +619,18 @@ describe("GroupsClient", () => {
 
     test("update (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/menus/menu/groups/group")
+            .put("/businesses/business/menus/menu/groups/group")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(422)
@@ -520,6 +639,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.update({
+                business: "business",
                 menu: "menu",
                 group: "group",
                 name: "name",
@@ -529,19 +649,25 @@ describe("GroupsClient", () => {
 
     test("delete (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { message: "Menu group deleted successfully." };
 
         server
             .mockEndpoint()
-            .delete("/business/menus/menu/groups/group")
+            .delete("/businesses/business/menus/menu/groups/group")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.business.menus.groups.delete({
+            business: "business",
             menu: "menu",
             group: "group",
         });
@@ -550,13 +676,18 @@ describe("GroupsClient", () => {
 
     test("delete (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .delete("/business/menus/menu/groups/group")
+            .delete("/businesses/business/menus/menu/groups/group")
             .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
@@ -564,6 +695,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.delete({
+                business: "business",
                 menu: "menu",
                 group: "group",
             });
@@ -572,13 +704,18 @@ describe("GroupsClient", () => {
 
     test("delete (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .delete("/business/menus/menu/groups/group")
+            .delete("/businesses/business/menus/menu/groups/group")
             .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
@@ -586,6 +723,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.delete({
+                business: "business",
                 menu: "menu",
                 group: "group",
             });
@@ -594,13 +732,18 @@ describe("GroupsClient", () => {
 
     test("delete (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .delete("/business/menus/menu/groups/group")
+            .delete("/businesses/business/menus/menu/groups/group")
             .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
@@ -608,6 +751,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.delete({
+                business: "business",
                 menu: "menu",
                 group: "group",
             });
@@ -616,13 +760,18 @@ describe("GroupsClient", () => {
 
     test("delete (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .delete("/business/menus/menu/groups/group")
+            .delete("/businesses/business/menus/menu/groups/group")
             .respondWith()
             .statusCode(422)
             .jsonBody(rawResponseBody)
@@ -630,6 +779,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.delete({
+                business: "business",
                 menu: "menu",
                 group: "group",
             });
@@ -638,13 +788,18 @@ describe("GroupsClient", () => {
 
     test("reorder (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { groups: [{ id: "id", sort_order: 1 }] };
         const rawResponseBody = { message: "Groups reordered successfully." };
 
         server
             .mockEndpoint()
-            .put("/business/menus/menu/reorder-groups")
+            .put("/businesses/business/menus/menu/reorder-groups")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
@@ -652,6 +807,7 @@ describe("GroupsClient", () => {
             .build();
 
         const response = await client.business.menus.groups.reorder({
+            business: "business",
             menu: "menu",
             groups: [
                 {
@@ -665,7 +821,12 @@ describe("GroupsClient", () => {
 
     test("reorder (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             groups: [
                 { id: "id", sort_order: 1 },
@@ -676,7 +837,7 @@ describe("GroupsClient", () => {
 
         server
             .mockEndpoint()
-            .put("/business/menus/menu/reorder-groups")
+            .put("/businesses/business/menus/menu/reorder-groups")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(401)
@@ -685,6 +846,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.reorder({
+                business: "business",
                 menu: "menu",
                 groups: [
                     {
@@ -702,7 +864,12 @@ describe("GroupsClient", () => {
 
     test("reorder (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             groups: [
                 { id: "id", sort_order: 1 },
@@ -713,7 +880,7 @@ describe("GroupsClient", () => {
 
         server
             .mockEndpoint()
-            .put("/business/menus/menu/reorder-groups")
+            .put("/businesses/business/menus/menu/reorder-groups")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(403)
@@ -722,6 +889,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.reorder({
+                business: "business",
                 menu: "menu",
                 groups: [
                     {
@@ -739,7 +907,12 @@ describe("GroupsClient", () => {
 
     test("reorder (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             groups: [
                 { id: "id", sort_order: 1 },
@@ -750,7 +923,7 @@ describe("GroupsClient", () => {
 
         server
             .mockEndpoint()
-            .put("/business/menus/menu/reorder-groups")
+            .put("/businesses/business/menus/menu/reorder-groups")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(404)
@@ -759,6 +932,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.reorder({
+                business: "business",
                 menu: "menu",
                 groups: [
                     {
@@ -776,7 +950,12 @@ describe("GroupsClient", () => {
 
     test("reorder (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             groups: [
                 { id: "id", sort_order: 1 },
@@ -787,7 +966,7 @@ describe("GroupsClient", () => {
 
         server
             .mockEndpoint()
-            .put("/business/menus/menu/reorder-groups")
+            .put("/businesses/business/menus/menu/reorder-groups")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(422)
@@ -796,6 +975,7 @@ describe("GroupsClient", () => {
 
         await expect(async () => {
             return await client.business.menus.groups.reorder({
+                business: "business",
                 menu: "menu",
                 groups: [
                     {

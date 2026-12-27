@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         menu: "menu"
  *     }
  */
 export interface ListGroupsRequest {
+    /** The business ID */
+    business: string;
     /** The menu ID */
     menu: string;
 }

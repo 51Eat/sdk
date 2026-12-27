@@ -4,10 +4,13 @@
  * @example
  *     {
  *         "Idempotency-Key": "Idempotency-Key",
+ *         business: "business",
  *         announcement: "announcement"
  *     }
  */
 export interface AcceptBusinessCommerceAnnouncedSellerTermsRequest {
+    /** The business ID */
+    business: string;
     /** The announcement ID */
     announcement: string;
     /** Required, 1–255 characters, new for each acceptance you mean to make. */
