@@ -12,7 +12,7 @@ describe("SubscriptionDeliveriesClient", () => {
         const rawResponseBody = {
             id: "id",
             subscription_id: "subscription_id",
-            status: "status",
+            status: "scheduled",
             payable: true,
             business_name: "business_name",
             product_name: "product_name",
@@ -171,6 +171,27 @@ describe("SubscriptionDeliveriesClient", () => {
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
 
+    test("get (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/commerce/subscription-deliveries/cycle")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.commerce.subscriptionDeliveries.get({
+                cycle: "cycle",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
+    });
+
     test("pay (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
@@ -182,8 +203,8 @@ describe("SubscriptionDeliveriesClient", () => {
             order: {
                 id: "id",
                 number: 1,
-                state: "state",
-                payment_status: "payment_status",
+                state: "pending",
+                payment_status: "awaiting",
                 total_cents: 1,
                 pickup_at: "pickup_at",
             },
@@ -312,5 +333,31 @@ describe("SubscriptionDeliveriesClient", () => {
                 shown_total_cents: 1,
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
+
+    test("pay (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { confirmation_token: "confirmation_token", shown_total_cents: 1 };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/commerce/subscription-deliveries/cycle/pay")
+            .header("Idempotency-Key", "idempotencyKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.commerce.subscriptionDeliveries.pay({
+                "Idempotency-Key": "idempotencyKey",
+                cycle: "cycle",
+                confirmation_token: "confirmation_token",
+                shown_total_cents: 1,
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
     });
 });

@@ -257,6 +257,7 @@ export class ClaimsClient {
      * @throws {@link FiveOneEat.ForbiddenError}
      * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.ConflictError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.business.claims.claimViaToken({
@@ -314,6 +315,8 @@ export class ClaimsClient {
                     throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
                     throw new FiveOneEat.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,

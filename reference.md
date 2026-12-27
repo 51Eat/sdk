@@ -142,6 +142,1435 @@ await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms(
 </dl>
 </details>
 
+## Customer: Communities
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">listCommunities</a>({ ...params }) -> FiveOneEat.ListCommunitiesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Every community, topics first, with whether the signed-in reader joined each one. Discover's row asks for `sort=popular&limit=6`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.listCommunities();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.ListCommunitiesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">getCommunityFeed</a>({ ...params }) -> FiveOneEat.GetCommunityFeedResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Posts from the communities the reader joined; from every community for a guest or someone who joined none.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.getCommunityFeed();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.GetCommunityFeedRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">listCommunityReportReasons</a>() -> FiveOneEat.ListCommunityReportReasonsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The reasons to offer, with their labels.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.listCommunityReportReasons();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">getCommunityPost</a>({ ...params }) -> FiveOneEat.GetCommunityPostResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A removed post answers 404, except to its author and the community's moderators.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.getCommunityPost({
+    post: "post"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.GetCommunityPostRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">deleteCommunityPost</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Its author or the community's moderators.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.deleteCommunityPost({
+    post: "post"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.DeleteCommunityPostRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">updateCommunityPost</a>({ ...params }) -> FiveOneEat.UpdateCommunityPostResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Only its author, while it isn't removed.
+
+Screened before it publishes. Refused, or sent back as criticism of a business: 422 with the reason on `errors.body` and
+`screening: {outcome: refused|redirected, business: {handle, name}|null}`; offer to message `business` when set. Kept for a
+moderator, or sent privately to the 51Eat team: 202 with `message` and `screening: {outcome: held|sent_to_team, business: null}`;
+the post stays as it was.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.updateCommunityPost({
+    post: "post",
+    title: "title"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.UpdatePostRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">listCommunityPostComments</a>({ ...params }) -> FiveOneEat.ListCommunityPostCommentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Top-level comments, highest score first, each with its replies oldest first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.listCommunityPostComments({
+    post: "post"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.ListCommunityPostCommentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">createCommunityPostComment</a>({ ...params }) -> FiveOneEat.CreateCommunityPostCommentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Pass `parent_id` to reply to a top-level comment. Needs a username; a locked post or a ban answers 403.
+
+Screened before it publishes. Refused, or sent back as criticism of a business: 422 with the reason on `errors.body` and
+`screening: {outcome: refused|redirected, business: {handle, name}|null}`; offer to message `business` when set. Kept for a
+moderator, or sent privately to the 51Eat team: 202 with `message` and `screening: {outcome: held|sent_to_team, business: null}`;
+nothing is published.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.createCommunityPostComment({
+    post: "post",
+    body: "body"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.StorePostCommentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">setCommunityUsername</a>({ ...params }) -> FiveOneEat.SetCommunityUsernameResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The public name someone posts and comments under. Needed before the first post or comment.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.setCommunityUsername({
+    username: "username"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.SetUsernameRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">listBlockedCommunityUsers</a>() -> FiveOneEat.ListBlockedCommunityUsersResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.listBlockedCommunityUsers();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">blockCommunityUser</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Their community posts and comments are hidden from the reader. They aren't told.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.blockCommunityUser({
+    user_id: "user_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.BlockUserRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">unblockCommunityUser</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.unblockCommunityUser({
+    user: "user"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.UnblockCommunityUserRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">reportCommunityContent</a>({ ...params }) -> FiveOneEat.ReportCommunityContentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends it to 51Eat's review queue. Reporting the same thing again while the first report is open changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.reportCommunityContent({
+    type: "post",
+    id: "id",
+    reason: "spam"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.ReportContentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">voteOnCommunityPost</a>({ ...params }) -> FiveOneEat.VoteOnCommunityPostResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets the reader's vote; 0 takes it back. Answers the new score.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.voteOnCommunityPost({
+    post: "post",
+    body: {
+        value: 1
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.VoteOnCommunityPostRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">moderateCommunityPost</a>({ ...params }) -> FiveOneEat.ModerateCommunityPostResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The community's moderators only.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.moderateCommunityPost({
+    post: "post"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.ModeratePostRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">voteOnCommunityComment</a>({ ...params }) -> FiveOneEat.VoteOnCommunityCommentResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Comments on community posts only.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.voteOnCommunityComment({
+    comment: "comment",
+    body: {
+        value: 1
+    }
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.VoteOnCommunityCommentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">deleteCommunityComment</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Its author, or for a comment on a community post, the community's moderators.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.deleteCommunityComment({
+    comment: "comment"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.DeleteCommunityCommentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">joinCommunity</a>({ ...params }) -> FiveOneEat.JoinCommunityResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Its posts then show in the reader's home feed. Joining again changes nothing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.joinCommunity({
+    community: "breakfast-fiends"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.JoinCommunityRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">leaveCommunity</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.leaveCommunity({
+    community: "breakfast-fiends"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.LeaveCommunityRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">listCommunityPosts</a>({ ...params }) -> FiveOneEat.ListCommunityPostsResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.listCommunityPosts({
+    community: "breakfast-fiends"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.ListCommunityPostsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">createCommunityPost</a>({ ...params }) -> FiveOneEat.CreateCommunityPostResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Needs a username (`PUT /communities/username`). A person banned from the community gets 403.
+
+Screened before it publishes. Refused, or sent back as criticism of a business: 422 with the reason on `errors.body` and
+`screening: {outcome: refused|redirected, business: {handle, name}|null}`; offer to message `business` when set. Kept for a
+moderator, or sent privately to the 51Eat team: 202 with `message` and `screening: {outcome: held|sent_to_team, business: null}`;
+nothing is published.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.createCommunityPost({
+    community: "breakfast-fiends",
+    title: "title"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.StorePostRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">banCommunityMember</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+They can no longer post, comment or vote in it. The community's moderators only.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.banCommunityMember({
+    community: "breakfast-fiends",
+    user_id: "user_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.BanMemberRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">getCommunity</a>({ ...params }) -> FiveOneEat.GetCommunityResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerCommunities.getCommunity({
+    community: "breakfast-fiends"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.GetCommunityRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerCommunitiesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Customer: My Account
 <details><summary><code>client.customerMyAccount.<a href="/src/api/resources/customerMyAccount/client/Client.ts">getMyUpcoming</a>() -> FiveOneEat.GetMyUpcomingResponse</code></summary>
 <dl>
@@ -189,6 +1618,126 @@ await client.customerMyAccount.getMyUpcoming();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerMyAccountClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerMyAccount.<a href="/src/api/resources/customerMyAccount/client/Client.ts">listMyEmailPreferences</a>() -> FiveOneEat.ListMyEmailPreferencesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The optional emails the reader can turn off, and whether they get each. Receipts and account email always send, so they aren't listed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerMyAccount.listMyEmailPreferences();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerMyAccountClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerMyAccount.<a href="/src/api/resources/customerMyAccount/client/Client.ts">updateMyEmailPreferences</a>({ ...params }) -> FiveOneEat.UpdateMyEmailPreferencesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Send `preferences` keyed by `key`, such as `{"preferences": {"community_digest": false}}`. Lists left out stay as they are. Answers the full list.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerMyAccount.updateMyEmailPreferences({
+    preferences: [true]
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.UpdateEmailPreferencesRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -4571,8 +6120,7 @@ after the connected account has submitted their details.
 ```typescript
 await client.business.stripeConnect.createAccountSession({
     components: [{
-            enabled: true,
-            features: ["features"]
+            enabled: true
         }]
 });
 
@@ -16697,7 +18245,8 @@ await client.customer.businessSubmissions.get({
 <dl>
 <dd>
 
-Retrieve core business information for the profile page.
+Retrieve core business information for the profile page, with its stores and stands
+(`locations`) and the one the page opens on (`selected_location`).
 </dd>
 </dl>
 </dd>
@@ -16713,7 +18262,8 @@ Retrieve core business information for the profile page.
 
 ```typescript
 await client.customer.businesses.profile({
-    business: "katzs-deli"
+    business: "katzs-deli",
+    location: "kinderhook"
 });
 
 ```
@@ -20072,6 +21622,11 @@ await client.customer.businesses.bulletins.comments.list({
 <dd>
 
 Post a comment on a business bulletin. Requires authentication.
+
+Screened before it publishes. Refused, or sent back as criticism of a business: 422 with the reason on `errors.body` and
+`screening: {outcome: refused|redirected, business: {handle, name}|null}`; offer to message `business` when set. Kept for a
+moderator, or sent privately to the 51Eat team: 202 with `message` and `screening: {outcome: held|sent_to_team, business: null}`;
+nothing is published.
 </dd>
 </dl>
 </dd>
@@ -20206,6 +21761,11 @@ await client.customer.businesses.bulletins.comments.listReplies({
 <dd>
 
 Post a reply to a top-level comment on a published bulletin. Requires authentication.
+
+Screened before it publishes. Refused, or sent back as criticism of a business: 422 with the reason on `errors.body` and
+`screening: {outcome: refused|redirected, business: {handle, name}|null}`; offer to message `business` when set. Kept for a
+moderator, or sent privately to the 51Eat team: 202 with `message` and `screening: {outcome: held|sent_to_team, business: null}`;
+nothing is published.
 </dd>
 </dl>
 </dd>

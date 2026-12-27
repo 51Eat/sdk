@@ -29,6 +29,11 @@ export interface ExploreBusiness {
      * with `is_open_now`.
      */
     schedule?: ExploreBusiness.Schedule | undefined;
+    /**
+     * The main store's slug, set only when the business has more than one listed store or stand: open the
+     * business page at `?location={main_location_slug}`, so its pin never opens another location.
+     */
+    main_location_slug: string | null;
     has_bulletins: boolean;
 }
 

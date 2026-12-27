@@ -130,7 +130,6 @@ export namespace BusinessCommerceOrder {
         id: string;
         title: string;
         starts_at: string;
-        /** When the event was cancelled; its orders are being refunded in full. Null while it's on. */
         cancelled_at: string | null;
     }
 
@@ -229,7 +228,7 @@ export namespace BusinessCommerceOrder {
             /** The unit's words, such as "2 dozen". */
             quantity_label: string;
             unit_price_cents: number;
-            price_suffix: Item.PriceSuffix | null;
+            price_suffix: string | null;
             /** Decimal strings without trailing zeros, such as "2" or "1.5". */
             quantity_ordered: string;
             quantity_fulfilled: string;
@@ -245,10 +244,6 @@ export namespace BusinessCommerceOrder {
             /** The line after its discount: what the buyer paid for it before tax. */
             total_cents: number;
             tax_cents: number;
-        }
-
-        export namespace Item {
-            export type PriceSuffix = string | "each";
         }
     }
 
@@ -278,10 +273,23 @@ export namespace BusinessCommerceOrder {
 
     export namespace Payments {
         export interface Item {
-            status: string;
+            status: Item.Status;
             amount_cents: number;
             refunded_cents: number;
             paid_at: string | null;
+        }
+
+        export namespace Item {
+            export const Status = {
+                Pending: "pending",
+                Paid: "paid",
+                Failed: "failed",
+                Refunded: "refunded",
+                PartiallyRefunded: "partially_refunded",
+                Canceled: "canceled",
+                Scheduled: "scheduled",
+            } as const;
+            export type Status = (typeof Status)[keyof typeof Status];
         }
     }
 
@@ -294,11 +302,11 @@ export namespace BusinessCommerceOrder {
              * `disputed`, `dispute_closed`, `inquiry_refunded`, `note`, or `checked_in`: one ticket admitted at the door, not a pickup.
              * A ticket order whose guests are all in is then closed with a `picked_up` whose `checked_in` is true.
              */
-            type: string;
+            type: Item.Type;
             at: string;
             actor: string | null;
-            /** `business_web`, `business_app`, `nova`, `checkout`, `webhook`, `sweep`, `system`, or `buyer` (the buyer cancelled an order the seller moved). */
-            source: string;
+            /** `business_web`, `business_app`, `mcp`, `nova`, `checkout`, `webhook`, `sweep`, `system`, or `buyer` (the buyer cancelled an order the seller moved). */
+            source: Item.Source;
             reason: string | null;
             /** True for a partial pickup. */
             partial: boolean;
@@ -309,6 +317,50 @@ export namespace BusinessCommerceOrder {
             checked_in: boolean;
             /** The ticket scanned, on a `checked_in` row. Null on every other row, the closing `picked_up` included. */
             ticket_number: string | null;
+        }
+
+        export namespace Item {
+            /**
+             * `placed`, `paid`, `payment_failed`, `ready`, `picked_up`, `cancelled`, `no_show`, `payment_kept`, `refunded`, `late_payment`,
+             * `disputed`, `dispute_closed`, `inquiry_refunded`, `note`, or `checked_in`: one ticket admitted at the door, not a pickup.
+             * A ticket order whose guests are all in is then closed with a `picked_up` whose `checked_in` is true.
+             */
+            export const Type = {
+                Placed: "placed",
+                Paid: "paid",
+                PaymentFailed: "payment_failed",
+                Ready: "ready",
+                PickedUp: "picked_up",
+                Cancelled: "cancelled",
+                NoShow: "no_show",
+                PaymentKept: "payment_kept",
+                Refunded: "refunded",
+                LatePayment: "late_payment",
+                ChargedAfterCutoff: "charged_after_cutoff",
+                Disputed: "disputed",
+                DisputeClosed: "dispute_closed",
+                InquiryRefunded: "inquiry_refunded",
+                Moved: "moved",
+                Note: "note",
+                CheckedIn: "checked_in",
+                LinkOpened: "link_opened",
+            } as const;
+            export type Type = (typeof Type)[keyof typeof Type];
+            /** `business_web`, `business_app`, `mcp`, `nova`, `checkout`, `webhook`, `sweep`, `system`, or `buyer` (the buyer cancelled an order the seller moved). */
+            export const Source = {
+                BusinessWeb: "business_web",
+                BusinessApp: "business_app",
+                Nova: "nova",
+                Chef: "chef",
+                Checkout: "checkout",
+                Webhook: "webhook",
+                Sweep: "sweep",
+                Migration: "migration",
+                System: "system",
+                Buyer: "buyer",
+                Mcp: "mcp",
+            } as const;
+            export type Source = (typeof Source)[keyof typeof Source];
         }
     }
 }

@@ -70,7 +70,7 @@ describe("OrdersClient", () => {
                             image: null,
                             quantity_label: "quantity_label",
                             unit_price_cents: 1,
-                            price_suffix: "each",
+                            price_suffix: "price_suffix",
                             quantity: "quantity",
                             quantity_fulfilled: "quantity_fulfilled",
                             quantity_cancelled: "quantity_cancelled",
@@ -92,7 +92,7 @@ describe("OrdersClient", () => {
                     total_cents: 1,
                     refunded_cents: 1,
                     currency: "USD",
-                    payments: [{ status: "status", amount_cents: 1, refunded_cents: 1, paid_at: null }],
+                    payments: [{ status: "pending", amount_cents: 1, refunded_cents: 1, paid_at: null }],
                 },
             ],
             links: { first: "first", last: "last", prev: "prev", next: "next" },
@@ -125,6 +125,19 @@ describe("OrdersClient", () => {
         await expect(async () => {
             return await client.commerce.orders.list();
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
+    test("list (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/commerce/orders").respondWith().statusCode(429).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.commerce.orders.list();
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
     });
 
     test("get (1)", async () => {
@@ -191,7 +204,7 @@ describe("OrdersClient", () => {
                         image: null,
                         quantity_label: "quantity_label",
                         unit_price_cents: 1,
-                        price_suffix: "each",
+                        price_suffix: "price_suffix",
                         quantity: "quantity",
                         quantity_fulfilled: "quantity_fulfilled",
                         quantity_cancelled: "quantity_cancelled",
@@ -213,7 +226,7 @@ describe("OrdersClient", () => {
                 total_cents: 1,
                 refunded_cents: 1,
                 currency: "USD",
-                payments: [{ status: "status", amount_cents: 1, refunded_cents: 1, paid_at: null }],
+                payments: [{ status: "pending", amount_cents: 1, refunded_cents: 1, paid_at: null }],
             },
         };
 
@@ -271,5 +284,26 @@ describe("OrdersClient", () => {
                 order: "order",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
+
+    test("get (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/commerce/orders/order")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.commerce.orders.get({
+                order: "order",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
     });
 });

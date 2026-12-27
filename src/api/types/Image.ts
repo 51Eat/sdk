@@ -18,6 +18,6 @@ export interface Image {
     width: number | null;
     height: number | null;
     variants: unknown[] | null;
-    url: string;
-    srcset: string;
+    url: string | null;
+    srcset: string | null;
 }

@@ -36,6 +36,7 @@ export class SubscriptionDeliveriesClient {
      * @throws {@link FiveOneEat.ForbiddenError}
      * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.commerce.subscriptionDeliveries.get({
@@ -93,6 +94,8 @@ export class SubscriptionDeliveriesClient {
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -132,6 +135,7 @@ export class SubscriptionDeliveriesClient {
      * @throws {@link FiveOneEat.ForbiddenError}
      * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.commerce.subscriptionDeliveries.pay({
@@ -196,6 +200,8 @@ export class SubscriptionDeliveriesClient {
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,

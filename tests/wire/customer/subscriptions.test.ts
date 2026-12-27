@@ -35,7 +35,7 @@ describe("SubscriptionsClient", () => {
                     upcoming_deliveries: [
                         {
                             id: "id",
-                            status: "status",
+                            status: "scheduled",
                             pickup_at: "pickup_at",
                             charge_at: "charge_at",
                             skip_reason: null,
@@ -86,7 +86,7 @@ describe("SubscriptionsClient", () => {
         const rawResponseBody = {
             data: {
                 id: "id",
-                status: "status",
+                status: "scheduled",
                 pickup_at: "pickup_at",
                 charge_at: "charge_at",
                 skip_reason: "skip_reason",
@@ -223,7 +223,7 @@ describe("SubscriptionsClient", () => {
                 upcoming_deliveries: [
                     {
                         id: "id",
-                        status: "status",
+                        status: "scheduled",
                         pickup_at: "pickup_at",
                         charge_at: "charge_at",
                         skip_reason: null,
@@ -362,7 +362,7 @@ describe("SubscriptionsClient", () => {
                 upcoming_deliveries: [
                     {
                         id: "id",
-                        status: "status",
+                        status: "scheduled",
                         pickup_at: "pickup_at",
                         charge_at: "charge_at",
                         skip_reason: null,
@@ -626,7 +626,7 @@ describe("SubscriptionsClient", () => {
                 upcoming_deliveries: [
                     {
                         id: "id",
-                        status: "status",
+                        status: "scheduled",
                         pickup_at: "pickup_at",
                         charge_at: "charge_at",
                         skip_reason: null,
@@ -854,6 +854,27 @@ describe("SubscriptionsClient", () => {
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
 
+    test("startCardUpdate (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/customer/commerce/subscriptions/subscription/card-offer")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.customer.subscriptions.startCardUpdate({
+                subscription: "subscription",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
+    });
+
     test("updateCard (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
@@ -883,7 +904,7 @@ describe("SubscriptionsClient", () => {
                 upcoming_deliveries: [
                     {
                         id: "id",
-                        status: "status",
+                        status: "scheduled",
                         pickup_at: "pickup_at",
                         charge_at: "charge_at",
                         skip_reason: null,
@@ -1058,7 +1079,7 @@ describe("SubscriptionsClient", () => {
                 upcoming_deliveries: [
                     {
                         id: "id",
-                        status: "status",
+                        status: "scheduled",
                         pickup_at: "pickup_at",
                         charge_at: "charge_at",
                         skip_reason: null,

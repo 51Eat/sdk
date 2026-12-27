@@ -8,7 +8,7 @@ export interface BusinessBulletin {
     is_pinned: boolean;
     is_published: boolean;
     published_at: string | null;
-    image?: string | undefined;
+    image?: (string | null) | undefined;
     created_at: string | null;
     updated_at: string | null;
 }

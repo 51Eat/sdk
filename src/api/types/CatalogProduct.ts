@@ -116,8 +116,8 @@ export namespace CatalogProduct {
     export namespace Images {
         export interface Item {
             id: string;
-            url: string;
-            srcset: string;
+            url: string | null;
+            srcset: string | null;
             width: number | null;
             height: number | null;
             alt_text: string | null;
@@ -160,21 +160,94 @@ export namespace CatalogProduct {
 
         export namespace Item {
             export interface Unit {
-                key: string;
-                singular: string;
-                plural: string;
-                price_suffix: Unit.PriceSuffix;
+                key: Unit.Key;
+                singular: Unit.Singular;
+                plural: Unit.Plural;
+                price_suffix: string;
             }
 
             export namespace Unit {
-                export type PriceSuffix = string | "each";
+                export const Key = {
+                    Each: "each",
+                    Dozen: "dozen",
+                    HalfDozen: "half_dozen",
+                    Bunch: "bunch",
+                    Head: "head",
+                    Pint: "pint",
+                    Quart: "quart",
+                    Flat: "flat",
+                    Bag: "bag",
+                    Crate: "crate",
+                    HalfBushel: "half_bushel",
+                    Bushel: "bushel",
+                    Lb: "lb",
+                    Oz: "oz",
+                    Kg: "kg",
+                    G: "g",
+                } as const;
+                export type Key = (typeof Key)[keyof typeof Key];
+                export const Singular = {
+                    Each: "each",
+                    Dozen: "dozen",
+                    HalfDozen: "half_dozen",
+                    Bunch: "bunch",
+                    Head: "head",
+                    Pint: "pint",
+                    Quart: "quart",
+                    Flat: "flat",
+                    Bag: "bag",
+                    Crate: "crate",
+                    HalfBushel: "half_bushel",
+                    Bushel: "bushel",
+                    Lb: "lb",
+                    Oz: "oz",
+                    Kg: "kg",
+                    G: "g",
+                } as const;
+                export type Singular = (typeof Singular)[keyof typeof Singular];
+                export const Plural = {
+                    Each: "each",
+                    Dozen: "dozen",
+                    HalfDozen: "half_dozen",
+                    Bunch: "bunch",
+                    Head: "head",
+                    Pint: "pint",
+                    Quart: "quart",
+                    Flat: "flat",
+                    Bag: "bag",
+                    Crate: "crate",
+                    HalfBushel: "half_bushel",
+                    Bushel: "bushel",
+                    Lb: "lb",
+                    Oz: "oz",
+                    Kg: "kg",
+                    G: "g",
+                    Bunches: "bunches",
+                    Bushels: "bushels",
+                    Eachs: "eachs",
+                    Dozens: "dozens",
+                    HalfDozens: "half_dozens",
+                    Bunchs: "bunchs",
+                    Heads: "heads",
+                    Pints: "pints",
+                    Quarts: "quarts",
+                    Flats: "flats",
+                    Bags: "bags",
+                    Crates: "crates",
+                    HalfBushels: "half_bushels",
+                    Lbs: "lbs",
+                    Ozs: "ozs",
+                    Kgs: "kgs",
+                    Gs: "gs",
+                } as const;
+                export type Plural = (typeof Plural)[keyof typeof Plural];
             }
 
             export interface Price {
                 unit_price_cents: number | null;
                 compare_at_cents: number | null;
                 currency: Price.Currency;
-                source: string | null;
+                source: Price.Source | null;
                 /** A subscriber's unit price, with the subscription discount; null when it can't be subscribed to. */
                 subscriber_unit_price_cents: number | null;
             }
@@ -184,6 +257,11 @@ export namespace CatalogProduct {
                     Usd: "USD",
                 } as const;
                 export type Currency = (typeof Currency)[keyof typeof Currency];
+                export const Source = {
+                    Base: "base",
+                    Subscription: "subscription",
+                } as const;
+                export type Source = (typeof Source)[keyof typeof Source];
             }
 
             /**

@@ -6,6 +6,11 @@ export interface CustomerEvent {
     description: string | null;
     starts_at: string;
     ends_at: string;
+    /**
+     * The business's store or stand it's held at. Null for the main store (no `location` and no `address`
+     * of its own) and for somewhere else.
+     */
+    held_at_location_id: string | null;
     location: string | null;
     address: string | null;
     city: string | null;
@@ -17,7 +22,7 @@ export interface CustomerEvent {
     ticket_sales_enabled: boolean;
     image: string | null;
     rsvp_count: number;
-    user_rsvp_status?: string | undefined;
+    user_rsvp_status?: (string | null) | undefined;
     user_has_tickets?: boolean | undefined;
     /**
      * The cheapest ticket's all-in price: before tax, 51Eat's booking fee included.

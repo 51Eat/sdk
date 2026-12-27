@@ -17,6 +17,6 @@ export interface ListProductsCatalogRequest {
     channel?: FiveOneEat.customer.ListProductsCatalogRequestChannel | null;
     /** A category's ID or slug. */
     category?: string | null;
-    "ids[]"?: string | string[];
+    "ids[]"?: string[] | null;
     page?: number | null;
 }

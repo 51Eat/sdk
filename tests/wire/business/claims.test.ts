@@ -366,4 +366,25 @@ describe("ClaimsClient", () => {
             });
         }).rejects.toThrow(FiveOneEat.ConflictError);
     });
+
+    test("claimViaToken (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/claim-token/token")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.claims.claimViaToken({
+                token: "token",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
+    });
 });

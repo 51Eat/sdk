@@ -241,14 +241,89 @@ export namespace Cart {
             }
 
             export interface Unit {
-                key: string;
-                singular: string;
-                plural: string;
-                price_suffix: Unit.PriceSuffix;
+                key: Unit.Key;
+                singular: Unit.Singular;
+                plural: Unit.Plural;
+                price_suffix: string;
             }
 
             export namespace Unit {
-                export type PriceSuffix = string | "each";
+                export const Key = {
+                    Each: "each",
+                    Dozen: "dozen",
+                    HalfDozen: "half_dozen",
+                    Bunch: "bunch",
+                    Head: "head",
+                    Pint: "pint",
+                    Quart: "quart",
+                    Flat: "flat",
+                    Bag: "bag",
+                    Crate: "crate",
+                    HalfBushel: "half_bushel",
+                    Bushel: "bushel",
+                    Lb: "lb",
+                    Oz: "oz",
+                    Kg: "kg",
+                    G: "g",
+                } as const;
+                export type Key = (typeof Key)[keyof typeof Key];
+                export const Singular = {
+                    Each: "each",
+                    Dozen: "dozen",
+                    HalfDozen: "half_dozen",
+                    Bunch: "bunch",
+                    Head: "head",
+                    Pint: "pint",
+                    Quart: "quart",
+                    Flat: "flat",
+                    Bag: "bag",
+                    Crate: "crate",
+                    HalfBushel: "half_bushel",
+                    Bushel: "bushel",
+                    Lb: "lb",
+                    Oz: "oz",
+                    Kg: "kg",
+                    G: "g",
+                    Ticket: "ticket",
+                } as const;
+                export type Singular = (typeof Singular)[keyof typeof Singular];
+                export const Plural = {
+                    Each: "each",
+                    Dozen: "dozen",
+                    HalfDozen: "half_dozen",
+                    Bunch: "bunch",
+                    Head: "head",
+                    Pint: "pint",
+                    Quart: "quart",
+                    Flat: "flat",
+                    Bag: "bag",
+                    Crate: "crate",
+                    HalfBushel: "half_bushel",
+                    Bushel: "bushel",
+                    Lb: "lb",
+                    Oz: "oz",
+                    Kg: "kg",
+                    G: "g",
+                    Bunches: "bunches",
+                    Bushels: "bushels",
+                    Eachs: "eachs",
+                    Dozens: "dozens",
+                    HalfDozens: "half_dozens",
+                    Bunchs: "bunchs",
+                    Heads: "heads",
+                    Pints: "pints",
+                    Quarts: "quarts",
+                    Flats: "flats",
+                    Bags: "bags",
+                    Crates: "crates",
+                    HalfBushels: "half_bushels",
+                    Lbs: "lbs",
+                    Ozs: "ozs",
+                    Kgs: "kgs",
+                    Gs: "gs",
+                    Tickets: "tickets",
+                } as const;
+                export type Plural = (typeof Plural)[keyof typeof Plural];
             }
 
             /** `base`, or `subscription` for a subscriber's price. */

@@ -2811,13 +2811,13 @@ describe("PopUpsClient", () => {
                 total_cents: 1,
                 seller_tax_fee_cents: 1,
                 currency: "USD",
-                payments: [{ status: "status", amount_cents: 1, refunded_cents: 1, paid_at: null }],
+                payments: [{ status: "pending", amount_cents: 1, refunded_cents: 1, paid_at: null }],
                 events: [
                     {
-                        type: "type",
+                        type: "placed",
                         at: "at",
                         actor: null,
-                        source: "source",
+                        source: "business_web",
                         reason: null,
                         partial: true,
                         checked_in: true,

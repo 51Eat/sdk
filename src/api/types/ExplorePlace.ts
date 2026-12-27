@@ -10,6 +10,11 @@ export interface ExplorePlace {
      */
     kind: ExplorePlace.Kind;
     name: string;
+    /**
+     * What a store's or stand's link names it by: open the business page at `?location={slug}`. Null for a
+     * pop-up, and for a store made before slugs, whose link uses its ID.
+     */
+    slug: string | null;
     address: string | null;
     city: string | null;
     state: string | null;

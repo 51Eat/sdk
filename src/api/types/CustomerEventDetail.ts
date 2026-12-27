@@ -8,6 +8,11 @@ export interface CustomerEventDetail {
     description: string | null;
     starts_at: string;
     ends_at: string;
+    /**
+     * The business's store or stand it's held at. Null for the main store (no `location` and no `address`
+     * of its own) and for somewhere else.
+     */
+    held_at_location_id: string | null;
     location: string | null;
     address: string | null;
     city: string | null;

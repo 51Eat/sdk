@@ -36,9 +36,30 @@ export namespace PayResult {
         id: string;
         /** Shown as "#1001". */
         number: number | null;
-        state: string;
-        payment_status: string;
+        state: Order.State;
+        payment_status: Order.PaymentStatus;
         total_cents: number;
         pickup_at: string | null;
+    }
+
+    export namespace Order {
+        export const State = {
+            Pending: "pending",
+            Open: "open",
+            Completed: "completed",
+            Cancelled: "cancelled",
+            NoShow: "no_show",
+        } as const;
+        export type State = (typeof State)[keyof typeof State];
+        export const PaymentStatus = {
+            Awaiting: "awaiting",
+            NotRequired: "not_required",
+            Paid: "paid",
+            Failed: "failed",
+            PartiallyRefunded: "partially_refunded",
+            Refunded: "refunded",
+            Disputed: "disputed",
+        } as const;
+        export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus];
     }
 }

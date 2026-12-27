@@ -25,7 +25,8 @@ describe("AuthClient", () => {
                     phone: "phone",
                     role: "role",
                     avatar_url: "avatar_url",
-                    features: { markets: true, wholesale: true, subscriptions: true },
+                    username: "username",
+                    features: { markets: true, wholesale: true, subscriptions: true, communities: true },
                     terms: { upcoming: null },
                 },
             },
@@ -82,6 +83,38 @@ describe("AuthClient", () => {
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
 
+    test("register (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {
+            name: "name",
+            email: "email",
+            password: "password",
+            device_name: "device_name",
+            password_confirmation: "password_confirmation",
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/register")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.auth.register({
+                name: "name",
+                email: "email",
+                password: "password",
+                device_name: "device_name",
+                password_confirmation: "password_confirmation",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
+    });
+
     test("login (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
@@ -96,7 +129,8 @@ describe("AuthClient", () => {
                     phone: "phone",
                     role: "role",
                     avatar_url: "avatar_url",
-                    features: { markets: true, wholesale: true, subscriptions: true },
+                    username: "username",
+                    features: { markets: true, wholesale: true, subscriptions: true, communities: true },
                     terms: { upcoming: null },
                 },
             },
@@ -141,6 +175,30 @@ describe("AuthClient", () => {
                 device_name: "device_name",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
+
+    test("login (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { email: "email", password: "password", device_name: "device_name" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/login")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.auth.login({
+                email: "email",
+                password: "password",
+                device_name: "device_name",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
     });
 
     test("forgotPassword (1)", async () => {

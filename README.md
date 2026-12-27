@@ -102,13 +102,12 @@ You can upload files using the client:
 
 ```typescript
 import { createReadStream } from "fs";
-import * as fs from "fs";
 import { FiveOneEatClient } from "@51eat/sdk";
 
 const client = new FiveOneEatClient({ token: "YOUR_TOKEN" });
-await client.business.events.uploadImage({
-    image: fs.createReadStream("/path/to/your/file"),
-    event: "event"
+await client.customerCommunities.createCommunityPost({
+    community: "breakfast-fiends",
+    title: "title"
 });
 ```
 The client accepts a variety of types for file upload parameters:

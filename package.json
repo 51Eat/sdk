@@ -1,6 +1,6 @@
 {
     "name": "@51eat/sdk",
-    "version": "4.1.0",
+    "version": "5.0.0",
     "private": false,
     "repository": {
         "type": "git",
@@ -32,6 +32,17 @@
                 "default": "./dist/cjs/api/resources/businessCommerceSelling/exports.js"
             },
             "default": "./dist/cjs/api/resources/businessCommerceSelling/exports.js"
+        },
+        "./customerCommunities": {
+            "import": {
+                "types": "./dist/esm/api/resources/customerCommunities/exports.d.mts",
+                "default": "./dist/esm/api/resources/customerCommunities/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/customerCommunities/exports.d.ts",
+                "default": "./dist/cjs/api/resources/customerCommunities/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/customerCommunities/exports.js"
         },
         "./customerMyAccount": {
             "import": {

@@ -15,7 +15,7 @@ export interface BusinessEventTicketType {
     fee_cents: number;
     quantity_available: number;
     quantity_sold: number;
-    remaining_quantity: string;
+    remaining_quantity: number;
     is_available_for_sale: boolean;
     sales_start_at: string | null;
     sales_end_at: string | null;

@@ -57,4 +57,110 @@ describe("CustomerMyAccountClient", () => {
             return await client.customerMyAccount.getMyUpcoming();
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
     });
+
+    test("listMyEmailPreferences (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = {
+            data: [{ key: "community_digest", label: "label", description: "description", subscribed: true }],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/customer/email-preferences")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.customerMyAccount.listMyEmailPreferences();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("listMyEmailPreferences (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/customer/email-preferences")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.customerMyAccount.listMyEmailPreferences();
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
+    test("updateMyEmailPreferences (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { preferences: [true] };
+        const rawResponseBody = {
+            data: [{ key: "community_digest", label: "label", description: "description", subscribed: true }],
+        };
+
+        server
+            .mockEndpoint()
+            .put("/customer/email-preferences")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.customerMyAccount.updateMyEmailPreferences({
+            preferences: [true],
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("updateMyEmailPreferences (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { preferences: [true, true] };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/customer/email-preferences")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.customerMyAccount.updateMyEmailPreferences({
+                preferences: [true, true],
+            });
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
+    test("updateMyEmailPreferences (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { preferences: [true, true] };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/customer/email-preferences")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.customerMyAccount.updateMyEmailPreferences({
+                preferences: [true, true],
+            });
+        }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
 });

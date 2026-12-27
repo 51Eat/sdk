@@ -120,6 +120,28 @@ describe("CheckoutClient", () => {
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
 
+    test("quote (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/commerce/carts/current/quote")
+            .header("X-Cart-Token", "cartToken")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.commerce.checkout.quote({
+                "X-Cart-Token": "cartToken",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
+    });
+
     test("pay (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
@@ -131,8 +153,8 @@ describe("CheckoutClient", () => {
             order: {
                 id: "id",
                 number: 1,
-                state: "state",
-                payment_status: "payment_status",
+                state: "pending",
+                payment_status: "awaiting",
                 total_cents: 1,
                 pickup_at: "pickup_at",
             },
@@ -211,6 +233,32 @@ describe("CheckoutClient", () => {
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
 
+    test("pay (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { shown_total_cents: 1 };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/commerce/carts/current/pay")
+            .header("X-Cart-Token", "cartToken")
+            .header("Idempotency-Key", "idempotencyKey")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.commerce.checkout.pay({
+                "X-Cart-Token": "cartToken",
+                "Idempotency-Key": "idempotencyKey",
+                shown_total_cents: 1,
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
+    });
+
     test("settlePayment (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
@@ -222,8 +270,8 @@ describe("CheckoutClient", () => {
             order: {
                 id: "id",
                 number: 1,
-                state: "state",
-                payment_status: "payment_status",
+                state: "pending",
+                payment_status: "awaiting",
                 total_cents: 1,
                 pickup_at: "pickup_at",
             },
@@ -314,5 +362,28 @@ describe("CheckoutClient", () => {
                 order: "order",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
+
+    test("settlePayment (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/commerce/orders/order/payment-result")
+            .header("Idempotency-Key", "idempotencyKey")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.commerce.checkout.settlePayment({
+                "Idempotency-Key": "idempotencyKey",
+                order: "order",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
     });
 });

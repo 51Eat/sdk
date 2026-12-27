@@ -48,7 +48,7 @@ describe("CartsClient", () => {
                         ticket_type: null,
                         options: { key: "value" },
                         parts: null,
-                        unit: { key: "key", singular: "singular", plural: "plural", price_suffix: "each" },
+                        unit: { key: "each", singular: "half-dozen", plural: "each", price_suffix: "price_suffix" },
                         quantity: "quantity",
                         quantity_step: "quantity_step",
                         quantity_label: "quantity_label",
@@ -108,6 +108,29 @@ describe("CartsClient", () => {
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
 
+    test("open (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { business: "business", channel: "online" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/commerce/carts")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.commerce.carts.open({
+                business: "business",
+                channel: "online",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
+    });
+
     test("getCurrent (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
@@ -151,7 +174,7 @@ describe("CartsClient", () => {
                         ticket_type: null,
                         options: { key: "value" },
                         parts: null,
-                        unit: { key: "key", singular: "singular", plural: "plural", price_suffix: "each" },
+                        unit: { key: "each", singular: "half-dozen", plural: "each", price_suffix: "price_suffix" },
                         quantity: "quantity",
                         quantity_step: "quantity_step",
                         quantity_label: "quantity_label",
@@ -231,6 +254,28 @@ describe("CartsClient", () => {
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
 
+    test("getCurrent (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/commerce/carts/current")
+            .header("X-Cart-Token", "cartToken")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.commerce.carts.getCurrent({
+                "X-Cart-Token": "cartToken",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
+    });
+
     test("updateCurrent (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
@@ -274,7 +319,7 @@ describe("CartsClient", () => {
                         ticket_type: null,
                         options: { key: "value" },
                         parts: null,
-                        unit: { key: "key", singular: "singular", plural: "plural", price_suffix: "each" },
+                        unit: { key: "each", singular: "half-dozen", plural: "each", price_suffix: "price_suffix" },
                         quantity: "quantity",
                         quantity_step: "quantity_step",
                         quantity_label: "quantity_label",
@@ -357,6 +402,29 @@ describe("CartsClient", () => {
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
 
+    test("updateCurrent (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/commerce/carts/current")
+            .header("X-Cart-Token", "cartToken")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.commerce.carts.updateCurrent({
+                "X-Cart-Token": "cartToken",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
+    });
+
     test("listPickupSlots (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
@@ -432,5 +500,27 @@ describe("CartsClient", () => {
                 "X-Cart-Token": "cartToken",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
+
+    test("listPickupSlots (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/commerce/carts/current/pickup-slots")
+            .header("X-Cart-Token", "cartToken")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.commerce.carts.listPickupSlots({
+                "X-Cart-Token": "cartToken",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
     });
 });

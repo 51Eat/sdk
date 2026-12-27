@@ -6,5 +6,7 @@ export interface CustomerMenu {
     id: string;
     name: string;
     description: string | null;
+    /** The stores and stands it's served at; null when served at every location. */
+    location_ids: string[] | null;
     groups: FiveOneEat.CustomerMenuGroup[];
 }

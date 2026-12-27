@@ -5,6 +5,6 @@
  *     {}
  */
 export interface ListProductOrdersRequest {
-    status?: string;
+    payment_status?: string;
     fulfillment_status?: string;
 }

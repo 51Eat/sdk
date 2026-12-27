@@ -28,7 +28,7 @@ describe("StripeConnectClient", () => {
                 created_at: "2024-01-15T09:30:00Z",
                 updated_at: "2024-01-15T09:30:00Z",
             },
-            meta: { publishable_key: "publishable_key", onboarding_required: true, requires_action: "requires_action" },
+            meta: { publishable_key: "publishable_key", onboarding_required: true, requires_action: true },
         };
 
         server
@@ -142,7 +142,7 @@ describe("StripeConnectClient", () => {
                 created_at: "2024-01-15T09:30:00Z",
                 updated_at: "2024-01-15T09:30:00Z",
             },
-            meta: { publishable_key: "publishable_key", onboarding_required: true, requires_action: "requires_action" },
+            meta: { publishable_key: "publishable_key", onboarding_required: true, requires_action: true },
         };
 
         server
@@ -311,7 +311,7 @@ describe("StripeConnectClient", () => {
     test("createAccountSession (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = { components: [{ enabled: true, features: ["features"] }] };
+        const rawRequestBody = { components: [{ enabled: true }] };
         const rawResponseBody = { client_secret: "client_secret", expires_at: "expires_at" };
 
         server
@@ -327,7 +327,6 @@ describe("StripeConnectClient", () => {
             components: [
                 {
                     enabled: true,
-                    features: ["features"],
                 },
             ],
         });
@@ -337,12 +336,7 @@ describe("StripeConnectClient", () => {
     test("createAccountSession (2)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = {
-            components: [
-                { enabled: true, features: ["features", "features"] },
-                { enabled: true, features: ["features", "features"] },
-            ],
-        };
+        const rawRequestBody = { components: [{ enabled: true }, { enabled: true }] };
         const rawResponseBody = { key: "value" };
 
         server
@@ -359,11 +353,9 @@ describe("StripeConnectClient", () => {
                 components: [
                     {
                         enabled: true,
-                        features: ["features", "features"],
                     },
                     {
                         enabled: true,
-                        features: ["features", "features"],
                     },
                 ],
             });
@@ -373,12 +365,7 @@ describe("StripeConnectClient", () => {
     test("createAccountSession (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = {
-            components: [
-                { enabled: true, features: ["features", "features"] },
-                { enabled: true, features: ["features", "features"] },
-            ],
-        };
+        const rawRequestBody = { components: [{ enabled: true }, { enabled: true }] };
         const rawResponseBody = { key: "value" };
 
         server
@@ -395,11 +382,9 @@ describe("StripeConnectClient", () => {
                 components: [
                     {
                         enabled: true,
-                        features: ["features", "features"],
                     },
                     {
                         enabled: true,
-                        features: ["features", "features"],
                     },
                 ],
             });
@@ -409,12 +394,7 @@ describe("StripeConnectClient", () => {
     test("createAccountSession (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-        const rawRequestBody = {
-            components: [
-                { enabled: true, features: ["features", "features"] },
-                { enabled: true, features: ["features", "features"] },
-            ],
-        };
+        const rawRequestBody = { components: [{ enabled: true }, { enabled: true }] };
         const rawResponseBody = { key: "value" };
 
         server
@@ -431,11 +411,9 @@ describe("StripeConnectClient", () => {
                 components: [
                     {
                         enabled: true,
-                        features: ["features", "features"],
                     },
                     {
                         enabled: true,
-                        features: ["features", "features"],
                     },
                 ],
             });
@@ -465,7 +443,7 @@ describe("StripeConnectClient", () => {
                 created_at: "2024-01-15T09:30:00Z",
                 updated_at: "2024-01-15T09:30:00Z",
             },
-            meta: { publishable_key: "publishable_key", onboarding_required: true, requires_action: "requires_action" },
+            meta: { publishable_key: "publishable_key", onboarding_required: true, requires_action: true },
         };
 
         server

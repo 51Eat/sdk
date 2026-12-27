@@ -42,9 +42,9 @@ export class ProductOrdersClient {
         request: FiveOneEat.business.ListProductOrdersRequest = {},
         requestOptions?: ProductOrdersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.ListProductOrdersResponse>> {
-        const { status, fulfillment_status: fulfillmentStatus } = request;
+        const { payment_status: paymentStatus, fulfillment_status: fulfillmentStatus } = request;
         const _queryParams: Record<string, unknown> = {
-            status,
+            payment_status: paymentStatus,
             fulfillment_status: fulfillmentStatus,
         };
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();

@@ -28,9 +28,9 @@ export interface UpdateCartRequest {
 
 export namespace UpdateCartRequest {
     export interface Buyer {
-        email: string | null;
-        name: string | null;
-        phone: string | null;
+        email?: (string | null) | undefined;
+        name?: (string | null) | undefined;
+        phone?: (string | null) | undefined;
     }
 
     /**

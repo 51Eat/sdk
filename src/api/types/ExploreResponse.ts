@@ -12,9 +12,10 @@ export interface ExploreResponse {
      * Every place a buyer can visit other than a business's own
      * address, each its own pin: stores beyond the main one, stands
      * and pop-ups (51EAT-436), under the same filters as the other
-     * pins. With `open_now`, only live pop-ups and always-open stands
-     * of businesses in season; extra stores are left out. Pop-ups are
-     * also in `temporary_locations`, and payable stands in `stands`.
+     * pins. With `open_now`, only live pop-ups, always-open stands of
+     * businesses in season, and extra stores open by their own hours
+     * in their business's season. Pop-ups are also in
+     * `temporary_locations`, and payable stands in `stands`.
      */
     places: FiveOneEat.ExplorePlace[];
     /**

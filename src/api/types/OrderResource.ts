@@ -5,18 +5,19 @@ import type * as FiveOneEat from "../index.js";
 export interface OrderResource {
     id: string;
     order_number: string;
-    status: string;
+    /** `awaiting`, `not_required`, `paid`, `failed`, `partially_refunded`, `refunded` or `disputed`. Replaces `status`. */
+    payment_status: OrderResource.PaymentStatus;
+    /** `pending`, `open`, `completed`, `cancelled` or `no_show`. */
+    state: OrderResource.State;
     /**
      * `ready_for_pickup` for a pickup order set out: the business app
      * reads this path, so it keeps the old value until C12's new
      * paths, which answer `ready`, replace it.
      */
     fulfillment_status: string;
-    fulfillment_method: string;
-    /** The buyer's pickup day (Y-m-d) for a pickup order, when they chose one. */
-    pickup_date: string | null;
-    /** The buyer's pickup time (H:i) for a pickup order, when they chose one. */
-    pickup_time: string | null;
+    fulfillment_method: string | null;
+    /** The pickup slot's start, for a pickup order. Replaces `pickup_date` and `pickup_time`. */
+    pickup_at: string | null;
     subtotal_cents: number;
     discount_cents: number;
     /** The buyer's tip, all of it the business's (51EAT-399). */
@@ -27,20 +28,41 @@ export interface OrderResource {
     total_cents: number;
     currency: string;
     shipping_address: Record<string, unknown> | null;
-    notes: string;
-    fulfilled_at: string;
-    refunded_at: string;
+    notes: string | null;
+    /** When everything was handed over. Replaces `fulfilled_at`. */
+    completed_at: string | null;
     business?: OrderResource.Business | undefined;
     transaction?: (OrderResource.Transaction | null) | undefined;
     tracking_number?: (string | null) | undefined;
     tracking_url?: (string | null) | undefined;
-    shipments: OrderResource.Shipments;
+    shipments: OrderResource.Shipments.Item[];
     items?: FiveOneEat.OrderItemResource[] | undefined;
-    created_at: string;
-    updated_at: string;
+    created_at: string | null;
+    updated_at: string | null;
 }
 
 export namespace OrderResource {
+    /** `awaiting`, `not_required`, `paid`, `failed`, `partially_refunded`, `refunded` or `disputed`. Replaces `status`. */
+    export const PaymentStatus = {
+        Awaiting: "awaiting",
+        NotRequired: "not_required",
+        Paid: "paid",
+        Failed: "failed",
+        PartiallyRefunded: "partially_refunded",
+        Refunded: "refunded",
+        Disputed: "disputed",
+    } as const;
+    export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus];
+    /** `pending`, `open`, `completed`, `cancelled` or `no_show`. */
+    export const State = {
+        Pending: "pending",
+        Open: "open",
+        Completed: "completed",
+        Cancelled: "cancelled",
+        NoShow: "no_show",
+    } as const;
+    export type State = (typeof State)[keyof typeof State];
+
     export interface Business {
         id: string;
         handle: string;
@@ -56,9 +78,34 @@ export namespace OrderResource {
          * the customer-paid service fee and its tax, which are never refunded.
          */
         refundable_amount_cents: number;
-        payment_completed_at: string;
-        refunded_at: string;
+        payment_completed_at: string | null;
+        refunded_at: string | null;
     }
 
-    export type Shipments = string | string[];
+    export type Shipments = Shipments.Item[];
+
+    export namespace Shipments {
+        export interface Item {
+            id: string;
+            status: string;
+            tracking_number: string | null;
+            tracking_url: string | null;
+            label_url: string | null;
+            carrier: string | null;
+            service: string | null;
+            shipped_at: string | null;
+            items: Item.Items.Item[];
+        }
+
+        export namespace Item {
+            export type Items = Items.Item[];
+
+            export namespace Items {
+                export interface Item {
+                    order_item_id: string;
+                    quantity: string;
+                }
+            }
+        }
+    }
 }

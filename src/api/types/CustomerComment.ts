@@ -6,12 +6,16 @@ export interface CustomerComment {
     id: string;
     parent_id: string | null;
     body: string;
-    user: CustomerComment.User;
+    /** Null, with an empty body, when the author deleted their account and the comment stays for its replies. */
+    user: CustomerComment.User | null;
     created_at: string | null;
     replies?: FiveOneEat.CustomerBulletinCommentReply[] | undefined;
 }
 
 export namespace CustomerComment {
+    /**
+     * Null, with an empty body, when the author deleted their account and the comment stays for its replies.
+     */
     export interface User {
         id: string;
         name: string;

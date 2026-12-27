@@ -9,4 +9,6 @@
 export interface StoreMenuRequest {
     name: string;
     description?: string | null;
+    /** Where the menu is served: null for every location, or some of the business's stores and stands. */
+    location_ids?: string[] | null;
 }

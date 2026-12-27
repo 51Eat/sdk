@@ -173,7 +173,7 @@ describe("OrdersClient", () => {
                     {
                         id: "id",
                         ticket_number: "ticket_number",
-                        status: "status",
+                        status: "valid",
                         used_at: null,
                         order_item_id: null,
                         price_cents: 1,
@@ -307,9 +307,9 @@ describe("OrdersClient", () => {
         const rawResponseBody = {
             data: {
                 id: "id",
-                status: "status",
+                status: "pending",
                 amount_cents: 1,
-                reason_code: "reason_code",
+                reason_code: "oversell",
                 note: "note",
                 returns_fee: true,
                 created_at: "created_at",

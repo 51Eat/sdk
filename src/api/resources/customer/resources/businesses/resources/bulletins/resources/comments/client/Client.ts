@@ -114,12 +114,18 @@ export class CommentsClient {
     /**
      * Post a comment on a business bulletin. Requires authentication.
      *
+     * Screened before it publishes. Refused, or sent back as criticism of a business: 422 with the reason on `errors.body` and
+     * `screening: {outcome: refused|redirected, business: {handle, name}|null}`; offer to message `business` when set. Kept for a
+     * moderator, or sent privately to the 51Eat team: 202 with `message` and `screening: {outcome: held|sent_to_team, business: null}`;
+     * nothing is published.
+     *
      * @param {FiveOneEat.customer.businesses.bulletins.AppHttpRequestsApiV1CustomerBusinessesStoreBulletinCommentRequest} request
      * @param {CommentsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.customer.businesses.bulletins.comments.create({
@@ -183,6 +189,8 @@ export class CommentsClient {
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -290,12 +298,18 @@ export class CommentsClient {
     /**
      * Post a reply to a top-level comment on a published bulletin. Requires authentication.
      *
+     * Screened before it publishes. Refused, or sent back as criticism of a business: 422 with the reason on `errors.body` and
+     * `screening: {outcome: refused|redirected, business: {handle, name}|null}`; offer to message `business` when set. Kept for a
+     * moderator, or sent privately to the 51Eat team: 202 with `message` and `screening: {outcome: held|sent_to_team, business: null}`;
+     * nothing is published.
+     *
      * @param {FiveOneEat.customer.businesses.bulletins.StoreBulletinCommentReplyRequest} request
      * @param {CommentsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.customer.businesses.bulletins.comments.reply({
@@ -360,6 +374,8 @@ export class CommentsClient {
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,

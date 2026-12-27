@@ -107,4 +107,26 @@ describe("StandsClient", () => {
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
+
+    test("nearby (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/customer/stands/nearby")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.customer.stands.nearby({
+                latitude: 90,
+                longitude: 180,
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
+    });
 });

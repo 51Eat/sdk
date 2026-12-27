@@ -49,10 +49,11 @@ export class EventsClient {
         request: FiveOneEat.customer.businesses.ListEventsRequest,
         requestOptions?: EventsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.customer.businesses.ListEventsResponse>> {
-        const { business, page, per_page: perPage } = request;
+        const { business, page, per_page: perPage, location } = request;
         const _queryParams: Record<string, unknown> = {
             page,
             per_page: perPage,
+            location,
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({

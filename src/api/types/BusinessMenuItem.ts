@@ -20,7 +20,7 @@ export interface BusinessMenuItem {
 export namespace BusinessMenuItem {
     export interface Image {
         id: string;
-        url: string;
+        url: string | null;
     }
 
     export type Tags = Tags.Item[];
