@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.1.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at [`bfa43857`](https://github.com/51Eat/web/commit/bfa438572bc4034f6afbf03e9448ff94d25aaa6d) (51Eat/web#725), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 `578e494f`...).
+
+Additive: no method, parameter or type was removed or narrowed. The new field is required in the type, so a `BusinessCommerceLocation` built by hand, such as a test fixture, needs `schedule` (null will do).
+
+### Added
+
+- `BusinessCommerceLocation.schedule` (`business.commerce.locations.list`): whether each store or stand is open now by its own hours, as its public page says, in New York time, apart from `is_active`, the owner's on/off switch. Null for an archived location. `state` is `open`, `closed` or `unknown` (a stand without Always open has no hours); `reason`, `closes_at`, `next_open_at` and `today` read as the profile's `ProfileLocation.schedule` does. Type `BusinessCommerceLocation.Schedule`. On web staging only until the web production release; until then production sends no `schedule`, so treat a missing one as unknown.
+
 ## 6.0.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at [`e7aaac4d`](https://github.com/51Eat/web/commit/e7aaac4d9eda8db4e024f99800ffd134af4306ec) (51Eat/web#723), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 `b8ed990c`...).

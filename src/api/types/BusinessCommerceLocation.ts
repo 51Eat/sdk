@@ -30,6 +30,12 @@ export interface BusinessCommerceLocation {
     affected_orders: BusinessCommerceLocation.AffectedOrders.Item[];
     /** Why it can't sell yet; null when it can, is switched off or is archived. */
     blocker: BusinessCommerceLocation.Blocker | null;
+    /**
+     * Whether it's open now by its own hours, as its public page says (`Location::scheduleAt()`),
+     * in New York time; null when archived. Apart from `is_active`, the owner's on/off switch.
+     * A stand without "Always open" has no hours, so its state is `unknown`.
+     */
+    schedule: BusinessCommerceLocation.Schedule | null;
     /** Whether the location keeps stock; only these take a stock count. */
     holds_stock: boolean;
     /** An archived location takes no new orders or stock changes, but its orders stay. */
@@ -61,5 +67,43 @@ export namespace BusinessCommerceLocation {
     export interface Blocker {
         reason: string;
         message: string;
+    }
+
+    /**
+     * Whether it's open now by its own hours, as its public page says (`Location::scheduleAt()`),
+     * in New York time; null when archived. Apart from `is_active`, the owner's on/off switch.
+     * A stand without "Always open" has no hours, so its state is `unknown`.
+     */
+    export interface Schedule {
+        state: Schedule.State;
+        reason: Schedule.Reason | null;
+        closes_at: string | null;
+        next_open_at: string | null;
+        today: Schedule.Today.Item[];
+    }
+
+    export namespace Schedule {
+        export const State = {
+            Open: "open",
+            Closed: "closed",
+            Unknown: "unknown",
+        } as const;
+        export type State = (typeof State)[keyof typeof State];
+        export const Reason = {
+            Hours: "hours",
+            Stand: "stand",
+            Window: "window",
+            Holiday: "holiday",
+            OutOfSeason: "out_of_season",
+        } as const;
+        export type Reason = (typeof Reason)[keyof typeof Reason];
+        export type Today = Today.Item[];
+
+        export namespace Today {
+            export interface Item {
+                opens_at: string;
+                closes_at: string;
+            }
+        }
     }
 }
