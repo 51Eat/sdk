@@ -36,6 +36,13 @@ describe("LocationsClient", () => {
                     flyer_path: "flyer_path",
                     affected_orders: [{ id: "id", number: null, buyer_name: null, pickup_at: "pickup_at", url: "url" }],
                     blocker: { reason: "reason", message: "message" },
+                    schedule: {
+                        state: "open",
+                        reason: null,
+                        closes_at: null,
+                        next_open_at: null,
+                        today: [{ opens_at: "opens_at", closes_at: "closes_at" }],
+                    },
                     holds_stock: true,
                     archived: true,
                 },
