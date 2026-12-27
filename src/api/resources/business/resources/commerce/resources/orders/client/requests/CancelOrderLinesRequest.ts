@@ -4,11 +4,14 @@
  * @example
  *     {
  *         "Idempotency-Key": "Idempotency-Key",
+ *         business: "business",
  *         order: "order",
  *         reason: "business_cancelled"
  *     }
  */
 export interface CancelOrderLinesRequest {
+    /** The business ID */
+    business: string;
     /** The order ID */
     order: string;
     /** Required, 1–255 characters, new for each action you mean to take. */

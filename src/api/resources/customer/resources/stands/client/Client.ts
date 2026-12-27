@@ -18,7 +18,7 @@ export declare namespace StandsClient {
 export class StandsClient {
     protected readonly _options: NormalizedClientOptions<StandsClient.Options>;
 
-    constructor(options: StandsClient.Options = {}) {
+    constructor(options: StandsClient.Options) {
         this._options = normalizeClientOptions(options);
     }
 

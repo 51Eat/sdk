@@ -18,7 +18,7 @@ export declare namespace SubscriptionsClient {
 export class SubscriptionsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<SubscriptionsClient.Options>;
 
-    constructor(options: SubscriptionsClient.Options = {}) {
+    constructor(options: SubscriptionsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

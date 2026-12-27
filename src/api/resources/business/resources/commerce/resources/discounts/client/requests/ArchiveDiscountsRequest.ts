@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         discount: "discount"
  *     }
  */
 export interface ArchiveDiscountsRequest {
+    /** The business ID */
+    business: string;
     /** The discount ID */
     discount: string;
 }

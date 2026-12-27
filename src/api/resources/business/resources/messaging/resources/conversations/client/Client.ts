@@ -21,7 +21,7 @@ export declare namespace ConversationsClient {
 export class ConversationsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ConversationsClient.Options>;
 
-    constructor(options: ConversationsClient.Options = {}) {
+    constructor(options: ConversationsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -33,23 +33,26 @@ export class ConversationsClient {
      * @param {ConversationsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
-     *     await client.business.messaging.conversations.list()
+     *     await client.business.messaging.conversations.list({
+     *         business: "business"
+     *     })
      */
     public list(
-        request: FiveOneEat.business.messaging.ListConversationsRequest = {},
+        request: FiveOneEat.business.messaging.ListConversationsRequest,
         requestOptions?: ConversationsClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.messaging.ListConversationsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
     }
 
     private async __list(
-        request: FiveOneEat.business.messaging.ListConversationsRequest = {},
+        request: FiveOneEat.business.messaging.ListConversationsRequest,
         requestOptions?: ConversationsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.messaging.ListConversationsResponse>> {
-        const { page, per_page: perPage } = request;
+        const { business, page, per_page: perPage } = request;
         const _queryParams: Record<string, unknown> = {
             page,
             per_page: perPage,
@@ -65,7 +68,7 @@ export class ConversationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/messaging/conversations",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/messaging/conversations`,
             ),
             method: "GET",
             headers: _headers,
@@ -92,6 +95,8 @@ export class ConversationsClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -110,7 +115,7 @@ export class ConversationsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/messaging/conversations",
+            "/businesses/{business}/messaging/conversations",
         );
     }
 
@@ -119,10 +124,12 @@ export class ConversationsClient {
      * @param {ConversationsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.messaging.conversations.search({
+     *         business: "business",
      *         q: "q"
      *     })
      */
@@ -137,7 +144,7 @@ export class ConversationsClient {
         request: FiveOneEat.business.messaging.SearchConversationsRequest,
         requestOptions?: ConversationsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.messaging.SearchConversationsResponse>> {
-        const { q, page, per_page: perPage } = request;
+        const { business, q, page, per_page: perPage } = request;
         const _queryParams: Record<string, unknown> = {
             q,
             page,
@@ -154,7 +161,7 @@ export class ConversationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/messaging/conversations/search",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/messaging/conversations/search`,
             ),
             method: "GET",
             headers: _headers,
@@ -181,6 +188,8 @@ export class ConversationsClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -199,7 +208,7 @@ export class ConversationsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/messaging/conversations/search",
+            "/businesses/{business}/messaging/conversations/search",
         );
     }
 
@@ -212,9 +221,11 @@ export class ConversationsClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
      *     await client.business.messaging.conversations.get({
+     *         business: "business",
      *         conversation: "550e8400-e29b-41d4-a716-446655440000"
      *     })
      */
@@ -229,7 +240,7 @@ export class ConversationsClient {
         request: FiveOneEat.business.messaging.GetConversationsRequest,
         requestOptions?: ConversationsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.messaging.GetConversationsResponse>> {
-        const { conversation } = request;
+        const { business, conversation } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -241,7 +252,7 @@ export class ConversationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/messaging/conversations/${core.url.encodePathParam(conversation)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/messaging/conversations/${core.url.encodePathParam(conversation)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -265,6 +276,8 @@ export class ConversationsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -278,7 +291,7 @@ export class ConversationsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/messaging/conversations/{conversation}",
+            "/businesses/{business}/messaging/conversations/{conversation}",
         );
     }
 }

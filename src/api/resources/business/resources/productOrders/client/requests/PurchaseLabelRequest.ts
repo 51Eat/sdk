@@ -3,11 +3,14 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         order: "order",
  *         provider_rate_id: "provider_rate_id"
  *     }
  */
 export interface PurchaseLabelRequest {
+    /** The business ID */
+    business: string;
     /** The order ID */
     order: string;
     provider_rate_id: string;

@@ -7,7 +7,12 @@ import { mockServerPool } from "../../mock-server/MockServerPool";
 describe("StandsClient", () => {
     test("list (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: [
@@ -31,41 +36,106 @@ describe("StandsClient", () => {
             ],
         };
 
-        server.mockEndpoint().get("/business/stands").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
+        server
+            .mockEndpoint()
+            .get("/businesses/business/stands")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
 
-        const response = await client.business.stands.list();
+        const response = await client.business.stands.list({
+            business: "business",
+        });
         expect(response).toEqual(rawResponseBody);
     });
 
     test("list (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
-        server.mockEndpoint().get("/business/stands").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
+        server
+            .mockEndpoint()
+            .get("/businesses/business/stands")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
 
         await expect(async () => {
-            return await client.business.stands.list();
+            return await client.business.stands.list({
+                business: "business",
+            });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
     });
 
     test("list (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
-        server.mockEndpoint().get("/business/stands").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
+        server
+            .mockEndpoint()
+            .get("/businesses/business/stands")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
 
         await expect(async () => {
-            return await client.business.stands.list();
+            return await client.business.stands.list({
+                business: "business",
+            });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
+    });
+
+    test("list (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/businesses/business/stands")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.stands.list({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
     });
 
     test("create (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name" };
         const rawResponseBody = {
             data: {
@@ -89,7 +159,7 @@ describe("StandsClient", () => {
 
         server
             .mockEndpoint()
-            .post("/business/stands")
+            .post("/businesses/business/stands")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
@@ -97,6 +167,7 @@ describe("StandsClient", () => {
             .build();
 
         const response = await client.business.stands.create({
+            business: "business",
             name: "name",
         });
         expect(response).toEqual(rawResponseBody);
@@ -104,13 +175,18 @@ describe("StandsClient", () => {
 
     test("create (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/stands")
+            .post("/businesses/business/stands")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(401)
@@ -119,6 +195,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.create({
+                business: "business",
                 name: "name",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
@@ -126,13 +203,18 @@ describe("StandsClient", () => {
 
     test("create (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/stands")
+            .post("/businesses/business/stands")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(403)
@@ -141,6 +223,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.create({
+                business: "business",
                 name: "name",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
@@ -148,13 +231,46 @@ describe("StandsClient", () => {
 
     test("create (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { name: "name" };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/stands")
+            .post("/businesses/business/stands")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.stands.create({
+                business: "business",
+                name: "name",
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
+    });
+
+    test("create (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { name: "name" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/stands")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(422)
@@ -163,6 +279,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.create({
+                business: "business",
                 name: "name",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
@@ -170,7 +287,12 @@ describe("StandsClient", () => {
 
     test("get (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {
@@ -194,13 +316,14 @@ describe("StandsClient", () => {
 
         server
             .mockEndpoint()
-            .get("/business/stands/stand")
+            .get("/businesses/business/stands/stand")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.business.stands.get({
+            business: "business",
             stand: "stand",
         });
         expect(response).toEqual(rawResponseBody);
@@ -208,13 +331,18 @@ describe("StandsClient", () => {
 
     test("get (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/stands/stand")
+            .get("/businesses/business/stands/stand")
             .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
@@ -222,6 +350,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.get({
+                business: "business",
                 stand: "stand",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
@@ -229,13 +358,18 @@ describe("StandsClient", () => {
 
     test("get (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/stands/stand")
+            .get("/businesses/business/stands/stand")
             .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
@@ -243,6 +377,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.get({
+                business: "business",
                 stand: "stand",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
@@ -250,13 +385,18 @@ describe("StandsClient", () => {
 
     test("get (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/stands/stand")
+            .get("/businesses/business/stands/stand")
             .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
@@ -264,6 +404,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.get({
+                business: "business",
                 stand: "stand",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
@@ -271,7 +412,12 @@ describe("StandsClient", () => {
 
     test("update (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = {
             data: {
@@ -295,7 +441,7 @@ describe("StandsClient", () => {
 
         server
             .mockEndpoint()
-            .put("/business/stands/stand")
+            .put("/businesses/business/stands/stand")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
@@ -303,6 +449,7 @@ describe("StandsClient", () => {
             .build();
 
         const response = await client.business.stands.update({
+            business: "business",
             stand: "stand",
         });
         expect(response).toEqual(rawResponseBody);
@@ -310,13 +457,18 @@ describe("StandsClient", () => {
 
     test("update (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/stands/stand")
+            .put("/businesses/business/stands/stand")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(401)
@@ -325,6 +477,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.update({
+                business: "business",
                 stand: "stand",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
@@ -332,13 +485,18 @@ describe("StandsClient", () => {
 
     test("update (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/stands/stand")
+            .put("/businesses/business/stands/stand")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(403)
@@ -347,6 +505,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.update({
+                business: "business",
                 stand: "stand",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
@@ -354,13 +513,18 @@ describe("StandsClient", () => {
 
     test("update (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/stands/stand")
+            .put("/businesses/business/stands/stand")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(404)
@@ -369,6 +533,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.update({
+                business: "business",
                 stand: "stand",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
@@ -376,13 +541,18 @@ describe("StandsClient", () => {
 
     test("update (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/stands/stand")
+            .put("/businesses/business/stands/stand")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(422)
@@ -391,6 +561,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.update({
+                business: "business",
                 stand: "stand",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
@@ -398,11 +569,17 @@ describe("StandsClient", () => {
 
     test("delete (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
-        server.mockEndpoint().delete("/business/stands/stand").respondWith().statusCode(200).build();
+        server.mockEndpoint().delete("/businesses/business/stands/stand").respondWith().statusCode(200).build();
 
         const response = await client.business.stands.delete({
+            business: "business",
             stand: "stand",
         });
         expect(response).toEqual(undefined);
@@ -410,13 +587,18 @@ describe("StandsClient", () => {
 
     test("delete (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .delete("/business/stands/stand")
+            .delete("/businesses/business/stands/stand")
             .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
@@ -424,6 +606,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.delete({
+                business: "business",
                 stand: "stand",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
@@ -431,13 +614,18 @@ describe("StandsClient", () => {
 
     test("delete (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .delete("/business/stands/stand")
+            .delete("/businesses/business/stands/stand")
             .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
@@ -445,6 +633,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.delete({
+                business: "business",
                 stand: "stand",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
@@ -452,13 +641,18 @@ describe("StandsClient", () => {
 
     test("delete (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .delete("/business/stands/stand")
+            .delete("/businesses/business/stands/stand")
             .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
@@ -466,6 +660,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.delete({
+                business: "business",
                 stand: "stand",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
@@ -473,13 +668,18 @@ describe("StandsClient", () => {
 
     test("syncProducts (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { product_ids: ["product_ids"] };
         const rawResponseBody = 1;
 
         server
             .mockEndpoint()
-            .put("/business/stands/stand/products")
+            .put("/businesses/business/stands/stand/products")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
@@ -487,6 +687,7 @@ describe("StandsClient", () => {
             .build();
 
         const response = await client.business.stands.syncProducts({
+            business: "business",
             stand: "stand",
             product_ids: ["product_ids"],
         });
@@ -495,13 +696,18 @@ describe("StandsClient", () => {
 
     test("syncProducts (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { product_ids: ["product_ids", "product_ids"] };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/stands/stand/products")
+            .put("/businesses/business/stands/stand/products")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(401)
@@ -510,6 +716,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.syncProducts({
+                business: "business",
                 stand: "stand",
                 product_ids: ["product_ids", "product_ids"],
             });
@@ -518,13 +725,18 @@ describe("StandsClient", () => {
 
     test("syncProducts (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { product_ids: ["product_ids", "product_ids"] };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/stands/stand/products")
+            .put("/businesses/business/stands/stand/products")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(403)
@@ -533,6 +745,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.syncProducts({
+                business: "business",
                 stand: "stand",
                 product_ids: ["product_ids", "product_ids"],
             });
@@ -541,13 +754,18 @@ describe("StandsClient", () => {
 
     test("syncProducts (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { product_ids: ["product_ids", "product_ids"] };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/stands/stand/products")
+            .put("/businesses/business/stands/stand/products")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(404)
@@ -556,6 +774,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.syncProducts({
+                business: "business",
                 stand: "stand",
                 product_ids: ["product_ids", "product_ids"],
             });
@@ -564,13 +783,18 @@ describe("StandsClient", () => {
 
     test("syncProducts (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { product_ids: ["product_ids", "product_ids"] };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .put("/business/stands/stand/products")
+            .put("/businesses/business/stands/stand/products")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(422)
@@ -579,6 +803,7 @@ describe("StandsClient", () => {
 
         await expect(async () => {
             return await client.business.stands.syncProducts({
+                business: "business",
                 stand: "stand",
                 product_ids: ["product_ids", "product_ids"],
             });

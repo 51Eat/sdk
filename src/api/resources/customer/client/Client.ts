@@ -48,7 +48,7 @@ export class CustomerClient {
     protected _stands: StandsClient | undefined;
     protected _subscriptions: SubscriptionsClient | undefined;
 
-    constructor(options: CustomerClient.Options = {}) {
+    constructor(options: CustomerClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

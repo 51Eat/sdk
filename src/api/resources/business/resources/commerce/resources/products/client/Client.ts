@@ -21,7 +21,7 @@ export declare namespace ProductsClient {
 export class ProductsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ProductsClient.Options>;
 
-    constructor(options: ProductsClient.Options = {}) {
+    constructor(options: ProductsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -37,23 +37,26 @@ export class ProductsClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
-     *     await client.business.commerce.products.list()
+     *     await client.business.commerce.products.list({
+     *         business: "business"
+     *     })
      */
     public list(
-        request: FiveOneEat.business.commerce.ListProductsRequest = {},
+        request: FiveOneEat.business.commerce.ListProductsRequest,
         requestOptions?: ProductsClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.commerce.ListProductsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
     }
 
     private async __list(
-        request: FiveOneEat.business.commerce.ListProductsRequest = {},
+        request: FiveOneEat.business.commerce.ListProductsRequest,
         requestOptions?: ProductsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.ListProductsResponse>> {
-        const { search, location, category } = request;
+        const { business, search, location, category } = request;
         const _queryParams: Record<string, unknown> = {
             search,
             location,
@@ -70,7 +73,7 @@ export class ProductsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/products",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/products`,
             ),
             method: "GET",
             headers: _headers,
@@ -99,6 +102,8 @@ export class ProductsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -113,7 +118,12 @@ export class ProductsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/commerce/products");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/businesses/{business}/commerce/products",
+        );
     }
 
     /**
@@ -129,11 +139,13 @@ export class ProductsClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.commerce.products.create({
      *         "Idempotency-Key": "Idempotency-Key",
+     *         business: "business",
      *         name: "name",
      *         tax_code: "tax_code"
      *     })
@@ -149,7 +161,7 @@ export class ProductsClient {
         request: FiveOneEat.business.commerce.StoreProductRequest,
         requestOptions?: ProductsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.CreateProductsResponse>> {
-        const { "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { business, "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -162,7 +174,7 @@ export class ProductsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/products",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/products`,
             ),
             method: "POST",
             headers: _headers,
@@ -189,6 +201,8 @@ export class ProductsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -203,7 +217,12 @@ export class ProductsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/commerce/products");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/commerce/products",
+        );
     }
 
     /**
@@ -220,6 +239,7 @@ export class ProductsClient {
      *
      * @example
      *     await client.business.commerce.products.get({
+     *         business: "business",
      *         product: "product"
      *     })
      */
@@ -234,7 +254,7 @@ export class ProductsClient {
         request: FiveOneEat.business.commerce.GetProductsRequest,
         requestOptions?: ProductsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.GetProductsResponse>> {
-        const { product } = request;
+        const { business, product } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -246,7 +266,7 @@ export class ProductsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/products/${core.url.encodePathParam(product)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/products/${core.url.encodePathParam(product)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -285,7 +305,7 @@ export class ProductsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/products/{product}",
+            "/businesses/{business}/commerce/products/{product}",
         );
     }
 
@@ -303,6 +323,7 @@ export class ProductsClient {
      *
      * @example
      *     await client.business.commerce.products.update({
+     *         business: "business",
      *         product: "product",
      *         name: "name"
      *     })
@@ -318,7 +339,7 @@ export class ProductsClient {
         request: FiveOneEat.business.commerce.UpdateProductRequest,
         requestOptions?: ProductsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.UpdateProductsResponse>> {
-        const { product, ..._body } = request;
+        const { business, product, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -330,7 +351,7 @@ export class ProductsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/products/${core.url.encodePathParam(product)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/products/${core.url.encodePathParam(product)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -377,7 +398,7 @@ export class ProductsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/commerce/products/{product}",
+            "/businesses/{business}/commerce/products/{product}",
         );
     }
 
@@ -394,6 +415,7 @@ export class ProductsClient {
      *
      * @example
      *     await client.business.commerce.products.delete({
+     *         business: "business",
      *         product: "product"
      *     })
      */
@@ -408,7 +430,7 @@ export class ProductsClient {
         request: FiveOneEat.business.commerce.DeleteProductsRequest,
         requestOptions?: ProductsClient.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
-        const { product } = request;
+        const { business, product } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -420,7 +442,7 @@ export class ProductsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/products/${core.url.encodePathParam(product)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/products/${core.url.encodePathParam(product)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -456,7 +478,7 @@ export class ProductsClient {
             _response.error,
             _response.rawResponse,
             "DELETE",
-            "/business/commerce/products/{product}",
+            "/businesses/{business}/commerce/products/{product}",
         );
     }
 
@@ -478,6 +500,7 @@ export class ProductsClient {
      *
      * @example
      *     await client.business.commerce.products.setRecurringOffer({
+     *         business: "business",
      *         product: "product",
      *         frequencies: [1],
      *         cutoff_hours: 1,
@@ -495,7 +518,7 @@ export class ProductsClient {
         request: FiveOneEat.business.commerce.SetRecurringOfferRequest,
         requestOptions?: ProductsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.SetRecurringOfferProductsResponse>> {
-        const { product, ..._body } = request;
+        const { business, product, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -507,7 +530,7 @@ export class ProductsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/products/${core.url.encodePathParam(product)}/recurring-offer`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/products/${core.url.encodePathParam(product)}/recurring-offer`,
             ),
             method: "PUT",
             headers: _headers,
@@ -554,7 +577,7 @@ export class ProductsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/commerce/products/{product}/recurring-offer",
+            "/businesses/{business}/commerce/products/{product}/recurring-offer",
         );
     }
 }

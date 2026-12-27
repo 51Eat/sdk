@@ -4,9 +4,13 @@ import type * as FiveOneEat from "../../../../../../../../index.js";
 
 /**
  * @example
- *     {}
+ *     {
+ *         business: "business"
+ *     }
  */
 export interface ListOrdersSubscribersRequest {
+    /** The business ID */
+    business: string;
     /** Only the subscribers to this product. */
     product_id?: string;
     /** Only subscriptions in this status. */

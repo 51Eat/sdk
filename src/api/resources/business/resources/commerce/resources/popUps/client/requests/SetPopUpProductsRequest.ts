@@ -3,11 +3,14 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         popUp: "popUp",
  *         product_ids: ["product_ids"]
  *     }
  */
 export interface SetPopUpProductsRequest {
+    /** The business ID */
+    business: string;
     /** The pop up ID */
     popUp: string;
     /** Every product sold at this pop-up; an empty list takes them all off. */

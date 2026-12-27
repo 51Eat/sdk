@@ -18,7 +18,7 @@ export declare namespace BusinessesClient {
 export class BusinessesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<BusinessesClient.Options>;
 
-    constructor(options: BusinessesClient.Options = {}) {
+    constructor(options: BusinessesClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -62,7 +62,7 @@ export class BusinessesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/businesses",
+                "businesses",
             ),
             method: "GET",
             headers: _headers,
@@ -103,12 +103,12 @@ export class BusinessesClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/businesses");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/businesses");
     }
 
     /**
      * Create a new business owned by the authenticated user. The newly created
-     * business is automatically set as the user's active business.
+     * business becomes the one `/me` reports as last used.
      *
      * When the business matches unclaimed listings already on 51Eat (same
      * phone, website domain, or name within 2 km), nothing is created and the
@@ -152,7 +152,7 @@ export class BusinessesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/businesses",
+                "businesses",
             ),
             method: "POST",
             headers: _headers,
@@ -190,7 +190,7 @@ export class BusinessesClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/businesses");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/businesses");
     }
 
     /**
@@ -231,7 +231,7 @@ export class BusinessesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/businesses/${core.url.encodePathParam(business)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -266,12 +266,7 @@ export class BusinessesClient {
             }
         }
 
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "GET",
-            "/business/businesses/{business}",
-        );
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/businesses/{business}");
     }
 
     /**
@@ -316,7 +311,7 @@ export class BusinessesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/businesses/${core.url.encodePathParam(business)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -359,12 +354,7 @@ export class BusinessesClient {
             }
         }
 
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "PUT",
-            "/business/businesses/{business}",
-        );
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/businesses/{business}");
     }
 
     /**
@@ -408,7 +398,7 @@ export class BusinessesClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/businesses/${core.url.encodePathParam(business)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -445,11 +435,6 @@ export class BusinessesClient {
             }
         }
 
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "DELETE",
-            "/business/businesses/{business}",
-        );
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/businesses/{business}");
     }
 }

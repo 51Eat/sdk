@@ -23,7 +23,7 @@ export class BulletinsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<BulletinsClient.Options>;
     protected _comments: CommentsClient | undefined;
 
-    constructor(options: BulletinsClient.Options = {}) {
+    constructor(options: BulletinsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

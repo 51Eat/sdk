@@ -27,7 +27,7 @@ export class FiveOneEatClient {
     protected _business: BusinessClient | undefined;
     protected _commerce: CommerceClient | undefined;
 
-    constructor(options: FiveOneEatClient.Options = {}) {
+    constructor(options: FiveOneEatClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

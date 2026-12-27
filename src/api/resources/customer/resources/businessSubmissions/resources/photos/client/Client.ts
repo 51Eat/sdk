@@ -21,7 +21,7 @@ export declare namespace PhotosClient {
 export class PhotosClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<PhotosClient.Options>;
 
-    constructor(options: PhotosClient.Options = {}) {
+    constructor(options: PhotosClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

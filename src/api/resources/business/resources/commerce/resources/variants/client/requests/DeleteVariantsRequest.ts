@@ -3,11 +3,14 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         product: "product",
  *         variant: "variant"
  *     }
  */
 export interface DeleteVariantsRequest {
+    /** The business ID */
+    business: string;
     /** The product ID */
     product: string;
     /** The variant ID */

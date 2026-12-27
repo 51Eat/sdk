@@ -20,7 +20,7 @@ export class EventsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<EventsClient.Options>;
     protected _ticketing: TicketingClient | undefined;
 
-    constructor(options: EventsClient.Options = {}) {
+    constructor(options: EventsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

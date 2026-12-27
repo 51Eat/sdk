@@ -3,6 +3,7 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         product: "product",
  *         components: [{
  *                 variant_id: "variant_id",
@@ -11,6 +12,8 @@
  *     }
  */
 export interface SetBundleComponentsRequest {
+    /** The business ID */
+    business: string;
     /** The product ID */
     product: string;
     /** What one bundle holds: from 1 to 20 items, each a different option of one of your other products. */

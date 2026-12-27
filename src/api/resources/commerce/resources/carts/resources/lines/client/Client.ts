@@ -18,7 +18,7 @@ export declare namespace LinesClient {
 export class LinesClient {
     protected readonly _options: NormalizedClientOptions<LinesClient.Options>;
 
-    constructor(options: LinesClient.Options = {}) {
+    constructor(options: LinesClient.Options) {
         this._options = normalizeClientOptions(options);
     }
 

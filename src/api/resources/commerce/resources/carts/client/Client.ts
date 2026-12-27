@@ -20,7 +20,7 @@ export class CartsClient {
     protected readonly _options: NormalizedClientOptions<CartsClient.Options>;
     protected _lines: LinesClient | undefined;
 
-    constructor(options: CartsClient.Options = {}) {
+    constructor(options: CartsClient.Options) {
         this._options = normalizeClientOptions(options);
     }
 

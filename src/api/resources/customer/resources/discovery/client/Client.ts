@@ -18,7 +18,7 @@ export declare namespace DiscoveryClient {
 export class DiscoveryClient {
     protected readonly _options: NormalizedClientOptions<DiscoveryClient.Options>;
 
-    constructor(options: DiscoveryClient.Options = {}) {
+    constructor(options: DiscoveryClient.Options) {
         this._options = normalizeClientOptions(options);
     }
 

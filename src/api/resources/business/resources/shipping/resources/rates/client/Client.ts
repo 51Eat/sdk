@@ -21,7 +21,7 @@ export declare namespace RatesClient {
 export class RatesClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<RatesClient.Options>;
 
-    constructor(options: RatesClient.Options = {}) {
+    constructor(options: RatesClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

@@ -22,7 +22,7 @@ export class BusinessesClient {
     protected _bulletins: BulletinsClient | undefined;
     protected _events: EventsClient | undefined;
 
-    constructor(options: BusinessesClient.Options = {}) {
+    constructor(options: BusinessesClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

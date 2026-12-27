@@ -18,7 +18,7 @@ export declare namespace ProductOrdersClient {
 export class ProductOrdersClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ProductOrdersClient.Options>;
 
-    constructor(options: ProductOrdersClient.Options = {}) {
+    constructor(options: ProductOrdersClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -27,22 +27,25 @@ export class ProductOrdersClient {
      * @param {ProductOrdersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.productOrders.list()
+     *     await client.business.productOrders.list({
+     *         business: "business"
+     *     })
      */
     public list(
-        request: FiveOneEat.business.ListProductOrdersRequest = {},
+        request: FiveOneEat.business.ListProductOrdersRequest,
         requestOptions?: ProductOrdersClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.ListProductOrdersResponse> {
         return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
     }
 
     private async __list(
-        request: FiveOneEat.business.ListProductOrdersRequest = {},
+        request: FiveOneEat.business.ListProductOrdersRequest,
         requestOptions?: ProductOrdersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.ListProductOrdersResponse>> {
-        const { payment_status: paymentStatus, fulfillment_status: fulfillmentStatus } = request;
+        const { business, payment_status: paymentStatus, fulfillment_status: fulfillmentStatus } = request;
         const _queryParams: Record<string, unknown> = {
             payment_status: paymentStatus,
             fulfillment_status: fulfillmentStatus,
@@ -58,7 +61,7 @@ export class ProductOrdersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/product-orders",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/product-orders`,
             ),
             method: "GET",
             headers: _headers,
@@ -85,6 +88,8 @@ export class ProductOrdersClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -94,7 +99,12 @@ export class ProductOrdersClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/product-orders");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/businesses/{business}/product-orders",
+        );
     }
 
     /**
@@ -107,6 +117,7 @@ export class ProductOrdersClient {
      *
      * @example
      *     await client.business.productOrders.get({
+     *         business: "business",
      *         order: "order"
      *     })
      */
@@ -121,7 +132,7 @@ export class ProductOrdersClient {
         request: FiveOneEat.business.GetProductOrdersRequest,
         requestOptions?: ProductOrdersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.GetProductOrdersResponse>> {
-        const { order } = request;
+        const { business, order } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -133,7 +144,7 @@ export class ProductOrdersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/product-orders/${core.url.encodePathParam(order)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/product-orders/${core.url.encodePathParam(order)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -172,7 +183,7 @@ export class ProductOrdersClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/product-orders/{order}",
+            "/businesses/{business}/product-orders/{order}",
         );
     }
 
@@ -192,6 +203,7 @@ export class ProductOrdersClient {
      *
      * @example
      *     await client.business.productOrders.fulfill({
+     *         business: "business",
      *         order: "order"
      *     })
      */
@@ -206,7 +218,7 @@ export class ProductOrdersClient {
         request: FiveOneEat.business.FulfillProductOrdersRequest,
         requestOptions?: ProductOrdersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.FulfillProductOrdersResponse>> {
-        const { order } = request;
+        const { business, order } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -218,7 +230,7 @@ export class ProductOrdersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/product-orders/${core.url.encodePathParam(order)}/fulfill`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/product-orders/${core.url.encodePathParam(order)}/fulfill`,
             ),
             method: "PUT",
             headers: _headers,
@@ -262,7 +274,7 @@ export class ProductOrdersClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/product-orders/{order}/fulfill",
+            "/businesses/{business}/product-orders/{order}/fulfill",
         );
     }
 
@@ -279,6 +291,7 @@ export class ProductOrdersClient {
      *
      * @example
      *     await client.business.productOrders.markPickedUp({
+     *         business: "business",
      *         order: "order"
      *     })
      */
@@ -293,7 +306,7 @@ export class ProductOrdersClient {
         request: FiveOneEat.business.MarkPickedUpProductOrdersRequest,
         requestOptions?: ProductOrdersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.MarkPickedUpProductOrdersResponse>> {
-        const { order } = request;
+        const { business, order } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -305,7 +318,7 @@ export class ProductOrdersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/product-orders/${core.url.encodePathParam(order)}/mark-picked-up`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/product-orders/${core.url.encodePathParam(order)}/mark-picked-up`,
             ),
             method: "PUT",
             headers: _headers,
@@ -349,7 +362,7 @@ export class ProductOrdersClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/product-orders/{order}/mark-picked-up",
+            "/businesses/{business}/product-orders/{order}/mark-picked-up",
         );
     }
 
@@ -367,6 +380,7 @@ export class ProductOrdersClient {
      *
      * @example
      *     await client.business.productOrders.addTracking({
+     *         business: "business",
      *         order: "order",
      *         carrier: "carrier",
      *         tracking_number: "tracking_number"
@@ -383,7 +397,7 @@ export class ProductOrdersClient {
         request: FiveOneEat.business.StoreTrackingRequest,
         requestOptions?: ProductOrdersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.AddTrackingProductOrdersResponse>> {
-        const { order, ..._body } = request;
+        const { business, order, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -395,7 +409,7 @@ export class ProductOrdersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/product-orders/${core.url.encodePathParam(order)}/tracking`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/product-orders/${core.url.encodePathParam(order)}/tracking`,
             ),
             method: "POST",
             headers: _headers,
@@ -442,7 +456,7 @@ export class ProductOrdersClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/product-orders/{order}/tracking",
+            "/businesses/{business}/product-orders/{order}/tracking",
         );
     }
 
@@ -467,6 +481,7 @@ export class ProductOrdersClient {
      *
      * @example
      *     await client.business.productOrders.refund({
+     *         business: "business",
      *         order: "order"
      *     })
      */
@@ -481,7 +496,7 @@ export class ProductOrdersClient {
         request: FiveOneEat.business.RefundOrderRequest,
         requestOptions?: ProductOrdersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.RefundProductOrdersResponse>> {
-        const { order, "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { business, order, "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -494,7 +509,7 @@ export class ProductOrdersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/product-orders/${core.url.encodePathParam(order)}/refund`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/product-orders/${core.url.encodePathParam(order)}/refund`,
             ),
             method: "POST",
             headers: _headers,
@@ -541,7 +556,7 @@ export class ProductOrdersClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/product-orders/{order}/refund",
+            "/businesses/{business}/product-orders/{order}/refund",
         );
     }
 
@@ -560,6 +575,7 @@ export class ProductOrdersClient {
      *
      * @example
      *     await client.business.productOrders.getLabelRates({
+     *         business: "business",
      *         order: "order"
      *     })
      */
@@ -574,7 +590,7 @@ export class ProductOrdersClient {
         request: FiveOneEat.business.GetLabelRatesProductOrdersRequest,
         requestOptions?: ProductOrdersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.GetLabelRatesProductOrdersResponseItem[]>> {
-        const { order } = request;
+        const { business, order } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -586,7 +602,7 @@ export class ProductOrdersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/product-orders/${core.url.encodePathParam(order)}/label-rates`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/product-orders/${core.url.encodePathParam(order)}/label-rates`,
             ),
             method: "GET",
             headers: _headers,
@@ -630,7 +646,7 @@ export class ProductOrdersClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/product-orders/{order}/label-rates",
+            "/businesses/{business}/product-orders/{order}/label-rates",
         );
     }
 
@@ -649,6 +665,7 @@ export class ProductOrdersClient {
      *
      * @example
      *     await client.business.productOrders.purchaseLabel({
+     *         business: "business",
      *         order: "order",
      *         provider_rate_id: "provider_rate_id"
      *     })
@@ -664,7 +681,7 @@ export class ProductOrdersClient {
         request: FiveOneEat.business.PurchaseLabelRequest,
         requestOptions?: ProductOrdersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.PurchaseLabelProductOrdersResponse>> {
-        const { order, ..._body } = request;
+        const { business, order, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -676,7 +693,7 @@ export class ProductOrdersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/product-orders/${core.url.encodePathParam(order)}/purchase-label`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/product-orders/${core.url.encodePathParam(order)}/purchase-label`,
             ),
             method: "POST",
             headers: _headers,
@@ -723,7 +740,7 @@ export class ProductOrdersClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/product-orders/{order}/purchase-label",
+            "/businesses/{business}/product-orders/{order}/purchase-label",
         );
     }
 }

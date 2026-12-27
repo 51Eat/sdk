@@ -5,10 +5,13 @@ import type * as core from "../../../../../../../../../core/index.js";
 /**
  * @example
  *     {
- *         logo: fs.createReadStream("/path/to/your/file")
+ *         logo: fs.createReadStream("/path/to/your/file"),
+ *         business: "business"
  *     }
  */
 export interface UploadLogoRequest {
+    /** The business ID */
+    business: string;
     /** Maximum file size: 5120 kilobytes. */
     logo: core.file.Uploadable;
 }

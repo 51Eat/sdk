@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         ticketType: "ticketType"
  *     }
  */
 export interface UpdateTicketTypeRequest {
+    /** The business ID */
+    business: string;
     /** The ticket type ID */
     ticketType: string;
     name?: string;

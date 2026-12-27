@@ -7,7 +7,12 @@ import { mockServerPool } from "../../../mock-server/MockServerPool";
 describe("ExceptionsClient", () => {
     test("create (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { starts_on: "2024-01-15T09:30:00Z", is_closed: true };
         const rawResponseBody = {
             data: {
@@ -24,7 +29,7 @@ describe("ExceptionsClient", () => {
 
         server
             .mockEndpoint()
-            .post("/business/hours/exceptions")
+            .post("/businesses/business/hours/exceptions")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
@@ -32,6 +37,7 @@ describe("ExceptionsClient", () => {
             .build();
 
         const response = await client.business.hours.exceptions.create({
+            business: "business",
             starts_on: "2024-01-15T09:30:00Z",
             is_closed: true,
         });
@@ -40,13 +46,18 @@ describe("ExceptionsClient", () => {
 
     test("create (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { starts_on: "2024-01-15T09:30:00Z", is_closed: true };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/hours/exceptions")
+            .post("/businesses/business/hours/exceptions")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(401)
@@ -55,6 +66,7 @@ describe("ExceptionsClient", () => {
 
         await expect(async () => {
             return await client.business.hours.exceptions.create({
+                business: "business",
                 starts_on: "2024-01-15T09:30:00Z",
                 is_closed: true,
             });
@@ -63,13 +75,18 @@ describe("ExceptionsClient", () => {
 
     test("create (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { starts_on: "2024-01-15T09:30:00Z", is_closed: true };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/hours/exceptions")
+            .post("/businesses/business/hours/exceptions")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(403)
@@ -78,6 +95,7 @@ describe("ExceptionsClient", () => {
 
         await expect(async () => {
             return await client.business.hours.exceptions.create({
+                business: "business",
                 starts_on: "2024-01-15T09:30:00Z",
                 is_closed: true,
             });
@@ -86,13 +104,47 @@ describe("ExceptionsClient", () => {
 
     test("create (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { starts_on: "2024-01-15T09:30:00Z", is_closed: true };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/hours/exceptions")
+            .post("/businesses/business/hours/exceptions")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.hours.exceptions.create({
+                business: "business",
+                starts_on: "2024-01-15T09:30:00Z",
+                is_closed: true,
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
+    });
+
+    test("create (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { starts_on: "2024-01-15T09:30:00Z", is_closed: true };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/hours/exceptions")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(422)
@@ -101,6 +153,7 @@ describe("ExceptionsClient", () => {
 
         await expect(async () => {
             return await client.business.hours.exceptions.create({
+                business: "business",
                 starts_on: "2024-01-15T09:30:00Z",
                 is_closed: true,
             });
@@ -109,11 +162,22 @@ describe("ExceptionsClient", () => {
 
     test("delete (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
-        server.mockEndpoint().delete("/business/hours/exceptions/exception").respondWith().statusCode(200).build();
+        server
+            .mockEndpoint()
+            .delete("/businesses/business/hours/exceptions/exception")
+            .respondWith()
+            .statusCode(200)
+            .build();
 
         const response = await client.business.hours.exceptions.delete({
+            business: "business",
             exception: "exception",
         });
         expect(response).toEqual(undefined);
@@ -121,13 +185,18 @@ describe("ExceptionsClient", () => {
 
     test("delete (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .delete("/business/hours/exceptions/exception")
+            .delete("/businesses/business/hours/exceptions/exception")
             .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
@@ -135,6 +204,7 @@ describe("ExceptionsClient", () => {
 
         await expect(async () => {
             return await client.business.hours.exceptions.delete({
+                business: "business",
                 exception: "exception",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
@@ -142,13 +212,18 @@ describe("ExceptionsClient", () => {
 
     test("delete (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .delete("/business/hours/exceptions/exception")
+            .delete("/businesses/business/hours/exceptions/exception")
             .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
@@ -156,6 +231,7 @@ describe("ExceptionsClient", () => {
 
         await expect(async () => {
             return await client.business.hours.exceptions.delete({
+                business: "business",
                 exception: "exception",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
@@ -163,13 +239,18 @@ describe("ExceptionsClient", () => {
 
     test("delete (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .delete("/business/hours/exceptions/exception")
+            .delete("/businesses/business/hours/exceptions/exception")
             .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
@@ -177,6 +258,7 @@ describe("ExceptionsClient", () => {
 
         await expect(async () => {
             return await client.business.hours.exceptions.delete({
+                business: "business",
                 exception: "exception",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
@@ -184,7 +266,12 @@ describe("ExceptionsClient", () => {
 
     test("update (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { starts_on: "2024-01-15T09:30:00Z", is_closed: true };
         const rawResponseBody = {
             data: {
@@ -201,7 +288,7 @@ describe("ExceptionsClient", () => {
 
         server
             .mockEndpoint()
-            .patch("/business/hours/exceptions/exception")
+            .patch("/businesses/business/hours/exceptions/exception")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
@@ -209,6 +296,7 @@ describe("ExceptionsClient", () => {
             .build();
 
         const response = await client.business.hours.exceptions.update({
+            business: "business",
             exception: "exception",
             starts_on: "2024-01-15T09:30:00Z",
             is_closed: true,
@@ -218,13 +306,18 @@ describe("ExceptionsClient", () => {
 
     test("update (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { starts_on: "2024-01-15T09:30:00Z", is_closed: true };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .patch("/business/hours/exceptions/exception")
+            .patch("/businesses/business/hours/exceptions/exception")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(401)
@@ -233,6 +326,7 @@ describe("ExceptionsClient", () => {
 
         await expect(async () => {
             return await client.business.hours.exceptions.update({
+                business: "business",
                 exception: "exception",
                 starts_on: "2024-01-15T09:30:00Z",
                 is_closed: true,
@@ -242,13 +336,18 @@ describe("ExceptionsClient", () => {
 
     test("update (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { starts_on: "2024-01-15T09:30:00Z", is_closed: true };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .patch("/business/hours/exceptions/exception")
+            .patch("/businesses/business/hours/exceptions/exception")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(403)
@@ -257,6 +356,7 @@ describe("ExceptionsClient", () => {
 
         await expect(async () => {
             return await client.business.hours.exceptions.update({
+                business: "business",
                 exception: "exception",
                 starts_on: "2024-01-15T09:30:00Z",
                 is_closed: true,
@@ -266,13 +366,18 @@ describe("ExceptionsClient", () => {
 
     test("update (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { starts_on: "2024-01-15T09:30:00Z", is_closed: true };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .patch("/business/hours/exceptions/exception")
+            .patch("/businesses/business/hours/exceptions/exception")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(404)
@@ -281,6 +386,7 @@ describe("ExceptionsClient", () => {
 
         await expect(async () => {
             return await client.business.hours.exceptions.update({
+                business: "business",
                 exception: "exception",
                 starts_on: "2024-01-15T09:30:00Z",
                 is_closed: true,
@@ -290,13 +396,18 @@ describe("ExceptionsClient", () => {
 
     test("update (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { starts_on: "2024-01-15T09:30:00Z", is_closed: true };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .patch("/business/hours/exceptions/exception")
+            .patch("/businesses/business/hours/exceptions/exception")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(422)
@@ -305,6 +416,7 @@ describe("ExceptionsClient", () => {
 
         await expect(async () => {
             return await client.business.hours.exceptions.update({
+                business: "business",
                 exception: "exception",
                 starts_on: "2024-01-15T09:30:00Z",
                 is_closed: true,

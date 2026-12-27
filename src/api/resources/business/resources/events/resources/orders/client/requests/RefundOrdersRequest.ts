@@ -6,6 +6,7 @@ import type * as FiveOneEat from "../../../../../../../../index.js";
  * @example
  *     {
  *         "Idempotency-Key": "Idempotency-Key",
+ *         business: "business",
  *         event: "event",
  *         order: "order",
  *         body: {
@@ -15,6 +16,8 @@ import type * as FiveOneEat from "../../../../../../../../index.js";
  *     }
  */
 export interface RefundOrdersRequest {
+    /** The business ID */
+    business: string;
     /** The event ID */
     event: string;
     /** The order ID */

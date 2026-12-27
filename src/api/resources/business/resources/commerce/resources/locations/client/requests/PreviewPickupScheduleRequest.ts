@@ -3,6 +3,7 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         location: "location",
  *         offers_pickup: true,
  *         preparation_minutes: 1,
@@ -19,6 +20,8 @@
  *     }
  */
 export interface PreviewPickupScheduleRequest {
+    /** The business ID */
+    business: string;
     /** The location ID */
     location: string;
     offers_pickup: boolean;

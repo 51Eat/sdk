@@ -3,12 +3,15 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         popUp: "popUp",
  *         order: "order",
  *         pickup_at: "2024-01-15T09:30:00Z"
  *     }
  */
 export interface MovePopUpOrderRequest {
+    /** The business ID */
+    business: string;
     /** The pop up ID */
     popUp: string;
     /** The order ID */

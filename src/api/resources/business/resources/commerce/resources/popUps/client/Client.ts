@@ -21,7 +21,7 @@ export declare namespace PopUpsClient {
 export class PopUpsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<PopUpsClient.Options>;
 
-    constructor(options: PopUpsClient.Options = {}) {
+    constructor(options: PopUpsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -37,23 +37,26 @@ export class PopUpsClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
-     *     await client.business.commerce.popUps.list()
+     *     await client.business.commerce.popUps.list({
+     *         business: "business"
+     *     })
      */
     public list(
-        request: FiveOneEat.business.commerce.ListPopUpsRequest = {},
+        request: FiveOneEat.business.commerce.ListPopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.commerce.ListPopUpsResponse> {
         return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
     }
 
     private async __list(
-        request: FiveOneEat.business.commerce.ListPopUpsRequest = {},
+        request: FiveOneEat.business.commerce.ListPopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.ListPopUpsResponse>> {
-        const { timing } = request;
+        const { business, timing } = request;
         const _queryParams: Record<string, unknown> = {
             timing: timing !== undefined ? timing : undefined,
         };
@@ -68,7 +71,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/pop-ups",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups`,
             ),
             method: "GET",
             headers: _headers,
@@ -97,6 +100,8 @@ export class PopUpsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -111,7 +116,12 @@ export class PopUpsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/commerce/pop-ups");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/businesses/{business}/commerce/pop-ups",
+        );
     }
 
     /**
@@ -124,11 +134,13 @@ export class PopUpsClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.commerce.popUps.create({
      *         "Idempotency-Key": "Idempotency-Key",
+     *         business: "business",
      *         name: "name",
      *         country: "country",
      *         starts_at: "2024-01-15T09:30:00Z",
@@ -146,7 +158,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.StorePopUpRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.CreatePopUpsResponse>> {
-        const { "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { business, "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -159,7 +171,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/pop-ups",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups`,
             ),
             method: "POST",
             headers: _headers,
@@ -186,6 +198,8 @@ export class PopUpsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -200,7 +214,12 @@ export class PopUpsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/commerce/pop-ups");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/commerce/pop-ups",
+        );
     }
 
     /**
@@ -209,23 +228,30 @@ export class PopUpsClient {
      * form fills in. Nothing is saved. Every day is listed, closed ones with
      * null times.
      *
+     * @param {FiveOneEat.business.commerce.GetUsualHoursPopUpsRequest} request
      * @param {PopUpsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.commerce.popUps.getUsualHours()
+     *     await client.business.commerce.popUps.getUsualHours({
+     *         business: "business"
+     *     })
      */
     public getUsualHours(
+        request: FiveOneEat.business.commerce.GetUsualHoursPopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.commerce.GetUsualHoursPopUpsResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__getUsualHours(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__getUsualHours(request, requestOptions));
     }
 
     private async __getUsualHours(
+        request: FiveOneEat.business.commerce.GetUsualHoursPopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.GetUsualHoursPopUpsResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -237,7 +263,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/pop-ups/usual-hours",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/usual-hours`,
             ),
             method: "GET",
             headers: _headers,
@@ -261,6 +287,8 @@ export class PopUpsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -274,7 +302,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/pop-ups/usual-hours",
+            "/businesses/{business}/commerce/pop-ups/usual-hours",
         );
     }
 
@@ -282,23 +310,30 @@ export class PopUpsClient {
      * The series that haven't ended, the one ending first at the top, each
      * with how many dates are still to come and when the next starts.
      *
+     * @param {FiveOneEat.business.commerce.ListSeriesPopUpsRequest} request
      * @param {PopUpsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.commerce.popUps.listSeries()
+     *     await client.business.commerce.popUps.listSeries({
+     *         business: "business"
+     *     })
      */
     public listSeries(
+        request: FiveOneEat.business.commerce.ListSeriesPopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.commerce.ListSeriesPopUpsResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__listSeries(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__listSeries(request, requestOptions));
     }
 
     private async __listSeries(
+        request: FiveOneEat.business.commerce.ListSeriesPopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.ListSeriesPopUpsResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -310,7 +345,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/pop-ups/series",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/series`,
             ),
             method: "GET",
             headers: _headers,
@@ -334,6 +369,8 @@ export class PopUpsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -347,7 +384,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/pop-ups/series",
+            "/businesses/{business}/commerce/pop-ups/series",
         );
     }
 
@@ -363,11 +400,13 @@ export class PopUpsClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.commerce.popUps.createSeries({
      *         "Idempotency-Key": "Idempotency-Key",
+     *         business: "business",
      *         name: "name",
      *         country: "country",
      *         weekdays: [1],
@@ -388,7 +427,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.StorePopUpSeriesRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.CreateSeriesPopUpsResponse>> {
-        const { "Idempotency-Key": idempotencyKey, ..._body } = request;
+        const { business, "Idempotency-Key": idempotencyKey, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -401,7 +440,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/commerce/pop-ups/series",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/series`,
             ),
             method: "POST",
             headers: _headers,
@@ -428,6 +467,8 @@ export class PopUpsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -446,7 +487,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/commerce/pop-ups/series",
+            "/businesses/{business}/commerce/pop-ups/series",
         );
     }
 
@@ -462,6 +503,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.getSeries({
+     *         business: "business",
      *         popUpSeries: "popUpSeries"
      *     })
      */
@@ -476,7 +518,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.GetSeriesPopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.GetSeriesPopUpsResponse>> {
-        const { popUpSeries } = request;
+        const { business, popUpSeries } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -488,7 +530,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/series/${core.url.encodePathParam(popUpSeries)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/series/${core.url.encodePathParam(popUpSeries)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -527,7 +569,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/pop-ups/series/{popUpSeries}",
+            "/businesses/{business}/commerce/pop-ups/series/{popUpSeries}",
         );
     }
 
@@ -550,6 +592,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.updateSeries({
+     *         business: "business",
      *         popUpSeries: "popUpSeries",
      *         name: "name",
      *         country: "country",
@@ -571,7 +614,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.UpdatePopUpSeriesRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.UpdateSeriesPopUpsResponse>> {
-        const { popUpSeries, ..._body } = request;
+        const { business, popUpSeries, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -583,7 +626,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/series/${core.url.encodePathParam(popUpSeries)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/series/${core.url.encodePathParam(popUpSeries)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -630,7 +673,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/commerce/pop-ups/series/{popUpSeries}",
+            "/businesses/{business}/commerce/pop-ups/series/{popUpSeries}",
         );
     }
 
@@ -648,6 +691,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.endSeries({
+     *         business: "business",
      *         popUpSeries: "popUpSeries"
      *     })
      */
@@ -662,7 +706,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.EndSeriesPopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.EndSeriesPopUpsResponse>> {
-        const { popUpSeries } = request;
+        const { business, popUpSeries } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -674,7 +718,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/series/${core.url.encodePathParam(popUpSeries)}/end`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/series/${core.url.encodePathParam(popUpSeries)}/end`,
             ),
             method: "POST",
             headers: _headers,
@@ -713,7 +757,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/commerce/pop-ups/series/{popUpSeries}/end",
+            "/businesses/{business}/commerce/pop-ups/series/{popUpSeries}/end",
         );
     }
 
@@ -735,6 +779,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.setSeriesPreorders({
+     *         business: "business",
      *         popUpSeries: "popUpSeries",
      *         offers_pickup: true
      *     })
@@ -750,7 +795,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.SetPopUpSeriesPreordersRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.SetSeriesPreordersPopUpsResponse>> {
-        const { popUpSeries, ..._body } = request;
+        const { business, popUpSeries, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -762,7 +807,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/series/${core.url.encodePathParam(popUpSeries)}/preorders`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/series/${core.url.encodePathParam(popUpSeries)}/preorders`,
             ),
             method: "PUT",
             headers: _headers,
@@ -809,7 +854,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/commerce/pop-ups/series/{popUpSeries}/preorders",
+            "/businesses/{business}/commerce/pop-ups/series/{popUpSeries}/preorders",
         );
     }
 
@@ -826,6 +871,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.get({
+     *         business: "business",
      *         popUp: "popUp"
      *     })
      */
@@ -840,7 +886,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.GetPopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.GetPopUpsResponse>> {
-        const { popUp } = request;
+        const { business, popUp } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -852,7 +898,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/${core.url.encodePathParam(popUp)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/${core.url.encodePathParam(popUp)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -891,7 +937,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/pop-ups/{popUp}",
+            "/businesses/{business}/commerce/pop-ups/{popUp}",
         );
     }
 
@@ -910,6 +956,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.update({
+     *         business: "business",
      *         popUp: "popUp",
      *         name: "name",
      *         country: "country",
@@ -928,7 +975,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.UpdatePopUpRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.UpdatePopUpsResponse>> {
-        const { popUp, ..._body } = request;
+        const { business, popUp, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -940,7 +987,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/${core.url.encodePathParam(popUp)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/${core.url.encodePathParam(popUp)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -987,7 +1034,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/commerce/pop-ups/{popUp}",
+            "/businesses/{business}/commerce/pop-ups/{popUp}",
         );
     }
 
@@ -1003,6 +1050,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.delete({
+     *         business: "business",
      *         popUp: "popUp"
      *     })
      */
@@ -1017,7 +1065,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.DeletePopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<number>> {
-        const { popUp } = request;
+        const { business, popUp } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1029,7 +1077,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/${core.url.encodePathParam(popUp)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/${core.url.encodePathParam(popUp)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -1065,7 +1113,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "DELETE",
-            "/business/commerce/pop-ups/{popUp}",
+            "/businesses/{business}/commerce/pop-ups/{popUp}",
         );
     }
 
@@ -1086,6 +1134,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.cancel({
+     *         business: "business",
      *         popUp: "popUp"
      *     })
      */
@@ -1100,7 +1149,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.CancelPopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.CancelPopUpsResponse>> {
-        const { popUp } = request;
+        const { business, popUp } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1112,7 +1161,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/${core.url.encodePathParam(popUp)}/cancel`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/${core.url.encodePathParam(popUp)}/cancel`,
             ),
             method: "POST",
             headers: _headers,
@@ -1156,7 +1205,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/commerce/pop-ups/{popUp}/cancel",
+            "/businesses/{business}/commerce/pop-ups/{popUp}/cancel",
         );
     }
 
@@ -1182,6 +1231,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.setPreorders({
+     *         business: "business",
      *         popUp: "popUp",
      *         offers_pickup: true
      *     })
@@ -1197,7 +1247,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.SetPopUpPreordersRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.SetPreordersPopUpsResponse>> {
-        const { popUp, ..._body } = request;
+        const { business, popUp, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1209,7 +1259,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/${core.url.encodePathParam(popUp)}/preorders`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/${core.url.encodePathParam(popUp)}/preorders`,
             ),
             method: "PUT",
             headers: _headers,
@@ -1258,7 +1308,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/commerce/pop-ups/{popUp}/preorders",
+            "/businesses/{business}/commerce/pop-ups/{popUp}/preorders",
         );
     }
 
@@ -1276,6 +1326,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.getProducts({
+     *         business: "business",
      *         popUp: "popUp"
      *     })
      */
@@ -1290,7 +1341,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.GetProductsPopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.GetProductsPopUpsResponse>> {
-        const { popUp } = request;
+        const { business, popUp } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1302,7 +1353,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/${core.url.encodePathParam(popUp)}/products`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/${core.url.encodePathParam(popUp)}/products`,
             ),
             method: "GET",
             headers: _headers,
@@ -1341,7 +1392,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/pop-ups/{popUp}/products",
+            "/businesses/{business}/commerce/pop-ups/{popUp}/products",
         );
     }
 
@@ -1363,6 +1414,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.setProducts({
+     *         business: "business",
      *         popUp: "popUp",
      *         product_ids: ["product_ids"]
      *     })
@@ -1378,7 +1430,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.SetPopUpProductsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.SetProductsPopUpsResponse>> {
-        const { popUp, ..._body } = request;
+        const { business, popUp, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1390,7 +1442,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/${core.url.encodePathParam(popUp)}/products`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/${core.url.encodePathParam(popUp)}/products`,
             ),
             method: "PUT",
             headers: _headers,
@@ -1437,7 +1489,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/commerce/pop-ups/{popUp}/products",
+            "/businesses/{business}/commerce/pop-ups/{popUp}/products",
         );
     }
 
@@ -1456,6 +1508,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.refundOrders({
+     *         business: "business",
      *         popUp: "popUp"
      *     })
      */
@@ -1470,7 +1523,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.RefundOrdersPopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.RefundOrdersPopUpsResponse>> {
-        const { popUp } = request;
+        const { business, popUp } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1482,7 +1535,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/${core.url.encodePathParam(popUp)}/refund-orders`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/${core.url.encodePathParam(popUp)}/refund-orders`,
             ),
             method: "POST",
             headers: _headers,
@@ -1526,7 +1579,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/commerce/pop-ups/{popUp}/refund-orders",
+            "/businesses/{business}/commerce/pop-ups/{popUp}/refund-orders",
         );
     }
 
@@ -1545,6 +1598,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.listOrders({
+     *         business: "business",
      *         popUp: "popUp"
      *     })
      */
@@ -1559,7 +1613,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.ListOrdersPopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.ListOrdersPopUpsResponse>> {
-        const { popUp } = request;
+        const { business, popUp } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1571,7 +1625,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/${core.url.encodePathParam(popUp)}/orders`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/${core.url.encodePathParam(popUp)}/orders`,
             ),
             method: "GET",
             headers: _headers,
@@ -1610,7 +1664,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/pop-ups/{popUp}/orders",
+            "/businesses/{business}/commerce/pop-ups/{popUp}/orders",
         );
     }
 
@@ -1630,6 +1684,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.listMoveSlots({
+     *         business: "business",
      *         popUp: "popUp"
      *     })
      */
@@ -1644,7 +1699,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.ListMoveSlotsPopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.ListMoveSlotsPopUpsResponse>> {
-        const { popUp } = request;
+        const { business, popUp } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1656,7 +1711,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/${core.url.encodePathParam(popUp)}/move-slots`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/${core.url.encodePathParam(popUp)}/move-slots`,
             ),
             method: "GET",
             headers: _headers,
@@ -1695,7 +1750,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/pop-ups/{popUp}/move-slots",
+            "/businesses/{business}/commerce/pop-ups/{popUp}/move-slots",
         );
     }
 
@@ -1717,6 +1772,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.moveOrder({
+     *         business: "business",
      *         popUp: "popUp",
      *         order: "order",
      *         pickup_at: "2024-01-15T09:30:00Z"
@@ -1733,7 +1789,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.MovePopUpOrderRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.MoveOrderPopUpsResponse>> {
-        const { popUp, order, ..._body } = request;
+        const { business, popUp, order, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -1745,7 +1801,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/${core.url.encodePathParam(popUp)}/orders/${core.url.encodePathParam(order)}/move`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/${core.url.encodePathParam(popUp)}/orders/${core.url.encodePathParam(order)}/move`,
             ),
             method: "POST",
             headers: _headers,
@@ -1792,7 +1848,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/commerce/pop-ups/{popUp}/orders/{order}/move",
+            "/businesses/{business}/commerce/pop-ups/{popUp}/orders/{order}/move",
         );
     }
 
@@ -1813,6 +1869,7 @@ export class PopUpsClient {
      *
      * @example
      *     await client.business.commerce.popUps.getPackingList({
+     *         business: "business",
      *         popUp: "popUp"
      *     })
      */
@@ -1827,7 +1884,7 @@ export class PopUpsClient {
         request: FiveOneEat.business.commerce.GetPackingListPopUpsRequest,
         requestOptions?: PopUpsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.commerce.GetPackingListPopUpsResponse>> {
-        const { popUp, date } = request;
+        const { business, popUp, date } = request;
         const _queryParams: Record<string, unknown> = {
             date: date !== undefined ? date : undefined,
         };
@@ -1842,7 +1899,7 @@ export class PopUpsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/commerce/pop-ups/${core.url.encodePathParam(popUp)}/packing-list`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/commerce/pop-ups/${core.url.encodePathParam(popUp)}/packing-list`,
             ),
             method: "GET",
             headers: _headers,
@@ -1891,7 +1948,7 @@ export class PopUpsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/commerce/pop-ups/{popUp}/packing-list",
+            "/businesses/{business}/commerce/pop-ups/{popUp}/packing-list",
         );
     }
 }

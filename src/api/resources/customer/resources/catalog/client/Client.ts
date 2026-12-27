@@ -19,7 +19,7 @@ export declare namespace CatalogClient {
 export class CatalogClient {
     protected readonly _options: NormalizedClientOptions<CatalogClient.Options>;
 
-    constructor(options: CatalogClient.Options = {}) {
+    constructor(options: CatalogClient.Options) {
         this._options = normalizeClientOptions(options);
     }
 

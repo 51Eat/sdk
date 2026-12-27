@@ -20,7 +20,7 @@ export class HoursClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<HoursClient.Options>;
     protected _exceptions: ExceptionsClient | undefined;
 
-    constructor(options: HoursClient.Options = {}) {
+    constructor(options: HoursClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -29,22 +29,29 @@ export class HoursClient {
     }
 
     /**
+     * @param {FiveOneEat.business.GetHoursRequest} request
      * @param {HoursClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.hours.get()
+     *     await client.business.hours.get({
+     *         business: "business"
+     *     })
      */
     public get(
+        request: FiveOneEat.business.GetHoursRequest,
         requestOptions?: HoursClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.GetHoursResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__get(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__get(request, requestOptions));
     }
 
     private async __get(
+        request: FiveOneEat.business.GetHoursRequest,
         requestOptions?: HoursClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.GetHoursResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -56,7 +63,7 @@ export class HoursClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/hours",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/hours`,
             ),
             method: "GET",
             headers: _headers,
@@ -75,6 +82,8 @@ export class HoursClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -84,7 +93,7 @@ export class HoursClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/hours");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/businesses/{business}/hours");
     }
 
     /**
@@ -93,10 +102,12 @@ export class HoursClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.hours.update({
+     *         business: "business",
      *         slots: [{
      *                 day_of_week: 1,
      *                 opens_at: "opens_at",
@@ -115,6 +126,7 @@ export class HoursClient {
         request: FiveOneEat.business.UpdateBusinessHoursRequest,
         requestOptions?: HoursClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.UpdateHoursResponse>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -126,14 +138,14 @@ export class HoursClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/hours",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/hours`,
             ),
             method: "PUT",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -153,6 +165,8 @@ export class HoursClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -167,6 +181,6 @@ export class HoursClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/business/hours");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/businesses/{business}/hours");
     }
 }

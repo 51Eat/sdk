@@ -20,7 +20,7 @@ export class BulletinsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<BulletinsClient.Options>;
     protected _comments: CommentsClient | undefined;
 
-    constructor(options: BulletinsClient.Options = {}) {
+    constructor(options: BulletinsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -29,24 +29,31 @@ export class BulletinsClient {
     }
 
     /**
+     * @param {FiveOneEat.business.ListBulletinsRequest} request
      * @param {BulletinsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
-     *     await client.business.bulletins.list()
+     *     await client.business.bulletins.list({
+     *         business: "business"
+     *     })
      */
     public list(
+        request: FiveOneEat.business.ListBulletinsRequest,
         requestOptions?: BulletinsClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.ListBulletinsResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__list(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
     }
 
     private async __list(
+        request: FiveOneEat.business.ListBulletinsRequest,
         requestOptions?: BulletinsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.ListBulletinsResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -58,7 +65,7 @@ export class BulletinsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/bulletins",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/bulletins`,
             ),
             method: "GET",
             headers: _headers,
@@ -82,6 +89,8 @@ export class BulletinsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -96,7 +105,12 @@ export class BulletinsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/bulletins");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/businesses/{business}/bulletins",
+        );
     }
 
     /**
@@ -105,10 +119,12 @@ export class BulletinsClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.bulletins.create({
+     *         business: "business",
      *         title: "title",
      *         content: "content",
      *         type: "post"
@@ -125,6 +141,7 @@ export class BulletinsClient {
         request: FiveOneEat.business.StoreBulletinRequest,
         requestOptions?: BulletinsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.CreateBulletinsResponse>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -136,14 +153,14 @@ export class BulletinsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/bulletins",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/bulletins`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -163,6 +180,8 @@ export class BulletinsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -177,7 +196,12 @@ export class BulletinsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/bulletins");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/bulletins",
+        );
     }
 
     /**
@@ -191,6 +215,7 @@ export class BulletinsClient {
      *
      * @example
      *     await client.business.bulletins.get({
+     *         business: "business",
      *         bulletin: "bulletin"
      *     })
      */
@@ -205,7 +230,7 @@ export class BulletinsClient {
         request: FiveOneEat.business.GetBulletinsRequest,
         requestOptions?: BulletinsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.GetBulletinsResponse>> {
-        const { bulletin } = request;
+        const { business, bulletin } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -217,7 +242,7 @@ export class BulletinsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/bulletins/${core.url.encodePathParam(bulletin)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/bulletins/${core.url.encodePathParam(bulletin)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -261,7 +286,7 @@ export class BulletinsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/bulletins/{bulletin}",
+            "/businesses/{business}/bulletins/{bulletin}",
         );
     }
 
@@ -276,6 +301,7 @@ export class BulletinsClient {
      *
      * @example
      *     await client.business.bulletins.update({
+     *         business: "business",
      *         bulletin: "bulletin",
      *         title: "title",
      *         content: "content",
@@ -293,7 +319,7 @@ export class BulletinsClient {
         request: FiveOneEat.business.UpdateBulletinRequest,
         requestOptions?: BulletinsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.UpdateBulletinsResponse>> {
-        const { bulletin, ..._body } = request;
+        const { business, bulletin, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -305,7 +331,7 @@ export class BulletinsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/bulletins/${core.url.encodePathParam(bulletin)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/bulletins/${core.url.encodePathParam(bulletin)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -352,7 +378,7 @@ export class BulletinsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/bulletins/{bulletin}",
+            "/businesses/{business}/bulletins/{bulletin}",
         );
     }
 
@@ -367,6 +393,7 @@ export class BulletinsClient {
      *
      * @example
      *     await client.business.bulletins.delete({
+     *         business: "business",
      *         bulletin: "bulletin"
      *     })
      */
@@ -381,7 +408,7 @@ export class BulletinsClient {
         request: FiveOneEat.business.DeleteBulletinsRequest,
         requestOptions?: BulletinsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.DeleteBulletinsResponse>> {
-        const { bulletin } = request;
+        const { business, bulletin } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -393,7 +420,7 @@ export class BulletinsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/bulletins/${core.url.encodePathParam(bulletin)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/bulletins/${core.url.encodePathParam(bulletin)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -437,7 +464,7 @@ export class BulletinsClient {
             _response.error,
             _response.rawResponse,
             "DELETE",
-            "/business/bulletins/{bulletin}",
+            "/businesses/{business}/bulletins/{bulletin}",
         );
     }
 
@@ -452,6 +479,7 @@ export class BulletinsClient {
      *
      * @example
      *     await client.business.bulletins.togglePinned({
+     *         business: "business",
      *         bulletin: "bulletin"
      *     })
      */
@@ -466,7 +494,7 @@ export class BulletinsClient {
         request: FiveOneEat.business.TogglePinnedBulletinsRequest,
         requestOptions?: BulletinsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.TogglePinnedBulletinsResponse>> {
-        const { bulletin } = request;
+        const { business, bulletin } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -478,7 +506,7 @@ export class BulletinsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/bulletins/${core.url.encodePathParam(bulletin)}/toggle-pinned`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/bulletins/${core.url.encodePathParam(bulletin)}/toggle-pinned`,
             ),
             method: "PUT",
             headers: _headers,
@@ -522,7 +550,7 @@ export class BulletinsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/bulletins/{bulletin}/toggle-pinned",
+            "/businesses/{business}/bulletins/{bulletin}/toggle-pinned",
         );
     }
 
@@ -537,6 +565,7 @@ export class BulletinsClient {
      *
      * @example
      *     await client.business.bulletins.togglePublished({
+     *         business: "business",
      *         bulletin: "bulletin"
      *     })
      */
@@ -551,7 +580,7 @@ export class BulletinsClient {
         request: FiveOneEat.business.TogglePublishedBulletinsRequest,
         requestOptions?: BulletinsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.TogglePublishedBulletinsResponse>> {
-        const { bulletin } = request;
+        const { business, bulletin } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -563,7 +592,7 @@ export class BulletinsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/bulletins/${core.url.encodePathParam(bulletin)}/toggle-published`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/bulletins/${core.url.encodePathParam(bulletin)}/toggle-published`,
             ),
             method: "PUT",
             headers: _headers,
@@ -607,7 +636,7 @@ export class BulletinsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/bulletins/{bulletin}/toggle-published",
+            "/businesses/{business}/bulletins/{bulletin}/toggle-published",
         );
     }
 }

@@ -20,7 +20,7 @@ export class AuthClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<AuthClient.Options>;
     protected _tokens: TokensClient | undefined;
 
-    constructor(options: AuthClient.Options = {}) {
+    constructor(options: AuthClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -326,7 +326,7 @@ export class AuthClient {
     }
 
     /**
-     * Retrieve the current authenticated business user with their active business and all owned businesses.
+     * Retrieve the current authenticated business user with all their businesses and the one they last worked in.
      *
      * @param {AuthClient.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -512,81 +512,5 @@ export class AuthClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/logout-all");
-    }
-
-    /**
-     * Set a different business as the active business for the authenticated user.
-     *
-     * @param {FiveOneEat.business.SwitchBusinessAuthRequest} request
-     * @param {AuthClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link FiveOneEat.UnauthorizedError}
-     * @throws {@link FiveOneEat.ForbiddenError}
-     * @throws {@link FiveOneEat.NotFoundError}
-     *
-     * @example
-     *     await client.business.auth.switchBusiness({
-     *         business: "business"
-     *     })
-     */
-    public switchBusiness(
-        request: FiveOneEat.business.SwitchBusinessAuthRequest,
-        requestOptions?: AuthClient.RequestOptions,
-    ): core.HttpResponsePromise<FiveOneEat.business.SwitchBusinessAuthResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__switchBusiness(request, requestOptions));
-    }
-
-    private async __switchBusiness(
-        request: FiveOneEat.business.SwitchBusinessAuthRequest,
-        requestOptions?: AuthClient.RequestOptions,
-    ): Promise<core.WithRawResponse<FiveOneEat.business.SwitchBusinessAuthResponse>> {
-        const { business } = request;
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.FiveOneEatEnvironment.Production,
-                `business/switch/${core.url.encodePathParam(business)}`,
-            ),
-            method: "POST",
-            headers: _headers,
-            queryParameters: requestOptions?.queryParams,
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return {
-                data: _response.body as FiveOneEat.business.SwitchBusinessAuthResponse,
-                rawResponse: _response.rawResponse,
-            };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 401:
-                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
-                case 403:
-                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
-                case 404:
-                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
-                default:
-                    throw new errors.FiveOneEatError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/switch/{business}");
     }
 }

@@ -4,9 +4,13 @@ import type * as FiveOneEat from "../../../../../../../../index.js";
 
 /**
  * @example
- *     {}
+ *     {
+ *         business: "business"
+ *     }
  */
 export interface ListPopUpsRequest {
+    /** The business ID */
+    business: string;
     /** `upcoming` (the default): not over yet, soonest first. `past`: over, latest first. */
     timing?: FiveOneEat.PopUpTiming | null;
 }

@@ -21,7 +21,7 @@ export declare namespace ModifiersClient {
 export class ModifiersClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ModifiersClient.Options>;
 
-    constructor(options: ModifiersClient.Options = {}) {
+    constructor(options: ModifiersClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -36,6 +36,7 @@ export class ModifiersClient {
      *
      * @example
      *     await client.business.menus.items.modifiers.list({
+     *         business: "business",
      *         menuItem: "menuItem"
      *     })
      */
@@ -50,7 +51,7 @@ export class ModifiersClient {
         request: FiveOneEat.business.menus.items.ListModifiersRequest,
         requestOptions?: ModifiersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.menus.items.ListModifiersResponse>> {
-        const { menuItem } = request;
+        const { business, menuItem } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -62,7 +63,7 @@ export class ModifiersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/items/${core.url.encodePathParam(menuItem)}/modifiers`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/items/${core.url.encodePathParam(menuItem)}/modifiers`,
             ),
             method: "GET",
             headers: _headers,
@@ -106,7 +107,7 @@ export class ModifiersClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/items/{menuItem}/modifiers",
+            "/businesses/{business}/items/{menuItem}/modifiers",
         );
     }
 
@@ -123,6 +124,7 @@ export class ModifiersClient {
      *
      * @example
      *     await client.business.menus.items.modifiers.attach({
+     *         business: "business",
      *         menuItem: "menuItem",
      *         name: "name",
      *         price: 1.1
@@ -139,7 +141,7 @@ export class ModifiersClient {
         request: FiveOneEat.business.menus.items.StoreMenuItemModifierRequest,
         requestOptions?: ModifiersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.menus.items.AttachModifiersResponse>> {
-        const { menuItem, ..._body } = request;
+        const { business, menuItem, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -151,7 +153,7 @@ export class ModifiersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/items/${core.url.encodePathParam(menuItem)}/modifiers`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/items/${core.url.encodePathParam(menuItem)}/modifiers`,
             ),
             method: "POST",
             headers: _headers,
@@ -198,7 +200,7 @@ export class ModifiersClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/items/{menuItem}/modifiers",
+            "/businesses/{business}/items/{menuItem}/modifiers",
         );
     }
 
@@ -215,6 +217,7 @@ export class ModifiersClient {
      *
      * @example
      *     await client.business.menus.items.modifiers.detach({
+     *         business: "business",
      *         menuItem: "menuItem",
      *         modifier: "modifier"
      *     })
@@ -230,7 +233,7 @@ export class ModifiersClient {
         request: FiveOneEat.business.menus.items.DetachModifiersRequest,
         requestOptions?: ModifiersClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.menus.items.DetachModifiersResponse>> {
-        const { menuItem, modifier } = request;
+        const { business, menuItem, modifier } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -242,7 +245,7 @@ export class ModifiersClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/items/${core.url.encodePathParam(menuItem)}/modifiers/${core.url.encodePathParam(modifier)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/items/${core.url.encodePathParam(menuItem)}/modifiers/${core.url.encodePathParam(modifier)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -286,7 +289,7 @@ export class ModifiersClient {
             _response.error,
             _response.rawResponse,
             "DELETE",
-            "/business/items/{menuItem}/modifiers/{modifier}",
+            "/businesses/{business}/items/{menuItem}/modifiers/{modifier}",
         );
     }
 }

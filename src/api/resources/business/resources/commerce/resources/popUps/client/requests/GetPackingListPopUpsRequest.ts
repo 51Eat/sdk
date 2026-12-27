@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         popUp: "popUp"
  *     }
  */
 export interface GetPackingListPopUpsRequest {
+    /** The business ID */
+    business: string;
     /** The pop up ID */
     popUp: string;
     /** The day on the pop-up's own clock, `Y-m-d`. */

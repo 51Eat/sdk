@@ -4,10 +4,13 @@
  * @example
  *     {
  *         "Idempotency-Key": "Idempotency-Key",
+ *         business: "business",
  *         name: "name"
  *     }
  */
 export interface StoreProductCategoryRequest {
+    /** The business ID */
+    business: string;
     /** Required, 1–255 characters, new for each category you mean to add: a retry with the same key never adds twice. */
     "Idempotency-Key": string;
     name: string;

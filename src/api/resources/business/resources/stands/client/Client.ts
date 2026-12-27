@@ -18,28 +18,35 @@ export declare namespace StandsClient {
 export class StandsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<StandsClient.Options>;
 
-    constructor(options: StandsClient.Options = {}) {
+    constructor(options: StandsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
     /**
+     * @param {FiveOneEat.business.ListStandsRequest} request
      * @param {StandsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.stands.list()
+     *     await client.business.stands.list({
+     *         business: "business"
+     *     })
      */
     public list(
+        request: FiveOneEat.business.ListStandsRequest,
         requestOptions?: StandsClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.ListStandsResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__list(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
     }
 
     private async __list(
+        request: FiveOneEat.business.ListStandsRequest,
         requestOptions?: StandsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.ListStandsResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -51,7 +58,7 @@ export class StandsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/stands",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/stands`,
             ),
             method: "GET",
             headers: _headers,
@@ -75,6 +82,8 @@ export class StandsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -84,7 +93,7 @@ export class StandsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/stands");
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/businesses/{business}/stands");
     }
 
     /**
@@ -93,10 +102,12 @@ export class StandsClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.stands.create({
+     *         business: "business",
      *         name: "name"
      *     })
      */
@@ -111,6 +122,7 @@ export class StandsClient {
         request: FiveOneEat.business.StoreStandRequest,
         requestOptions?: StandsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.CreateStandsResponse>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -122,14 +134,14 @@ export class StandsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/stands",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/stands`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -149,6 +161,8 @@ export class StandsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -163,7 +177,12 @@ export class StandsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/stands");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/stands",
+        );
     }
 
     /**
@@ -176,6 +195,7 @@ export class StandsClient {
      *
      * @example
      *     await client.business.stands.get({
+     *         business: "business",
      *         stand: "stand"
      *     })
      */
@@ -190,7 +210,7 @@ export class StandsClient {
         request: FiveOneEat.business.GetStandsRequest,
         requestOptions?: StandsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.GetStandsResponse>> {
-        const { stand } = request;
+        const { business, stand } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -202,7 +222,7 @@ export class StandsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/stands/${core.url.encodePathParam(stand)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/stands/${core.url.encodePathParam(stand)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -237,7 +257,12 @@ export class StandsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/stands/{stand}");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/businesses/{business}/stands/{stand}",
+        );
     }
 
     /**
@@ -251,6 +276,7 @@ export class StandsClient {
      *
      * @example
      *     await client.business.stands.update({
+     *         business: "business",
      *         stand: "stand"
      *     })
      */
@@ -265,7 +291,7 @@ export class StandsClient {
         request: FiveOneEat.business.UpdateStandRequest,
         requestOptions?: StandsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.UpdateStandsResponse>> {
-        const { stand, ..._body } = request;
+        const { business, stand, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -277,7 +303,7 @@ export class StandsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/stands/${core.url.encodePathParam(stand)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/stands/${core.url.encodePathParam(stand)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -320,7 +346,12 @@ export class StandsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/business/stands/{stand}");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/businesses/{business}/stands/{stand}",
+        );
     }
 
     /**
@@ -333,6 +364,7 @@ export class StandsClient {
      *
      * @example
      *     await client.business.stands.delete({
+     *         business: "business",
      *         stand: "stand"
      *     })
      */
@@ -347,7 +379,7 @@ export class StandsClient {
         request: FiveOneEat.business.DeleteStandsRequest,
         requestOptions?: StandsClient.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
-        const { stand } = request;
+        const { business, stand } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -359,7 +391,7 @@ export class StandsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/stands/${core.url.encodePathParam(stand)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/stands/${core.url.encodePathParam(stand)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -391,7 +423,12 @@ export class StandsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/business/stands/{stand}");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/businesses/{business}/stands/{stand}",
+        );
     }
 
     /**
@@ -409,6 +446,7 @@ export class StandsClient {
      *
      * @example
      *     await client.business.stands.syncProducts({
+     *         business: "business",
      *         stand: "stand",
      *         product_ids: ["product_ids"]
      *     })
@@ -424,7 +462,7 @@ export class StandsClient {
         request: FiveOneEat.business.SyncStandProductsRequest,
         requestOptions?: StandsClient.RequestOptions,
     ): Promise<core.WithRawResponse<number>> {
-        const { stand, ..._body } = request;
+        const { business, stand, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -436,7 +474,7 @@ export class StandsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/stands/${core.url.encodePathParam(stand)}/products`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/stands/${core.url.encodePathParam(stand)}/products`,
             ),
             method: "PUT",
             headers: _headers,
@@ -480,7 +518,7 @@ export class StandsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/stands/{stand}/products",
+            "/businesses/{business}/stands/{stand}/products",
         );
     }
 }

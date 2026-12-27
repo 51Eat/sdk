@@ -6,11 +6,14 @@ import type * as FiveOneEat from "../../../../../../../../index.js";
  * @example
  *     {
  *         "Idempotency-Key": "Idempotency-Key",
+ *         business: "business",
  *         name: "name",
  *         tax_code: "tax_code"
  *     }
  */
 export interface StoreProductRequest {
+    /** The business ID */
+    business: string;
     /** Required, 1–255 characters, new for each product you mean to add: a retry with the same key never adds twice. */
     "Idempotency-Key": string;
     name: string;

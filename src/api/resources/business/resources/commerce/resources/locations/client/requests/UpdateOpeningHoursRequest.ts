@@ -3,6 +3,7 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         location: "location",
  *         slots: [{
  *                 day_of_week: 1,
@@ -16,6 +17,8 @@
  *     }
  */
 export interface UpdateOpeningHoursRequest {
+    /** The business ID */
+    business: string;
     /** The location ID */
     location: string;
     slots: UpdateOpeningHoursRequest.Slots.Item[];

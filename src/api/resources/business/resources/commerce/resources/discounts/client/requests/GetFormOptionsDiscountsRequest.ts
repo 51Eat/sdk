@@ -6,7 +6,7 @@
  *         business: "business"
  *     }
  */
-export interface SwitchBusinessAuthRequest {
+export interface GetFormOptionsDiscountsRequest {
     /** The business ID */
     business: string;
 }

@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         name: "name"
  *     }
  */
 export interface StoreStandRequest {
+    /** The business ID */
+    business: string;
     name: string;
     notes?: string | null;
     address?: string | null;

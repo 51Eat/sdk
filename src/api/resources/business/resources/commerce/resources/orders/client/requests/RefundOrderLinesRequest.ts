@@ -4,11 +4,14 @@
  * @example
  *     {
  *         "Idempotency-Key": "Idempotency-Key",
+ *         business: "business",
  *         order: "order",
  *         reason: "oversell"
  *     }
  */
 export interface RefundOrderLinesRequest {
+    /** The business ID */
+    business: string;
     /** The order ID */
     order: string;
     /** Required, 1–255 characters, new for each refund you mean to make. Kept on the refund. */

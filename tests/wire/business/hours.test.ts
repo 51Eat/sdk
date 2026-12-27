@@ -7,7 +7,12 @@ import { mockServerPool } from "../../mock-server/MockServerPool";
 describe("HoursClient", () => {
     test("get (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {
@@ -44,28 +49,80 @@ describe("HoursClient", () => {
             },
         };
 
-        server.mockEndpoint().get("/business/hours").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
+        server
+            .mockEndpoint()
+            .get("/businesses/business/hours")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
 
-        const response = await client.business.hours.get();
+        const response = await client.business.hours.get({
+            business: "business",
+        });
         expect(response).toEqual(rawResponseBody);
     });
 
     test("get (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
-        server.mockEndpoint().get("/business/hours").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
+        server
+            .mockEndpoint()
+            .get("/businesses/business/hours")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
 
         await expect(async () => {
-            return await client.business.hours.get();
+            return await client.business.hours.get({
+                business: "business",
+            });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
+    test("get (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/businesses/business/hours")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.hours.get({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
     });
 
     test("update (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { slots: [{ day_of_week: 1, opens_at: "opens_at", closes_at: "closes_at" }] };
         const rawResponseBody = {
             data: {
@@ -104,7 +161,7 @@ describe("HoursClient", () => {
 
         server
             .mockEndpoint()
-            .put("/business/hours")
+            .put("/businesses/business/hours")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
@@ -112,6 +169,7 @@ describe("HoursClient", () => {
             .build();
 
         const response = await client.business.hours.update({
+            business: "business",
             slots: [
                 {
                     day_of_week: 1,
@@ -125,7 +183,12 @@ describe("HoursClient", () => {
 
     test("update (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             slots: [
                 { day_of_week: 6, opens_at: "opens_at", closes_at: "closes_at" },
@@ -136,7 +199,7 @@ describe("HoursClient", () => {
 
         server
             .mockEndpoint()
-            .put("/business/hours")
+            .put("/businesses/business/hours")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(401)
@@ -145,6 +208,7 @@ describe("HoursClient", () => {
 
         await expect(async () => {
             return await client.business.hours.update({
+                business: "business",
                 slots: [
                     {
                         day_of_week: 6,
@@ -163,7 +227,12 @@ describe("HoursClient", () => {
 
     test("update (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             slots: [
                 { day_of_week: 6, opens_at: "opens_at", closes_at: "closes_at" },
@@ -174,7 +243,7 @@ describe("HoursClient", () => {
 
         server
             .mockEndpoint()
-            .put("/business/hours")
+            .put("/businesses/business/hours")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(403)
@@ -183,6 +252,7 @@ describe("HoursClient", () => {
 
         await expect(async () => {
             return await client.business.hours.update({
+                business: "business",
                 slots: [
                     {
                         day_of_week: 6,
@@ -201,7 +271,12 @@ describe("HoursClient", () => {
 
     test("update (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             slots: [
                 { day_of_week: 6, opens_at: "opens_at", closes_at: "closes_at" },
@@ -212,7 +287,51 @@ describe("HoursClient", () => {
 
         server
             .mockEndpoint()
-            .put("/business/hours")
+            .put("/businesses/business/hours")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.hours.update({
+                business: "business",
+                slots: [
+                    {
+                        day_of_week: 6,
+                        opens_at: "opens_at",
+                        closes_at: "closes_at",
+                    },
+                    {
+                        day_of_week: 6,
+                        opens_at: "opens_at",
+                        closes_at: "closes_at",
+                    },
+                ],
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
+    });
+
+    test("update (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {
+            slots: [
+                { day_of_week: 6, opens_at: "opens_at", closes_at: "closes_at" },
+                { day_of_week: 6, opens_at: "opens_at", closes_at: "closes_at" },
+            ],
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/businesses/business/hours")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(422)
@@ -221,6 +340,7 @@ describe("HoursClient", () => {
 
         await expect(async () => {
             return await client.business.hours.update({
+                business: "business",
                 slots: [
                     {
                         day_of_week: 6,

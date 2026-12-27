@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         menuItem: "menuItem"
  *     }
  */
 export interface ListModifiersRequest {
+    /** The business ID */
+    business: string;
     /** The menu item ID */
     menuItem: string;
 }

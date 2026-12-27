@@ -5,9 +5,11 @@ export type { GetPackingListPopUpsRequest } from "./GetPackingListPopUpsRequest.
 export type { GetPopUpsRequest } from "./GetPopUpsRequest.js";
 export type { GetProductsPopUpsRequest } from "./GetProductsPopUpsRequest.js";
 export type { GetSeriesPopUpsRequest } from "./GetSeriesPopUpsRequest.js";
+export type { GetUsualHoursPopUpsRequest } from "./GetUsualHoursPopUpsRequest.js";
 export type { ListMoveSlotsPopUpsRequest } from "./ListMoveSlotsPopUpsRequest.js";
 export type { ListOrdersPopUpsRequest } from "./ListOrdersPopUpsRequest.js";
 export type { ListPopUpsRequest } from "./ListPopUpsRequest.js";
+export type { ListSeriesPopUpsRequest } from "./ListSeriesPopUpsRequest.js";
 export type { MovePopUpOrderRequest } from "./MovePopUpOrderRequest.js";
 export type { RefundOrdersPopUpsRequest } from "./RefundOrdersPopUpsRequest.js";
 export type { SetPopUpPreordersRequest } from "./SetPopUpPreordersRequest.js";

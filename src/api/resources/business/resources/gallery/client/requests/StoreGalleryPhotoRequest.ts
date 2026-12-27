@@ -5,10 +5,13 @@ import type * as core from "../../../../../../../core/index.js";
 /**
  * @example
  *     {
- *         photo: fs.createReadStream("/path/to/your/file")
+ *         photo: fs.createReadStream("/path/to/your/file"),
+ *         business: "business"
  *     }
  */
 export interface StoreGalleryPhotoRequest {
+    /** The business ID */
+    business: string;
     /** Maximum file size: 10240 kilobytes. */
     photo: core.file.Uploadable;
     alt_text?: string | null;

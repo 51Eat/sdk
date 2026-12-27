@@ -21,27 +21,34 @@ export declare namespace AccountClient {
 export class AccountClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<AccountClient.Options>;
 
-    constructor(options: AccountClient.Options = {}) {
+    constructor(options: AccountClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
     /**
+     * @param {FiveOneEat.business.shipping.GetAccountRequest} request
      * @param {AccountClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.shipping.account.get()
+     *     await client.business.shipping.account.get({
+     *         business: "business"
+     *     })
      */
     public get(
+        request: FiveOneEat.business.shipping.GetAccountRequest,
         requestOptions?: AccountClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.shipping.GetAccountResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__get(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__get(request, requestOptions));
     }
 
     private async __get(
+        request: FiveOneEat.business.shipping.GetAccountRequest,
         requestOptions?: AccountClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.shipping.GetAccountResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -53,7 +60,7 @@ export class AccountClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/shipping",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/shipping`,
             ),
             method: "GET",
             headers: _headers,
@@ -75,6 +82,8 @@ export class AccountClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -84,7 +93,12 @@ export class AccountClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/shipping");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/businesses/{business}/shipping",
+        );
     }
 
     /**
@@ -92,22 +106,29 @@ export class AccountClient {
      * a payment method for label billing. Pass the resulting pm_* ID to
      * POST /shipping/account.
      *
+     * @param {FiveOneEat.business.shipping.SetupIntentAccountRequest} request
      * @param {AccountClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.shipping.account.setupIntent()
+     *     await client.business.shipping.account.setupIntent({
+     *         business: "business"
+     *     })
      */
     public setupIntent(
+        request: FiveOneEat.business.shipping.SetupIntentAccountRequest,
         requestOptions?: AccountClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.shipping.SetupIntentAccountResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__setupIntent(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__setupIntent(request, requestOptions));
     }
 
     private async __setupIntent(
+        request: FiveOneEat.business.shipping.SetupIntentAccountRequest,
         requestOptions?: AccountClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.shipping.SetupIntentAccountResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -119,7 +140,7 @@ export class AccountClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/shipping/setup-intent",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/shipping/setup-intent`,
             ),
             method: "GET",
             headers: _headers,
@@ -141,6 +162,8 @@ export class AccountClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -154,7 +177,7 @@ export class AccountClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/shipping/setup-intent",
+            "/businesses/{business}/shipping/setup-intent",
         );
     }
 
@@ -167,10 +190,12 @@ export class AccountClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.shipping.account.setup({
+     *         business: "business",
      *         payment_method_id: "payment_method_id"
      *     })
      */
@@ -185,6 +210,7 @@ export class AccountClient {
         request: FiveOneEat.business.shipping.SetupShippingAccountRequest,
         requestOptions?: AccountClient.RequestOptions,
     ): Promise<core.WithRawResponse<string>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -196,14 +222,14 @@ export class AccountClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/shipping/account",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/shipping/account`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -220,6 +246,8 @@ export class AccountClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -234,7 +262,12 @@ export class AccountClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/shipping/account");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/shipping/account",
+        );
     }
 
     /**
@@ -243,22 +276,26 @@ export class AccountClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
-     *     await client.business.shipping.account.update()
+     *     await client.business.shipping.account.update({
+     *         business: "business"
+     *     })
      */
     public update(
-        request: FiveOneEat.business.shipping.UpdateShippingAccountRequest = {},
+        request: FiveOneEat.business.shipping.UpdateShippingAccountRequest,
         requestOptions?: AccountClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.shipping.UpdateAccountResponse> {
         return core.HttpResponsePromise.fromPromise(this.__update(request, requestOptions));
     }
 
     private async __update(
-        request: FiveOneEat.business.shipping.UpdateShippingAccountRequest = {},
+        request: FiveOneEat.business.shipping.UpdateShippingAccountRequest,
         requestOptions?: AccountClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.shipping.UpdateAccountResponse>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -270,14 +307,14 @@ export class AccountClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/shipping/account",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/shipping/account`,
             ),
             method: "PUT",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -297,6 +334,8 @@ export class AccountClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -311,7 +350,12 @@ export class AccountClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/business/shipping/account");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/businesses/{business}/shipping/account",
+        );
     }
 
     /**
@@ -319,19 +363,30 @@ export class AccountClient {
      * offering it (a ship-only store falls back to pickup). The Stripe customer
      * is kept for the next setup.
      *
+     * @param {FiveOneEat.business.shipping.DeleteAccountRequest} request
      * @param {AccountClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
-     *     await client.business.shipping.account.delete()
+     *     await client.business.shipping.account.delete({
+     *         business: "business"
+     *     })
      */
-    public delete(requestOptions?: AccountClient.RequestOptions): core.HttpResponsePromise<void> {
-        return core.HttpResponsePromise.fromPromise(this.__delete(requestOptions));
+    public delete(
+        request: FiveOneEat.business.shipping.DeleteAccountRequest,
+        requestOptions?: AccountClient.RequestOptions,
+    ): core.HttpResponsePromise<void> {
+        return core.HttpResponsePromise.fromPromise(this.__delete(request, requestOptions));
     }
 
-    private async __delete(requestOptions?: AccountClient.RequestOptions): Promise<core.WithRawResponse<void>> {
+    private async __delete(
+        request: FiveOneEat.business.shipping.DeleteAccountRequest,
+        requestOptions?: AccountClient.RequestOptions,
+    ): Promise<core.WithRawResponse<void>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -343,7 +398,7 @@ export class AccountClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/shipping/account",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/shipping/account`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -362,6 +417,8 @@ export class AccountClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -376,6 +433,11 @@ export class AccountClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/business/shipping/account");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/businesses/{business}/shipping/account",
+        );
     }
 }

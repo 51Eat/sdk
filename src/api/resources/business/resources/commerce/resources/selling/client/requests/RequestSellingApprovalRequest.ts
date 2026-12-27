@@ -4,10 +4,13 @@
  * @example
  *     {
  *         "Idempotency-Key": "Idempotency-Key",
+ *         business: "business",
  *         sells_prepared_food: true
  *     }
  */
 export interface RequestSellingApprovalRequest {
+    /** The business ID */
+    business: string;
     /** Required, 1–255 characters, new for each request you mean to make. */
     "Idempotency-Key": string;
     sells_prepared_food: boolean;

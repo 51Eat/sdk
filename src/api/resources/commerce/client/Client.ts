@@ -18,7 +18,7 @@ export class CommerceClient {
     protected _orders: OrdersClient | undefined;
     protected _subscriptionDeliveries: SubscriptionDeliveriesClient | undefined;
 
-    constructor(options: CommerceClient.Options = {}) {
+    constructor(options: CommerceClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

@@ -3,11 +3,14 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         stand: "stand",
  *         product_ids: ["product_ids"]
  *     }
  */
 export interface SyncStandProductsRequest {
+    /** The business ID */
+    business: string;
     /** The stand ID */
     stand: string;
     product_ids: string[];

@@ -3,12 +3,15 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         exception: "exception",
  *         starts_on: "2024-01-15T09:30:00Z",
  *         is_closed: true
  *     }
  */
 export interface UpdateBusinessHourExceptionRequest {
+    /** The business ID */
+    business: string;
     /** The exception ID */
     exception: string;
     starts_on: string;

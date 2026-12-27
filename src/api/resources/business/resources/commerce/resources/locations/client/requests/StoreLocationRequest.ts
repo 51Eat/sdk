@@ -6,6 +6,7 @@ import type * as FiveOneEat from "../../../../../../../../index.js";
  * @example
  *     {
  *         "Idempotency-Key": "Idempotency-Key",
+ *         business: "business",
  *         kind: "store",
  *         name: "name",
  *         address: "address",
@@ -16,6 +17,8 @@ import type * as FiveOneEat from "../../../../../../../../index.js";
  *     }
  */
 export interface StoreLocationRequest {
+    /** The business ID */
+    business: string;
     /** Required, 1–255 characters, new for each location you mean to add: a retry with the same key never adds twice. */
     "Idempotency-Key": string;
     kind: FiveOneEat.LocationKind;

@@ -18,30 +18,37 @@ export declare namespace TemporaryLocationsClient {
 export class TemporaryLocationsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<TemporaryLocationsClient.Options>;
 
-    constructor(options: TemporaryLocationsClient.Options = {}) {
+    constructor(options: TemporaryLocationsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
     /**
      * The next date of each series, and nothing cancelled or archived.
      *
+     * @param {FiveOneEat.business.ListTemporaryLocationsRequest} request
      * @param {TemporaryLocationsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.temporaryLocations.list()
+     *     await client.business.temporaryLocations.list({
+     *         business: "business"
+     *     })
      */
     public list(
+        request: FiveOneEat.business.ListTemporaryLocationsRequest,
         requestOptions?: TemporaryLocationsClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.ListTemporaryLocationsResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__list(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
     }
 
     private async __list(
+        request: FiveOneEat.business.ListTemporaryLocationsRequest,
         requestOptions?: TemporaryLocationsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.ListTemporaryLocationsResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -53,7 +60,7 @@ export class TemporaryLocationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/temporary-locations",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/temporary-locations`,
             ),
             method: "GET",
             headers: _headers,
@@ -77,6 +84,8 @@ export class TemporaryLocationsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -86,7 +95,12 @@ export class TemporaryLocationsClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/temporary-locations");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/businesses/{business}/temporary-locations",
+        );
     }
 
     /**
@@ -95,10 +109,12 @@ export class TemporaryLocationsClient {
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.temporaryLocations.create({
+     *         business: "business",
      *         title: "title",
      *         starts_at: "2024-01-15T09:30:00Z",
      *         ends_at: "2024-01-15T09:30:00Z"
@@ -115,6 +131,7 @@ export class TemporaryLocationsClient {
         request: FiveOneEat.business.StoreTemporaryLocationRequest,
         requestOptions?: TemporaryLocationsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.CreateTemporaryLocationsResponse>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -126,14 +143,14 @@ export class TemporaryLocationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/temporary-locations",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/temporary-locations`,
             ),
             method: "POST",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -153,6 +170,8 @@ export class TemporaryLocationsClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -171,7 +190,7 @@ export class TemporaryLocationsClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/temporary-locations",
+            "/businesses/{business}/temporary-locations",
         );
     }
 
@@ -185,6 +204,7 @@ export class TemporaryLocationsClient {
      *
      * @example
      *     await client.business.temporaryLocations.get({
+     *         business: "business",
      *         temporaryLocation: "temporaryLocation"
      *     })
      */
@@ -199,7 +219,7 @@ export class TemporaryLocationsClient {
         request: FiveOneEat.business.GetTemporaryLocationsRequest,
         requestOptions?: TemporaryLocationsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.GetTemporaryLocationsResponse>> {
-        const { temporaryLocation } = request;
+        const { business, temporaryLocation } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -211,7 +231,7 @@ export class TemporaryLocationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/temporary-locations/${core.url.encodePathParam(temporaryLocation)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/temporary-locations/${core.url.encodePathParam(temporaryLocation)}`,
             ),
             method: "GET",
             headers: _headers,
@@ -250,7 +270,7 @@ export class TemporaryLocationsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/temporary-locations/{temporaryLocation}",
+            "/businesses/{business}/temporary-locations/{temporaryLocation}",
         );
     }
 
@@ -268,6 +288,7 @@ export class TemporaryLocationsClient {
      *
      * @example
      *     await client.business.temporaryLocations.update({
+     *         business: "business",
      *         temporaryLocation: "temporaryLocation"
      *     })
      */
@@ -282,7 +303,7 @@ export class TemporaryLocationsClient {
         request: FiveOneEat.business.UpdateTemporaryLocationRequest,
         requestOptions?: TemporaryLocationsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.UpdateTemporaryLocationsResponse>> {
-        const { temporaryLocation, ..._body } = request;
+        const { business, temporaryLocation, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -294,7 +315,7 @@ export class TemporaryLocationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/temporary-locations/${core.url.encodePathParam(temporaryLocation)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/temporary-locations/${core.url.encodePathParam(temporaryLocation)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -341,7 +362,7 @@ export class TemporaryLocationsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/temporary-locations/{temporaryLocation}",
+            "/businesses/{business}/temporary-locations/{temporaryLocation}",
         );
     }
 
@@ -357,6 +378,7 @@ export class TemporaryLocationsClient {
      *
      * @example
      *     await client.business.temporaryLocations.delete({
+     *         business: "business",
      *         temporaryLocation: "temporaryLocation"
      *     })
      */
@@ -371,7 +393,7 @@ export class TemporaryLocationsClient {
         request: FiveOneEat.business.DeleteTemporaryLocationsRequest,
         requestOptions?: TemporaryLocationsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.DeleteTemporaryLocationsResponse>> {
-        const { temporaryLocation } = request;
+        const { business, temporaryLocation } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -383,7 +405,7 @@ export class TemporaryLocationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/temporary-locations/${core.url.encodePathParam(temporaryLocation)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/temporary-locations/${core.url.encodePathParam(temporaryLocation)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -422,7 +444,7 @@ export class TemporaryLocationsClient {
             _response.error,
             _response.rawResponse,
             "DELETE",
-            "/business/temporary-locations/{temporaryLocation}",
+            "/businesses/{business}/temporary-locations/{temporaryLocation}",
         );
     }
 }

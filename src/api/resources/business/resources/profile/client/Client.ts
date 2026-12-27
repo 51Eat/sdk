@@ -20,7 +20,7 @@ export class ProfileClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<ProfileClient.Options>;
     protected _logo: LogoClient | undefined;
 
-    constructor(options: ProfileClient.Options = {}) {
+    constructor(options: ProfileClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -29,25 +29,32 @@ export class ProfileClient {
     }
 
     /**
-     * Retrieve the full editable profile for the authenticated user's active business.
+     * Retrieve the full editable profile for the business.
      *
+     * @param {FiveOneEat.business.GetProfileRequest} request
      * @param {ProfileClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      *
      * @example
-     *     await client.business.profile.get()
+     *     await client.business.profile.get({
+     *         business: "business"
+     *     })
      */
     public get(
+        request: FiveOneEat.business.GetProfileRequest,
         requestOptions?: ProfileClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.GetProfileResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__get(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__get(request, requestOptions));
     }
 
     private async __get(
+        request: FiveOneEat.business.GetProfileRequest,
         requestOptions?: ProfileClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.GetProfileResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -59,7 +66,7 @@ export class ProfileClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/profile",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/profile`,
             ),
             method: "GET",
             headers: _headers,
@@ -83,6 +90,8 @@ export class ProfileClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -92,33 +101,42 @@ export class ProfileClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/profile");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/businesses/{business}/profile",
+        );
     }
 
     /**
-     * Update core profile fields for the authenticated user's active business.
+     * Update core profile fields for the business.
      *
      * @param {FiveOneEat.business.UpdateBusinessProfileRequest} request
      * @param {ProfileClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
-     *     await client.business.profile.update()
+     *     await client.business.profile.update({
+     *         business: "business"
+     *     })
      */
     public update(
-        request: FiveOneEat.business.UpdateBusinessProfileRequest = {},
+        request: FiveOneEat.business.UpdateBusinessProfileRequest,
         requestOptions?: ProfileClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.UpdateProfileResponse> {
         return core.HttpResponsePromise.fromPromise(this.__update(request, requestOptions));
     }
 
     private async __update(
-        request: FiveOneEat.business.UpdateBusinessProfileRequest = {},
+        request: FiveOneEat.business.UpdateBusinessProfileRequest,
         requestOptions?: ProfileClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.UpdateProfileResponse>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -130,14 +148,14 @@ export class ProfileClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/profile",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/profile`,
             ),
             method: "PUT",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -157,6 +175,8 @@ export class ProfileClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -171,21 +191,28 @@ export class ProfileClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/business/profile");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/businesses/{business}/profile",
+        );
     }
 
     /**
-     * Replace the set of cuisines associated with the authenticated user's active business.
+     * Replace the set of cuisines associated with the business.
      *
      * @param {FiveOneEat.business.SyncCuisinesRequest} request
      * @param {ProfileClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.profile.syncCuisines({
+     *         business: "business",
      *         cuisine_ids: [1]
      *     })
      */
@@ -200,6 +227,7 @@ export class ProfileClient {
         request: FiveOneEat.business.SyncCuisinesRequest,
         requestOptions?: ProfileClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.SyncCuisinesProfileResponse>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -211,14 +239,14 @@ export class ProfileClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/profile/cuisines",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/profile/cuisines`,
             ),
             method: "PUT",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -238,6 +266,8 @@ export class ProfileClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -252,21 +282,28 @@ export class ProfileClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/business/profile/cuisines");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PUT",
+            "/businesses/{business}/profile/cuisines",
+        );
     }
 
     /**
-     * Replace the set of certifications associated with the authenticated user's active business.
+     * Replace the set of certifications associated with the business.
      *
      * @param {FiveOneEat.business.SyncCertificationsRequest} request
      * @param {ProfileClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
      *     await client.business.profile.syncCertifications({
+     *         business: "business",
      *         certification_ids: [1]
      *     })
      */
@@ -281,6 +318,7 @@ export class ProfileClient {
         request: FiveOneEat.business.SyncCertificationsRequest,
         requestOptions?: ProfileClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.SyncCertificationsProfileResponse>> {
+        const { business, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -292,14 +330,14 @@ export class ProfileClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/profile/certifications",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/profile/certifications`,
             ),
             method: "PUT",
             headers: _headers,
             contentType: "application/json",
             queryParameters: requestOptions?.queryParams,
             requestType: "json",
-            body: request,
+            body: _body,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -319,6 +357,8 @@ export class ProfileClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -337,7 +377,7 @@ export class ProfileClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/profile/certifications",
+            "/businesses/{business}/profile/certifications",
         );
     }
 }

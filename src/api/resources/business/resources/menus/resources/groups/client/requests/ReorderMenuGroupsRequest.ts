@@ -3,6 +3,7 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         menu: "menu",
  *         groups: [{
  *                 id: "id",
@@ -11,6 +12,8 @@
  *     }
  */
 export interface ReorderMenuGroupsRequest {
+    /** The business ID */
+    business: string;
     /** The menu ID */
     menu: string;
     groups: ReorderMenuGroupsRequest.Groups.Item[];

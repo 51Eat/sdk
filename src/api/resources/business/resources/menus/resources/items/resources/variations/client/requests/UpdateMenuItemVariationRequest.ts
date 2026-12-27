@@ -3,12 +3,15 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         variation: "variation",
  *         name: "name",
  *         price: 1.1
  *     }
  */
 export interface UpdateMenuItemVariationRequest {
+    /** The business ID */
+    business: string;
     /** The variation ID */
     variation: string;
     name: string;

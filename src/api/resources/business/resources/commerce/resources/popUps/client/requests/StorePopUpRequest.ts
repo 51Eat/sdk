@@ -4,6 +4,7 @@
  * @example
  *     {
  *         "Idempotency-Key": "Idempotency-Key",
+ *         business: "business",
  *         name: "name",
  *         country: "country",
  *         starts_at: "2024-01-15T09:30:00Z",
@@ -11,6 +12,8 @@
  *     }
  */
 export interface StorePopUpRequest {
+    /** The business ID */
+    business: string;
     /** Required, 1–255 characters, new for each pop-up you mean to add: a retry with the same key never adds twice. */
     "Idempotency-Key": string;
     name: string;

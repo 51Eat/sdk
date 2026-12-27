@@ -7,7 +7,12 @@ import { mockServerPool } from "../../mock-server/MockServerPool";
 describe("StripeConnectClient", () => {
     test("status (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {
@@ -33,290 +38,362 @@ describe("StripeConnectClient", () => {
 
         server
             .mockEndpoint()
-            .get("/business/stripe-connect")
+            .get("/businesses/business/stripe-connect")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.business.stripeConnect.status();
+        const response = await client.business.stripeConnect.status({
+            business: "business",
+        });
         expect(response).toEqual(rawResponseBody);
     });
 
     test("status (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/stripe-connect")
+            .get("/businesses/business/stripe-connect")
             .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
             .build();
 
         await expect(async () => {
-            return await client.business.stripeConnect.status();
+            return await client.business.stripeConnect.status({
+                business: "business",
+            });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
     });
 
     test("status (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/stripe-connect")
+            .get("/businesses/business/stripe-connect")
             .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
             .build();
 
         await expect(async () => {
-            return await client.business.stripeConnect.status();
+            return await client.business.stripeConnect.status({
+                business: "business",
+            });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
     });
 
     test("status (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/stripe-connect")
-            .respondWith()
-            .statusCode(409)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.business.stripeConnect.status();
-        }).rejects.toThrow(FiveOneEat.ConflictError);
-    });
-
-    test("status (5)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .get("/business/stripe-connect")
-            .respondWith()
-            .statusCode(422)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.business.stripeConnect.status();
-        }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
-    });
-
-    test("connect (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
-        const rawResponseBody = {
-            data: {
-                id: 1,
-                stripe_account_id: "stripe_account_id",
-                charges_enabled: true,
-                payouts_enabled: true,
-                details_submitted: true,
-                is_ready: true,
-                is_active: true,
-                requirements: [{ key: "value" }],
-                capabilities: [{ key: "value" }],
-                country: "country",
-                default_currency: "default_currency",
-                email: "email",
-                deauthorized_at: "2024-01-15T09:30:00Z",
-                stripe_updated_at: "2024-01-15T09:30:00Z",
-                created_at: "2024-01-15T09:30:00Z",
-                updated_at: "2024-01-15T09:30:00Z",
-            },
-            meta: { publishable_key: "publishable_key", onboarding_required: true, requires_action: true },
-        };
-
-        server
-            .mockEndpoint()
-            .post("/business/stripe-connect")
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.business.stripeConnect.connect();
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("connect (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/business/stripe-connect")
-            .respondWith()
-            .statusCode(401)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.business.stripeConnect.connect();
-        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
-    });
-
-    test("connect (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/business/stripe-connect")
-            .respondWith()
-            .statusCode(403)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.business.stripeConnect.connect();
-        }).rejects.toThrow(FiveOneEat.ForbiddenError);
-    });
-
-    test("connect (4)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/business/stripe-connect")
-            .respondWith()
-            .statusCode(409)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.business.stripeConnect.connect();
-        }).rejects.toThrow(FiveOneEat.ConflictError);
-    });
-
-    test("connect (5)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/business/stripe-connect")
-            .respondWith()
-            .statusCode(422)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.business.stripeConnect.connect();
-        }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
-    });
-
-    test("disconnect (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { message: "Stripe account has been disconnected." };
-
-        server
-            .mockEndpoint()
-            .delete("/business/stripe-connect")
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.business.stripeConnect.disconnect();
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("disconnect (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .delete("/business/stripe-connect")
-            .respondWith()
-            .statusCode(401)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.business.stripeConnect.disconnect();
-        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
-    });
-
-    test("disconnect (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .delete("/business/stripe-connect")
+            .get("/businesses/business/stripe-connect")
             .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
             .build();
 
         await expect(async () => {
-            return await client.business.stripeConnect.disconnect();
+            return await client.business.stripeConnect.status({
+                business: "business",
+            });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
     });
 
-    test("disconnect (4)", async () => {
+    test("status (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .delete("/business/stripe-connect")
+            .get("/businesses/business/stripe-connect")
             .respondWith()
-            .statusCode(422)
+            .statusCode(409)
             .jsonBody(rawResponseBody)
             .build();
 
         await expect(async () => {
-            return await client.business.stripeConnect.disconnect();
-        }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+            return await client.business.stripeConnect.status({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.ConflictError);
+    });
+
+    test("connect (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            data: {
+                id: 1,
+                stripe_account_id: "stripe_account_id",
+                charges_enabled: true,
+                payouts_enabled: true,
+                details_submitted: true,
+                is_ready: true,
+                is_active: true,
+                requirements: [{ key: "value" }],
+                capabilities: [{ key: "value" }],
+                country: "country",
+                default_currency: "default_currency",
+                email: "email",
+                deauthorized_at: "2024-01-15T09:30:00Z",
+                stripe_updated_at: "2024-01-15T09:30:00Z",
+                created_at: "2024-01-15T09:30:00Z",
+                updated_at: "2024-01-15T09:30:00Z",
+            },
+            meta: { publishable_key: "publishable_key", onboarding_required: true, requires_action: true },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/stripe-connect")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.business.stripeConnect.connect({
+            business: "business",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("connect (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/stripe-connect")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.stripeConnect.connect({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
+    test("connect (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/stripe-connect")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.stripeConnect.connect({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.ForbiddenError);
+    });
+
+    test("connect (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/stripe-connect")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.stripeConnect.connect({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
+    });
+
+    test("connect (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/stripe-connect")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.stripeConnect.connect({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.ConflictError);
+    });
+
+    test("disconnect (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { message: "Stripe account has been disconnected." };
+
+        server
+            .mockEndpoint()
+            .delete("/businesses/business/stripe-connect")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.business.stripeConnect.disconnect({
+            business: "business",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("disconnect (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/businesses/business/stripe-connect")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.stripeConnect.disconnect({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
+    test("disconnect (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/businesses/business/stripe-connect")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.stripeConnect.disconnect({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
     });
 
     test("createAccountSession (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { components: [{ enabled: true }] };
         const rawResponseBody = { client_secret: "client_secret", expires_at: "expires_at" };
 
         server
             .mockEndpoint()
-            .post("/business/stripe-connect/account-session")
+            .post("/businesses/business/stripe-connect/account-session")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(200)
@@ -324,6 +401,7 @@ describe("StripeConnectClient", () => {
             .build();
 
         const response = await client.business.stripeConnect.createAccountSession({
+            business: "business",
             components: [
                 {
                     enabled: true,
@@ -335,13 +413,18 @@ describe("StripeConnectClient", () => {
 
     test("createAccountSession (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { components: [{ enabled: true }, { enabled: true }] };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/stripe-connect/account-session")
+            .post("/businesses/business/stripe-connect/account-session")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(401)
@@ -350,6 +433,7 @@ describe("StripeConnectClient", () => {
 
         await expect(async () => {
             return await client.business.stripeConnect.createAccountSession({
+                business: "business",
                 components: [
                     {
                         enabled: true,
@@ -364,13 +448,18 @@ describe("StripeConnectClient", () => {
 
     test("createAccountSession (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { components: [{ enabled: true }, { enabled: true }] };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/stripe-connect/account-session")
+            .post("/businesses/business/stripe-connect/account-session")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(403)
@@ -379,6 +468,7 @@ describe("StripeConnectClient", () => {
 
         await expect(async () => {
             return await client.business.stripeConnect.createAccountSession({
+                business: "business",
                 components: [
                     {
                         enabled: true,
@@ -393,13 +483,53 @@ describe("StripeConnectClient", () => {
 
     test("createAccountSession (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { components: [{ enabled: true }, { enabled: true }] };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/stripe-connect/account-session")
+            .post("/businesses/business/stripe-connect/account-session")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.stripeConnect.createAccountSession({
+                business: "business",
+                components: [
+                    {
+                        enabled: true,
+                    },
+                    {
+                        enabled: true,
+                    },
+                ],
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
+    });
+
+    test("createAccountSession (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { components: [{ enabled: true }, { enabled: true }] };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/stripe-connect/account-session")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(422)
@@ -408,6 +538,7 @@ describe("StripeConnectClient", () => {
 
         await expect(async () => {
             return await client.business.stripeConnect.createAccountSession({
+                business: "business",
                 components: [
                     {
                         enabled: true,
@@ -422,7 +553,12 @@ describe("StripeConnectClient", () => {
 
     test("refresh (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {
@@ -448,51 +584,93 @@ describe("StripeConnectClient", () => {
 
         server
             .mockEndpoint()
-            .post("/business/stripe-connect/refresh")
+            .post("/businesses/business/stripe-connect/refresh")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.business.stripeConnect.refresh();
+        const response = await client.business.stripeConnect.refresh({
+            business: "business",
+        });
         expect(response).toEqual(rawResponseBody);
     });
 
     test("refresh (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/stripe-connect/refresh")
+            .post("/businesses/business/stripe-connect/refresh")
             .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
             .build();
 
         await expect(async () => {
-            return await client.business.stripeConnect.refresh();
+            return await client.business.stripeConnect.refresh({
+                business: "business",
+            });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
     });
 
     test("refresh (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/stripe-connect/refresh")
+            .post("/businesses/business/stripe-connect/refresh")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.stripeConnect.refresh({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
+    });
+
+    test("refresh (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/stripe-connect/refresh")
             .respondWith()
             .statusCode(422)
             .jsonBody(rawResponseBody)
             .build();
 
         await expect(async () => {
-            return await client.business.stripeConnect.refresh();
+            return await client.business.stripeConnect.refresh({
+                business: "business",
+            });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
 });

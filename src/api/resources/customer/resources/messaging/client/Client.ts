@@ -22,7 +22,7 @@ export class MessagingClient {
     protected _conversations: ConversationsClient | undefined;
     protected _messages: MessagesClient | undefined;
 
-    constructor(options: MessagingClient.Options = {}) {
+    constructor(options: MessagingClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

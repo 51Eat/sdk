@@ -3,12 +3,15 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         product: "product",
  *         variant: "variant",
  *         price: 1.1
  *     }
  */
 export interface SetVariantPriceRequest {
+    /** The business ID */
+    business: string;
     /** The product ID */
     product: string;
     /** The variant ID */

@@ -7,7 +7,12 @@ import { mockServerPool } from "../../mock-server/MockServerPool";
 describe("AuthClient", () => {
     test("register (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             name: "name",
             email: "email",
@@ -53,7 +58,12 @@ describe("AuthClient", () => {
 
     test("register (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             name: "name",
             email: "email",
@@ -85,7 +95,12 @@ describe("AuthClient", () => {
 
     test("register (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             name: "name",
             email: "email",
@@ -117,7 +132,12 @@ describe("AuthClient", () => {
 
     test("login (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { email: "email", password: "password", device_name: "device_name" };
         const rawResponseBody = {
             data: {
@@ -155,7 +175,12 @@ describe("AuthClient", () => {
 
     test("login (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { email: "email", password: "password", device_name: "device_name" };
         const rawResponseBody = { key: "value" };
 
@@ -179,7 +204,12 @@ describe("AuthClient", () => {
 
     test("login (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { email: "email", password: "password", device_name: "device_name" };
         const rawResponseBody = { key: "value" };
 
@@ -203,7 +233,12 @@ describe("AuthClient", () => {
 
     test("forgotPassword (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { email: "email" };
         const rawResponseBody = { message: "A reset link will be sent if the account exists." };
 
@@ -224,7 +259,12 @@ describe("AuthClient", () => {
 
     test("forgotPassword (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { email: "email" };
         const rawResponseBody = { key: "value" };
 
@@ -246,7 +286,12 @@ describe("AuthClient", () => {
 
     test("resetPassword (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             token: "token",
             email: "email",
@@ -275,7 +320,12 @@ describe("AuthClient", () => {
 
     test("resetPassword (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = {
             token: "token",
             email: "email",
@@ -305,7 +355,12 @@ describe("AuthClient", () => {
 
     test("me (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {
@@ -330,9 +385,19 @@ describe("AuthClient", () => {
                             sort_order: 1,
                         },
                     ],
+                    features: { wholesale: true, subscriptions: true },
                 },
-                businesses: [{ id: "id", name: "name", handle: "handle", logo: null, logo_url: null }],
-                features: { markets: true, wholesale: true, subscriptions: true },
+                businesses: [
+                    {
+                        id: "id",
+                        name: "name",
+                        handle: "handle",
+                        logo: null,
+                        logo_url: null,
+                        features: { wholesale: true, subscriptions: true },
+                    },
+                ],
+                features: { markets: true, communities: true },
             },
         };
 
@@ -344,7 +409,12 @@ describe("AuthClient", () => {
 
     test("me (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -357,7 +427,12 @@ describe("AuthClient", () => {
 
     test("logout (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { message: "Successfully logged out" };
 
@@ -369,7 +444,12 @@ describe("AuthClient", () => {
 
     test("logout (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -382,7 +462,12 @@ describe("AuthClient", () => {
 
     test("logoutAll (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { message: "All tokens revoked successfully" };
 
@@ -400,7 +485,12 @@ describe("AuthClient", () => {
 
     test("logoutAll (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
@@ -415,115 +505,5 @@ describe("AuthClient", () => {
         await expect(async () => {
             return await client.business.auth.logoutAll();
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
-    });
-
-    test("switchBusiness (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
-        const rawResponseBody = {
-            data: {
-                id: "id",
-                name: "name",
-                email: "email",
-                role: "role",
-                active_business: {
-                    id: "id",
-                    name: "name",
-                    handle: "handle",
-                    logo: "logo",
-                    logo_url: "logo_url",
-                    categories: [
-                        {
-                            id: 1,
-                            name: "name",
-                            slug: "slug",
-                            description: null,
-                            icon: null,
-                            group: "group",
-                            sort_order: 1,
-                        },
-                    ],
-                },
-                businesses: [{ id: "id", name: "name", handle: "handle", logo: null, logo_url: null }],
-                features: { markets: true, wholesale: true, subscriptions: true },
-            },
-        };
-
-        server
-            .mockEndpoint()
-            .post("/business/switch/business")
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.business.auth.switchBusiness({
-            business: "business",
-        });
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("switchBusiness (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/business/switch/business")
-            .respondWith()
-            .statusCode(401)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.business.auth.switchBusiness({
-                business: "business",
-            });
-        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
-    });
-
-    test("switchBusiness (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/business/switch/business")
-            .respondWith()
-            .statusCode(403)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.business.auth.switchBusiness({
-                business: "business",
-            });
-        }).rejects.toThrow(FiveOneEat.ForbiddenError);
-    });
-
-    test("switchBusiness (4)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/business/switch/business")
-            .respondWith()
-            .statusCode(404)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.business.auth.switchBusiness({
-                business: "business",
-            });
-        }).rejects.toThrow(FiveOneEat.NotFoundError);
     });
 });

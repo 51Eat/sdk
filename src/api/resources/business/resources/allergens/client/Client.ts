@@ -18,7 +18,7 @@ export declare namespace AllergensClient {
 export class AllergensClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<AllergensClient.Options>;
 
-    constructor(options: AllergensClient.Options = {}) {
+    constructor(options: AllergensClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

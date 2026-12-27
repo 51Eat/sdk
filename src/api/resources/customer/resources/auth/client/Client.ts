@@ -20,7 +20,7 @@ export class AuthClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<AuthClient.Options>;
     protected _tokens: TokensClient | undefined;
 
-    constructor(options: AuthClient.Options = {}) {
+    constructor(options: AuthClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 

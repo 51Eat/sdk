@@ -7,7 +7,12 @@ import { mockServerPool } from "../../mock-server/MockServerPool";
 describe("MessagingClient", () => {
     test("channelAuth (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { channel_name: "channel_name", socket_id: "socket_id" };
         const rawResponseBody = 1;
 
@@ -29,7 +34,12 @@ describe("MessagingClient", () => {
 
     test("channelAuth (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { channel_name: "channel_name", socket_id: "socket_id" };
         const rawResponseBody = { key: "value" };
 
@@ -52,7 +62,12 @@ describe("MessagingClient", () => {
 
     test("channelAuth (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
         const rawRequestBody = { channel_name: "channel_name", socket_id: "socket_id" };
         const rawResponseBody = { key: "value" };
 

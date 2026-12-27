@@ -3,11 +3,14 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         popUpSeries: "popUpSeries",
  *         offers_pickup: true
  *     }
  */
 export interface SetPopUpSeriesPreordersRequest {
+    /** The business ID */
+    business: string;
     /** The pop up series ID */
     popUpSeries: string;
     /** Whether the pop-up takes pre-orders. Off, nothing else is read. */

@@ -4,9 +4,13 @@ import type * as FiveOneEat from "../../../../../../../../index.js";
 
 /**
  * @example
- *     {}
+ *     {
+ *         business: "business"
+ *     }
  */
 export interface ListOrdersRequest {
+    /** The business ID */
+    business: string;
     /** `open`, `completed`, `cancelled` or `no_show`. Without it, all four. */
     state?: FiveOneEat.business.commerce.ListOrdersRequestState | null;
     /** One of the business's stores or stands, archived ones too: their orders stay. */

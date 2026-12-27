@@ -6,7 +6,12 @@ import { mockServerPool } from "../../../mock-server/MockServerPool";
 describe("RatesClient", () => {
     test("list", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         server.mockEndpoint().get("/business/shipping/rates").respondWith().statusCode(200).build();
 
@@ -16,7 +21,12 @@ describe("RatesClient", () => {
 
     test("create", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         server.mockEndpoint().post("/business/shipping/rates").respondWith().statusCode(200).build();
 
@@ -26,7 +36,12 @@ describe("RatesClient", () => {
 
     test("update", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         server.mockEndpoint().put("/business/shipping/rates/shippingRate").respondWith().statusCode(200).build();
 
@@ -38,7 +53,12 @@ describe("RatesClient", () => {
 
     test("delete", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         server.mockEndpoint().delete("/business/shipping/rates/shippingRate").respondWith().statusCode(200).build();
 

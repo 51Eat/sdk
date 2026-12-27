@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         subscription: "subscription"
  *     }
  */
 export interface EndSubscriberRequest {
+    /** The business ID */
+    business: string;
     /** The subscription ID */
     subscription: string;
     /** End it now instead of after 14 days' notice. Deliveries not yet charged are skipped. */

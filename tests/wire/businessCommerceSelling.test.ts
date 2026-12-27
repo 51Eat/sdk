@@ -7,7 +7,12 @@ import { mockServerPool } from "../mock-server/MockServerPool";
 describe("BusinessCommerceSellingClient", () => {
     test("getBusinessCommerceAnnouncedSellerTerms (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {
@@ -25,13 +30,14 @@ describe("BusinessCommerceSellingClient", () => {
 
         server
             .mockEndpoint()
-            .get("/business/commerce/seller-terms/announcements/announcement")
+            .get("/businesses/business/commerce/seller-terms/announcements/announcement")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.businessCommerceSelling.getBusinessCommerceAnnouncedSellerTerms({
+            business: "business",
             announcement: "announcement",
         });
         expect(response).toEqual(rawResponseBody);
@@ -39,13 +45,18 @@ describe("BusinessCommerceSellingClient", () => {
 
     test("getBusinessCommerceAnnouncedSellerTerms (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/commerce/seller-terms/announcements/announcement")
+            .get("/businesses/business/commerce/seller-terms/announcements/announcement")
             .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
@@ -53,6 +64,7 @@ describe("BusinessCommerceSellingClient", () => {
 
         await expect(async () => {
             return await client.businessCommerceSelling.getBusinessCommerceAnnouncedSellerTerms({
+                business: "business",
                 announcement: "announcement",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
@@ -60,13 +72,18 @@ describe("BusinessCommerceSellingClient", () => {
 
     test("getBusinessCommerceAnnouncedSellerTerms (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/commerce/seller-terms/announcements/announcement")
+            .get("/businesses/business/commerce/seller-terms/announcements/announcement")
             .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
@@ -74,6 +91,7 @@ describe("BusinessCommerceSellingClient", () => {
 
         await expect(async () => {
             return await client.businessCommerceSelling.getBusinessCommerceAnnouncedSellerTerms({
+                business: "business",
                 announcement: "announcement",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
@@ -81,13 +99,18 @@ describe("BusinessCommerceSellingClient", () => {
 
     test("getBusinessCommerceAnnouncedSellerTerms (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .get("/business/commerce/seller-terms/announcements/announcement")
+            .get("/businesses/business/commerce/seller-terms/announcements/announcement")
             .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
@@ -95,6 +118,7 @@ describe("BusinessCommerceSellingClient", () => {
 
         await expect(async () => {
             return await client.businessCommerceSelling.getBusinessCommerceAnnouncedSellerTerms({
+                business: "business",
                 announcement: "announcement",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
@@ -102,7 +126,12 @@ describe("BusinessCommerceSellingClient", () => {
 
     test("acceptBusinessCommerceAnnouncedSellerTerms (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = {
             data: {
@@ -132,7 +161,7 @@ describe("BusinessCommerceSellingClient", () => {
 
         server
             .mockEndpoint()
-            .post("/business/commerce/seller-terms/announcements/announcement/accept")
+            .post("/businesses/business/commerce/seller-terms/announcements/announcement/accept")
             .header("Idempotency-Key", "Idempotency-Key")
             .respondWith()
             .statusCode(200)
@@ -141,6 +170,7 @@ describe("BusinessCommerceSellingClient", () => {
 
         const response = await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms({
             "Idempotency-Key": "Idempotency-Key",
+            business: "business",
             announcement: "announcement",
         });
         expect(response).toEqual(rawResponseBody);
@@ -148,13 +178,18 @@ describe("BusinessCommerceSellingClient", () => {
 
     test("acceptBusinessCommerceAnnouncedSellerTerms (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/commerce/seller-terms/announcements/announcement/accept")
+            .post("/businesses/business/commerce/seller-terms/announcements/announcement/accept")
             .header("Idempotency-Key", "idempotencyKey")
             .respondWith()
             .statusCode(401)
@@ -164,6 +199,7 @@ describe("BusinessCommerceSellingClient", () => {
         await expect(async () => {
             return await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms({
                 "Idempotency-Key": "idempotencyKey",
+                business: "business",
                 announcement: "announcement",
             });
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
@@ -171,13 +207,18 @@ describe("BusinessCommerceSellingClient", () => {
 
     test("acceptBusinessCommerceAnnouncedSellerTerms (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/commerce/seller-terms/announcements/announcement/accept")
+            .post("/businesses/business/commerce/seller-terms/announcements/announcement/accept")
             .header("Idempotency-Key", "idempotencyKey")
             .respondWith()
             .statusCode(403)
@@ -187,6 +228,7 @@ describe("BusinessCommerceSellingClient", () => {
         await expect(async () => {
             return await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms({
                 "Idempotency-Key": "idempotencyKey",
+                business: "business",
                 announcement: "announcement",
             });
         }).rejects.toThrow(FiveOneEat.ForbiddenError);
@@ -194,13 +236,18 @@ describe("BusinessCommerceSellingClient", () => {
 
     test("acceptBusinessCommerceAnnouncedSellerTerms (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/commerce/seller-terms/announcements/announcement/accept")
+            .post("/businesses/business/commerce/seller-terms/announcements/announcement/accept")
             .header("Idempotency-Key", "idempotencyKey")
             .respondWith()
             .statusCode(404)
@@ -210,6 +257,7 @@ describe("BusinessCommerceSellingClient", () => {
         await expect(async () => {
             return await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms({
                 "Idempotency-Key": "idempotencyKey",
+                business: "business",
                 announcement: "announcement",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
@@ -217,13 +265,18 @@ describe("BusinessCommerceSellingClient", () => {
 
     test("acceptBusinessCommerceAnnouncedSellerTerms (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
 
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/business/commerce/seller-terms/announcements/announcement/accept")
+            .post("/businesses/business/commerce/seller-terms/announcements/announcement/accept")
             .header("Idempotency-Key", "idempotencyKey")
             .respondWith()
             .statusCode(422)
@@ -233,6 +286,7 @@ describe("BusinessCommerceSellingClient", () => {
         await expect(async () => {
             return await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms({
                 "Idempotency-Key": "idempotencyKey",
+                business: "business",
                 announcement: "announcement",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);

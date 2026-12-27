@@ -21,7 +21,7 @@ export declare namespace VariationsClient {
 export class VariationsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<VariationsClient.Options>;
 
-    constructor(options: VariationsClient.Options = {}) {
+    constructor(options: VariationsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -36,6 +36,7 @@ export class VariationsClient {
      *
      * @example
      *     await client.business.menus.items.variations.list({
+     *         business: "business",
      *         menuItem: "menuItem"
      *     })
      */
@@ -50,7 +51,7 @@ export class VariationsClient {
         request: FiveOneEat.business.menus.items.ListVariationsRequest,
         requestOptions?: VariationsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.menus.items.ListVariationsResponse>> {
-        const { menuItem } = request;
+        const { business, menuItem } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -62,7 +63,7 @@ export class VariationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/items/${core.url.encodePathParam(menuItem)}/variations`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/items/${core.url.encodePathParam(menuItem)}/variations`,
             ),
             method: "GET",
             headers: _headers,
@@ -106,7 +107,7 @@ export class VariationsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/items/{menuItem}/variations",
+            "/businesses/{business}/items/{menuItem}/variations",
         );
     }
 
@@ -121,6 +122,7 @@ export class VariationsClient {
      *
      * @example
      *     await client.business.menus.items.variations.create({
+     *         business: "business",
      *         menuItem: "menuItem",
      *         name: "name",
      *         price: 1.1
@@ -137,7 +139,7 @@ export class VariationsClient {
         request: FiveOneEat.business.menus.items.StoreMenuItemVariationRequest,
         requestOptions?: VariationsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.menus.items.CreateVariationsResponse>> {
-        const { menuItem, ..._body } = request;
+        const { business, menuItem, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -149,7 +151,7 @@ export class VariationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/items/${core.url.encodePathParam(menuItem)}/variations`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/items/${core.url.encodePathParam(menuItem)}/variations`,
             ),
             method: "POST",
             headers: _headers,
@@ -196,7 +198,7 @@ export class VariationsClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/items/{menuItem}/variations",
+            "/businesses/{business}/items/{menuItem}/variations",
         );
     }
 
@@ -211,6 +213,7 @@ export class VariationsClient {
      *
      * @example
      *     await client.business.menus.items.variations.update({
+     *         business: "business",
      *         variation: "variation",
      *         name: "name",
      *         price: 1.1
@@ -227,7 +230,7 @@ export class VariationsClient {
         request: FiveOneEat.business.menus.items.UpdateMenuItemVariationRequest,
         requestOptions?: VariationsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.menus.items.UpdateVariationsResponse>> {
-        const { variation, ..._body } = request;
+        const { business, variation, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -239,7 +242,7 @@ export class VariationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/variations/${core.url.encodePathParam(variation)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/variations/${core.url.encodePathParam(variation)}`,
             ),
             method: "PUT",
             headers: _headers,
@@ -286,7 +289,7 @@ export class VariationsClient {
             _response.error,
             _response.rawResponse,
             "PUT",
-            "/business/variations/{variation}",
+            "/businesses/{business}/variations/{variation}",
         );
     }
 
@@ -301,6 +304,7 @@ export class VariationsClient {
      *
      * @example
      *     await client.business.menus.items.variations.delete({
+     *         business: "business",
      *         variation: "variation"
      *     })
      */
@@ -315,7 +319,7 @@ export class VariationsClient {
         request: FiveOneEat.business.menus.items.DeleteVariationsRequest,
         requestOptions?: VariationsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.menus.items.DeleteVariationsResponse>> {
-        const { variation } = request;
+        const { business, variation } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -327,7 +331,7 @@ export class VariationsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/variations/${core.url.encodePathParam(variation)}`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/variations/${core.url.encodePathParam(variation)}`,
             ),
             method: "DELETE",
             headers: _headers,
@@ -371,7 +375,7 @@ export class VariationsClient {
             _response.error,
             _response.rawResponse,
             "DELETE",
-            "/business/variations/{variation}",
+            "/businesses/{business}/variations/{variation}",
         );
     }
 }

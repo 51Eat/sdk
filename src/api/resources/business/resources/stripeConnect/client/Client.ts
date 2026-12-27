@@ -18,7 +18,7 @@ export declare namespace StripeConnectClient {
 export class StripeConnectClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<StripeConnectClient.Options>;
 
-    constructor(options: StripeConnectClient.Options = {}) {
+    constructor(options: StripeConnectClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -26,7 +26,7 @@ export class StripeConnectClient {
      * @deprecated
      *
      * Connect with `POST /api/v1/business/stripe-connect` instead.
-     * This endpoint returns the active business's Stripe Connect connection,
+     * This endpoint returns the business's Stripe Connect connection,
      * still creating a new Express account on Stripe if it has none, along with
      * the publishable key and the flags the mobile client uses to decide whether
      * to present onboarding or the management UI. Opening an account on a GET
@@ -40,25 +40,31 @@ export class StripeConnectClient {
      * A 403 with a message means 51Eat hasn't approved the business to sell
      * yet; nothing is opened on Stripe until it has.
      *
+     * @param {FiveOneEat.business.StatusStripeConnectRequest} request
      * @param {StripeConnectClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.ConflictError}
-     * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
-     *     await client.business.stripeConnect.status()
+     *     await client.business.stripeConnect.status({
+     *         business: "business"
+     *     })
      */
     public status(
+        request: FiveOneEat.business.StatusStripeConnectRequest,
         requestOptions?: StripeConnectClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.StatusStripeConnectResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__status(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__status(request, requestOptions));
     }
 
     private async __status(
+        request: FiveOneEat.business.StatusStripeConnectRequest,
         requestOptions?: StripeConnectClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.StatusStripeConnectResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -70,7 +76,7 @@ export class StripeConnectClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/stripe-connect",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/stripe-connect`,
             ),
             method: "GET",
             headers: _headers,
@@ -94,13 +100,10 @@ export class StripeConnectClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
                     throw new FiveOneEat.ConflictError(_response.error.body as unknown, _response.rawResponse);
-                case 422:
-                    throw new FiveOneEat.UnprocessableEntityError(
-                        _response.error.body as unknown,
-                        _response.rawResponse,
-                    );
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -110,11 +113,16 @@ export class StripeConnectClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/stripe-connect");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/businesses/{business}/stripe-connect",
+        );
     }
 
     /**
-     * Opens a new Express account on Stripe for the active business when it
+     * Opens a new Express account on Stripe for the business when it
      * has no live connection (none yet, or it was disconnected), and returns
      * the connection in the same shape as the status endpoint. A business that
      * is already connected gets its existing connection back, with its status
@@ -127,25 +135,31 @@ export class StripeConnectClient {
      * A 403 with a message means 51Eat hasn't approved the business to sell
      * yet; nothing is opened on Stripe until it has.
      *
+     * @param {FiveOneEat.business.ConnectStripeConnectRequest} request
      * @param {StripeConnectClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.ConflictError}
-     * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
-     *     await client.business.stripeConnect.connect()
+     *     await client.business.stripeConnect.connect({
+     *         business: "business"
+     *     })
      */
     public connect(
+        request: FiveOneEat.business.ConnectStripeConnectRequest,
         requestOptions?: StripeConnectClient.RequestOptions,
     ): core.HttpResponsePromise<FiveOneEat.business.ConnectStripeConnectResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__connect(requestOptions));
+        return core.HttpResponsePromise.fromPromise(this.__connect(request, requestOptions));
     }
 
     private async __connect(
+        request: FiveOneEat.business.ConnectStripeConnectRequest,
         requestOptions?: StripeConnectClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.ConnectStripeConnectResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -157,7 +171,7 @@ export class StripeConnectClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/stripe-connect",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/stripe-connect`,
             ),
             method: "POST",
             headers: _headers,
@@ -181,8 +195,182 @@ export class StripeConnectClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
                     throw new FiveOneEat.ConflictError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/stripe-connect",
+        );
+    }
+
+    /**
+     * Deauthorizes the business's StripeConnection; the row stays as history.
+     * The Stripe account itself is not deleted. Connecting again opens a new
+     * account.
+     *
+     * @param {FiveOneEat.business.DisconnectStripeConnectRequest} request
+     * @param {StripeConnectClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.NotFoundError}
+     *
+     * @example
+     *     await client.business.stripeConnect.disconnect({
+     *         business: "business"
+     *     })
+     */
+    public disconnect(
+        request: FiveOneEat.business.DisconnectStripeConnectRequest,
+        requestOptions?: StripeConnectClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.business.DisconnectStripeConnectResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__disconnect(request, requestOptions));
+    }
+
+    private async __disconnect(
+        request: FiveOneEat.business.DisconnectStripeConnectRequest,
+        requestOptions?: StripeConnectClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.business.DisconnectStripeConnectResponse>> {
+        const { business } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/stripe-connect`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryParameters: requestOptions?.queryParams,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.business.DisconnectStripeConnectResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/businesses/{business}/stripe-connect",
+        );
+    }
+
+    /**
+     * The request body specifies which embedded components to enable on the
+     * session. Use `account_onboarding` during onboarding and any of the
+     * management components (payments, payouts, balances, documents,
+     * account_management, notification_banner, tax_settings, tax_registrations)
+     * after the connected account has submitted their details.
+     *
+     * @param {FiveOneEat.business.CreateAccountSessionRequest} request
+     * @param {StripeConnectClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
+     * @throws {@link FiveOneEat.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.business.stripeConnect.createAccountSession({
+     *         business: "business",
+     *         components: [{
+     *                 enabled: true
+     *             }]
+     *     })
+     */
+    public createAccountSession(
+        request: FiveOneEat.business.CreateAccountSessionRequest,
+        requestOptions?: StripeConnectClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.business.CreateAccountSessionStripeConnectResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__createAccountSession(request, requestOptions));
+    }
+
+    private async __createAccountSession(
+        request: FiveOneEat.business.CreateAccountSessionRequest,
+        requestOptions?: StripeConnectClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.business.CreateAccountSessionStripeConnectResponse>> {
+        const { business, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/stripe-connect/account-session`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryParameters: requestOptions?.queryParams,
+            requestType: "json",
+            body: _body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.business.CreateAccountSessionStripeConnectResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -197,14 +385,21 @@ export class StripeConnectClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/business/stripe-connect");
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/stripe-connect/account-session",
+        );
     }
 
     /**
-     * Deauthorizes the business's StripeConnection; the row stays as history.
-     * The Stripe account itself is not deleted. Connecting again opens a new
-     * account.
+     * Pulls the latest account data from Stripe and updates the local
+     * `stripe_connections` record. Provided as a belt-and-suspenders option
+     * alongside the `account.updated` webhook so mobile clients can guarantee
+     * freshness immediately after returning from an onboarding flow.
      *
+     * @param {FiveOneEat.business.RefreshStripeConnectRequest} request
      * @param {StripeConnectClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
@@ -212,17 +407,22 @@ export class StripeConnectClient {
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
-     *     await client.business.stripeConnect.disconnect()
+     *     await client.business.stripeConnect.refresh({
+     *         business: "business"
+     *     })
      */
-    public disconnect(
+    public refresh(
+        request: FiveOneEat.business.RefreshStripeConnectRequest,
         requestOptions?: StripeConnectClient.RequestOptions,
-    ): core.HttpResponsePromise<FiveOneEat.business.DisconnectStripeConnectResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__disconnect(requestOptions));
+    ): core.HttpResponsePromise<FiveOneEat.business.RefreshStripeConnectResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__refresh(request, requestOptions));
     }
 
-    private async __disconnect(
+    private async __refresh(
+        request: FiveOneEat.business.RefreshStripeConnectRequest,
         requestOptions?: StripeConnectClient.RequestOptions,
-    ): Promise<core.WithRawResponse<FiveOneEat.business.DisconnectStripeConnectResponse>> {
+    ): Promise<core.WithRawResponse<FiveOneEat.business.RefreshStripeConnectResponse>> {
+        const { business } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -234,9 +434,9 @@ export class StripeConnectClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                "business/stripe-connect",
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/stripe-connect/refresh`,
             ),
-            method: "DELETE",
+            method: "POST",
             headers: _headers,
             queryParameters: requestOptions?.queryParams,
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
@@ -247,7 +447,7 @@ export class StripeConnectClient {
         });
         if (_response.ok) {
             return {
-                data: _response.body as FiveOneEat.business.DisconnectStripeConnectResponse,
+                data: _response.body as FiveOneEat.business.RefreshStripeConnectResponse,
                 rawResponse: _response.rawResponse,
             };
         }
@@ -272,176 +472,11 @@ export class StripeConnectClient {
             }
         }
 
-        return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/business/stripe-connect");
-    }
-
-    /**
-     * The request body specifies which embedded components to enable on the
-     * session. Use `account_onboarding` during onboarding and any of the
-     * management components (payments, payouts, balances, documents,
-     * account_management, notification_banner, tax_settings, tax_registrations)
-     * after the connected account has submitted their details.
-     *
-     * @param {FiveOneEat.business.CreateAccountSessionRequest} request
-     * @param {StripeConnectClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link FiveOneEat.UnauthorizedError}
-     * @throws {@link FiveOneEat.ForbiddenError}
-     * @throws {@link FiveOneEat.UnprocessableEntityError}
-     *
-     * @example
-     *     await client.business.stripeConnect.createAccountSession({
-     *         components: [{
-     *                 enabled: true
-     *             }]
-     *     })
-     */
-    public createAccountSession(
-        request: FiveOneEat.business.CreateAccountSessionRequest,
-        requestOptions?: StripeConnectClient.RequestOptions,
-    ): core.HttpResponsePromise<FiveOneEat.business.CreateAccountSessionStripeConnectResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__createAccountSession(request, requestOptions));
-    }
-
-    private async __createAccountSession(
-        request: FiveOneEat.business.CreateAccountSessionRequest,
-        requestOptions?: StripeConnectClient.RequestOptions,
-    ): Promise<core.WithRawResponse<FiveOneEat.business.CreateAccountSessionStripeConnectResponse>> {
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.FiveOneEatEnvironment.Production,
-                "business/stripe-connect/account-session",
-            ),
-            method: "POST",
-            headers: _headers,
-            contentType: "application/json",
-            queryParameters: requestOptions?.queryParams,
-            requestType: "json",
-            body: request,
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return {
-                data: _response.body as FiveOneEat.business.CreateAccountSessionStripeConnectResponse,
-                rawResponse: _response.rawResponse,
-            };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 401:
-                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
-                case 403:
-                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
-                case 422:
-                    throw new FiveOneEat.UnprocessableEntityError(
-                        _response.error.body as unknown,
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.FiveOneEatError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
         return handleNonStatusCodeError(
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/stripe-connect/account-session",
-        );
-    }
-
-    /**
-     * Pulls the latest account data from Stripe and updates the local
-     * `stripe_connections` record. Provided as a belt-and-suspenders option
-     * alongside the `account.updated` webhook so mobile clients can guarantee
-     * freshness immediately after returning from an onboarding flow.
-     *
-     * @param {StripeConnectClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link FiveOneEat.UnauthorizedError}
-     * @throws {@link FiveOneEat.UnprocessableEntityError}
-     *
-     * @example
-     *     await client.business.stripeConnect.refresh()
-     */
-    public refresh(
-        requestOptions?: StripeConnectClient.RequestOptions,
-    ): core.HttpResponsePromise<FiveOneEat.business.RefreshStripeConnectResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__refresh(requestOptions));
-    }
-
-    private async __refresh(
-        requestOptions?: StripeConnectClient.RequestOptions,
-    ): Promise<core.WithRawResponse<FiveOneEat.business.RefreshStripeConnectResponse>> {
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            requestOptions?.headers,
-        );
-        const _response = await core.fetcher({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.FiveOneEatEnvironment.Production,
-                "business/stripe-connect/refresh",
-            ),
-            method: "POST",
-            headers: _headers,
-            queryParameters: requestOptions?.queryParams,
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return {
-                data: _response.body as FiveOneEat.business.RefreshStripeConnectResponse,
-                rawResponse: _response.rawResponse,
-            };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 401:
-                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
-                case 422:
-                    throw new FiveOneEat.UnprocessableEntityError(
-                        _response.error.body as unknown,
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.FiveOneEatError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "POST",
-            "/business/stripe-connect/refresh",
+            "/businesses/{business}/stripe-connect/refresh",
         );
     }
 }

@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         order: "order"
  *     }
  */
 export interface GetOrdersRequest {
+    /** The business ID */
+    business: string;
     /** The order ID */
     order: string;
 }

@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         q: "q"
  *     }
  */
 export interface SearchConversationsRequest {
+    /** The business ID */
+    business: string;
     q: string;
     page?: number | null;
     per_page?: number | null;

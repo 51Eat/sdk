@@ -9,4 +9,16 @@ export interface BusinessSummary {
     logo: string | null;
     logo_url: string | null;
     categories?: FiveOneEat.BusinessCategory[] | undefined;
+    /** This business's release flags (Laravel Pennant): Wholesale, and buyer subscriptions, which the business app hides while off. */
+    features: BusinessSummary.Features;
+}
+
+export namespace BusinessSummary {
+    /**
+     * This business's release flags (Laravel Pennant): Wholesale, and buyer subscriptions, which the business app hides while off.
+     */
+    export interface Features {
+        wholesale: boolean;
+        subscriptions: boolean;
+    }
 }

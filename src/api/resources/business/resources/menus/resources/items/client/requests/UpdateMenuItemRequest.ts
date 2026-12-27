@@ -3,6 +3,7 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         menu: "menu",
  *         item: "item",
  *         name: "name",
@@ -10,6 +11,8 @@
  *     }
  */
 export interface UpdateMenuItemRequest {
+    /** The business ID */
+    business: string;
     /** The menu ID */
     menu: string;
     item: string;

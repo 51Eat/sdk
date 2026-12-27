@@ -5,11 +5,14 @@ import type * as FiveOneEat from "../../../../../../../../index.js";
 /**
  * @example
  *     {
+ *         business: "business",
  *         location: "location",
  *         name: "name"
  *     }
  */
 export interface UpdateLocationsRequest extends FiveOneEat.UpdateLocationRequest {
+    /** The business ID */
+    business: string;
     /** The location ID */
     location: string;
     /** Required for an extra store or a stand. */

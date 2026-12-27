@@ -3,11 +3,14 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         menu: "menu",
  *         group: "group"
  *     }
  */
 export interface GetGroupsRequest {
+    /** The business ID */
+    business: string;
     /** The menu ID */
     menu: string;
     /** The group ID */

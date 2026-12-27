@@ -6,10 +6,13 @@ import type * as core from "../../../../../../../core/index.js";
  * @example
  *     {
  *         image: fs.createReadStream("/path/to/your/file"),
+ *         business: "business",
  *         event: "event"
  *     }
  */
 export interface UploadEventImageRequest {
+    /** The business ID */
+    business: string;
     /** The event ID */
     event: string;
     /** Maximum file size: 10240 kilobytes. */

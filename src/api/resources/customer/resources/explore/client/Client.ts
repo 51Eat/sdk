@@ -18,7 +18,7 @@ export declare namespace ExploreClient {
 export class ExploreClient {
     protected readonly _options: NormalizedClientOptions<ExploreClient.Options>;
 
-    constructor(options: ExploreClient.Options = {}) {
+    constructor(options: ExploreClient.Options) {
         this._options = normalizeClientOptions(options);
     }
 

@@ -3,11 +3,14 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         location: "location",
  *         active: true
  *     }
  */
 export interface SetLocationActiveRequest {
+    /** The business ID */
+    business: string;
     /** The location ID */
     location: string;
     active: boolean;

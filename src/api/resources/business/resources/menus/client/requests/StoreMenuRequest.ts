@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         name: "name"
  *     }
  */
 export interface StoreMenuRequest {
+    /** The business ID */
+    business: string;
     name: string;
     description?: string | null;
     /** Where the menu is served: null for every location, or some of the business's stores and stands. */

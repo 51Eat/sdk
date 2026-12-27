@@ -5,6 +5,7 @@ import type * as FiveOneEat from "../../../../../../../../index.js";
 /**
  * @example
  *     {
+ *         business: "business",
  *         product: "product",
  *         variant: "variant",
  *         name: "name",
@@ -14,6 +15,8 @@ import type * as FiveOneEat from "../../../../../../../../index.js";
  *     }
  */
 export interface UpdateVariantRequest {
+    /** The business ID */
+    business: string;
     /** The product ID */
     product: string;
     /** The variant ID */

@@ -21,7 +21,7 @@ export declare namespace CommentsClient {
 export class CommentsClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<CommentsClient.Options>;
 
-    constructor(options: CommentsClient.Options = {}) {
+    constructor(options: CommentsClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
     }
 
@@ -36,6 +36,7 @@ export class CommentsClient {
      *
      * @example
      *     await client.business.bulletins.comments.list({
+     *         business: "business",
      *         bulletin: "bulletin"
      *     })
      */
@@ -50,7 +51,7 @@ export class CommentsClient {
         request: FiveOneEat.business.bulletins.ListCommentsRequest,
         requestOptions?: CommentsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.bulletins.ListCommentsResponse>> {
-        const { bulletin, page, per_page: perPage } = request;
+        const { business, bulletin, page, per_page: perPage } = request;
         const _queryParams: Record<string, unknown> = {
             page,
             per_page: perPage,
@@ -66,7 +67,7 @@ export class CommentsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/bulletins/${core.url.encodePathParam(bulletin)}/comments`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/bulletins/${core.url.encodePathParam(bulletin)}/comments`,
             ),
             method: "GET",
             headers: _headers,
@@ -115,7 +116,7 @@ export class CommentsClient {
             _response.error,
             _response.rawResponse,
             "GET",
-            "/business/bulletins/{bulletin}/comments",
+            "/businesses/{business}/bulletins/{bulletin}/comments",
         );
     }
 
@@ -134,6 +135,7 @@ export class CommentsClient {
      *
      * @example
      *     await client.business.bulletins.comments.create({
+     *         business: "business",
      *         bulletin: "bulletin",
      *         body: "body"
      *     })
@@ -149,7 +151,7 @@ export class CommentsClient {
         request: FiveOneEat.business.bulletins.StoreBulletinCommentRequest,
         requestOptions?: CommentsClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.business.bulletins.CreateCommentsResponse>> {
-        const { bulletin, ..._body } = request;
+        const { business, bulletin, ..._body } = request;
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -161,7 +163,7 @@ export class CommentsClient {
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)) ??
                     environments.FiveOneEatEnvironment.Production,
-                `business/bulletins/${core.url.encodePathParam(bulletin)}/comments`,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/bulletins/${core.url.encodePathParam(bulletin)}/comments`,
             ),
             method: "POST",
             headers: _headers,
@@ -210,7 +212,7 @@ export class CommentsClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/business/bulletins/{bulletin}/comments",
+            "/businesses/{business}/bulletins/{bulletin}/comments",
         );
     }
 }

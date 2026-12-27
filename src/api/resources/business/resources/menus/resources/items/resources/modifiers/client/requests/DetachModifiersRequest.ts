@@ -3,11 +3,14 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         menuItem: "menuItem",
  *         modifier: "modifier"
  *     }
  */
 export interface DetachModifiersRequest {
+    /** The business ID */
+    business: string;
     /** The menu item ID */
     menuItem: string;
     /** The modifier ID */

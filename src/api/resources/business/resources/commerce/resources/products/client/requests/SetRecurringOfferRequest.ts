@@ -3,6 +3,7 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         product: "product",
  *         frequencies: [1],
  *         cutoff_hours: 1,
@@ -10,6 +11,8 @@
  *     }
  */
 export interface SetRecurringOfferRequest {
+    /** The business ID */
+    business: string;
     /** The product ID */
     product: string;
     /** How often buyers may subscribe, in weeks: any of 1, 2 and 4. */

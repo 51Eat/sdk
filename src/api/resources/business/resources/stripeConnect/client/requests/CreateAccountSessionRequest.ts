@@ -3,12 +3,15 @@
 /**
  * @example
  *     {
+ *         business: "business",
  *         components: [{
  *                 enabled: true
  *             }]
  *     }
  */
 export interface CreateAccountSessionRequest {
+    /** The business ID */
+    business: string;
     components: CreateAccountSessionRequest.Components.Item[];
 }
 
