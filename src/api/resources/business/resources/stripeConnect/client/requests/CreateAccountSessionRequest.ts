@@ -4,8 +4,7 @@
  * @example
  *     {
  *         components: [{
- *                 enabled: true,
- *                 features: ["features"]
+ *                 enabled: true
  *             }]
  *     }
  */
@@ -19,7 +18,7 @@ export namespace CreateAccountSessionRequest {
     export namespace Components {
         export interface Item {
             enabled: boolean;
-            features: string[];
+            features?: string[] | undefined;
         }
     }
 }

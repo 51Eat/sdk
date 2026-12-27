@@ -260,7 +260,7 @@ export namespace BuyerOrder {
             /** The unit's words, such as "2 dozen"; the same as `quantity` for items sold each. */
             quantity_label: string;
             unit_price_cents: number;
-            price_suffix: Item.PriceSuffix;
+            price_suffix: string;
             /** A decimal string without trailing zeros, such as "2" or "1.5". */
             quantity: string;
             /** How much of the line was handed over, and how much was cancelled. */
@@ -288,8 +288,6 @@ export namespace BuyerOrder {
                 srcset: string | null;
                 alt_text: string;
             }
-
-            export type PriceSuffix = string | "each";
         }
     }
 
@@ -310,10 +308,23 @@ export namespace BuyerOrder {
 
     export namespace Payments {
         export interface Item {
-            status: string;
+            status: Item.Status;
             amount_cents: number;
             refunded_cents: number;
             paid_at: string | null;
+        }
+
+        export namespace Item {
+            export const Status = {
+                Pending: "pending",
+                Paid: "paid",
+                Failed: "failed",
+                Refunded: "refunded",
+                PartiallyRefunded: "partially_refunded",
+                Canceled: "canceled",
+                Scheduled: "scheduled",
+            } as const;
+            export type Status = (typeof Status)[keyof typeof Status];
         }
     }
 }

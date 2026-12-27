@@ -3,10 +3,13 @@
 /**
  * @example
  *     {
- *         business: "katzs-deli"
+ *         business: "katzs-deli",
+ *         location: "kinderhook"
  *     }
  */
 export interface ProfileBusinessesRequest {
     /** The business handle */
     business: string;
+    /** Open the page at this store or stand, by its slug or ID. Ignored unless it names a listed location. */
+    location?: string;
 }

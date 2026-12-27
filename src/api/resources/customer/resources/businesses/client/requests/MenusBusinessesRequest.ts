@@ -11,4 +11,5 @@ export interface MenusBusinessesRequest {
     business: string;
     page?: number | null;
     per_page?: number | null;
+    location?: string | null;
 }

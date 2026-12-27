@@ -98,6 +98,27 @@ describe("CatalogClient", () => {
         }).rejects.toThrow(FiveOneEat.NotFoundError);
     });
 
+    test("listLocations (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/customer/businesses/business/locations")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.customer.catalog.listLocations({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
+    });
+
     test("listProducts (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
@@ -125,7 +146,7 @@ describe("CatalogClient", () => {
                     certifications: [{ id: 1, name: "name", slug: "slug" }],
                     business: { id: "id", handle: "handle", name: "name" },
                     category: { id: "id", name: "name", slug: "slug" },
-                    images: [{ id: "id", url: "url", srcset: "srcset", width: null, height: null, alt_text: null }],
+                    images: [{ id: "id", url: null, srcset: null, width: null, height: null, alt_text: null }],
                     price_range: { min_cents: 1, max_cents: 1, currency: "USD" },
                     variants: [
                         {
@@ -133,7 +154,7 @@ describe("CatalogClient", () => {
                             name: null,
                             sku: null,
                             is_default: true,
-                            unit: { key: "key", singular: "singular", plural: "plural", price_suffix: "each" },
+                            unit: { key: "each", singular: "half-dozen", plural: "each", price_suffix: "price_suffix" },
                             quantity_step: "quantity_step",
                             price: {
                                 unit_price_cents: null,
@@ -220,6 +241,27 @@ describe("CatalogClient", () => {
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
 
+    test("listProducts (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/customer/businesses/business/catalog/products")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.customer.catalog.listProducts({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
+    });
+
     test("getProduct (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
@@ -246,7 +288,7 @@ describe("CatalogClient", () => {
                 certifications: [{ id: 1, name: "name", slug: "slug" }],
                 business: { id: "id", handle: "handle", name: "name" },
                 category: { id: "id", name: "name", slug: "slug" },
-                images: [{ id: "id", url: "url", srcset: "srcset", width: null, height: null, alt_text: null }],
+                images: [{ id: "id", url: null, srcset: null, width: null, height: null, alt_text: null }],
                 price_range: { min_cents: 1, max_cents: 1, currency: "USD" },
                 variants: [
                     {
@@ -254,7 +296,7 @@ describe("CatalogClient", () => {
                         name: null,
                         sku: null,
                         is_default: true,
-                        unit: { key: "key", singular: "singular", plural: "plural", price_suffix: "each" },
+                        unit: { key: "each", singular: "half-dozen", plural: "each", price_suffix: "price_suffix" },
                         quantity_step: "quantity_step",
                         price: {
                             unit_price_cents: null,
@@ -332,6 +374,28 @@ describe("CatalogClient", () => {
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
 
+    test("getProduct (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/customer/businesses/business/catalog/products/product")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.customer.catalog.getProduct({
+                business: "business",
+                product: "product",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
+    });
+
     test("listCategories (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
@@ -394,6 +458,27 @@ describe("CatalogClient", () => {
                 business: "business",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
+
+    test("listCategories (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/customer/businesses/business/catalog/categories")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.customer.catalog.listCategories({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
     });
 
     test("listPickupSlots (1)", async () => {
@@ -468,5 +553,26 @@ describe("CatalogClient", () => {
                 location: "location",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
+
+    test("listPickupSlots (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/customer/locations/location/pickup-slots")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.customer.catalog.listPickupSlots({
+                location: "location",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
     });
 });

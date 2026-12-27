@@ -35,6 +35,7 @@ export class AuthClient {
      * @param {AuthClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.customer.auth.register({
@@ -90,6 +91,8 @@ export class AuthClient {
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -109,6 +112,7 @@ export class AuthClient {
      * @param {AuthClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.customer.auth.login({
@@ -162,6 +166,8 @@ export class AuthClient {
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,

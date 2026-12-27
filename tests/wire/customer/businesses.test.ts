@@ -74,6 +74,35 @@ describe("BusinessesClient", () => {
                 ],
                 cuisines: [{ id: "id", name: "name", slug: "slug" }],
                 certifications: [{ id: 1, name: "name", slug: "slug", icon: null }],
+                locations: [
+                    {
+                        id: "id",
+                        kind: "store",
+                        is_main: true,
+                        slug: null,
+                        name: "name",
+                        business: { id: "id", handle: "handle", name: "name" },
+                        address: { line1: null, city: null, state: null, zipcode: null, country: null },
+                        latitude: null,
+                        longitude: null,
+                        phone: null,
+                        timezone: "timezone",
+                        always_open: true,
+                        opening_hours: null,
+                        offers: { pickup: true, in_person: true },
+                        schedule: {
+                            state: "open",
+                            reason: null,
+                            closes_at: null,
+                            next_open_at: null,
+                            today: [{ opens_at: "opens_at", closes_at: "closes_at" }],
+                        },
+                        url: "url",
+                        has: { products: true, menus: true },
+                        updated_at: null,
+                    },
+                ],
+                selected_location: { id: "id", reason: "link" },
                 temporary_locations: [
                     {
                         id: "id",
@@ -105,6 +134,7 @@ describe("BusinessesClient", () => {
 
         const response = await client.customer.businesses.profile({
             business: "katzs-deli",
+            location: "kinderhook",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -120,6 +150,7 @@ describe("BusinessesClient", () => {
                         id: "id",
                         name: "name",
                         description: null,
+                        location_ids: null,
                         groups: [
                             {
                                 id: "id",

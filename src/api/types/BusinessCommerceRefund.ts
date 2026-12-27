@@ -3,10 +3,10 @@
 export interface BusinessCommerceRefund {
     id: string;
     /** `succeeded`, or `pending` while Stripe's answer is awaited. A failed refund is an error, not a refund. */
-    status: string;
+    status: BusinessCommerceRefund.Status;
     /** Everything that went back to the card. */
     amount_cents: number;
-    reason_code: string | null;
+    reason_code: BusinessCommerceRefund.ReasonCode | null;
     /** The business's own words. */
     note: string | null;
     /** Whether 51Eat's fee share on these lines went back too. */
@@ -19,6 +19,30 @@ export interface BusinessCommerceRefund {
 }
 
 export namespace BusinessCommerceRefund {
+    /** `succeeded`, or `pending` while Stripe's answer is awaited. A failed refund is an error, not a refund. */
+    export const Status = {
+        Pending: "pending",
+        Succeeded: "succeeded",
+        Failed: "failed",
+    } as const;
+    export type Status = (typeof Status)[keyof typeof Status];
+    export const ReasonCode = {
+        Oversell: "oversell",
+        BusinessCancelled: "business_cancelled",
+        Unavailable: "unavailable",
+        PlatformError: "platform_error",
+        SubscriptionCancelled: "subscription_cancelled",
+        ChangedMind: "changed_mind",
+        NoShow: "no_show",
+        DisputeLost: "dispute_lost",
+        Dashboard: "dashboard",
+        Other: "other",
+        OrganizerRefund: "organizer_refund",
+        DidNotAttend: "did_not_attend",
+        EventChanged: "event_changed",
+        EventCancelled: "event_cancelled",
+    } as const;
+    export type ReasonCode = (typeof ReasonCode)[keyof typeof ReasonCode];
     export type Lines = Lines.Item[];
 
     export namespace Lines {

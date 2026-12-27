@@ -11,6 +11,8 @@ export interface UpdateEventRequest {
     event: string;
     title?: string;
     description?: string | null;
+    /** One of the business's stores or stands; null for somewhere else, and the main store saves as the business. */
+    held_at_location_id?: string | null;
     location?: string | null;
     venue_address?: string | null;
     venue_city?: string | null;

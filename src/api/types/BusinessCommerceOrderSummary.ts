@@ -83,7 +83,6 @@ export namespace BusinessCommerceOrderSummary {
         id: string;
         title: string;
         starts_at: string;
-        /** When the event was cancelled; its orders are being refunded in full. Null while it's on. */
         cancelled_at: string | null;
     }
 

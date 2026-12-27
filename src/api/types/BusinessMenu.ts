@@ -6,6 +6,8 @@ export interface BusinessMenu {
     id: string;
     name: string;
     description: string | null;
+    /** The stores and stands it's served at; null when served at every location, including ones added later. */
+    location_ids: string[] | null;
     created_at: string | null;
     groups?: FiveOneEat.BusinessMenuGroup[] | undefined;
 }

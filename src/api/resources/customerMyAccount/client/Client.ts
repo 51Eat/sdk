@@ -89,4 +89,146 @@ export class CustomerMyAccountClient {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/customer/upcoming");
     }
+
+    /**
+     * The optional emails the reader can turn off, and whether they get each. Receipts and account email always send, so they aren't listed.
+     *
+     * @param {CustomerMyAccountClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     *
+     * @example
+     *     await client.customerMyAccount.listMyEmailPreferences()
+     */
+    public listMyEmailPreferences(
+        requestOptions?: CustomerMyAccountClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.ListMyEmailPreferencesResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__listMyEmailPreferences(requestOptions));
+    }
+
+    private async __listMyEmailPreferences(
+        requestOptions?: CustomerMyAccountClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.ListMyEmailPreferencesResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                "customer/email-preferences",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryParameters: requestOptions?.queryParams,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.ListMyEmailPreferencesResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/customer/email-preferences");
+    }
+
+    /**
+     * Send `preferences` keyed by `key`, such as `{"preferences": {"community_digest": false}}`. Lists left out stay as they are. Answers the full list.
+     *
+     * @param {FiveOneEat.UpdateEmailPreferencesRequest} request
+     * @param {CustomerMyAccountClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.customerMyAccount.updateMyEmailPreferences({
+     *         preferences: [true]
+     *     })
+     */
+    public updateMyEmailPreferences(
+        request: FiveOneEat.UpdateEmailPreferencesRequest,
+        requestOptions?: CustomerMyAccountClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.UpdateMyEmailPreferencesResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__updateMyEmailPreferences(request, requestOptions));
+    }
+
+    private async __updateMyEmailPreferences(
+        request: FiveOneEat.UpdateEmailPreferencesRequest,
+        requestOptions?: CustomerMyAccountClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.UpdateMyEmailPreferencesResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                "customer/email-preferences",
+            ),
+            method: "PUT",
+            headers: _headers,
+            contentType: "application/json",
+            queryParameters: requestOptions?.queryParams,
+            requestType: "json",
+            body: request,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.UpdateMyEmailPreferencesResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new FiveOneEat.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PUT", "/customer/email-preferences");
+    }
 }

@@ -3,7 +3,7 @@
 export interface SubscriptionCycle {
     id: string;
     /** `scheduled`, `charging`, `awaiting_buyer`, `ordered` (charged, an order to pick up), `skipped` or `failed` (not charged: the payment failed). */
-    status: string;
+    status: SubscriptionCycle.Status;
     /** The pickup, as an ISO 8601 time in UTC. */
     pickup_at: string;
     /** When it's charged, the seller's cutoff, as an ISO 8601 time in UTC. */
@@ -16,4 +16,17 @@ export interface SubscriptionCycle {
     order_id: string | null;
     /** The page that takes the buyer's payment when their bank asked them to confirm it; null otherwise. */
     pay_url: string | null;
+}
+
+export namespace SubscriptionCycle {
+    /** `scheduled`, `charging`, `awaiting_buyer`, `ordered` (charged, an order to pick up), `skipped` or `failed` (not charged: the payment failed). */
+    export const Status = {
+        Scheduled: "scheduled",
+        Charging: "charging",
+        AwaitingBuyer: "awaiting_buyer",
+        Ordered: "ordered",
+        Skipped: "skipped",
+        Failed: "failed",
+    } as const;
+    export type Status = (typeof Status)[keyof typeof Status];
 }

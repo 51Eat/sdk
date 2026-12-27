@@ -4,6 +4,7 @@ import type { BaseClientOptions, BaseRequestOptions } from "../../../../../../Ba
 import { type NormalizedClientOptions, normalizeClientOptions } from "../../../../../../BaseClient.js";
 import { mergeHeaders } from "../../../../../../core/headers.js";
 import * as core from "../../../../../../core/index.js";
+import { toJson } from "../../../../../../core/json.js";
 import * as environments from "../../../../../../environments.js";
 import { handleNonStatusCodeError } from "../../../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../../../errors/index.js";
@@ -35,6 +36,7 @@ export class CatalogClient {
      * @param {CatalogClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.NotFoundError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.customer.catalog.listLocations({
@@ -81,6 +83,8 @@ export class CatalogClient {
             switch (_response.error.statusCode) {
                 case 404:
                     throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -111,6 +115,7 @@ export class CatalogClient {
      *
      * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.customer.catalog.listProducts({
@@ -133,7 +138,7 @@ export class CatalogClient {
             location,
             channel: channel !== undefined ? channel : undefined,
             category,
-            "ids[]": idsArray,
+            "ids[]": idsArray !== undefined ? toJson(idsArray) : undefined,
             page,
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
@@ -174,6 +179,8 @@ export class CatalogClient {
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -200,6 +207,7 @@ export class CatalogClient {
      *
      * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.customer.catalog.getProduct({
@@ -261,6 +269,8 @@ export class CatalogClient {
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -287,6 +297,7 @@ export class CatalogClient {
      *
      * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.customer.catalog.listCategories({
@@ -347,6 +358,8 @@ export class CatalogClient {
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -377,6 +390,7 @@ export class CatalogClient {
      *
      * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.customer.catalog.listPickupSlots({
@@ -434,6 +448,8 @@ export class CatalogClient {
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,

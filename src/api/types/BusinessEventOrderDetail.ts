@@ -52,7 +52,7 @@ export namespace BusinessEventOrderDetail {
         | {
               id: string;
               ticket_number: string;
-              status: string;
+              status: "valid" | "used" | "cancelled" | "refunded";
               used_at: string | null;
               order_item_id: string | null;
               price_cents: number;
@@ -65,12 +65,12 @@ export namespace BusinessEventOrderDetail {
         | {
               id: string;
               ticket_number: string;
-              status: string;
+              status: "valid" | "used" | "cancelled" | "refunded";
               used_at: string | null;
               ticket_type: {
                   id: string;
                   name: string;
-                  price: string;
+                  price: number | null;
               } | null;
           }[];
 

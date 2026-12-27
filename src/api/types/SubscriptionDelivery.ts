@@ -6,7 +6,7 @@ export interface SubscriptionDelivery {
     id: string;
     subscription_id: string;
     /** `scheduled`, `charging`, `awaiting_buyer`, `ordered`, `skipped` or `failed`. */
-    status: string;
+    status: SubscriptionDelivery.Status;
     /** Whether the buyer can pay it now: waiting for them, before its last time, with a quote that has no blocker. */
     payable: boolean;
     business_name: string;
@@ -24,6 +24,16 @@ export interface SubscriptionDelivery {
 }
 
 export namespace SubscriptionDelivery {
+    /** `scheduled`, `charging`, `awaiting_buyer`, `ordered`, `skipped` or `failed`. */
+    export const Status = {
+        Scheduled: "scheduled",
+        Charging: "charging",
+        AwaitingBuyer: "awaiting_buyer",
+        Ordered: "ordered",
+        Skipped: "skipped",
+        Failed: "failed",
+    } as const;
+    export type Status = (typeof Status)[keyof typeof Status];
     /** The store's IANA timezone, for showing the times. */
     export const Timezone = {
         AmericaNewYork: "America/New_York",

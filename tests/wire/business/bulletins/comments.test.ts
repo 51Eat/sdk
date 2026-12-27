@@ -11,15 +11,7 @@ describe("CommentsClient", () => {
 
         const rawResponseBody = {
             data: {
-                comments: [
-                    {
-                        id: "id",
-                        parent_id: "parent_id",
-                        body: "body",
-                        user: { id: "id", name: "name" },
-                        created_at: "created_at",
-                    },
-                ],
+                comments: [{ id: "id", parent_id: "parent_id", body: "body", user: null, created_at: "created_at" }],
                 pagination: { current_page: 1, per_page: 1, total: 1, has_more: true },
             },
         };
@@ -251,5 +243,28 @@ describe("CommentsClient", () => {
                 body: "body",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
+
+    test("create (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({ maxRetries: 0, token: "test", environment: server.baseUrl });
+        const rawRequestBody = { body: "body" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/business/bulletins/bulletin/comments")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.bulletins.comments.create({
+                bulletin: "bulletin",
+                body: "body",
+            });
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
     });
 });

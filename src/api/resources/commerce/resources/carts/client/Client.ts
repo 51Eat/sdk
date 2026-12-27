@@ -49,6 +49,7 @@ export class CartsClient {
      * @param {CartsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.commerce.carts.open({
@@ -101,6 +102,8 @@ export class CartsClient {
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -124,6 +127,7 @@ export class CartsClient {
      *
      * @throws {@link FiveOneEat.ForbiddenError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.commerce.carts.getCurrent({
@@ -179,6 +183,8 @@ export class CartsClient {
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -205,6 +211,7 @@ export class CartsClient {
      *
      * @throws {@link FiveOneEat.ForbiddenError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.commerce.carts.updateCurrent({
@@ -263,6 +270,8 @@ export class CartsClient {
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -287,6 +296,7 @@ export class CartsClient {
      *
      * @throws {@link FiveOneEat.ForbiddenError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.commerce.carts.listPickupSlots({
@@ -348,6 +358,8 @@ export class CartsClient {
                         _response.error.body as unknown,
                         _response.rawResponse,
                     );
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,

@@ -6,6 +6,10 @@ export interface BusinessLocationDetails {
     /** The store at the business's own address. */
     is_main: boolean;
     name: string;
+    /** What the location's link names it by; null only for a store made before slugs, whose link uses its ID. */
+    slug: string | null;
+    /** The business page opened at this location, to share: `https://51eat.co/business/{handle}?location={slug}`. */
+    public_url: string;
     /** Null for the main store, which reads the business's address. */
     address: string | null;
     city: string | null;

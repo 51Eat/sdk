@@ -292,8 +292,7 @@ export class StripeConnectClient {
      * @example
      *     await client.business.stripeConnect.createAccountSession({
      *         components: [{
-     *                 enabled: true,
-     *                 features: ["features"]
+     *                 enabled: true
      *             }]
      *     })
      */

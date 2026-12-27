@@ -9,6 +9,11 @@ export interface BusinessEvent {
     description: string | null;
     starts_at: string;
     ends_at: string;
+    /**
+     * The store or stand it's held at, other than the main store. Null for the main store (no `location` and
+     * no `venue_address`) and for somewhere else. Saving `location` or a `venue_*` field without it clears it.
+     */
+    held_at_location_id: string | null;
     location: string | null;
     venue_address: string | null;
     venue_city: string | null;
@@ -42,7 +47,7 @@ export interface BusinessEvent {
      */
     can_cancel: boolean;
     sort_order: number;
-    image?: string | undefined;
+    image?: (string | null) | undefined;
     ticket_types?: FiveOneEat.BusinessEventTicketType[] | undefined;
     rsvps_count?: number | undefined;
     attendees_count?: number | undefined;

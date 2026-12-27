@@ -36,7 +36,7 @@ export namespace ExploreTemporaryLocation {
         id: string;
         name: string;
         handle: string;
-        logo: string;
+        logo: string | null;
         categories: FiveOneEat.BusinessCategory[];
     }
 }

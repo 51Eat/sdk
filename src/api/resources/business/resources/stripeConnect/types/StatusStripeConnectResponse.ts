@@ -11,6 +11,6 @@ export namespace StatusStripeConnectResponse {
     export interface Meta {
         publishable_key: string;
         onboarding_required: boolean;
-        requires_action: string;
+        requires_action: boolean;
     }
 }

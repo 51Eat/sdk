@@ -48,6 +48,21 @@ export interface CustomerBusinessProfile {
     categories?: FiveOneEat.BusinessCategory[] | undefined;
     cuisines?: CustomerBusinessProfile.Cuisines.Item[] | undefined;
     certifications?: CustomerBusinessProfile.Certifications.Item[] | undefined;
+    /**
+     * The stores and stands a buyer can visit, main store first, then by name. Pop-ups stay in
+     * `temporary_locations`. Empty for a business with no listed location, such as an unclaimed
+     * listing. A business page with two or more shows a location switcher. Sent by the profile
+     * endpoint only.
+     */
+    locations?: FiveOneEat.ProfileLocation[] | undefined;
+    /**
+     * The location the page opens on, and why: `link` when `?location=` named a listed one,
+     * `main_open` for the open main store, `first_open` for the first open location, else `main`.
+     * Computed without knowing where the viewer is; a client that already has the viewer's position
+     * may switch to the nearest open location itself. Null with no locations. Sent by the profile
+     * endpoint only.
+     */
+    selected_location?: (CustomerBusinessProfile.SelectedLocation | null) | undefined;
     temporary_locations?: FiveOneEat.CustomerTemporaryLocation[] | undefined;
 }
 
@@ -126,5 +141,27 @@ export namespace CustomerBusinessProfile {
             slug: string;
             icon: string | null;
         }
+    }
+
+    /**
+     * The location the page opens on, and why: `link` when `?location=` named a listed one,
+     * `main_open` for the open main store, `first_open` for the first open location, else `main`.
+     * Computed without knowing where the viewer is; a client that already has the viewer's position
+     * may switch to the nearest open location itself. Null with no locations. Sent by the profile
+     * endpoint only.
+     */
+    export interface SelectedLocation {
+        id: string;
+        reason: SelectedLocation.Reason;
+    }
+
+    export namespace SelectedLocation {
+        export const Reason = {
+            Link: "link",
+            MainOpen: "main_open",
+            FirstOpen: "first_open",
+            Main: "main",
+        } as const;
+        export type Reason = (typeof Reason)[keyof typeof Reason];
     }
 }

@@ -1,5 +1,78 @@
 # Changelog
 
+## 5.0.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at [`c7458a78`](https://github.com/51Eat/web/commit/c7458a789a295cc926a79befec321652ee82e21e) (after 51Eat/web#718), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 `d2c22b90`...).
+
+This is a major version because of the type-level breaks below. Web's `api.json` had fallen behind its own code, so 4.1.0 never typed several shapes production already sends. **No response changes at runtime for the breaks**: an app on 4.x already receives these shapes, so the breaks are only where the old types disagreed with production. No method, parameter, request type or package export of 4.1.0 was removed or renamed. A Scramble update had dropped the editorial body's Bard node unions and a few nullable address and tax code types from `api.json`; 51Eat/web#718 restored them before this generation, so those types read as they did in 4.1.0.
+
+### Upgrade from 4.x
+
+Start here. Each item names the type, what to read instead, and the methods that return it.
+
+**Product orders (business app).** `OrderResource` follows the order rebuild that production already runs (51EAT-331):
+
+| 4.x field | Read instead |
+| --- | --- |
+| `status` | `state` (`"pending" \| "open" \| "completed" \| "cancelled" \| "no_show"`) for where the order is, and `payment_status` (`"awaiting" \| "not_required" \| "paid" \| "failed" \| "partially_refunded" \| "refunded" \| "disputed"`) for its money |
+| `pickup_date` and `pickup_time` | `pickup_at` (`string \| null`, ISO 8601 UTC): the pickup slot's start |
+| `fulfilled_at` | `completed_at` (`string \| null`): when everything was handed over |
+| `refunded_at` | `payment_status` is `"refunded"` or `"partially_refunded"`; the time is on `transaction.refunded_at` |
+
+- The list filter `status` on `business.productOrders.list` is gone. Filter by `payment_status` instead (`ListProductOrdersRequest.payment_status`).
+- `shipments` is an array of shipment objects (`id`, `status`, `tracking_number`, `tracking_url`, `label_url`, `carrier`, `service`, `shipped_at`, `items`), no longer `string | string[]`.
+- `created_at`, `updated_at`, `fulfillment_method`, `notes`, `transaction.payment_completed_at` and `transaction.refunded_at` can be `null`.
+- Methods: `business.productOrders.list`, `.get`, `.fulfill`, `.markPickedUp`, `.addTracking`, `.purchaseLabel` and `.refund`.
+
+**Tickets.**
+- `BusinessEventTicketType.remaining_quantity` is a `number` (was `string`). Methods: `business.events.ticketTypes.list`, `.get`, `.create` and `.update`.
+- `BusinessEventOrderDetail.tickets[].price` is `number | null` in dollars (was `string`), and `tickets[].status` is `"valid" | "used" | "cancelled" | "refunded"`. Methods: `business.events.orders.get`.
+
+**New nullables.** Each of these was typed non-null and can be `null`. Check for `null` before using it:
+- `Image.url` and `Image.srcset`, wherever an `Image` appears, and `CatalogProduct.images[].url` and `.srcset` (`customer.catalog.listProducts`, `.getProduct`).
+- `BusinessEvent.image` (`business.events.*`) and `CustomerEvent.user_rsvp_status` (`customer.businesses.events.list`).
+- `BusinessBulletin.image` (`business.bulletins.*`), and the comment author `user` on `BusinessBulletinComment` (`business.bulletins.comments.create`) and `CustomerComment` (`customer.businesses.bulletins.comments.create`), which is null once the author's account is deleted.
+- `BusinessMenuItem.image.url` (`business.menus.items.*`).
+- `ExploreTemporaryLocation.business.logo` (`customer.explore.businesses`).
+- The `OrderResource` fields listed above.
+
+**New enums.** These were `string` and are now unions of literals. Reading them is unaffected. An assignment from a plain `string`, or a value built by hand such as a test fixture, needs a listed literal:
+- `BusinessCommerceRefund.status` and `.reason_code` (`business.commerce.orders.refund`, `business.events.orders.refund`).
+- `BusinessCommerceOrder.events[].type` and `.source`, and `.payments[].status` (`business.commerce.orders.*`), and `BuyerOrder.payments[].status` (`commerce.orders.*`, `customer.productOrders.*`).
+- `PayResult.order.state` and `.payment_status` (`commerce.checkout.pay`, `.settlePayment`, `commerce.subscriptionDeliveries.pay`).
+- `SubscriptionCycle.status` (`customer.subscriptions.skipDelivery`) and `SubscriptionDelivery.status` (`commerce.subscriptionDeliveries.get`).
+- Units: `BusinessCommerceStockLevel.unit` (`business.commerce.stock.*`), `VariantResource.unit` (`business.commerce.variants.*`), and `unit.key`, `.singular` and `.plural` on `Cart.lines[]` (`commerce.carts.*`) and `CatalogProduct.variants[]` (`customer.catalog.*`). The `singular` and `plural` unions are wider than the values the server sends.
+- `CatalogProduct.variants[].price.source` (`"base" | "subscription" | null`).
+
+**New required fields on response types.** A value built by hand, such as a test fixture, needs them: `CustomerUser.username` (`string | null`) and `CustomerUser.features.communities` (`boolean`), so also on `CustomerLoginResponse` and `customer.auth.me`.
+
+**Requests that got looser.** Callers are unaffected. `UpdateCartRequest.buyer`'s `email`, `name` and `phone` are each optional, and `CreateAccountSessionRequest.components[].features` is optional.
+
+### Added: needs a web release before an app may call it
+
+Location pages A1 and A2 (51Eat/web#714 and #716). They are on web `staging` only. Production ignores the new parameters and leaves out the new fields, so an app that depends on them must wait for the web release that ships location pages, and must treat each field as possibly missing until then.
+
+- `customer.businesses.profile` takes `location` (a slug or ID) and returns `locations` (`ProfileLocation[]`: each listed store and stand, main store first, with its address, phone, opening hours, `schedule`, `url` and `has`) and `selected_location` (`{ id, reason }`, `reason` `"link" | "main_open" | "first_open" | "main"`).
+- `customer.businesses.menus` takes `location` and returns only the menus served there. `CustomerMenu.location_ids` (`string[] | null`, null for every location).
+- `customer.businesses.events.list` takes `location` and returns the events held there plus those held elsewhere. `CustomerEvent.held_at_location_id` and `CustomerEventDetail.held_at_location_id` (`string | null`).
+- `customer.explore.businesses`: `ExplorePlace.slug` and `ExploreBusiness.main_location_slug` (set only when the business has more than one listed location).
+- Business API:
+  - `business.menus.create` and `.update` take `location_ids` (`string[] | null`; leave it out on update to keep the current choice). `BusinessMenu.location_ids`.
+  - `business.events.create` and `.update` take `held_at_location_id` (`string | null`). `BusinessEvent.held_at_location_id`.
+  - `slug` and `public_url` on `BusinessLocation`, `BusinessLocationDetails` and `BusinessCommerceLocation` (`business.commerce.locations.*`).
+
+### Added: live in production now
+
+- **Communities** (`customerCommunities`, new package export `./customerCommunities`):
+  - Communities: `listCommunities`, `getCommunity`, `getCommunityFeed`, `joinCommunity` and `leaveCommunity`.
+  - Posts: `listCommunityPosts`, `getCommunityPost`, `createCommunityPost`, `updateCommunityPost`, `deleteCommunityPost`, `voteOnCommunityPost` and `moderateCommunityPost`.
+  - Comments: `listCommunityPostComments`, `createCommunityPostComment`, `voteOnCommunityComment` and `deleteCommunityComment`.
+  - Safety: `listCommunityReportReasons`, `reportCommunityContent`, `listBlockedCommunityUsers`, `blockCommunityUser`, `unblockCommunityUser` and `banCommunityMember`.
+  - Usernames: `setCommunityUsername`, with `CustomerUser.username` and `CustomerUser.features.communities`.
+  - Types: `Community`, `CommunityPost`, `CommunityComment`, `CommunityPostFeed`, `CommunityCommentPage`, `CommunityAuthor`, `ReportReason` and the request types.
+- **Email preferences:** `customerMyAccount.listMyEmailPreferences` and `.updateMyEmailPreferences`.
+- `business.productOrders.list` filters by `payment_status`, with the `OrderResource` fields above.
+
 ## 4.1.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at 615230b7 (51Eat/web#669: bundle parts and the subscription an order started), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 43e83f51...). Additive only: no method, parameter, request type, response field or package export of 4.0.0 changed or was removed.

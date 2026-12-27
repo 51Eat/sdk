@@ -35,14 +35,16 @@ export class BusinessesClient {
     }
 
     /**
-     * Retrieve core business information for the profile page.
+     * Retrieve core business information for the profile page, with its stores and stands
+     * (`locations`) and the one the page opens on (`selected_location`).
      *
      * @param {FiveOneEat.customer.ProfileBusinessesRequest} request
      * @param {BusinessesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @example
      *     await client.customer.businesses.profile({
-     *         business: "katzs-deli"
+     *         business: "katzs-deli",
+     *         location: "kinderhook"
      *     })
      */
     public profile(
@@ -56,7 +58,10 @@ export class BusinessesClient {
         request: FiveOneEat.customer.ProfileBusinessesRequest,
         requestOptions?: BusinessesClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.customer.ProfileBusinessesResponse>> {
-        const { business } = request;
+        const { business, location } = request;
+        const _queryParams: Record<string, unknown> = {
+            location,
+        };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({
             url: core.url.join(
@@ -67,7 +72,12 @@ export class BusinessesClient {
             ),
             method: "GET",
             headers: _headers,
-            queryParameters: requestOptions?.queryParams,
+            queryParameters: { ..._queryParams, ...requestOptions?.queryParams },
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
             timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
             maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
             abortSignal: requestOptions?.abortSignal,
@@ -121,10 +131,11 @@ export class BusinessesClient {
         request: FiveOneEat.customer.MenusBusinessesRequest,
         requestOptions?: BusinessesClient.RequestOptions,
     ): Promise<core.WithRawResponse<FiveOneEat.customer.MenusBusinessesResponse>> {
-        const { business, page, per_page: perPage } = request;
+        const { business, page, per_page: perPage, location } = request;
         const _queryParams: Record<string, unknown> = {
             page,
             per_page: perPage,
+            location,
         };
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({

@@ -17,7 +17,7 @@ export interface VariantResource {
     /** Dollars, as the owner typed them; null when it has no price yet. */
     price: number | null;
     compare_at_price: number | null;
-    unit: string;
+    unit: VariantResource.Unit;
     price_suffix: string;
     /** In the unit: whole for counts (2), in thousandths for weights (0.25). */
     quantity_step: number;
@@ -35,4 +35,26 @@ export interface VariantResource {
     inventory_levels?: FiveOneEat.VariantInventoryLevelResource[] | undefined;
     created_at: string | null;
     updated_at: string | null;
+}
+
+export namespace VariantResource {
+    export const Unit = {
+        Each: "each",
+        Dozen: "dozen",
+        HalfDozen: "half_dozen",
+        Bunch: "bunch",
+        Head: "head",
+        Pint: "pint",
+        Quart: "quart",
+        Flat: "flat",
+        Bag: "bag",
+        Crate: "crate",
+        HalfBushel: "half_bushel",
+        Bushel: "bushel",
+        Lb: "lb",
+        Oz: "oz",
+        Kg: "kg",
+        G: "g",
+    } as const;
+    export type Unit = (typeof Unit)[keyof typeof Unit];
 }

@@ -6,12 +6,16 @@ export interface BusinessBulletinComment {
     id: string;
     parent_id: string;
     body: string;
-    user: BusinessBulletinComment.User;
+    /** Null, with an empty body, when the author deleted their account and the comment stays for its replies. */
+    user: BusinessBulletinComment.User | null;
     created_at: string;
     replies?: FiveOneEat.BusinessBulletinCommentReply[] | undefined;
 }
 
 export namespace BusinessBulletinComment {
+    /**
+     * Null, with an empty body, when the author deleted their account and the comment stays for its replies.
+     */
     export interface User {
         id: string;
         name: string;

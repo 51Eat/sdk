@@ -7,7 +7,7 @@ export interface BusinessCommerceStockLevel {
     variant_name: string | null;
     sku: string | null;
     /** What the option is sold by, such as `each` or `dozen`. */
-    unit: string;
+    unit: BusinessCommerceStockLevel.Unit;
     /** Whole numbers at relaunch. */
     on_hand: number;
     /** Promised to open orders and not yet handed over. */
@@ -17,4 +17,27 @@ export interface BusinessCommerceStockLevel {
     /** True when on hand fell below zero: count the shelf. A count clears it. */
     needs_recount: boolean;
     needs_recount_since: string | null;
+}
+
+export namespace BusinessCommerceStockLevel {
+    /** What the option is sold by, such as `each` or `dozen`. */
+    export const Unit = {
+        Each: "each",
+        Dozen: "dozen",
+        HalfDozen: "half_dozen",
+        Bunch: "bunch",
+        Head: "head",
+        Pint: "pint",
+        Quart: "quart",
+        Flat: "flat",
+        Bag: "bag",
+        Crate: "crate",
+        HalfBushel: "half_bushel",
+        Bushel: "bushel",
+        Lb: "lb",
+        Oz: "oz",
+        Kg: "kg",
+        G: "g",
+    } as const;
+    export type Unit = (typeof Unit)[keyof typeof Unit];
 }
