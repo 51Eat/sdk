@@ -36,6 +36,9 @@ export interface ProductResource {
     variants?: FiveOneEat.VariantResource[] | undefined;
     /** Where it's offered: each of the business's locations and a way of buying there. */
     availability?: ProductResource.Availability.Item[] | undefined;
+    first_image?: (FiveOneEat.ImageResource | null) | undefined;
+    /** What its unarchived, priced options cost, in dollars: `min` equals `max` when they all cost the same. Null when none has a price yet. Only on the products list. */
+    price_range?: (ProductResource.PriceRange | null) | undefined;
     default_variant?: FiveOneEat.VariantResource | undefined;
     recurring_offer?: (FiveOneEat.RecurringOffer | null) | undefined;
     /** Whether to show the Pro upsell for subscriptions (51EAT-306): true when the `subscriptions` flag is on for the business (`features.subscriptions`) and its plan leaves them out: on Free, unless 51Eat has opened subscriptions to every plan for now, when it's always false. An offer can't be turned on then (422), existing subscribers pause at their next delivery, and buyers see no offer. Always false while the flag is off. */
@@ -112,5 +115,13 @@ export namespace ProductResource {
             } as const;
             export type Channel = (typeof Channel)[keyof typeof Channel];
         }
+    }
+
+    /**
+     * What its unarchived, priced options cost, in dollars: `min` equals `max` when they all cost the same. Null when none has a price yet. Only on the products list.
+     */
+    export interface PriceRange {
+        min: number;
+        max: number;
     }
 }

@@ -1,5 +1,20 @@
 # Changelog
 
+## 7.1.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at [`0194caf7`](https://github.com/51Eat/web/commit/0194caf710833f5e54217d9c584aa6f30b445410) (51Eat/web#756, 51EAT-382), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 `4f6e5b43`...).
+
+Additive: no method, parameter or type was removed or narrowed. Both new fields are optional in `ProductResource` and sent only by the owner's products list (`business.commerce.products.list`), so a product from any other call has neither.
+
+### Added
+
+- `ProductResource.first_image`: the product's first photo as an `ImageResource`, or `null` when it has none.
+- `ProductResource.price_range`: `{ min, max }` in dollars across the product's unarchived options that have a price, or `null` when none has one. `min` equals `max` when every option costs the same.
+
+### Changed
+
+- Docs only: the text of `business.auth.deleteAccount` and `customer.auth.deleteAccount` now says an account that is the only owner of a market organization is kept. No request or response changed.
+
 ## 7.0.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at [`8cbfaeb0`](https://github.com/51Eat/web/commit/8cbfaeb0286f75c848d6cd00a160552ce0a63ef6) (51Eat/web#734 names the Team endpoints), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 `270b6761`...). Everything 6.3.0 added is kept.
