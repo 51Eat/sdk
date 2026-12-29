@@ -87,6 +87,8 @@ describe("BundlesClient", () => {
                     },
                 ],
                 availability: [{ location_id: "location_id", channel: "online" }],
+                first_image: { id: "id", url: "url", srcset: "srcset", alt_text: "alt_text", sort_order: 1 },
+                price_range: { min: 1.1, max: 1.1 },
                 default_variant: {
                     id: "id",
                     name: "name",
@@ -720,6 +722,8 @@ describe("BundlesClient", () => {
                     },
                 ],
                 availability: [{ location_id: "location_id", channel: "online" }],
+                first_image: { id: "id", url: "url", srcset: "srcset", alt_text: "alt_text", sort_order: 1 },
+                price_range: { min: 1.1, max: 1.1 },
                 default_variant: {
                     id: "id",
                     name: "name",

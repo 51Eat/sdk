@@ -2240,9 +2240,10 @@ password for confirmation. The businesses the account owns go with it: one
 that never took a payment, issued a ticket or subscription, or joined a
 market is deleted, and any other is closed and kept for 51Eat's records.
 While one of them still owes customers (open orders, valid tickets for an
-event that hasn't ended, or active or paused customer subscriptions) the
-account is kept and the call returns a 422 whose `password` error says
-what to settle first.
+event that hasn't ended, or active or paused customer subscriptions), or
+while the account is the only owner of a market organization, the account
+is kept and the call returns a 422 whose `password` error says what to
+settle first.
 </dd>
 </dl>
 </dd>
@@ -18703,9 +18704,10 @@ await client.customer.auth.updateProfile();
 Permanently delete the account and its associated data, cancel any billing,
 and revoke every API token. This cannot be undone. Requires the current
 password for confirmation. A business the account owns goes with it, deleted
-or closed and kept for 51Eat's records. While one still owes customers, the
-account is kept and the call returns a 422 whose `password` error says what
-to settle first.
+or closed and kept for 51Eat's records. While one still owes customers, or
+while the account is the only owner of a market organization, the account
+is kept and the call returns a 422 whose `password` error says what to
+settle first.
 </dd>
 </dl>
 </dd>
