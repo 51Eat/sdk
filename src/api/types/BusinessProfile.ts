@@ -15,6 +15,16 @@ export interface BusinessProfile {
      * adjust_stock, message.
      */
     abilities: string[];
+    /**
+     * Where 51Eat's review of the business stands (51EAT-474). A business its
+     * owner creates is a private `draft` until they submit it
+     * (`submitBusinessForReview`), then `in_review`, then `approved` (live)
+     * or `rejected` with the reason, after which they can fix the page and
+     * submit again. Claimed listings and older businesses are `approved`.
+     * Until it's approved the business can't connect Stripe or ask to sell.
+     * `submitted_at` is when it was last submitted.
+     */
+    review: BusinessProfile.Review;
     description: string | null;
     bio: string | null;
     email: string | null;
@@ -65,6 +75,31 @@ export namespace BusinessProfile {
         Staff: "staff",
     } as const;
     export type Role = (typeof Role)[keyof typeof Role];
+
+    /**
+     * Where 51Eat's review of the business stands (51EAT-474). A business its
+     * owner creates is a private `draft` until they submit it
+     * (`submitBusinessForReview`), then `in_review`, then `approved` (live)
+     * or `rejected` with the reason, after which they can fix the page and
+     * submit again. Claimed listings and older businesses are `approved`.
+     * Until it's approved the business can't connect Stripe or ask to sell.
+     * `submitted_at` is when it was last submitted.
+     */
+    export interface Review {
+        status: Review.Status;
+        submitted_at: string | null;
+        rejected_reason: string | null;
+    }
+
+    export namespace Review {
+        export const Status = {
+            Draft: "draft",
+            InReview: "in_review",
+            Rejected: "rejected",
+            Approved: "approved",
+        } as const;
+        export type Status = (typeof Status)[keyof typeof Status];
+    }
 
     export interface Hours {
         is_open_now: boolean;

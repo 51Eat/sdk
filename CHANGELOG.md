@@ -1,5 +1,20 @@
 # Changelog
 
+## 6.3.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at [`640bb80c`](https://github.com/51Eat/web/commit/640bb80c9b1aff11cd37e337b49a40429bc37234) (51Eat/web#735), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches a fresh export (sha256 `017d08ee`...). `fern/overrides.yml` is that commit's without 51Eat/web#734, which renames the Team methods from `businessTeam` to `business.team`: removing the 6.2.0 names breaks callers, so it waits for a major version.
+
+Additive: no method, parameter or type was removed or narrowed. The new field is required in its type, so a `BusinessProfile` built by hand, such as a test fixture, needs `review` (`{ status: "approved", submitted_at: null, rejected_reason: null }` will do). Everything below is on web staging only until the web production release; until then production sends no `review`, so treat a missing one as approved.
+
+### Added
+
+- `business.businesses.submitForReview({ business })` (`POST /businesses/{business}/review-submission`, 51EAT-474): submits a business its owner created for 51Eat's review, or submits it again after a rejection. Answers the business's `BusinessProfile`, with its new `review`. Submitting while it's already under review changes nothing. An approved or claimed business, or one with no owner, answers 422 (`UnprocessableEntityError`).
+- `BusinessProfile.review` (`business.profile.get`): where 51Eat's review stands, as `status` (`draft`, `in_review`, `rejected` or `approved`), `submitted_at` and `rejected_reason`. A business an owner creates starts as a private `draft`. Claimed listings and older businesses are `approved`. Type `BusinessProfile.Review`.
+
+### Changed
+
+- Until a business is approved, Stripe Connect onboarding (`business.stripeConnect`) answers 403 with a message saying 51Eat hasn't approved the business yet, and asking to sell (`business.commerce.selling`) answers 422 on `selling_approval`. Their doc comments say so.
+
 ## 6.2.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at [`4f31133d`](https://github.com/51Eat/web/commit/4f31133da992e3f2e9fc824d0b0cfcf3bdd95632) (51Eat/web#732), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches a fresh export (sha256 `8cb76c32`...).

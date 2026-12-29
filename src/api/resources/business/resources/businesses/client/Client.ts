@@ -437,4 +437,100 @@ export class BusinessesClient {
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "DELETE", "/businesses/{business}");
     }
+
+    /**
+     * A business its owner creates starts as a private draft (`review.status`
+     * `draft`). Submitting it puts it in front of 51Eat's admins
+     * (`in_review`); it goes live when they approve it, and the owner hears by
+     * email, push and in-app notice either way. After a rejection
+     * (`rejected`, with `review.rejected_reason`) the owner can fix the page
+     * and submit again, as often as needed. Submitting while it's already in
+     * review changes nothing. Until it's approved, it can't connect Stripe or
+     * ask to sell.
+     *
+     * A 422 on `review` means the business is already approved.
+     *
+     * @param {FiveOneEat.business.SubmitForReviewBusinessesRequest} request
+     * @param {BusinessesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
+     * @throws {@link FiveOneEat.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.business.businesses.submitForReview({
+     *         business: "business"
+     *     })
+     */
+    public submitForReview(
+        request: FiveOneEat.business.SubmitForReviewBusinessesRequest,
+        requestOptions?: BusinessesClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.business.SubmitForReviewBusinessesResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__submitForReview(request, requestOptions));
+    }
+
+    private async __submitForReview(
+        request: FiveOneEat.business.SubmitForReviewBusinessesRequest,
+        requestOptions?: BusinessesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.business.SubmitForReviewBusinessesResponse>> {
+        const { business } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/review-submission`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryParameters: requestOptions?.queryParams,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.business.SubmitForReviewBusinessesResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new FiveOneEat.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/review-submission",
+        );
+    }
 }

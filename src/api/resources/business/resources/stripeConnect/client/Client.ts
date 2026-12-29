@@ -37,8 +37,8 @@ export class StripeConnectClient {
      * A 409 with a message means a parallel connect raced this one and
      * its connection was disconnected meanwhile: ask the owner to try again.
      *
-     * A 403 with a message means 51Eat hasn't approved the business to sell
-     * yet; nothing is opened on Stripe until it has.
+     * A 403 with a message means 51Eat hasn't approved the business yet, or
+     * hasn't approved it to sell; nothing is opened on Stripe until it has.
      *
      * @param {FiveOneEat.business.StatusStripeConnectRequest} request
      * @param {StripeConnectClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -132,8 +132,8 @@ export class StripeConnectClient {
      * A 409 with a message means a parallel connect raced this one and
      * its connection was disconnected meanwhile: ask the owner to try again.
      *
-     * A 403 with a message means 51Eat hasn't approved the business to sell
-     * yet; nothing is opened on Stripe until it has.
+     * A 403 with a message means 51Eat hasn't approved the business yet, or
+     * hasn't approved it to sell; nothing is opened on Stripe until it has.
      *
      * @param {FiveOneEat.business.ConnectStripeConnectRequest} request
      * @param {StripeConnectClient.RequestOptions} requestOptions - Request-specific configuration.
