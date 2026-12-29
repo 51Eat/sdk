@@ -389,8 +389,13 @@ export class AuthClient {
     /**
      * Permanently delete the account and its associated data, cancel any billing,
      * and revoke every API token. This cannot be undone. Requires the current
-     * password for confirmation. An account that owns a business cannot be deleted
-     * and returns a 422 whose `password` error says how to proceed.
+     * password for confirmation. The businesses the account owns go with it: one
+     * that never took a payment, issued a ticket or subscription, or joined a
+     * market is deleted, and any other is closed and kept for 51Eat's records.
+     * While one of them still owes customers (open orders, valid tickets for an
+     * event that hasn't ended, or active or paused customer subscriptions) the
+     * account is kept and the call returns a 422 whose `password` error says
+     * what to settle first.
      *
      * @param {FiveOneEat.business.DeleteBusinessAccountRequest} request
      * @param {AuthClient.RequestOptions} requestOptions - Request-specific configuration.

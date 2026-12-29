@@ -6,7 +6,7 @@
  *         business: "business"
  *     }
  */
-export interface GetBusinessTeamRequest {
+export interface GetTeamRequest {
     /** The business ID */
     business: string;
 }

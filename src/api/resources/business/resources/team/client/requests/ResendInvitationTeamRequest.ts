@@ -4,12 +4,12 @@
  * @example
  *     {
  *         business: "business",
- *         membership: "membership"
+ *         invitation: "invitation"
  *     }
  */
-export interface RemoveTeamMemberRequest {
+export interface ResendInvitationTeamRequest {
     /** The business ID */
     business: string;
-    /** The membership ID */
-    membership: string;
+    /** The invitation ID */
+    invitation: string;
 }

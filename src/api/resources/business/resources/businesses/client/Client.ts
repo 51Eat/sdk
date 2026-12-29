@@ -360,7 +360,7 @@ export class BusinessesClient {
     /**
      * Delete a business owned by the authenticated user. A business with
      * market history (dues or market-day attendance), or one that has taken
-     * payments, can't be deleted (422).
+     * payments or issued tickets or subscriptions, can't be deleted (422).
      *
      * @param {FiveOneEat.business.DeleteBusinessesRequest} request
      * @param {BusinessesClient.RequestOptions} requestOptions - Request-specific configuration.
