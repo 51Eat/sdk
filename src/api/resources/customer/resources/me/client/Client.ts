@@ -119,6 +119,77 @@ export class MeClient {
     }
 
     /**
+     * What the authenticated user's favorited businesses posted in the last 30
+     * days, newest first, at most 50. Backs the "From your favorites" row on
+     * the home screen and its full list; an empty list means the row is hidden.
+     *
+     * Lists events published then that haven't ended or been cancelled,
+     * bulletins published then, pop-ups added then that haven't ended (one-off
+     * ones, and the next date of a series), and the menu items a business added
+     * on one day as one item. Only public businesses count.
+     *
+     * @param {MeClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     *
+     * @example
+     *     await client.customer.me.favoritesFeed()
+     */
+    public favoritesFeed(
+        requestOptions?: MeClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.customer.FavoritesFeedMeResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__favoritesFeed(requestOptions));
+    }
+
+    private async __favoritesFeed(
+        requestOptions?: MeClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.customer.FavoritesFeedMeResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                "customer/favorites/feed",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryParameters: requestOptions?.queryParams,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.customer.FavoritesFeedMeResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/customer/favorites/feed");
+    }
+
+    /**
      * The authenticated user's favorited businesses, optionally narrowed by
      * search term and taxonomy facets. Values within one facet are OR; separate
      * facets compose as AND.

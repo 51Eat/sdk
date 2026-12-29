@@ -6,6 +6,15 @@ export interface BusinessProfile {
     id: string;
     name: string;
     handle: string;
+    /** The signed-in user's role on this business's team. */
+    role: BusinessProfile.Role | null;
+    /**
+     * What that role lets them do, so the app shows only those screens:
+     * manage_billing, manage_payouts, delete_business, manage_members,
+     * manage_business, refund_orders, fulfill_orders, check_in_tickets,
+     * adjust_stock, message.
+     */
+    abilities: string[];
     description: string | null;
     bio: string | null;
     email: string | null;
@@ -49,6 +58,14 @@ export interface BusinessProfile {
 }
 
 export namespace BusinessProfile {
+    /** The signed-in user's role on this business's team. */
+    export const Role = {
+        Owner: "owner",
+        Manager: "manager",
+        Staff: "staff",
+    } as const;
+    export type Role = (typeof Role)[keyof typeof Role];
+
     export interface Hours {
         is_open_now: boolean;
         /**

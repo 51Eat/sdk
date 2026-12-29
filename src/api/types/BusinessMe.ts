@@ -9,6 +9,7 @@ export interface BusinessMe {
     role: string;
     /** The business the user last worked in, where the app opens. Requests name their business in the URL. */
     active_business?: FiveOneEat.BusinessSummary | undefined;
+    /** Every business the user works on: the ones they own and the teams they're on, each with their `role`. */
     businesses?: FiveOneEat.BusinessSummary[] | undefined;
     /** The user's release flags (Laravel Pennant). Each business carries its own in `businesses[].features`. */
     features: BusinessMe.Features;

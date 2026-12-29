@@ -1,3 +1,4 @@
+export * from "./DeleteAccountAuthResponse.js";
 export * from "./ForgotPasswordAuthResponse.js";
 export * from "./LoginAuthResponse.js";
 export * from "./LogoutAllAuthResponse.js";

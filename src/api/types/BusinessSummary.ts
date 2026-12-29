@@ -8,12 +8,29 @@ export interface BusinessSummary {
     handle: string;
     logo: string | null;
     logo_url: string | null;
+    /** The signed-in user's role on this business's team. */
+    role: BusinessSummary.Role | null;
+    /**
+     * What that role lets them do, so the app shows only those screens:
+     * manage_billing, manage_payouts, delete_business, manage_members,
+     * manage_business, refund_orders, fulfill_orders, check_in_tickets,
+     * adjust_stock, message.
+     */
+    abilities: string[];
     categories?: FiveOneEat.BusinessCategory[] | undefined;
     /** This business's release flags (Laravel Pennant): Wholesale, and buyer subscriptions, which the business app hides while off. */
     features: BusinessSummary.Features;
 }
 
 export namespace BusinessSummary {
+    /** The signed-in user's role on this business's team. */
+    export const Role = {
+        Owner: "owner",
+        Manager: "manager",
+        Staff: "staff",
+    } as const;
+    export type Role = (typeof Role)[keyof typeof Role];
+
     /**
      * This business's release flags (Laravel Pennant): Wholesale, and buyer subscriptions, which the business app hides while off.
      */

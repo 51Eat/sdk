@@ -144,6 +144,394 @@ await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms(
 </dl>
 </details>
 
+## Business: Team
+<details><summary><code>client.businessTeam.<a href="/src/api/resources/businessTeam/client/Client.ts">getBusinessTeam</a>({ ...params }) -> FiveOneEat.GetBusinessTeamResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Everyone on the business's team (owner first), the pending invitations, and the
+roles the signed-in user may invite. The owner and Managers only.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessTeam.getBusinessTeam({
+    business: "business"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.GetBusinessTeamRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessTeamClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.businessTeam.<a href="/src/api/resources/businessTeam/client/Client.ts">inviteTeamMember</a>({ ...params }) -> number</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Emails an invitation that lasts 14 days and replaces any pending one to the same
+email. The owner invites Managers and Staff, a Manager invites Staff.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessTeam.inviteTeamMember({
+    business: "business",
+    email: "email",
+    role: "owner"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.InviteTeamMemberRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessTeamClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.businessTeam.<a href="/src/api/resources/businessTeam/client/Client.ts">resendTeamInvitation</a>({ ...params }) -> FiveOneEat.ResendTeamInvitationResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Emails a new link, which replaces the old one, and gives it another 14 days.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessTeam.resendTeamInvitation({
+    business: "business",
+    invitation: "invitation"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.ResendTeamInvitationRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessTeamClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.businessTeam.<a href="/src/api/resources/businessTeam/client/Client.ts">revokeTeamInvitation</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessTeam.revokeTeamInvitation({
+    business: "business",
+    invitation: "invitation"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.RevokeTeamInvitationRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessTeamClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.businessTeam.<a href="/src/api/resources/businessTeam/client/Client.ts">updateTeamMember</a>({ ...params }) -> FiveOneEat.UpdateTeamMemberResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Between Manager and Staff. The owner changes either, a Manager changes Staff only,
+and the owner's role never changes.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessTeam.updateTeamMember({
+    business: "business",
+    membership: "membership",
+    role: "owner"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.UpdateTeamMemberRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessTeamClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.businessTeam.<a href="/src/api/resources/businessTeam/client/Client.ts">removeTeamMember</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The owner removes Managers and Staff, a Manager removes Staff, and anyone but the
+owner can remove themselves to leave. Their access ends at once.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessTeam.removeTeamMember({
+    business: "business",
+    membership: "membership"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.RemoveTeamMemberRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessTeamClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Customer: Communities
 <details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">listCommunities</a>({ ...params }) -> FiveOneEat.ListCommunitiesResponse</code></summary>
 <dl>
@@ -2206,6 +2594,74 @@ await client.business.auth.me();
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.auth.<a href="/src/api/resources/business/resources/auth/client/Client.ts">deleteAccount</a>({ ...params }) -> FiveOneEat.DeleteAccountAuthResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Permanently delete the account and its associated data, cancel any billing,
+and revoke every API token. This cannot be undone. Requires the current
+password for confirmation. An account that owns a business cannot be deleted
+and returns a 422 whose `password` error says how to proceed.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.auth.deleteAccount({
+    password: "password"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.DeleteBusinessAccountRequest` 
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -5167,8 +5623,9 @@ await client.business.menus.delete({
 
 This endpoint is used by the business companion mobile app to authenticate with
 Pusher channels. It validates that the authenticated business user has
-permission to access the requested channel: a conversation or business
-channel of a business they own.
+permission to access the requested channel: a conversation of a business
+whose messages they handle, or the channel of a business they're on the
+team of.
 </dd>
 </dl>
 </dd>
@@ -20220,6 +20677,68 @@ match anything is never returned.
 
 ```typescript
 await client.customer.me.favoriteFacets();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `MeClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.me.<a href="/src/api/resources/customer/resources/me/client/Client.ts">favoritesFeed</a>() -> FiveOneEat.FavoritesFeedMeResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+What the authenticated user's favorited businesses posted in the last 30
+days, newest first, at most 50. Backs the "From your favorites" row on
+the home screen and its full list; an empty list means the row is hidden.
+
+Lists events published then that haven't ended or been cancelled,
+bulletins published then, pop-ups added then that haven't ended (one-off
+ones, and the next date of a series), and the menu items a business added
+on one day as one item. Only public businesses count.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.me.favoritesFeed();
 
 ```
 </dd>

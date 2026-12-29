@@ -38,7 +38,7 @@ export interface ProductResource {
     availability?: ProductResource.Availability.Item[] | undefined;
     default_variant?: FiveOneEat.VariantResource | undefined;
     recurring_offer?: (FiveOneEat.RecurringOffer | null) | undefined;
-    /** Whether to show the Pro upsell for subscriptions (51EAT-306): true when the `subscriptions` flag is on for the business (`features.subscriptions`) and its plan leaves them out, as on Free even while every feature is free. An offer can't be turned on then (422), existing subscribers pause at their next delivery, and buyers see no offer. Always false while the flag is off. */
+    /** Whether to show the Pro upsell for subscriptions (51EAT-306): true when the `subscriptions` flag is on for the business (`features.subscriptions`) and its plan leaves them out: on Free, unless 51Eat has opened subscriptions to every plan for now, when it's always false. An offer can't be turned on then (422), existing subscribers pause at their next delivery, and buyers see no offer. Always false while the flag is off. */
     needs_pro: boolean;
     created_at: string | null;
     updated_at: string | null;
