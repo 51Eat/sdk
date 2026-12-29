@@ -22,6 +22,7 @@ import { PushNotificationsClient } from "../resources/pushNotifications/client/C
 import { ShippingClient } from "../resources/shipping/client/Client.js";
 import { StandsClient } from "../resources/stands/client/Client.js";
 import { StripeConnectClient } from "../resources/stripeConnect/client/Client.js";
+import { TeamClient } from "../resources/team/client/Client.js";
 import { TemporaryLocationsClient } from "../resources/temporaryLocations/client/Client.js";
 
 export declare namespace BusinessClient {
@@ -48,6 +49,7 @@ export class BusinessClient {
     protected _certifications: CertificationsClient | undefined;
     protected _categories: CategoriesClient | undefined;
     protected _allergens: AllergensClient | undefined;
+    protected _team: TeamClient | undefined;
     protected _temporaryLocations: TemporaryLocationsClient | undefined;
     protected _commerce: CommerceClient | undefined;
     protected _shipping: ShippingClient | undefined;
@@ -126,6 +128,10 @@ export class BusinessClient {
 
     public get allergens(): AllergensClient {
         return (this._allergens ??= new AllergensClient(this._options));
+    }
+
+    public get team(): TeamClient {
+        return (this._team ??= new TeamClient(this._options));
     }
 
     public get temporaryLocations(): TemporaryLocationsClient {

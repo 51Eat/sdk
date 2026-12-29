@@ -1,5 +1,30 @@
 # Changelog
 
+## 7.0.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at [`8cbfaeb0`](https://github.com/51Eat/web/commit/8cbfaeb0286f75c848d6cd00a160552ce0a63ef6) (51Eat/web#734 names the Team endpoints), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 `270b6761`...). Everything 6.3.0 added is kept.
+
+A major version only because the Team methods from 6.2.0 moved under `business`, like every other business endpoint. Nothing else was removed or narrowed, and no request or response changed.
+
+### Upgrade from 6.x
+
+The top-level `businessTeam` resource is gone. Call `business.team` instead, with the same requests and responses:
+
+| 6.x | 7.0.0 |
+| --- | --- |
+| `businessTeam.getBusinessTeam` | `business.team.get` |
+| `businessTeam.inviteTeamMember` | `business.team.invite` |
+| `businessTeam.resendTeamInvitation` | `business.team.resendInvitation` |
+| `businessTeam.revokeTeamInvitation` | `business.team.revokeInvitation` |
+| `businessTeam.updateTeamMember` | `business.team.updateMember` |
+| `businessTeam.removeTeamMember` | `business.team.removeMember` |
+
+The request types moved with them under `FiveOneEat.business`: `GetTeamRequest`, `InviteTeamMemberRequest`, `ResendInvitationTeamRequest`, `RevokeInvitationTeamRequest`, `UpdateTeamMemberRequest` and `RemoveMemberTeamRequest`. The `@51eat/sdk/businessTeam` subpath export is gone. `Team`, `TeamMember`, `TeamInvitation` and `BusinessRole` are unchanged.
+
+### Changed
+
+- Documentation only: `business.auth.deleteAccount`, `customer.auth.deleteAccount` and `business.businesses.delete` describe the current deletion rules (51Eat/web#736).
+
 ## 6.3.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at [`640bb80c`](https://github.com/51Eat/web/commit/640bb80c9b1aff11cd37e337b49a40429bc37234) (51Eat/web#735), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches a fresh export (sha256 `017d08ee`...). `fern/overrides.yml` is that commit's without 51Eat/web#734, which renames the Team methods from `businessTeam` to `business.team`: removing the 6.2.0 names breaks callers, so it waits for a major version.

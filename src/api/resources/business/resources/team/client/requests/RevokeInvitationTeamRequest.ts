@@ -7,7 +7,7 @@
  *         invitation: "invitation"
  *     }
  */
-export interface ResendTeamInvitationRequest {
+export interface RevokeInvitationTeamRequest {
     /** The business ID */
     business: string;
     /** The invitation ID */
