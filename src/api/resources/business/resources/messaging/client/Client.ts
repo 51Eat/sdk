@@ -37,8 +37,9 @@ export class MessagingClient {
     /**
      * This endpoint is used by the business companion mobile app to authenticate with
      * Pusher channels. It validates that the authenticated business user has
-     * permission to access the requested channel: a conversation or business
-     * channel of a business they own.
+     * permission to access the requested channel: a conversation of a business
+     * whose messages they handle, or the channel of a business they're on the
+     * team of.
      *
      * @param {FiveOneEat.business.ChannelAuthMessagingRequest} request
      * @param {MessagingClient.RequestOptions} requestOptions - Request-specific configuration.

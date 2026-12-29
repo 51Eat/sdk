@@ -8,7 +8,7 @@ export interface BusinessSelling {
     seller_terms: BusinessSelling.SellerTerms;
     /** Tips on online pickup orders: `available` once they're switched on for the business, and `accepts_tips` when the owner opted in (off until they do). Buyers see a tip picker only with both. */
     tips: BusinessSelling.Tips;
-    /** Discounts: `available` once they're switched on for the business, and `in_plan` when its plan (Pro) includes them. Owners manage them only with both. */
+    /** Discounts: `available` once they're switched on for the business, and `in_plan` when its plan includes them: Pro, or every plan while 51Eat has opened them to all. Owners manage them only with both. */
     discounts: BusinessSelling.Discounts;
     locations: BusinessSelling.Locations;
     /** Where 51Eat's approval to sell stands: `not_requested`, `pending`, `approved` or `rejected`. */
@@ -46,7 +46,7 @@ export namespace BusinessSelling {
     }
 
     /**
-     * Discounts: `available` once they're switched on for the business, and `in_plan` when its plan (Pro) includes them. Owners manage them only with both.
+     * Discounts: `available` once they're switched on for the business, and `in_plan` when its plan includes them: Pro, or every plan while 51Eat has opened them to all. Owners manage them only with both.
      */
     export interface Discounts {
         available: boolean;

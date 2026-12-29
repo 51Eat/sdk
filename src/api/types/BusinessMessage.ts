@@ -5,6 +5,11 @@ export interface BusinessMessage {
     conversation_id: string;
     sender_id: string;
     sender?: BusinessMessage.Sender | undefined;
+    /**
+     * Whether it's from the business's side of the thread, whoever on the team sent it;
+     * false for the customer's messages. `sender` says who.
+     */
+    from_business: boolean;
     content: string;
     message_type: string;
     metadata: Record<string, unknown> | null;

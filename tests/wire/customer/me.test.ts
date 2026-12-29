@@ -58,6 +58,91 @@ describe("MeClient", () => {
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
     });
 
+    test("favoritesFeed (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            data: [
+                {
+                    type: "event",
+                    id: "id",
+                    posted_at: "posted_at",
+                    business: { id: "id", name: "name", handle: null, logo: null },
+                    event: {
+                        title: "title",
+                        starts_at: "starts_at",
+                        ends_at: "ends_at",
+                        is_all_day: true,
+                        image: null,
+                    },
+                    bulletin: { title: "title", preview: "preview", type: "type", image: null },
+                    pop_up: {
+                        schedule: null,
+                        location: {
+                            id: "id",
+                            title: "title",
+                            recurring: true,
+                            notes: null,
+                            address: null,
+                            city: null,
+                            state: null,
+                            zipcode: null,
+                            country: null,
+                            latitude: null,
+                            longitude: null,
+                            hours: { key: { isOpen: true, openTime: null, closeTime: null } },
+                            full_address: "full_address",
+                            starts_at: "starts_at",
+                            ends_at: "ends_at",
+                        },
+                    },
+                    menu_items: { count: 1, names: ["names"] },
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/customer/favorites/feed")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.customer.me.favoritesFeed();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("favoritesFeed (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/customer/favorites/feed")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.customer.me.favoritesFeed();
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
     test("favorites (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({

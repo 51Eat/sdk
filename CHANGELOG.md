@@ -1,5 +1,19 @@
 # Changelog
 
+## 6.2.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at [`4f31133d`](https://github.com/51Eat/web/commit/4f31133da992e3f2e9fc824d0b0cfcf3bdd95632) (51Eat/web#732), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches a fresh export (sha256 `8cb76c32`...).
+
+Additive: no method, parameter or type was removed or narrowed. Three response fields are new and required in their types, so a `BusinessSummary` or `BusinessProfile` built by hand, such as a test fixture, needs `role` (null will do) and `abilities` (`[]` will do), and a hand-built `BusinessMessage` needs `from_business`. Everything below is on web staging only until the web production release.
+
+### Added
+
+- `business.auth.deleteAccount({ password })` (`POST /business/me/delete`): permanently deletes the signed-in account, cancels its billing and revokes every token, for the business app's in-app account deletion (App Store guideline 5.1.1(v)). A wrong password, or an account that owns a business, answers 422 (`UnprocessableEntityError`) with the reason on `errors.password`; the owner's message says to contact support to transfer or close the business first.
+- `businessTeam`: `getBusinessTeam`, `inviteTeamMember`, `resendTeamInvitation`, `revokeTeamInvitation`, `updateTeamMember` and `removeTeamMember` for a business's team (51Eat/web#730), with types `Team`, `TeamMember`, `TeamInvitation` and `BusinessRole`.
+- `BusinessSummary.role` and `.abilities`, and the same on `BusinessProfile`: the signed-in user's role on that business (`owner`, `manager` or `staff`) and what it lets them do. `BusinessMe.businesses` now lists teams the user is on as well as the businesses they own.
+- `BusinessMessage.from_business`: whether a message came from the business's side, whoever on the team sent it.
+- `customer.me.favoritesFeed` (51Eat/web#729): what the user's favorited businesses posted in the last 30 days, as `FavoritesFeedItem`s.
+
 ## 6.1.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at [`bfa43857`](https://github.com/51Eat/web/commit/bfa438572bc4034f6afbf03e9448ff94d25aaa6d) (51Eat/web#725), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 `578e494f`...).
