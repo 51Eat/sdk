@@ -3496,6 +3496,80 @@ await client.business.businesses.delete({
 </dl>
 </details>
 
+<details><summary><code>client.business.businesses.<a href="/src/api/resources/business/resources/businesses/client/Client.ts">submitForReview</a>({ ...params }) -> FiveOneEat.SubmitForReviewBusinessesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A business its owner creates starts as a private draft (`review.status`
+`draft`). Submitting it puts it in front of 51Eat's admins
+(`in_review`); it goes live when they approve it, and the owner hears by
+email, push and in-app notice either way. After a rejection
+(`rejected`, with `review.rejected_reason`) the owner can fix the page
+and submit again, as often as needed. Submitting while it's already in
+review changes nothing. Until it's approved, it can't connect Stripe or
+ask to sell.
+
+A 422 on `review` means the business is already approved.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.businesses.submitForReview({
+    business: "business"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.SubmitForReviewBusinessesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Business Claims
 <details><summary><code>client.business.claims.<a href="/src/api/resources/business/resources/claims/client/Client.ts">listClaimableBusinesses</a>({ ...params }) -> FiveOneEat.ListClaimableBusinessesClaimsResponse</code></summary>
 <dl>
@@ -6429,8 +6503,8 @@ only read the existing connection.
 A 409 with a message means a parallel connect raced this one and
 its connection was disconnected meanwhile: ask the owner to try again.
 
-A 403 with a message means 51Eat hasn't approved the business to sell
-yet; nothing is opened on Stripe until it has.
+A 403 with a message means 51Eat hasn't approved the business yet, or
+hasn't approved it to sell; nothing is opened on Stripe until it has.
 </dd>
 </dl>
 </dd>
@@ -6505,8 +6579,8 @@ request an account session for onboarding.
 A 409 with a message means a parallel connect raced this one and
 its connection was disconnected meanwhile: ask the owner to try again.
 
-A 403 with a message means 51Eat hasn't approved the business to sell
-yet; nothing is opened on Stripe until it has.
+A 403 with a message means 51Eat hasn't approved the business yet, or
+hasn't approved it to sell; nothing is opened on Stripe until it has.
 </dd>
 </dl>
 </dd>
@@ -11752,7 +11826,9 @@ await client.business.commerce.selling.acceptSellerTerms({
 
 `sells_prepared_food` is only a hint for the admin who decides. Asking
 again changes nothing and tells nobody twice; a business 51Eat turned
-down can't ask again (422 on `selling_approval`).
+down can't ask again, and neither can one whose page 51Eat hasn't
+approved yet (`review` on the business isn't `approved`): both are a
+422 on `selling_approval`.
 </dd>
 </dl>
 </dd>

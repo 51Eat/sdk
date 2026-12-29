@@ -21,6 +21,7 @@ describe("LogoClient", () => {
                 handle: "handle",
                 role: "owner",
                 abilities: ["abilities"],
+                review: { status: "draft", submitted_at: "submitted_at", rejected_reason: "rejected_reason" },
                 description: "description",
                 bio: "bio",
                 email: "email",

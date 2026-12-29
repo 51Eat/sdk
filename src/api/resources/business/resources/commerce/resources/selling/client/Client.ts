@@ -478,7 +478,9 @@ export class SellingClient {
     /**
      * `sells_prepared_food` is only a hint for the admin who decides. Asking
      * again changes nothing and tells nobody twice; a business 51Eat turned
-     * down can't ask again (422 on `selling_approval`).
+     * down can't ask again, and neither can one whose page 51Eat hasn't
+     * approved yet (`review` on the business isn't `approved`): both are a
+     * 422 on `selling_approval`.
      *
      * @param {FiveOneEat.business.commerce.RequestSellingApprovalRequest} request
      * @param {SellingClient.RequestOptions} requestOptions - Request-specific configuration.
