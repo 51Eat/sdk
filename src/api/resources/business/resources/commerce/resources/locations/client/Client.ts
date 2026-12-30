@@ -1003,7 +1003,7 @@ export class LocationsClient {
     /**
      * Its pickup settings, weekly windows with slot capacity and date
      * exceptions, and whether the plan lets it take pickup orders
-     * (`can_offer_pickup`: a stand needs Pro).
+     * (`can_offer_pickup`: a stand's pickup can be held back for Pro).
      *
      * @param {FiveOneEat.business.commerce.GetPickupLocationsRequest} request
      * @param {LocationsClient.RequestOptions} requestOptions - Request-specific configuration.

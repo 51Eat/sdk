@@ -5,7 +5,7 @@ import type * as FiveOneEat from "../index.js";
 export interface BusinessLocationPickup {
     location: BusinessLocationPickup.Location;
     schedule: FiveOneEat.BusinessPickupSchedule;
-    /** A stand's pickup comes with Pro (51EAT-273). */
+    /** Whether the plan lets this place take pickup orders: always for a store, and for a stand on every plan unless stand pickup is held back for Pro (51EAT-273). */
     can_offer_pickup: boolean;
     /**
      * The dates from today through a year on that a pickup exception and the store's special

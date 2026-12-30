@@ -41,9 +41,7 @@ export class CartsClient {
      * `guest_cart_signed_in`, with a `message`): drop the token and open
      * their own here. 404 for a business that isn't
      * public or an event that isn't its. 422 `checkout_off` while the cart's
-     * checkout surface (web, app, stand or tickets) is switched off, and 422
-     * `tickets_not_on_checkout` for a `tickets` cart while the business's tickets
-     * are still on the older checkout (the web sends buyers there too).
+     * checkout surface (web, app, stand or tickets) is switched off.
      *
      * @param {FiveOneEat.commerce.OpenCartRequest} request
      * @param {CartsClient.RequestOptions} requestOptions - Request-specific configuration.

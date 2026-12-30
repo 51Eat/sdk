@@ -184,6 +184,7 @@ export * from "./OrderResource.js";
 export * from "./PaginationResource.js";
 export * from "./PaymentMethod.js";
 export * from "./PayResult.js";
+export * from "./Places.js";
 export * from "./PopUpTiming.js";
 export * from "./ProductCategoryResource.js";
 export * from "./ProductResource.js";

@@ -1,6 +1,6 @@
 {
     "name": "@51eat/sdk",
-    "version": "7.1.0",
+    "version": "8.0.0",
     "private": false,
     "repository": {
         "type": "git",
@@ -21,6 +21,17 @@
                 "default": "./dist/cjs/index.js"
             },
             "default": "./dist/cjs/index.js"
+        },
+        "./businessAuth": {
+            "import": {
+                "types": "./dist/esm/api/resources/businessAuth/exports.d.mts",
+                "default": "./dist/esm/api/resources/businessAuth/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/businessAuth/exports.d.ts",
+                "default": "./dist/cjs/api/resources/businessAuth/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/businessAuth/exports.js"
         },
         "./businessCommerceSelling": {
             "import": {
@@ -923,17 +934,6 @@
                 "default": "./dist/cjs/api/resources/customer/resources/businesses/resources/bulletins/resources/comments/exports.js"
             },
             "default": "./dist/cjs/api/resources/customer/resources/businesses/resources/bulletins/resources/comments/exports.js"
-        },
-        "./customer/events/ticketing": {
-            "import": {
-                "types": "./dist/esm/api/resources/customer/resources/events/resources/ticketing/exports.d.mts",
-                "default": "./dist/esm/api/resources/customer/resources/events/resources/ticketing/exports.mjs"
-            },
-            "require": {
-                "types": "./dist/cjs/api/resources/customer/resources/events/resources/ticketing/exports.d.ts",
-                "default": "./dist/cjs/api/resources/customer/resources/events/resources/ticketing/exports.js"
-            },
-            "default": "./dist/cjs/api/resources/customer/resources/events/resources/ticketing/exports.js"
         },
         "./customer/me/lists": {
             "import": {

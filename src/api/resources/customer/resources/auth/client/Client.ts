@@ -107,6 +107,8 @@ export class AuthClient {
 
     /**
      * Exchange user credentials for an API token that can be used for subsequent authenticated requests.
+     * Every account can sign in to the consumer app, whatever else it belongs to: `GET /places` lists the
+     * businesses, markets and advertiser account the person can switch to.
      *
      * @param {FiveOneEat.customer.LoginCustomerRequest} request
      * @param {AuthClient.RequestOptions} requestOptions - Request-specific configuration.

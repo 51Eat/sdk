@@ -5,6 +5,48 @@ import { FiveOneEatClient } from "../../src/Client";
 import { mockServerPool } from "../mock-server/MockServerPool";
 
 describe("CustomerMyAccountClient", () => {
+    test("listMyPlaces (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            data: {
+                businesses: [{ id: "id", name: "name", logo_url: null, role: "owner", url: "url", last_used: true }],
+                markets: [{ id: "id", slug: "slug", name: "name", role: "owner", url: "url", last_used: true }],
+                advertiser: { id: "id", name: "name", url: "url", last_used: true },
+                landing: { type: "shopping", id: "id", url: "url" },
+            },
+        };
+
+        server.mockEndpoint().get("/customer/places").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
+
+        const response = await client.customerMyAccount.listMyPlaces();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("listMyPlaces (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/customer/places").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.customerMyAccount.listMyPlaces();
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
     test("getMyUpcoming (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({
