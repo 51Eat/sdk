@@ -1,5 +1,30 @@
 # Changelog
 
+## 9.0.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at [`12be495d`](https://github.com/51Eat/web/commit/12be495d5bd5b71f19290889e6c265bb1979bd54) (51Eat/web#767, account types PR 2), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit has sha256 `2d394950`.
+
+A major version because 51Eat/web#767 moves the two `places` methods from 8.0.0 under `auth`, and `business.businesses.create` now returns the business instead of a number. The additions are `business.businesses.completeSetup` and the 409 claim offer on `create`; the rest is documentation saying any signed-in account, with the consumer app's token too, can create a business and run its onboarding.
+
+### Upgrade from 8.x
+
+| 8.x | 9.0.0 |
+| --- | --- |
+| `customerMyAccount.listMyPlaces()` | `customer.auth.places()` |
+| `businessAuth.listBusinessPlaces()` | `business.auth.places()` |
+
+- The top-level `businessAuth` resource, its `@51eat/sdk/businessAuth` subpath export and `ListMyPlacesResponse` are gone. The new methods return `{ data: Places }`, as before (`customer.PlacesAuthResponse`, `business.PlacesAuthResponse`).
+- `business.businesses.create` resolves to `{ data: BusinessProfile }` (`business.CreateBusinessesResponse`), the new business with its categories, cuisines and certifications, instead of the number `201`.
+
+### Added
+
+- `business.businesses.completeSetup({ business, ... })` (`POST /businesses/{business}/setup`): finishes onboarding with the web setup page's rules. Every field of `CompleteBusinessSetupRequest` is optional: `bio` (up to 2000 characters), `seasonal`, `operating_months`, the six social links, `cuisine_ids`, `certification_ids` and `slots`. Call it once, from the done screen, even with an empty body.
+- `business.businesses.create` throws `ConflictError` (409) when the business matches unclaimed listings; its body has `message` and `existing_listings` (`ClaimableBusiness[]`) to offer with `business.claims.requestClaim`.
+
+### Changed
+
+- Documentation only: `business.auth.login`, `business.businesses.list`, the claim requests, hours, profile, logo, cuisines, certifications and categories methods, and `Places.businesses` say they work for every signed-in account.
+
 ## 8.0.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at [`5c5e123d`](https://github.com/51Eat/web/commit/5c5e123da0430b66eb93b014393d62ff9f77e1de) (51Eat/web#765, account types PR 1), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit has sha256 `12f0f71a`.

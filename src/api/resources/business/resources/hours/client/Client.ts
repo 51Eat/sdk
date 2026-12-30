@@ -97,6 +97,13 @@ export class HoursClient {
     }
 
     /**
+     * Replaces every weekly opening slot with `slots`, onboarding's hours step
+     * included. Each slot has a `day_of_week` (0 is Sunday, 6 Saturday), and
+     * `opens_at` and `closes_at` as `HH:MM`; a closing time earlier than the
+     * opening time runs past midnight, and a business open around the clock uses
+     * `00:00` to `23:59`. A day can have several slots, ordered by `sort_order`,
+     * and a day with none is closed. Send an empty list to clear the schedule.
+     *
      * @param {FiveOneEat.business.UpdateBusinessHoursRequest} request
      * @param {HoursClient.RequestOptions} requestOptions - Request-specific configuration.
      *

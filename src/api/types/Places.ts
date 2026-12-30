@@ -6,7 +6,8 @@ export interface Places {
      * `manager` or `staff`. `url` opens the business's dashboard on the
      * web. `last_used` marks the place they used last, on the web or in
      * the business app: at most one place in the whole response has it.
-     * Empty unless the account is a business account.
+     * Every account's business teams are listed, a shopper's included:
+     * empty only when the person is on none.
      */
     businesses: Places.Businesses.Item[];
     /**

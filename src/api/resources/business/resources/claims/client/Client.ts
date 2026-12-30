@@ -105,6 +105,9 @@ export class ClaimsClient {
     }
 
     /**
+     * The signed-in person's requests to claim a listing, newest first, with each
+     * one's status, 20 per page.
+     *
      * @param {ClaimsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
@@ -167,6 +170,15 @@ export class ClaimsClient {
     }
 
     /**
+     * Ask 51Eat for an unowned listing: one `POST /businesses` answered 409 with in
+     * `existing_listings` (onboarding's claim offer), or one found with
+     * `GET /claimable-businesses`. Any signed-in account can ask, with either app's
+     * token; only a 51Eat admin account gets a 403. 51Eat checks every request by
+     * hand. Once it's approved the person is the business's Owner, the business
+     * shows in `GET /businesses` and `GET /places`, and their account is otherwise
+     * unchanged: a shopper keeps shopping. 409 when the listing has an owner by now
+     * or this account already asked for it.
+     *
      * @param {FiveOneEat.business.StoreClaimRequestRequest} request
      * @param {ClaimsClient.RequestOptions} requestOptions - Request-specific configuration.
      *

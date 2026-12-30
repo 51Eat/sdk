@@ -798,4 +798,46 @@ describe("AuthClient", () => {
             return await client.customer.auth.logoutAll();
         }).rejects.toThrow(FiveOneEat.UnauthorizedError);
     });
+
+    test("places (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = {
+            data: {
+                businesses: [{ id: "id", name: "name", logo_url: null, role: "owner", url: "url", last_used: true }],
+                markets: [{ id: "id", slug: "slug", name: "name", role: "owner", url: "url", last_used: true }],
+                advertiser: { id: "id", name: "name", url: "url", last_used: true },
+                landing: { type: "shopping", id: "id", url: "url" },
+            },
+        };
+
+        server.mockEndpoint().get("/customer/places").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
+
+        const response = await client.customer.auth.places();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("places (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/customer/places").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.customer.auth.places();
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
 });

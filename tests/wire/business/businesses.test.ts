@@ -166,7 +166,96 @@ describe("BusinessesClient", () => {
             environment: server.baseUrl,
         });
         const rawRequestBody = { name: "name", handle: "handle", category_ids: [1] };
-        const rawResponseBody = 1;
+        const rawResponseBody = {
+            data: {
+                id: "id",
+                name: "name",
+                handle: "handle",
+                role: "owner",
+                abilities: ["abilities"],
+                review: { status: "draft", submitted_at: "submitted_at", rejected_reason: "rejected_reason" },
+                description: "description",
+                bio: "bio",
+                email: "email",
+                phone: "phone",
+                website: "website",
+                facebook_url: "facebook_url",
+                instagram_url: "instagram_url",
+                twitter_url: "twitter_url",
+                tiktok_url: "tiktok_url",
+                youtube_url: "youtube_url",
+                linkedin_url: "linkedin_url",
+                address: "address",
+                city: "city",
+                state: "state",
+                zipcode: "zipcode",
+                country: "country",
+                latitude: 1.1,
+                longitude: 1.1,
+                has_location: true,
+                billing_address: "billing_address",
+                billing_city: "billing_city",
+                billing_state: "billing_state",
+                billing_zipcode: "billing_zipcode",
+                billing_country: "billing_country",
+                logo: "logo",
+                logo_url: "logo_url",
+                hours: {
+                    is_open_now: true,
+                    next_open_at: "next_open_at",
+                    schedule: [
+                        {
+                            day: "day",
+                            slots: [{ opens_at: "opens_at", closes_at: "closes_at", label: null, sort_order: 1 }],
+                        },
+                    ],
+                    exceptions: [
+                        {
+                            id: "id",
+                            starts_on: "starts_on",
+                            ends_on: null,
+                            is_closed: true,
+                            opens_at: null,
+                            closes_at: null,
+                            label: null,
+                            message: null,
+                        },
+                    ],
+                },
+                seasonal: true,
+                operating_months: ["operating_months"],
+                pickup_enabled: true,
+                pickup_hours: { key: "value" },
+                same_day_cutoff: "same_day_cutoff",
+                pickup_instructions: "pickup_instructions",
+                founding_partner: true,
+                staff_pick: true,
+                favorites_count: 1,
+                categories: [
+                    { id: 1, name: "name", slug: "slug", description: null, icon: null, group: "group", sort_order: 1 },
+                ],
+                cuisines: [{ id: "id", name: "name", slug: "slug" }],
+                certifications: [{ id: 1, name: "name", slug: "slug", icon: null }],
+                active_temporary_locations: [
+                    {
+                        id: "id",
+                        title: "title",
+                        recurring: true,
+                        notes: null,
+                        address: null,
+                        city: null,
+                        state: null,
+                        zipcode: null,
+                        country: null,
+                        latitude: null,
+                        longitude: null,
+                        hours: { key: { isOpen: true, openTime: null, closeTime: null } },
+                        starts_at: "2024-01-15T09:30:00Z",
+                        ends_at: "2024-01-15T09:30:00Z",
+                    },
+                ],
+            },
+        };
 
         server
             .mockEndpoint()
@@ -244,6 +333,35 @@ describe("BusinessesClient", () => {
     });
 
     test("create (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "businessId",
+            token: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = { name: "name", handle: "foo", category_ids: [1, 1] };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.businesses.create({
+                name: "name",
+                handle: "foo",
+                category_ids: [1, 1],
+            });
+        }).rejects.toThrow(FiveOneEat.ConflictError);
+    });
+
+    test("create (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new FiveOneEatClient({
             maxRetries: 0,
@@ -1036,6 +1154,229 @@ describe("BusinessesClient", () => {
 
         await expect(async () => {
             return await client.business.businesses.submitForReview({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
+    });
+
+    test("completeSetup (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            data: {
+                id: "id",
+                name: "name",
+                handle: "handle",
+                role: "owner",
+                abilities: ["abilities"],
+                review: { status: "draft", submitted_at: "submitted_at", rejected_reason: "rejected_reason" },
+                description: "description",
+                bio: "bio",
+                email: "email",
+                phone: "phone",
+                website: "website",
+                facebook_url: "facebook_url",
+                instagram_url: "instagram_url",
+                twitter_url: "twitter_url",
+                tiktok_url: "tiktok_url",
+                youtube_url: "youtube_url",
+                linkedin_url: "linkedin_url",
+                address: "address",
+                city: "city",
+                state: "state",
+                zipcode: "zipcode",
+                country: "country",
+                latitude: 1.1,
+                longitude: 1.1,
+                has_location: true,
+                billing_address: "billing_address",
+                billing_city: "billing_city",
+                billing_state: "billing_state",
+                billing_zipcode: "billing_zipcode",
+                billing_country: "billing_country",
+                logo: "logo",
+                logo_url: "logo_url",
+                hours: {
+                    is_open_now: true,
+                    next_open_at: "next_open_at",
+                    schedule: [
+                        {
+                            day: "day",
+                            slots: [{ opens_at: "opens_at", closes_at: "closes_at", label: null, sort_order: 1 }],
+                        },
+                    ],
+                    exceptions: [
+                        {
+                            id: "id",
+                            starts_on: "starts_on",
+                            ends_on: null,
+                            is_closed: true,
+                            opens_at: null,
+                            closes_at: null,
+                            label: null,
+                            message: null,
+                        },
+                    ],
+                },
+                seasonal: true,
+                operating_months: ["operating_months"],
+                pickup_enabled: true,
+                pickup_hours: { key: "value" },
+                same_day_cutoff: "same_day_cutoff",
+                pickup_instructions: "pickup_instructions",
+                founding_partner: true,
+                staff_pick: true,
+                favorites_count: 1,
+                categories: [
+                    { id: 1, name: "name", slug: "slug", description: null, icon: null, group: "group", sort_order: 1 },
+                ],
+                cuisines: [{ id: "id", name: "name", slug: "slug" }],
+                certifications: [{ id: 1, name: "name", slug: "slug", icon: null }],
+                active_temporary_locations: [
+                    {
+                        id: "id",
+                        title: "title",
+                        recurring: true,
+                        notes: null,
+                        address: null,
+                        city: null,
+                        state: null,
+                        zipcode: null,
+                        country: null,
+                        latitude: null,
+                        longitude: null,
+                        hours: { key: { isOpen: true, openTime: null, closeTime: null } },
+                        starts_at: "2024-01-15T09:30:00Z",
+                        ends_at: "2024-01-15T09:30:00Z",
+                    },
+                ],
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/setup")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.business.businesses.completeSetup({
+            business: "business",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("completeSetup (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/setup")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.businesses.completeSetup({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
+    test("completeSetup (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/setup")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.businesses.completeSetup({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.ForbiddenError);
+    });
+
+    test("completeSetup (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/setup")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.businesses.completeSetup({
+                business: "business",
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
+    });
+
+    test("completeSetup (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/setup")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.businesses.completeSetup({
                 business: "business",
             });
         }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);

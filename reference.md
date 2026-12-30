@@ -1,69 +1,4 @@
 # Reference
-## Business: Auth
-<details><summary><code>client.businessAuth.<a href="/src/api/resources/businessAuth/client/Client.ts">listBusinessPlaces</a>() -> FiveOneEat.ListBusinessPlacesResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Everywhere the signed-in person can switch to besides shopping, which
-every account has: the businesses they work on with their role, the
-market organizations they belong to, and their advertiser account. Backs
-the business app's switcher, the same list `GET /api/v1/customer/places`
-returns. `landing` says which one they used last (or would land on after
-signing in on the web).
-
-Any request to `/api/v1/businesses/{business}/…` makes that business the
-one used last, so the business app records a switch by loading the
-business it switched to.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.businessAuth.listBusinessPlaces();
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**requestOptions:** `BusinessAuthClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## Business: Commerce Selling
 <details><summary><code>client.businessCommerceSelling.<a href="/src/api/resources/businessCommerceSelling/client/Client.ts">getBusinessCommerceAnnouncedSellerTerms</a>({ ...params }) -> FiveOneEat.GetBusinessCommerceAnnouncedSellerTermsResponse</code></summary>
 <dl>
@@ -1639,69 +1574,6 @@ await client.customerCommunities.getCommunity({
 </details>
 
 ## Customer: My Account
-<details><summary><code>client.customerMyAccount.<a href="/src/api/resources/customerMyAccount/client/Client.ts">listMyPlaces</a>() -> FiveOneEat.ListMyPlacesResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Everywhere the signed-in person can switch to besides shopping, which
-every account has: the businesses they work on with their role, the
-market organizations they belong to, and their advertiser account. Backs
-the consumer app's switcher. `landing` says which one they used last
-(or would land on after signing in on the web).
-
-Opening a business in the business app or on the web, or a market or the
-advertiser dashboard on the web, makes it the one used last; shopping
-never does.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customerMyAccount.listMyPlaces();
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**requestOptions:** `CustomerMyAccountClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 <details><summary><code>client.customerMyAccount.<a href="/src/api/resources/customerMyAccount/client/Client.ts">getMyUpcoming</a>() -> FiveOneEat.GetMyUpcomingResponse</code></summary>
 <dl>
 <dd>
@@ -2105,7 +1977,10 @@ await client.business.auth.register({
 <dl>
 <dd>
 
-Exchange business user credentials for an API token. Returns a 422 if the account is not a business account.
+Exchange account credentials for an API token. Every account can sign in, as on the web: what the
+person can open comes from their business teams, not an account type. `GET /places` (or
+`GET /businesses`) lists the businesses they work on and their role on each. Someone on no business
+team yet creates one with `POST /businesses` (onboarding), or joins one from an emailed invitation.
 </dd>
 </dl>
 </dd>
@@ -2323,6 +2198,70 @@ Retrieve the current authenticated business user with all their businesses and t
 
 ```typescript
 await client.business.auth.me();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.auth.<a href="/src/api/resources/business/resources/auth/client/Client.ts">places</a>() -> FiveOneEat.PlacesAuthResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Everywhere the signed-in person can switch to besides shopping, which
+every account has: the businesses they work on with their role, the
+market organizations they belong to, and their advertiser account. Backs
+the business app's switcher, the same list `GET /api/v1/customer/places`
+returns. `landing` says which one they used last (or would land on after
+signing in on the web).
+
+Any request to `/api/v1/businesses/{business}/…` makes that business the
+one used last, so the business app records a switch by loading the
+business it switched to.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.auth.places();
 
 ```
 </dd>
@@ -2916,8 +2855,9 @@ await client.business.bulletins.togglePublished({
 <dl>
 <dd>
 
-Retrieve a paginated list of all businesses owned by the authenticated user.
-Useful for rendering a business picker in the companion mobile app.
+Every business the signed-in person works on, in any role (Owner, Manager or
+Staff), newest first. Any account can call it: it's empty for someone on no
+business team yet, who starts one with `POST /businesses`.
 </dd>
 </dl>
 </dd>
@@ -2968,7 +2908,7 @@ await client.business.businesses.list();
 </dl>
 </details>
 
-<details><summary><code>client.business.businesses.<a href="/src/api/resources/business/resources/businesses/client/Client.ts">create</a>({ ...params }) -> number</code></summary>
+<details><summary><code>client.business.businesses.<a href="/src/api/resources/business/resources/businesses/client/Client.ts">create</a>({ ...params }) -> FiveOneEat.CreateBusinessesResponse</code></summary>
 <dl>
 <dd>
 
@@ -2980,14 +2920,29 @@ await client.business.businesses.list();
 <dl>
 <dd>
 
-Create a new business owned by the authenticated user. The newly created
-business becomes the one `/me` reports as last used.
+The first step of business onboarding, in the business app or the consumer
+app: any signed-in account can create a business, with either app's token,
+and becomes its Owner. Their account is otherwise unchanged, so a shopper
+keeps shopping. The business starts as a private draft (`status` pending)
+and becomes the one `/me` reports as last used.
+
+Send the name, a `handle` for its storefront address (lowercase letters,
+numbers and hyphens; 422 when taken), at least one category from
+`GET /business/categories` (its type), and where it is: an address, or
+`has_location: false` for one without a fixed place. Coordinates are looked
+up from the address when they aren't sent.
 
 When the business matches unclaimed listings already on 51Eat (same
 phone, website domain, or name within 2 km), nothing is created and the
 response is 409 with those listings in `existing_listings`: offer to
-claim one (`POST /claim-requests`), or send `create_anyway: true` to
-create it regardless.
+claim one (`POST /business/claim-requests`), or send `create_anyway: true`
+to create it regardless.
+
+The rest of onboarding works on the new business, each step skippable:
+logo (`POST /businesses/{business}/profile/logo`), bio, seasonal months and
+social links (`PUT /businesses/{business}/profile`), hours
+(`PUT /businesses/{business}/hours`), cuisines and certifications
+(`PUT /businesses/{business}/profile/cuisines` and `…/certifications`).
 </dd>
 </dl>
 </dd>
@@ -3316,6 +3271,85 @@ await client.business.businesses.submitForReview({
 </dl>
 </details>
 
+<details><summary><code>client.business.businesses.<a href="/src/api/resources/business/resources/businesses/client/Client.ts">completeSetup</a>({ ...params }) -> FiveOneEat.CompleteSetupBusinessesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The last call of onboarding, as the web's setup page makes: everything is
+optional, so send what the person answered and leave out the steps they
+skipped. A field left out is left alone, and one sent as null is cleared.
+Answers the same as the web: `bio` (up to 2000 characters), `seasonal`
+and `operating_months`, the social links (`facebook_url`, `instagram_url`,
+`twitter_url`, `tiktok_url`, `youtube_url`, `linkedin_url`),
+`cuisine_ids` (`GET /business/cuisines`), `certification_ids`
+(`GET /business/certifications`), and the weekly hours as `slots`, the
+shape `PUT /businesses/{business}/hours` takes (an empty or missing list
+leaves hours alone). The logo uploads on its own
+(`POST /businesses/{business}/profile/logo`) because it's a file.
+
+Each call counts as finishing onboarding, so make it once, from the
+done screen, even when every step was skipped (an empty body). The
+Owner and Managers can call it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.businesses.completeSetup({
+    business: "business"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.CompleteBusinessSetupRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Business Claims
 <details><summary><code>client.business.claims.<a href="/src/api/resources/business/resources/claims/client/Client.ts">listClaimableBusinesses</a>({ ...params }) -> FiveOneEat.ListClaimableBusinessesClaimsResponse</code></summary>
 <dl>
@@ -3370,6 +3404,21 @@ await client.business.claims.listClaimableBusinesses();
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The signed-in person's requests to claim a listing, newest first, with each
+one's status, 20 per page.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -3410,6 +3459,27 @@ await client.business.claims.listClaimRequests();
 <details><summary><code>client.business.claims.<a href="/src/api/resources/business/resources/claims/client/Client.ts">requestClaim</a>({ ...params }) -> FiveOneEat.RequestClaimClaimsResponse</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Ask 51Eat for an unowned listing: one `POST /businesses` answered 409 with in
+`existing_listings` (onboarding's claim offer), or one found with
+`GET /claimable-businesses`. Any signed-in account can ask, with either app's
+token; only a 51Eat admin account gets a 403. 51Eat checks every request by
+hand. Once it's approved the person is the business's Owner, the business
+shows in `GET /businesses` and `GET /places`, and their account is otherwise
+unchanged: a shopper keeps shopping. 409 when the listing has an owner by now
+or this account already asked for it.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -5101,6 +5171,25 @@ await client.business.hours.get({
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replaces every weekly opening slot with `slots`, onboarding's hours step
+included. Each slot has a `day_of_week` (0 is Sunday, 6 Saturday), and
+`opens_at` and `closes_at` as `HH:MM`; a closing time earlier than the
+opening time runs past midnight, and a business open around the clock uses
+`00:00` to `23:59`. A day can have several slots, ordered by `sort_order`,
+and a day with none is closed. Send an empty list to clear the schedule.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -5577,7 +5666,10 @@ await client.business.profile.get({
 <dl>
 <dd>
 
-Update core profile fields for the business.
+Update profile fields for the business. Every field is optional: one left
+out is left alone and one sent as null is cleared. Onboarding's bio,
+seasonal months (`seasonal`, `operating_months`) and social links steps can
+save here as they go, or all at once with `POST /businesses/{business}/setup`.
 </dd>
 </dl>
 </dd>
@@ -5642,7 +5734,8 @@ await client.business.profile.update({
 <dl>
 <dd>
 
-Replace the set of cuisines associated with the business.
+Replace the business's cuisines with `cuisine_ids`, from
+`GET /business/cuisines`. An empty list clears them.
 </dd>
 </dl>
 </dd>
@@ -5708,7 +5801,8 @@ await client.business.profile.syncCuisines({
 <dl>
 <dd>
 
-Replace the set of certifications associated with the business.
+Replace the business's certifications with `certification_ids`, from
+`GET /business/certifications`. An empty list clears them.
 </dd>
 </dl>
 </dd>
@@ -6601,6 +6695,8 @@ await client.business.stripeConnect.refresh({
 
 Retrieve a list of all cuisines, ordered alphabetically. Use these IDs to
 populate the `cuisine_ids` field when updating a business profile.
+Any signed-in account can call it, with either app's token, so onboarding
+can offer it before the person is on a business team.
 </dd>
 </dl>
 </dd>
@@ -6658,6 +6754,8 @@ await client.business.cuisines.list();
 
 Retrieve a list of all certifications, ordered alphabetically. Use these IDs
 to populate the `certification_ids` field when updating a business profile.
+Any signed-in account can call it, with either app's token, so onboarding
+can offer it before the person is on a business team.
 </dd>
 </dl>
 </dd>
@@ -6715,6 +6813,8 @@ await client.business.certifications.list();
 
 Retrieve a list of all business categories, ordered by sort order and name.
 Use these IDs to populate the `category_ids` field when creating or updating a business.
+Any signed-in account can call it, with either app's token, so onboarding
+can offer it before the person is on a business team.
 </dd>
 </dl>
 </dd>
@@ -16642,7 +16742,9 @@ await client.business.messaging.messages.unreadCount({
 <dl>
 <dd>
 
-Upload and replace the logo for the business. Any existing logo file will be deleted.
+Upload and replace the logo for the business, onboarding's logo step
+included: a multipart `logo` file, JPEG, PNG or WebP, up to 5 MB. Any
+existing logo file is deleted.
 </dd>
 </dl>
 </dd>
@@ -19088,6 +19190,69 @@ Revoke all API tokens for the authenticated user.
 
 ```typescript
 await client.customer.auth.logoutAll();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.auth.<a href="/src/api/resources/customer/resources/auth/client/Client.ts">places</a>() -> FiveOneEat.PlacesAuthResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Everywhere the signed-in person can switch to besides shopping, which
+every account has: the businesses they work on with their role, the
+market organizations they belong to, and their advertiser account. Backs
+the consumer app's switcher. `landing` says which one they used last
+(or would land on after signing in on the web).
+
+Opening a business in the business app or on the web, or a market or the
+advertiser dashboard on the web, makes it the one used last; shopping
+never does.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.auth.places();
 
 ```
 </dd>

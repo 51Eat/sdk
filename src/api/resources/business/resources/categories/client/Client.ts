@@ -25,6 +25,8 @@ export class CategoriesClient {
     /**
      * Retrieve a list of all business categories, ordered by sort order and name.
      * Use these IDs to populate the `category_ids` field when creating or updating a business.
+     * Any signed-in account can call it, with either app's token, so onboarding
+     * can offer it before the person is on a business team.
      *
      * @param {CategoriesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
