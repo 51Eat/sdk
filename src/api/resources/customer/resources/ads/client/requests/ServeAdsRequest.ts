@@ -7,6 +7,5 @@
  *     }
  */
 export interface ServeAdsRequest {
-    /** The placement slug */
     placement: string;
 }

@@ -560,7 +560,7 @@ export class BusinessesClient {
      * The last call of onboarding, as the web's setup page makes: everything is
      * optional, so send what the person answered and leave out the steps they
      * skipped. A field left out is left alone, and one sent as null is cleared.
-     * Answers the same as the web: `bio` (up to 2000 characters), `seasonal`
+     * Answers the same as the web: `bio` (up to 5000 characters), `seasonal`
      * and `operating_months`, the social links (`facebook_url`, `instagram_url`,
      * `twitter_url`, `tiktok_url`, `youtube_url`, `linkedin_url`),
      * `cuisine_ids` (`GET /business/cuisines`), `certification_ids`

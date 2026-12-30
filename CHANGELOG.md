@@ -1,5 +1,31 @@
 # Changelog
 
+## 10.0.0
+
+Generated from 51Eat/web `staging` at [`56f254bb`](https://github.com/51Eat/web/commit/56f254bb8d187764a7783ba61bb21fed5b9585c3) (51Eat/web#771, advertising phase 1, and #775 and #776), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit has sha256 `c0b2a184`.
+
+A major version because 51Eat/web#771 retires the old ad endpoints and changes the shape of `Ad`.
+
+### Upgrade from 9.x
+
+| 9.x | 10.0.0 |
+| --- | --- |
+| `customer.ads.serve({ placement })` | `customerAds.listAds({ placement, count, latitude, longitude })` |
+| `customer.ads.recordClick({ advertisement })` | `customerAds.recordAdClick({ token })` |
+
+- `customer.ads.serve` and `customer.ads.recordClick` are deprecated. They call the retired endpoints, which answer 204 and record nothing, and resolve to a number. `customer.ServeAdsResponse` is gone.
+- `Ad` is now `id`, `kind` (`paid` or `house`), `label`, `advertiser_name`, `advertiser_town`, `headline`, `body`, `image_url`, `link_url`, `storefront`, `click_url` and `token`. `alt_text`, `width` and `height` are gone, and `image_url` can be null.
+- `business.claims.claimViaToken` and `requestClaim` no longer document a 403.
+
+### Added
+
+- `customerAds.listAds`, `customerAds.recordAdView` and `customerAds.recordAdClick`, with `AdPlacement` and `AdTokenRequest`. A view or click is reported with the served ad's `token`.
+
+### Changed
+
+- A business `bio` may be up to 5000 characters.
+- Documentation: a refused account deletion answers 422 with `code` `account_deletion_refused`.
+
 ## 9.0.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at [`12be495d`](https://github.com/51Eat/web/commit/12be495d5bd5b71f19290889e6c265bb1979bd54) (51Eat/web#767, account types PR 2), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit has sha256 `2d394950`.

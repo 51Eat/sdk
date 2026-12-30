@@ -23,12 +23,12 @@ export class AdsClient {
     }
 
     /**
-     * Returns an active advertisement for the given placement, or no content if none is available.
+     * @deprecated
      *
      * @param {FiveOneEat.customer.ServeAdsRequest} request
      * @param {AdsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link FiveOneEat.NotFoundError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.customer.ads.serve({
@@ -38,14 +38,14 @@ export class AdsClient {
     public serve(
         request: FiveOneEat.customer.ServeAdsRequest,
         requestOptions?: AdsClient.RequestOptions,
-    ): core.HttpResponsePromise<FiveOneEat.customer.ServeAdsResponse> {
+    ): core.HttpResponsePromise<number> {
         return core.HttpResponsePromise.fromPromise(this.__serve(request, requestOptions));
     }
 
     private async __serve(
         request: FiveOneEat.customer.ServeAdsRequest,
         requestOptions?: AdsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<FiveOneEat.customer.ServeAdsResponse>> {
+    ): Promise<core.WithRawResponse<number>> {
         const { placement } = request;
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
         const _response = await core.fetcher({
@@ -65,13 +65,13 @@ export class AdsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as FiveOneEat.customer.ServeAdsResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as number, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
-                case 404:
-                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,
@@ -85,12 +85,12 @@ export class AdsClient {
     }
 
     /**
-     * Records a click on an active advertisement for attribution.
+     * @deprecated
      *
      * @param {FiveOneEat.customer.RecordClickAdsRequest} request
      * @param {AdsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link FiveOneEat.NotFoundError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
      *
      * @example
      *     await client.customer.ads.recordClick({
@@ -132,8 +132,8 @@ export class AdsClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
-                case 404:
-                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.FiveOneEatError({
                         statusCode: _response.error.statusCode,

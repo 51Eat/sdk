@@ -471,8 +471,9 @@ export class AuthClient {
      * While one of them still owes customers (open orders, valid tickets for an
      * event that hasn't ended, or active or paused customer subscriptions), or
      * while the account is the only owner of a market organization, the account
-     * is kept and the call returns a 422 whose `password` error says what to
-     * settle first.
+     * is kept and the call returns a 422 with `code` `account_deletion_refused`,
+     * whose `message` and `password` error say what to settle first. Admins are
+     * refused the same way.
      *
      * @param {FiveOneEat.business.DeleteBusinessAccountRequest} request
      * @param {AuthClient.RequestOptions} requestOptions - Request-specific configuration.

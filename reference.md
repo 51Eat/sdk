@@ -144,6 +144,212 @@ await client.businessCommerceSelling.acceptBusinessCommerceAnnouncedSellerTerms(
 </dl>
 </details>
 
+## Customer: Ads
+<details><summary><code>client.customerAds.<a href="/src/api/resources/customerAds/client/Client.ts">listAds</a>({ ...params }) -> FiveOneEat.ListAdsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns at most `count` ads for the placement, possibly none; hide a slot that gets no ad.
+The viewer's area comes from `latitude` and `longitude`, or else from an estimate of the
+visitor's city by IP address, used for this request only. Unrented seats and viewers in no
+area get 51Eat's house ads, filtered to the requesting surface (the consumer app, by its
+`X-51eat-Client` header, or the web). An ad the viewer has already viewed three times today is
+skipped. Returns no ads while the `ads` flag is off for the viewer (for guests, until
+advertising opens).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerAds.listAds({
+    placement: "discover"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.ListAdsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerAdsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerAds.<a href="/src/api/resources/customerAds/client/Client.ts">recordAdView</a>({ ...params }) -> number</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Post the ad's `token` once at least half of the ad has been on screen for one second.
+Counts at most one view per ad, viewer and day; a repeat still answers 204. A token that
+doesn't verify, or expired, answers 422. Records nothing while the `ads` flag is off.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerAds.recordAdView({
+    token: "token"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.AdTokenRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerAdsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customerAds.<a href="/src/api/resources/customerAds/client/Client.ts">recordAdClick</a>({ ...params }) -> number</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Post the ad's `token` when the ad is tapped and the app opens it in-app, as for a storefront,
+rather than through `click_url`. Counts at most one click per ad, viewer and day; a repeat
+still answers 204. A token that doesn't verify, or expired, answers 422. Records nothing while the `ads` flag is off.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerAds.recordAdClick({
+    token: "token"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.AdTokenRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerAdsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Customer: Communities
 <details><summary><code>client.customerCommunities.<a href="/src/api/resources/customerCommunities/client/Client.ts">listCommunities</a>({ ...params }) -> FiveOneEat.ListCommunitiesResponse</code></summary>
 <dl>
@@ -2309,8 +2515,9 @@ market is deleted, and any other is closed and kept for 51Eat's records.
 While one of them still owes customers (open orders, valid tickets for an
 event that hasn't ended, or active or paused customer subscriptions), or
 while the account is the only owner of a market organization, the account
-is kept and the call returns a 422 whose `password` error says what to
-settle first.
+is kept and the call returns a 422 with `code` `account_deletion_refused`,
+whose `message` and `password` error say what to settle first. Admins are
+refused the same way.
 </dd>
 </dl>
 </dd>
@@ -3286,7 +3493,7 @@ await client.business.businesses.submitForReview({
 The last call of onboarding, as the web's setup page makes: everything is
 optional, so send what the person answered and leave out the steps they
 skipped. A field left out is left alone, and one sent as null is cleared.
-Answers the same as the web: `bio` (up to 2000 characters), `seasonal`
+Answers the same as the web: `bio` (up to 5000 characters), `seasonal`
 and `operating_months`, the social links (`facebook_url`, `instagram_url`,
 `twitter_url`, `tiktok_url`, `youtube_url`, `linkedin_url`),
 `cuisine_ids` (`GET /business/cuisines`), `certification_ids`
@@ -3471,11 +3678,11 @@ await client.business.claims.listClaimRequests();
 Ask 51Eat for an unowned listing: one `POST /businesses` answered 409 with in
 `existing_listings` (onboarding's claim offer), or one found with
 `GET /claimable-businesses`. Any signed-in account can ask, with either app's
-token; only a 51Eat admin account gets a 403. 51Eat checks every request by
-hand. Once it's approved the person is the business's Owner, the business
-shows in `GET /businesses` and `GET /places`, and their account is otherwise
-unchanged: a shopper keeps shopping. 409 when the listing has an owner by now
-or this account already asked for it.
+token. 51Eat checks every request by hand. Once it's approved the person is
+the business's Owner, the business shows in `GET /businesses` and
+`GET /places`, and their account is otherwise unchanged: a shopper keeps
+shopping. 409 when the listing has an owner by now or this account already
+asked for it.
 </dd>
 </dl>
 </dd>
@@ -18392,23 +18599,9 @@ await client.commerce.carts.lines.change({
 </details>
 
 ## Customer Ads
-<details><summary><code>client.customer.ads.<a href="/src/api/resources/customer/resources/ads/client/Client.ts">serve</a>({ ...params }) -> FiveOneEat.ServeAdsResponse</code></summary>
+<details><summary><code>client.customer.ads.<a href="/src/api/resources/customer/resources/ads/client/Client.ts">serve</a>({ ...params }) -> number</code></summary>
 <dl>
 <dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Returns an active advertisement for the given placement, or no content if none is available.
-</dd>
-</dl>
-</dd>
-</dl>
 
 #### 🔌 Usage
 
@@ -18460,20 +18653,6 @@ await client.customer.ads.serve({
 <details><summary><code>client.customer.ads.<a href="/src/api/resources/customer/resources/ads/client/Client.ts">recordClick</a>({ ...params }) -> number</code></summary>
 <dl>
 <dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Records a click on an active advertisement for attribution.
-</dd>
-</dl>
-</dd>
-</dl>
 
 #### 🔌 Usage
 
