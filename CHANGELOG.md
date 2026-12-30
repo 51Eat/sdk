@@ -1,5 +1,23 @@
 # Changelog
 
+## 8.0.0
+
+Published to npm as `latest`. Generated from 51Eat/web `staging` at [`5c5e123d`](https://github.com/51Eat/web/commit/5c5e123da0430b66eb93b014393d62ff9f77e1de) (51Eat/web#765, account types PR 1), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit has sha256 `12f0f71a`.
+
+A major version because the older ticket checkout is gone from the API (51Eat/web#761, 51EAT-449). The additions are the `places` methods; the rest is documentation.
+
+### Upgrade from 7.x
+
+- Removed, following 51Eat/web#761: `customer.events.ticketing` (`holdTickets`, `releaseHold`, `calculatePrice`, `createPaymentIntent`, `confirmOrder`), its request and response types and the `@51eat/sdk/customer/events/ticketing` subpath export. Buy tickets through the commerce cart (`commerce.carts`, `commerce.checkout`).
+- Removed, following 51Eat/web#761: `ConflictErrorBody.status` and `ConflictErrorBody.payment_intent_id`. `message` is now the literal `"Business is already favorited."`.
+- `tickets_not_on_checkout` is no longer sent.
+
+### Added
+
+- `customerMyAccount.listMyPlaces()` (`GET /customer/places`): the businesses, market organizations and advertiser account the signed-in person can switch to, and where they land.
+- `businessAuth.listBusinessPlaces()` (`GET /business/places`): the same list for the business app.
+- The `Places` type.
+
 ## 7.1.0
 
 Published to npm as `latest`. Generated from 51Eat/web `staging` at [`0194caf7`](https://github.com/51Eat/web/commit/0194caf710833f5e54217d9c584aa6f30b445410) (51Eat/web#756, 51EAT-382), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit matches two fresh exports (sha256 `4f6e5b43`...).

@@ -1,4 +1,69 @@
 # Reference
+## Business: Auth
+<details><summary><code>client.businessAuth.<a href="/src/api/resources/businessAuth/client/Client.ts">listBusinessPlaces</a>() -> FiveOneEat.ListBusinessPlacesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Everywhere the signed-in person can switch to besides shopping, which
+every account has: the businesses they work on with their role, the
+market organizations they belong to, and their advertiser account. Backs
+the business app's switcher, the same list `GET /api/v1/customer/places`
+returns. `landing` says which one they used last (or would land on after
+signing in on the web).
+
+Any request to `/api/v1/businesses/{business}/…` makes that business the
+one used last, so the business app records a switch by loading the
+business it switched to.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.businessAuth.listBusinessPlaces();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `BusinessAuthClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Business: Commerce Selling
 <details><summary><code>client.businessCommerceSelling.<a href="/src/api/resources/businessCommerceSelling/client/Client.ts">getBusinessCommerceAnnouncedSellerTerms</a>({ ...params }) -> FiveOneEat.GetBusinessCommerceAnnouncedSellerTermsResponse</code></summary>
 <dl>
@@ -1574,6 +1639,69 @@ await client.customerCommunities.getCommunity({
 </details>
 
 ## Customer: My Account
+<details><summary><code>client.customerMyAccount.<a href="/src/api/resources/customerMyAccount/client/Client.ts">listMyPlaces</a>() -> FiveOneEat.ListMyPlacesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Everywhere the signed-in person can switch to besides shopping, which
+every account has: the businesses they work on with their role, the
+market organizations they belong to, and their advertiser account. Backs
+the consumer app's switcher. `landing` says which one they used last
+(or would land on after signing in on the web).
+
+Opening a business in the business app or on the web, or a market or the
+advertiser dashboard on the web, makes it the one used last; shopping
+never does.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customerMyAccount.listMyPlaces();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `CustomerMyAccountClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.customerMyAccount.<a href="/src/api/resources/customerMyAccount/client/Client.ts">getMyUpcoming</a>() -> FiveOneEat.GetMyUpcomingResponse</code></summary>
 <dl>
 <dd>
@@ -9327,7 +9455,7 @@ await client.business.commerce.locations.offerMainStoreProducts({
 
 Its pickup settings, weekly windows with slot capacity and date
 exceptions, and whether the plan lets it take pickup orders
-(`can_offer_pickup`: a stand needs Pro).
+(`can_offer_pickup`: a stand's pickup can be held back for Pro).
 </dd>
 </dl>
 </dd>
@@ -17147,9 +17275,7 @@ buyer signs in, every cart request with its token is refused (403
 `guest_cart_signed_in`, with a `message`): drop the token and open
 their own here. 404 for a business that isn't
 public or an event that isn't its. 422 `checkout_off` while the cart's
-checkout surface (web, app, stand or tickets) is switched off, and 422
-`tickets_not_on_checkout` for a `tickets` cart while the business's tickets
-are still on the older checkout (the web sends buyers there too).
+checkout surface (web, app, stand or tickets) is switched off.
 </dd>
 </dl>
 </dd>
@@ -17429,8 +17555,7 @@ worked out at the chosen store. Show `total_cents` and send it to Pay
 as `shown_total_cents`. `blocker` says why the cart can't be paid as
 it stands. 503 `tax_unavailable` when sales tax can't be worked out
 right now. 422 `checkout_off` while the cart's checkout surface (web,
-app or stand) is switched off, and 422 `tickets_not_on_checkout` for a tickets cart whose
-business's tickets are still on the older checkout.
+app or stand) is switched off.
 </dd>
 </dl>
 </dd>
@@ -17504,8 +17629,7 @@ is still taking the money) or `unconfirmed` (Stripe didn't answer; show
 
 A refusal has a `code` and a `message`: `selling_paused`,
 `checkout_off` (the cart's checkout surface is switched off),
-`tickets_not_on_checkout` (a tickets cart whose business's tickets are still on
-the older checkout), `event_ended` (a tickets cart whose event has ended; its holds
+`event_ended` (a tickets cart whose event has ended; its holds
 are let go) and `selling_blocked` (with `blocker`) 422, `total_changed` 409 (with the
 new `quote`), `discount_unavailable` 409 (the discount ran out or
 ended, or the business stopped offering discounts, `reason`
@@ -17975,8 +18099,7 @@ cart needs its buyer email first, and a Turnstile token
 `captcha_required` 428, `too_many_held_tickets` 429 (a guest's email
 or address holds as many seats as allowed), `free_ticket_limit` 422
 (with `max` and `claimed`), and `checkout_off` 422 while Ticket
-checkout is off, `tickets_not_on_checkout` 422 while the business's
-tickets are still on the older checkout, and `event_ended` 422 once the
+checkout is off, and `event_ended` 422 once the
 event has ended (the event's `has_ended`). A hold's response carries
 `hold_expires_at` on the cart.
 </dd>
@@ -18380,6 +18503,8 @@ await client.customer.auth.register({
 <dd>
 
 Exchange user credentials for an API token that can be used for subsequent authenticated requests.
+Every account can sign in to the consumer app, whatever else it belongs to: `GET /places` lists the
+businesses, markets and advertiser account the person can switch to.
 </dd>
 </dl>
 </dd>
@@ -22798,376 +22923,6 @@ await client.customer.businesses.bulletins.comments.reply({
 <dd>
 
 **requestOptions:** `CommentsClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## Customer Events Ticketing
-<details><summary><code>client.customer.events.ticketing.<a href="/src/api/resources/customer/resources/events/resources/ticketing/client/Client.ts">holdTickets</a>({ ...params }) -> FiveOneEat.HoldTicketsTicketingResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Place a temporary hold on tickets for the specified event. Holds expire after 10 minutes.
-A 403 means the event has ended, no ticket type is on sale, or a requested one isn't (inactive,
-or outside its sales window). A sold-out
-event answers 422, like any hold that asks for more tickets than are left. Paid tickets
-can't be held while selling is paused or ticket checkout is switched off: 422 with
-`code: selling_paused` and a `message` to show. Free tickets are unaffected.
-
-Once the event's business sells its tickets through the commerce cart
-(a `tickets` cart, `/commerce/carts`), this older checkout answers every
-hold, free tickets included, with 422 `code: update_app_for_tickets` and
-a `message` telling the buyer to update the app.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.events.ticketing.holdTickets({
-    eventId: "eventId",
-    tickets: [{
-            ticket_type_id: "ticket_type_id",
-            quantity: 1
-        }]
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `FiveOneEat.customer.events.StoreTicketHoldRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TicketingClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.customer.events.ticketing.<a href="/src/api/resources/customer/resources/events/resources/ticketing/client/Client.ts">releaseHold</a>({ ...params }) -> void</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Release the TicketCart holds for the authenticated user and event. Allowed whatever the
-event's sales state; another buyer's cart, or one already gone, is left alone (204).
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.events.ticketing.releaseHold({
-    eventId: "eventId",
-    cartId: "cartId"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `FiveOneEat.customer.events.ReleaseHoldTicketingRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TicketingClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.customer.events.ticketing.<a href="/src/api/resources/customer/resources/events/resources/ticketing/client/Client.ts">calculatePrice</a>({ ...params }) -> FiveOneEat.CalculatePriceTicketingResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Preview the subtotal, platform fee, and total for a given ticket selection.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.events.ticketing.calculatePrice({
-    eventId: "eventId",
-    tickets: [{
-            ticket_type_id: "ticket_type_id",
-            quantity: 1
-        }]
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `FiveOneEat.customer.events.CalculatePriceRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TicketingClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.customer.events.ticketing.<a href="/src/api/resources/customer/resources/events/resources/ticketing/client/Client.ts">createPaymentIntent</a>({ ...params }) -> FiveOneEat.CreatePaymentIntentTicketingResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Create a Stripe payment intent for the tickets held in the cart for the given event.
-Returns a client_secret for the mobile app to confirm payment with Stripe.
-
-A 409 `{status: "paid", message, payment_intent_id}` means these tickets
-are already paid for (the webhook issues them; never pay twice). A 409
-`{status: "processing", message}` means the payment is still in flight; both stand once
-sales close, so a 403 (the event ended or was cancelled, say) means no payment started. A 422 with
-`code: selling_paused` means selling is paused or ticket checkout is switched off.
-
-Once the event's business sells its tickets through the commerce cart
-(a `tickets` cart, `/commerce/carts`), this older checkout answers 422
-`code: update_app_for_tickets` with a `message` telling the buyer to
-update the app, unless the buyer's cart already started a payment:
-that one keeps its answers above (its intent, or 409 `paid` or
-`processing`), and finishes through `confirmTicketOrder` and the
-payment webhook.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.events.ticketing.createPaymentIntent({
-    eventId: "eventId",
-    billing_address: {
-        line1: "line1",
-        city: "city",
-        state: "state",
-        postal_code: "postal_code",
-        country: "country"
-    }
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `FiveOneEat.customer.events.CreatePaymentIntentRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TicketingClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.customer.events.ticketing.<a href="/src/api/resources/customer/resources/events/resources/ticketing/client/Client.ts">confirmOrder</a>({ ...params }) -> FiveOneEat.ConfirmOrderTicketingResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Confirm a completed Stripe payment and create the ticket order.
-The payment must have succeeded before calling this endpoint.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.customer.events.ticketing.confirmOrder({
-    eventId: "eventId",
-    payment_intent_id: "payment_intent_id"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `FiveOneEat.customer.events.StoreTicketOrderRequest` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `TicketingClient.RequestOptions` 
     
 </dd>
 </dl>

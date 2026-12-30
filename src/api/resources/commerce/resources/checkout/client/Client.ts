@@ -28,8 +28,7 @@ export class CheckoutClient {
      * as `shown_total_cents`. `blocker` says why the cart can't be paid as
      * it stands. 503 `tax_unavailable` when sales tax can't be worked out
      * right now. 422 `checkout_off` while the cart's checkout surface (web,
-     * app or stand) is switched off, and 422 `tickets_not_on_checkout` for a tickets cart whose
-     * business's tickets are still on the older checkout.
+     * app or stand) is switched off.
      *
      * @param {FiveOneEat.commerce.QuoteCheckoutRequest} request
      * @param {CheckoutClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -116,8 +115,7 @@ export class CheckoutClient {
      *
      * A refusal has a `code` and a `message`: `selling_paused`,
      * `checkout_off` (the cart's checkout surface is switched off),
-     * `tickets_not_on_checkout` (a tickets cart whose business's tickets are still on
-     * the older checkout), `event_ended` (a tickets cart whose event has ended; its holds
+     * `event_ended` (a tickets cart whose event has ended; its holds
      * are let go) and `selling_blocked` (with `blocker`) 422, `total_changed` 409 (with the
      * new `quote`), `discount_unavailable` 409 (the discount ran out or
      * ended, or the business stopped offering discounts, `reason`

@@ -48,8 +48,7 @@ export class LinesClient {
      * `captcha_required` 428, `too_many_held_tickets` 429 (a guest's email
      * or address holds as many seats as allowed), `free_ticket_limit` 422
      * (with `max` and `claimed`), and `checkout_off` 422 while Ticket
-     * checkout is off, `tickets_not_on_checkout` 422 while the business's
-     * tickets are still on the older checkout, and `event_ended` 422 once the
+     * checkout is off, and `event_ended` 422 once the
      * event has ended (the event's `has_ended`). A hold's response carries
      * `hold_expires_at` on the cart.
      *

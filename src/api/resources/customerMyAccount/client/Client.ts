@@ -23,6 +23,75 @@ export class CustomerMyAccountClient {
     }
 
     /**
+     * Everywhere the signed-in person can switch to besides shopping, which
+     * every account has: the businesses they work on with their role, the
+     * market organizations they belong to, and their advertiser account. Backs
+     * the consumer app's switcher. `landing` says which one they used last
+     * (or would land on after signing in on the web).
+     *
+     * Opening a business in the business app or on the web, or a market or the
+     * advertiser dashboard on the web, makes it the one used last; shopping
+     * never does.
+     *
+     * @param {CustomerMyAccountClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     *
+     * @example
+     *     await client.customerMyAccount.listMyPlaces()
+     */
+    public listMyPlaces(
+        requestOptions?: CustomerMyAccountClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.ListMyPlacesResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__listMyPlaces(requestOptions));
+    }
+
+    private async __listMyPlaces(
+        requestOptions?: CustomerMyAccountClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.ListMyPlacesResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                "customer/places",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryParameters: requestOptions?.queryParams,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as FiveOneEat.ListMyPlacesResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/customer/places");
+    }
+
+    /**
      * The authenticated user's upcoming ticket orders and open pickup orders in
      * one list, soonest first, at most 10. Backs the "Coming up" row on the
      * home screen; an empty list means the row is hidden.

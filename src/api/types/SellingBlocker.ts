@@ -5,7 +5,7 @@
  * | |
  * |---|
  * | `location_off` <br/> The location is switched off or archived. A pop-up is also off while it's cancelled, outside its order window, its stock location can't supply it, or the pop-up pre-orders switch is off (51EAT-301). |
- * | `plan` <br/> The plan doesn't cover it: pickup orders at a stand, a store beyond the plan's store limit (51EAT-273), or pre-orders at a pop-up. Read each time, so it starts on a downgrade and ends when Pro returns. |
+ * | `plan` <br/> The plan doesn't cover it: pickup orders at a stand while stand pickup is held back for Pro, a store beyond the plan's store limit (51EAT-273), or pre-orders at a pop-up. Read each time, so it starts on a downgrade and ends when Pro returns. |
  * | `approval` <br/> 51Eat hasn't approved the business to sell. |
  * | `payments` <br/> Suspended, or its Stripe account can't take charges and pay out. |
  * | `selling_off` <br/> The owner switched selling off (`businesses.selling_enabled`). |
