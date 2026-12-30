@@ -106,7 +106,10 @@ export class AuthClient {
     }
 
     /**
-     * Exchange business user credentials for an API token. Returns a 422 if the account is not a business account.
+     * Exchange account credentials for an API token. Every account can sign in, as on the web: what the
+     * person can open comes from their business teams, not an account type. `GET /places` (or
+     * `GET /businesses`) lists the businesses they work on and their role on each. Someone on no business
+     * team yet creates one with `POST /businesses` (onboarding), or joins one from an emailed invitation.
      *
      * @param {FiveOneEat.business.LoginBusinessRequest} request
      * @param {AuthClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -384,6 +387,79 @@ export class AuthClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/me");
+    }
+
+    /**
+     * Everywhere the signed-in person can switch to besides shopping, which
+     * every account has: the businesses they work on with their role, the
+     * market organizations they belong to, and their advertiser account. Backs
+     * the business app's switcher, the same list `GET /api/v1/customer/places`
+     * returns. `landing` says which one they used last (or would land on after
+     * signing in on the web).
+     *
+     * Any request to `/api/v1/businesses/{business}/…` makes that business the
+     * one used last, so the business app records a switch by loading the
+     * business it switched to.
+     *
+     * @param {AuthClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     *
+     * @example
+     *     await client.business.auth.places()
+     */
+    public places(
+        requestOptions?: AuthClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.business.PlacesAuthResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__places(requestOptions));
+    }
+
+    private async __places(
+        requestOptions?: AuthClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.business.PlacesAuthResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                "business/places",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryParameters: requestOptions?.queryParams,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.business.PlacesAuthResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/business/places");
     }
 
     /**

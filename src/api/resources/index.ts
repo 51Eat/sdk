@@ -1,6 +1,4 @@
 export * as business from "./business/index.js";
-export * as businessAuth from "./businessAuth/index.js";
-export * from "./businessAuth/types/index.js";
 export * from "./businessCommerceSelling/client/requests/index.js";
 export * as businessCommerceSelling from "./businessCommerceSelling/index.js";
 export * from "./businessCommerceSelling/types/index.js";

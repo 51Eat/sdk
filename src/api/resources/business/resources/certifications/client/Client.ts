@@ -25,6 +25,8 @@ export class CertificationsClient {
     /**
      * Retrieve a list of all certifications, ordered alphabetically. Use these IDs
      * to populate the `certification_ids` field when updating a business profile.
+     * Any signed-in account can call it, with either app's token, so onboarding
+     * can offer it before the person is on a business team.
      *
      * @param {CertificationsClient.RequestOptions} requestOptions - Request-specific configuration.
      *

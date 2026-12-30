@@ -26,7 +26,9 @@ export class LogoClient {
     }
 
     /**
-     * Upload and replace the logo for the business. Any existing logo file will be deleted.
+     * Upload and replace the logo for the business, onboarding's logo step
+     * included: a multipart `logo` file, JPEG, PNG or WebP, up to 5 MB. Any
+     * existing logo file is deleted.
      *
      * @param {FiveOneEat.business.profile.UploadLogoRequest} request
      * @param {LogoClient.RequestOptions} requestOptions - Request-specific configuration.

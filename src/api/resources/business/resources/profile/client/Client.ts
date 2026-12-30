@@ -110,7 +110,10 @@ export class ProfileClient {
     }
 
     /**
-     * Update core profile fields for the business.
+     * Update profile fields for the business. Every field is optional: one left
+     * out is left alone and one sent as null is cleared. Onboarding's bio,
+     * seasonal months (`seasonal`, `operating_months`) and social links steps can
+     * save here as they go, or all at once with `POST /businesses/{business}/setup`.
      *
      * @param {FiveOneEat.business.UpdateBusinessProfileRequest} request
      * @param {ProfileClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -200,7 +203,8 @@ export class ProfileClient {
     }
 
     /**
-     * Replace the set of cuisines associated with the business.
+     * Replace the business's cuisines with `cuisine_ids`, from
+     * `GET /business/cuisines`. An empty list clears them.
      *
      * @param {FiveOneEat.business.SyncCuisinesRequest} request
      * @param {ProfileClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -291,7 +295,8 @@ export class ProfileClient {
     }
 
     /**
-     * Replace the set of certifications associated with the business.
+     * Replace the business's certifications with `certification_ids`, from
+     * `GET /business/certifications`. An empty list clears them.
      *
      * @param {FiveOneEat.business.SyncCertificationsRequest} request
      * @param {ProfileClient.RequestOptions} requestOptions - Request-specific configuration.

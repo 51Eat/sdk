@@ -23,8 +23,9 @@ export class BusinessesClient {
     }
 
     /**
-     * Retrieve a paginated list of all businesses owned by the authenticated user.
-     * Useful for rendering a business picker in the companion mobile app.
+     * Every business the signed-in person works on, in any role (Owner, Manager or
+     * Staff), newest first. Any account can call it: it's empty for someone on no
+     * business team yet, who starts one with `POST /businesses`.
      *
      * @param {FiveOneEat.business.ListBusinessesRequest} request
      * @param {BusinessesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -107,20 +108,36 @@ export class BusinessesClient {
     }
 
     /**
-     * Create a new business owned by the authenticated user. The newly created
-     * business becomes the one `/me` reports as last used.
+     * The first step of business onboarding, in the business app or the consumer
+     * app: any signed-in account can create a business, with either app's token,
+     * and becomes its Owner. Their account is otherwise unchanged, so a shopper
+     * keeps shopping. The business starts as a private draft (`status` pending)
+     * and becomes the one `/me` reports as last used.
+     *
+     * Send the name, a `handle` for its storefront address (lowercase letters,
+     * numbers and hyphens; 422 when taken), at least one category from
+     * `GET /business/categories` (its type), and where it is: an address, or
+     * `has_location: false` for one without a fixed place. Coordinates are looked
+     * up from the address when they aren't sent.
      *
      * When the business matches unclaimed listings already on 51Eat (same
      * phone, website domain, or name within 2 km), nothing is created and the
      * response is 409 with those listings in `existing_listings`: offer to
-     * claim one (`POST /claim-requests`), or send `create_anyway: true` to
-     * create it regardless.
+     * claim one (`POST /business/claim-requests`), or send `create_anyway: true`
+     * to create it regardless.
+     *
+     * The rest of onboarding works on the new business, each step skippable:
+     * logo (`POST /businesses/{business}/profile/logo`), bio, seasonal months and
+     * social links (`PUT /businesses/{business}/profile`), hours
+     * (`PUT /businesses/{business}/hours`), cuisines and certifications
+     * (`PUT /businesses/{business}/profile/cuisines` and `…/certifications`).
      *
      * @param {FiveOneEat.business.StoreBusinessRequest} request
      * @param {BusinessesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
      * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.ConflictError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
      * @example
@@ -133,14 +150,14 @@ export class BusinessesClient {
     public create(
         request: FiveOneEat.business.StoreBusinessRequest,
         requestOptions?: BusinessesClient.RequestOptions,
-    ): core.HttpResponsePromise<number> {
+    ): core.HttpResponsePromise<FiveOneEat.business.CreateBusinessesResponse> {
         return core.HttpResponsePromise.fromPromise(this.__create(request, requestOptions));
     }
 
     private async __create(
         request: FiveOneEat.business.StoreBusinessRequest,
         requestOptions?: BusinessesClient.RequestOptions,
-    ): Promise<core.WithRawResponse<number>> {
+    ): Promise<core.WithRawResponse<FiveOneEat.business.CreateBusinessesResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -167,7 +184,10 @@ export class BusinessesClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as number, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as FiveOneEat.business.CreateBusinessesResponse,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -176,6 +196,8 @@ export class BusinessesClient {
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 403:
                     throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 409:
+                    throw new FiveOneEat.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
                     throw new FiveOneEat.UnprocessableEntityError(
                         _response.error.body as unknown,
@@ -532,5 +554,104 @@ export class BusinessesClient {
             "POST",
             "/businesses/{business}/review-submission",
         );
+    }
+
+    /**
+     * The last call of onboarding, as the web's setup page makes: everything is
+     * optional, so send what the person answered and leave out the steps they
+     * skipped. A field left out is left alone, and one sent as null is cleared.
+     * Answers the same as the web: `bio` (up to 2000 characters), `seasonal`
+     * and `operating_months`, the social links (`facebook_url`, `instagram_url`,
+     * `twitter_url`, `tiktok_url`, `youtube_url`, `linkedin_url`),
+     * `cuisine_ids` (`GET /business/cuisines`), `certification_ids`
+     * (`GET /business/certifications`), and the weekly hours as `slots`, the
+     * shape `PUT /businesses/{business}/hours` takes (an empty or missing list
+     * leaves hours alone). The logo uploads on its own
+     * (`POST /businesses/{business}/profile/logo`) because it's a file.
+     *
+     * Each call counts as finishing onboarding, so make it once, from the
+     * done screen, even when every step was skipped (an empty body). The
+     * Owner and Managers can call it.
+     *
+     * @param {FiveOneEat.business.CompleteBusinessSetupRequest} request
+     * @param {BusinessesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
+     * @throws {@link FiveOneEat.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.business.businesses.completeSetup({
+     *         business: "business"
+     *     })
+     */
+    public completeSetup(
+        request: FiveOneEat.business.CompleteBusinessSetupRequest,
+        requestOptions?: BusinessesClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.business.CompleteSetupBusinessesResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__completeSetup(request, requestOptions));
+    }
+
+    private async __completeSetup(
+        request: FiveOneEat.business.CompleteBusinessSetupRequest,
+        requestOptions?: BusinessesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.business.CompleteSetupBusinessesResponse>> {
+        const { business, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/setup`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryParameters: requestOptions?.queryParams,
+            requestType: "json",
+            body: _body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.business.CompleteSetupBusinessesResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new FiveOneEat.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/businesses/{business}/setup");
     }
 }

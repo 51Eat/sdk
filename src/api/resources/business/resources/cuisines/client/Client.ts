@@ -25,6 +25,8 @@ export class CuisinesClient {
     /**
      * Retrieve a list of all cuisines, ordered alphabetically. Use these IDs to
      * populate the `cuisine_ids` field when updating a business profile.
+     * Any signed-in account can call it, with either app's token, so onboarding
+     * can offer it before the person is on a business team.
      *
      * @param {CuisinesClient.RequestOptions} requestOptions - Request-specific configuration.
      *
