@@ -7,6 +7,5 @@
  *     }
  */
 export interface RecordClickAdsRequest {
-    /** The advertisement ID */
     advertisement: string;
 }

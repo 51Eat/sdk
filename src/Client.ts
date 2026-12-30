@@ -4,6 +4,7 @@ import { BusinessClient } from "./api/resources/business/client/Client.js";
 import { BusinessCommerceSellingClient } from "./api/resources/businessCommerceSelling/client/Client.js";
 import { CommerceClient } from "./api/resources/commerce/client/Client.js";
 import { CustomerClient } from "./api/resources/customer/client/Client.js";
+import { CustomerAdsClient } from "./api/resources/customerAds/client/Client.js";
 import { CustomerCommunitiesClient } from "./api/resources/customerCommunities/client/Client.js";
 import { CustomerMyAccountClient } from "./api/resources/customerMyAccount/client/Client.js";
 import { PublicListsClient } from "./api/resources/publicLists/client/Client.js";
@@ -20,6 +21,7 @@ export declare namespace FiveOneEatClient {
 export class FiveOneEatClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<FiveOneEatClient.Options>;
     protected _businessCommerceSelling: BusinessCommerceSellingClient | undefined;
+    protected _customerAds: CustomerAdsClient | undefined;
     protected _customerCommunities: CustomerCommunitiesClient | undefined;
     protected _customerMyAccount: CustomerMyAccountClient | undefined;
     protected _customer: CustomerClient | undefined;
@@ -33,6 +35,10 @@ export class FiveOneEatClient {
 
     public get businessCommerceSelling(): BusinessCommerceSellingClient {
         return (this._businessCommerceSelling ??= new BusinessCommerceSellingClient(this._options));
+    }
+
+    public get customerAds(): CustomerAdsClient {
+        return (this._customerAds ??= new CustomerAdsClient(this._options));
     }
 
     public get customerCommunities(): CustomerCommunitiesClient {

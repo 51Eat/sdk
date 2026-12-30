@@ -14,16 +14,7 @@ describe("AdsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = {
-            data: {
-                id: "id",
-                image_url: "image_url",
-                alt_text: "alt_text",
-                link_url: "link_url",
-                width: "width",
-                height: "height",
-            },
-        };
+        const rawResponseBody = 1;
 
         server
             .mockEndpoint()
@@ -54,7 +45,7 @@ describe("AdsClient", () => {
             .mockEndpoint()
             .get("/customer/ads/placement")
             .respondWith()
-            .statusCode(404)
+            .statusCode(429)
             .jsonBody(rawResponseBody)
             .build();
 
@@ -62,7 +53,7 @@ describe("AdsClient", () => {
             return await client.customer.ads.serve({
                 placement: "placement",
             });
-        }).rejects.toThrow(FiveOneEat.NotFoundError);
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
     });
 
     test("recordClick (1)", async () => {
@@ -105,7 +96,7 @@ describe("AdsClient", () => {
             .mockEndpoint()
             .post("/customer/ads/advertisement/click")
             .respondWith()
-            .statusCode(404)
+            .statusCode(429)
             .jsonBody(rawResponseBody)
             .build();
 
@@ -113,6 +104,6 @@ describe("AdsClient", () => {
             return await client.customer.ads.recordClick({
                 advertisement: "advertisement",
             });
-        }).rejects.toThrow(FiveOneEat.NotFoundError);
+        }).rejects.toThrow(FiveOneEat.TooManyRequestsError);
     });
 });

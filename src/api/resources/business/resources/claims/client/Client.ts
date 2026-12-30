@@ -173,17 +173,16 @@ export class ClaimsClient {
      * Ask 51Eat for an unowned listing: one `POST /businesses` answered 409 with in
      * `existing_listings` (onboarding's claim offer), or one found with
      * `GET /claimable-businesses`. Any signed-in account can ask, with either app's
-     * token; only a 51Eat admin account gets a 403. 51Eat checks every request by
-     * hand. Once it's approved the person is the business's Owner, the business
-     * shows in `GET /businesses` and `GET /places`, and their account is otherwise
-     * unchanged: a shopper keeps shopping. 409 when the listing has an owner by now
-     * or this account already asked for it.
+     * token. 51Eat checks every request by hand. Once it's approved the person is
+     * the business's Owner, the business shows in `GET /businesses` and
+     * `GET /places`, and their account is otherwise unchanged: a shopper keeps
+     * shopping. 409 when the listing has an owner by now or this account already
+     * asked for it.
      *
      * @param {FiveOneEat.business.StoreClaimRequestRequest} request
      * @param {ClaimsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
-     * @throws {@link FiveOneEat.ForbiddenError}
      * @throws {@link FiveOneEat.ConflictError}
      * @throws {@link FiveOneEat.UnprocessableEntityError}
      *
@@ -240,8 +239,6 @@ export class ClaimsClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
-                case 403:
-                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
                     throw new FiveOneEat.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 422:
@@ -266,7 +263,6 @@ export class ClaimsClient {
      * @param {ClaimsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link FiveOneEat.UnauthorizedError}
-     * @throws {@link FiveOneEat.ForbiddenError}
      * @throws {@link FiveOneEat.NotFoundError}
      * @throws {@link FiveOneEat.ConflictError}
      * @throws {@link FiveOneEat.TooManyRequestsError}
@@ -321,8 +317,6 @@ export class ClaimsClient {
             switch (_response.error.statusCode) {
                 case 401:
                     throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
-                case 403:
-                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 409:
