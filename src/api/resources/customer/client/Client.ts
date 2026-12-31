@@ -17,6 +17,7 @@ import { DiscoveryClient } from "../resources/discovery/client/Client.js";
 import { EditorialsClient } from "../resources/editorials/client/Client.js";
 import { EventsClient } from "../resources/events/client/Client.js";
 import { ExploreClient } from "../resources/explore/client/Client.js";
+import { MarketsClient } from "../resources/markets/client/Client.js";
 import { MeClient } from "../resources/me/client/Client.js";
 import { MessagingClient } from "../resources/messaging/client/Client.js";
 import { ProductOrdersClient } from "../resources/productOrders/client/Client.js";
@@ -41,6 +42,7 @@ export class CustomerClient {
     protected _explore: ExploreClient | undefined;
     protected _editorials: EditorialsClient | undefined;
     protected _events: EventsClient | undefined;
+    protected _markets: MarketsClient | undefined;
     protected _messaging: MessagingClient | undefined;
     protected _me: MeClient | undefined;
     protected _productOrders: ProductOrdersClient | undefined;
@@ -86,6 +88,10 @@ export class CustomerClient {
 
     public get events(): EventsClient {
         return (this._events ??= new EventsClient(this._options));
+    }
+
+    public get markets(): MarketsClient {
+        return (this._markets ??= new MarketsClient(this._options));
     }
 
     public get messaging(): MessagingClient {

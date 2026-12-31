@@ -1,6 +1,6 @@
 {
     "name": "@51eat/sdk",
-    "version": "10.0.0",
+    "version": "10.1.0",
     "private": false,
     "repository": {
         "type": "git",
@@ -813,6 +813,17 @@
                 "default": "./dist/cjs/api/resources/customer/resources/events/exports.js"
             },
             "default": "./dist/cjs/api/resources/customer/resources/events/exports.js"
+        },
+        "./customer/markets": {
+            "import": {
+                "types": "./dist/esm/api/resources/customer/resources/markets/exports.d.mts",
+                "default": "./dist/esm/api/resources/customer/resources/markets/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/customer/resources/markets/exports.d.ts",
+                "default": "./dist/cjs/api/resources/customer/resources/markets/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/customer/resources/markets/exports.js"
         },
         "./customer/messaging": {
             "import": {

@@ -21,6 +21,7 @@ export namespace BusinessMe {
      */
     export interface Features {
         markets: boolean;
+        markets_public: boolean;
         communities: boolean;
     }
 }

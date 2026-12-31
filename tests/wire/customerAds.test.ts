@@ -22,6 +22,8 @@ describe("CustomerAdsClient", () => {
                     label: "Ad",
                     advertiser_name: "advertiser_name",
                     advertiser_town: "advertiser_town",
+                    advertiser_website: "advertiser_website",
+                    advertiser_checked_at: "advertiser_checked_at",
                     headline: "headline",
                     body: "body",
                     image_url: "image_url",

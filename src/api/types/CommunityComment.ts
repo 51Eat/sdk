@@ -9,6 +9,8 @@ export interface CommunityComment {
     body: string;
     /** Who wrote it, by community username only. Null when the comment or its author's account was deleted: show "[deleted]". */
     author: CommunityComment.Author | null;
+    /** 51Eat changed the text; show "edited by 51Eat". Its author rewriting the comment clears it. */
+    edited_by_admin: boolean;
     score: number;
     my_vote: number | null;
     is_mine: boolean;

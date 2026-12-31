@@ -28,7 +28,9 @@ export class CustomerAdsClient {
      * visitor's city by IP address, used for this request only. Unrented seats and viewers in no
      * area get 51Eat's house ads, filtered to the requesting surface (the consumer app, by its
      * `X-51eat-Client` header, or the web). An ad the viewer has already viewed three times today is
-     * skipped. Returns no ads while the `ads` flag is off for the viewer (for guests, until
+     * skipped, and a slot that leaves empty gets the house ad the viewer has viewed least today
+     * instead. A response never repeats an ad, so it can hold fewer than `count` when the viewer has
+     * fewer ads to see. Returns no ads while the `ads` flag is off for the viewer (for guests, until
      * advertising opens).
      *
      * @param {FiveOneEat.ListAdsRequest} request

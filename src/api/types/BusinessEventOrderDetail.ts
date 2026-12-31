@@ -8,7 +8,7 @@ export interface BusinessEventOrderDetail {
     commerce_order: boolean;
     order_number: string;
     transaction?: (FiveOneEat.Transaction | null) | undefined;
-    /** What the buyer's discount took off the subtotal, in dollars; 0 without one, and on an order from the older ticket checkout. */
+    /** What the buyer's discount took off the subtotal, in dollars; 0 without one. */
     discount_amount: number;
     /** The buyer's tip, in dollars, which the total includes and all of which is the business's; 0 without one. */
     tip_amount: number;
@@ -23,16 +23,15 @@ export interface BusinessEventOrderDetail {
     seller_tax_fee_returned_cents?: number | undefined;
     user?: BusinessEventOrderDetail.User | undefined;
     /**
-     * The tickets, in one shape with the commerce order's (`BusinessCommerceOrder.tickets`) on a commerce
-     * order: with `refundable`, `price_cents` and `order_item_id`. An older ticket order's keep their own.
+     * The tickets, in one shape with the commerce order's (`BusinessCommerceOrder.tickets`): with
+     * `refundable`, `price_cents` and `order_item_id`.
      */
-    tickets?: BusinessEventOrderDetail.Tickets | undefined;
+    tickets?: BusinessEventOrderDetail.Tickets.Item[] | undefined;
     /**
-     * Only on an order placed through the commerce checkout: what refunding its tickets looks like for the
-     * signed-in business (the `reasons` it may choose, whether any ticket can be refunded now, why not, and
-     * what changed about the event). Refund them by ticket with `POST /business/events/{event}/orders/{order}/refunds`.
+     * What refunding its tickets looks like for the signed-in business (the `reasons` it may choose, whether
+     * any ticket can be refunded now, why not, and what changed about the event). Refund them by ticket with `POST /business/events/{event}/orders/{order}/refunds`.
      */
-    ticket_refund: BusinessEventOrderDetail.TicketRefund | null;
+    ticket_refund: BusinessEventOrderDetail.TicketRefund;
     created_at: string | null;
     updated_at: string | null;
 }
@@ -44,40 +43,39 @@ export namespace BusinessEventOrderDetail {
         email: string;
     }
 
-    /**
-     * The tickets, in one shape with the commerce order's (`BusinessCommerceOrder.tickets`) on a commerce
-     * order: with `refundable`, `price_cents` and `order_item_id`. An older ticket order's keep their own.
-     */
-    export type Tickets =
-        | {
-              id: string;
-              ticket_number: string;
-              status: "valid" | "used" | "cancelled" | "refunded";
-              used_at: string | null;
-              order_item_id: string | null;
-              price_cents: number;
-              refundable: boolean;
-              ticket_type: {
-                  id: string;
-                  name: string;
-              } | null;
-          }[]
-        | {
-              id: string;
-              ticket_number: string;
-              status: "valid" | "used" | "cancelled" | "refunded";
-              used_at: string | null;
-              ticket_type: {
-                  id: string;
-                  name: string;
-                  price: number | null;
-              } | null;
-          }[];
+    export type Tickets = Tickets.Item[];
+
+    export namespace Tickets {
+        export interface Item {
+            id: string;
+            ticket_number: string;
+            status: Item.Status;
+            used_at: string | null;
+            order_item_id: string | null;
+            price_cents: number;
+            refundable: boolean;
+            ticket_type: Item.TicketType | null;
+        }
+
+        export namespace Item {
+            export const Status = {
+                Valid: "valid",
+                Used: "used",
+                Cancelled: "cancelled",
+                Refunded: "refunded",
+            } as const;
+            export type Status = (typeof Status)[keyof typeof Status];
+
+            export interface TicketType {
+                id: string;
+                name: string;
+            }
+        }
+    }
 
     /**
-     * Only on an order placed through the commerce checkout: what refunding its tickets looks like for the
-     * signed-in business (the `reasons` it may choose, whether any ticket can be refunded now, why not, and
-     * what changed about the event). Refund them by ticket with `POST /business/events/{event}/orders/{order}/refunds`.
+     * What refunding its tickets looks like for the signed-in business (the `reasons` it may choose, whether
+     * any ticket can be refunded now, why not, and what changed about the event). Refund them by ticket with `POST /business/events/{event}/orders/{order}/refunds`.
      */
     export interface TicketRefund {
         refundable: boolean;

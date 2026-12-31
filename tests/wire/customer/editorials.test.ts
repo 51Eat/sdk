@@ -164,6 +164,25 @@ describe("EditorialsClient", () => {
                         },
                     ],
                     selected_location: { id: "id", reason: "link" },
+                    markets: [
+                        {
+                            id: "id",
+                            slug: "slug",
+                            name: "name",
+                            cover_image: null,
+                            venue: {
+                                name: null,
+                                address: "address",
+                                city: "city",
+                                state: "state",
+                                zip: "zip",
+                                latitude: null,
+                                longitude: null,
+                                is_indoor: true,
+                            },
+                            next_day: null,
+                        },
+                    ],
                     temporary_locations: [
                         {
                             id: "id",
