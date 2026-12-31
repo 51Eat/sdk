@@ -4308,6 +4308,283 @@ await client.business.productOrders.purchaseLabel({
 </dl>
 </details>
 
+## Business Documents
+<details><summary><code>client.business.documents.<a href="/src/api/resources/business/resources/documents/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListDocumentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The current documents, newest first, with how each stands at the markets
+the business has applied to, and what the upload form offers: the
+document types, the markets a copy can be for, and the file limits. A
+replaced document isn't listed. The owner and Managers only.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.documents.list({
+    business: "business"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.ListDocumentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DocumentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.documents.<a href="/src/api/resources/business/resources/documents/client/Client.ts">upload</a>({ ...params }) -> FiveOneEat.UploadDocumentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Multipart, with the file in `file`: a PDF, JPG, PNG or HEIC up to 10 MB.
+Answers 201. It takes the place of a current document of the same type
+and market, and markets that need it are told. 422 without `expires_on`
+when the type expires.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.documents.upload({
+    file: fs.createReadStream("/path/to/your/file"),
+    business: "business",
+    type: "type"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.StoreBusinessDocumentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DocumentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.documents.<a href="/src/api/resources/business/resources/documents/client/Client.ts">replace</a>({ ...params }) -> FiveOneEat.ReplaceDocumentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Multipart, like an upload; the type and market stay the same. Answers
+201 with the new document, which has its own `id`. Markets that verified
+the old one check the new one again. 404 for a document that was already
+replaced.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.documents.replace({
+    file: fs.createReadStream("/path/to/your/file"),
+    business: "business",
+    document: "document"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.ReplaceBusinessDocumentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DocumentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.documents.<a href="/src/api/resources/business/resources/documents/client/Client.ts">file</a>({ ...params }) -> FiveOneEat.FileDocumentsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A private link that opens the file without the API token until
+`expires_at`, five minutes from now. Ask for a new one each time the file
+is opened, and don't store it or send the token to it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.documents.file({
+    business: "business",
+    document: "document"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.FileDocumentsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DocumentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Business Events
 <details><summary><code>client.business.events.<a href="/src/api/resources/business/resources/events/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListEventsResponse</code></summary>
 <dl>
@@ -5440,6 +5717,896 @@ await client.business.hours.update({
 <dd>
 
 **requestOptions:** `HoursClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Business Markets
+<details><summary><code>client.business.markets.<a href="/src/api/resources/business/resources/markets/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListMarketsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Invitations to answer, every application, and what each market needs
+from the business: days it's expected at, sales reports, rules to
+accept and documents. Dues aren't here. The owner and Managers only.
+404 until markets are on for the person, which applying to one does.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.list({
+    business: "business"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.ListMarketsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.<a href="/src/api/resources/business/resources/markets/client/Client.ts">getApplication</a>({ ...params }) -> FiveOneEat.GetApplicationMarketsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+What the business sent, and where it stands with the market's
+documents, add-ons and recent days. Its dues aren't here.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.getApplication({
+    business: "business",
+    application: "application"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.GetApplicationMarketsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.<a href="/src/api/resources/business/resources/markets/client/Client.ts">withdrawApplication</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Before the market approves or declines it, and off a waitlist; 422
+after. An unpaid application fee is cancelled. The business can apply
+again while the season takes applications.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.withdrawApplication({
+    business: "business",
+    application: "application"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.WithdrawApplicationMarketsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.<a href="/src/api/resources/business/resources/markets/client/Client.ts">getApplicationPhoto</a>({ ...params }) -> FiveOneEat.GetApplicationPhotoMarketsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A private link that opens the photo without the API token until
+`expires_at`, five minutes from now. Ask for a new one each time the
+photo is shown, and don't store it or send the token to it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.getApplicationPhoto({
+    business: "business",
+    application: "application",
+    photo: "photo"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.GetApplicationPhotoMarketsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.<a href="/src/api/resources/business/resources/markets/client/Client.ts">reportAbsence</a>({ ...params }) -> FiveOneEat.ReportAbsenceMarketsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+"Can't make it", until the market opens that day. By the day's
+`cutoff_at` the business is `excused`; after it, it counts as `absent`.
+Reporting again keeps the first report. 422 once the market has opened
+or decided for itself, and 404 unless the business is approved there.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.reportAbsence({
+    business: "business",
+    day: "day"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.ReportAbsenceRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.<a href="/src/api/resources/business/resources/markets/client/Client.ts">withdrawAbsence</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+"I can make it after all", until the market opens that day: the
+business is expected again. 422 without a report of its own to take
+back, or once the market has decided for itself.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.withdrawAbsence({
+    business: "business",
+    day: "day"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.WithdrawAbsenceMarketsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.<a href="/src/api/resources/business/resources/markets/client/Client.ts">fileSalesReport</a>({ ...params }) -> FiveOneEat.FileSalesReportMarketsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Files or changes what the business sold at a day it came to, until the
+end of `due_on`. 422 after that, when the day takes no report, or when
+the market no longer takes a payment type sent. 404 for a day the
+business has no attendance on.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.fileSalesReport({
+    business: "business",
+    day: "day",
+    amounts: {}
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.FileSalesReportRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.<a href="/src/api/resources/business/resources/markets/client/Client.ts">getStallMap</a>({ ...params }) -> FiveOneEat.GetStallMapMarketsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The market's map with the business's own stall. 404 until the market
+publishes its stall plan, and for a day the business isn't expected at.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.getStallMap({
+    business: "business",
+    day: "day"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.GetStallMapMarketsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.<a href="/src/api/resources/business/resources/markets/client/Client.ts">discover</a>({ ...params }) -> FiveOneEat.DiscoverMarketsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Published markets around the business's address, nearest first, each
+with its current or next season and whether it takes applications.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.discover({
+    business: "business"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.DiscoverMarketsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.<a href="/src/api/resources/business/resources/markets/client/Client.ts">declineInvitation</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+422 for one already answered or taken back by the market. Works before
+markets are on for the person.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.declineInvitation({
+    business: "business",
+    invitation: "invitation"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.DeclineInvitationMarketsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.<a href="/src/api/resources/business/resources/markets/client/Client.ts">acceptRules</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Accepts the rules the market has now, for the season. Accepting them
+again changes nothing. 404 unless the business is approved for the
+season or waiting for an answer, and 422 when the market has no rules.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.acceptRules({
+    business: "business",
+    season: "season"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.AcceptRulesMarketsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.<a href="/src/api/resources/business/resources/markets/client/Client.ts">getApplicationForm</a>({ ...params }) -> FiveOneEat.GetApplicationFormMarketsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+What the business can choose and is asked, what to fill in for it, and
+whether it can apply now. Works before markets are on for the person.
+404 for a market that isn't public, unless it invited the business.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.getApplicationForm({
+    business: "business",
+    market: "market",
+    season: "season"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.GetApplicationFormMarketsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.<a href="/src/api/resources/business/resources/markets/client/Client.ts">apply</a>({ ...params }) -> FiveOneEat.ApplyMarketsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Multipart when it has photos. Answers 201 with the application, which
+is `approved` at once with a `pre_approved` invitation, or for a
+renewal the market approves automatically. Applying accepts a pending
+invitation, and turns markets on for the business's owner and Managers.
+422 with `season` when the business can't apply, and with `documents`
+when one the market needs to apply is missing.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.apply({
+    business: "business",
+    market: "market",
+    season: "season",
+    participation_plan_id: "participation_plan_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.SubmitApplicationRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -15329,6 +16496,513 @@ await client.business.hours.exceptions.update({
 <dd>
 
 **requestOptions:** `ExceptionsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Business Markets Dues
+<details><summary><code>client.business.markets.dues.<a href="/src/api/resources/business/resources/markets/resources/dues/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListDuesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+What the business owes at every market it sells at, for My markets. The
+owner and Managers only.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.dues.list({
+    business: "business"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.markets.ListDuesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DuesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.dues.<a href="/src/api/resources/business/resources/markets/resources/dues/client/Client.ts">get</a>({ ...params }) -> FiveOneEat.GetDuesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+`data` is null when the market has billed nothing and hasn't approved an
+application. 404 for a market the business never applied to or sold at.
+The owner and Managers only.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.dues.get({
+    business: "business",
+    market: "market"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.markets.GetDuesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DuesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.dues.<a href="/src/api/resources/business/resources/markets/resources/dues/client/Client.ts">startPayment</a>({ ...params }) -> FiveOneEat.StartPaymentDuesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates the payment and answers 201 with what Stripe's React Native SDK
+needs to confirm it. The server works out the amount. It answers 422
+with an `errors.payment` message to show, and charges nothing, when the
+total isn't `expected_total_cents`, a payment is still processing,
+nothing is owed or the market doesn't take online payments: read the
+dues again before offering to pay.
+
+The payment is on 51Eat's own Stripe account, so `stripe_account_id` is
+null: use `publishable_key` with no `stripeAccountId`. The payment takes
+only the `method` sent, and a bank account is always verified instantly.
+Call confirm once the SDK finishes.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.dues.startPayment({
+    business: "business",
+    market: "market",
+    scope: "due_now",
+    method: "card",
+    expected_total_cents: 1
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.markets.PayDuesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DuesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.dues.<a href="/src/api/resources/business/resources/markets/resources/dues/client/Client.ts">confirmPayment</a>({ ...params }) -> FiveOneEat.ConfirmPaymentDuesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Call it when the SDK finishes, also when it reported an error, but not
+when the person closed the sheet: the server asks Stripe what happened.
+Safe to repeat. `outcome` says what to do, and `message` is a sentence
+to show.
+
+- `paid`: the payment is on the ledger.
+- `processing`: a bank payment on its way. It counts as paid and usually clears in about 4 business days.
+- `confirming`: Stripe didn't answer yet. Confirm again in a few seconds; don't start another payment.
+- `failed`: nothing was charged. The person can pay again.
+- `contact_market`: the charge doesn't match the payment. Don't offer to pay again; they should contact the market.
+
+404 for another business's payment.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.dues.confirmPayment({
+    business: "business",
+    payment: "payment"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.markets.ConfirmPaymentDuesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DuesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.dues.<a href="/src/api/resources/business/resources/markets/resources/dues/client/Client.ts">startAutopay</a>({ ...params }) -> FiveOneEat.StartAutopayDuesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The owner only. Answers 201 with what Stripe's React Native SDK needs to
+save a card or bank account; nothing is charged now. Setting it up again
+replaces the saved method. 422 with an `errors.autopay` message when the
+market doesn't take online payments.
+
+The setup is on 51Eat's own Stripe account, so `stripe_account_id` is
+null: use `publishable_key` with no `stripeAccountId`. Send
+`setup_intent_id` to confirm once the SDK finishes.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.dues.startAutopay({
+    business: "business",
+    market: "market",
+    method: "card"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.markets.StartAutopayRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DuesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.dues.<a href="/src/api/resources/business/resources/markets/resources/dues/client/Client.ts">turnOffAutopay</a>({ ...params }) -> void</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The owner or a Manager. Answers 204, also when it was already off.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.dues.turnOffAutopay({
+    business: "business",
+    market: "market"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.markets.TurnOffAutopayDuesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DuesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.dues.<a href="/src/api/resources/business/resources/markets/resources/dues/client/Client.ts">confirmAutopay</a>({ ...params }) -> FiveOneEat.ConfirmAutopayDuesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The owner only. Call it when the SDK finishes, also when it reported an
+error, but not when the person closed the sheet: the server asks Stripe
+what happened. `outcome` says what to do, and `message` is a sentence to
+show.
+
+- `on`: autopay is on.
+- `confirming`: the method is saved and autopay turns on in a moment. Read the dues again in a few seconds.
+- `failed`: autopay isn't on. The owner can start again.
+
+404 for a setup of another business or market.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.dues.confirmAutopay({
+    business: "business",
+    market: "market",
+    setup_intent: "setup_intent"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.markets.ConfirmAutopayRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `DuesClient.RequestOptions` 
     
 </dd>
 </dl>

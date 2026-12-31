@@ -11,9 +11,11 @@ import { CertificationsClient } from "../resources/certifications/client/Client.
 import { ClaimsClient } from "../resources/claims/client/Client.js";
 import { CommerceClient } from "../resources/commerce/client/Client.js";
 import { CuisinesClient } from "../resources/cuisines/client/Client.js";
+import { DocumentsClient } from "../resources/documents/client/Client.js";
 import { EventsClient } from "../resources/events/client/Client.js";
 import { GalleryClient } from "../resources/gallery/client/Client.js";
 import { HoursClient } from "../resources/hours/client/Client.js";
+import { MarketsClient } from "../resources/markets/client/Client.js";
 import { MenusClient } from "../resources/menus/client/Client.js";
 import { MessagingClient } from "../resources/messaging/client/Client.js";
 import { ProductOrdersClient } from "../resources/productOrders/client/Client.js";
@@ -36,9 +38,11 @@ export class BusinessClient {
     protected _businesses: BusinessesClient | undefined;
     protected _claims: ClaimsClient | undefined;
     protected _productOrders: ProductOrdersClient | undefined;
+    protected _documents: DocumentsClient | undefined;
     protected _events: EventsClient | undefined;
     protected _gallery: GalleryClient | undefined;
     protected _hours: HoursClient | undefined;
+    protected _markets: MarketsClient | undefined;
     protected _menus: MenusClient | undefined;
     protected _messaging: MessagingClient | undefined;
     protected _profile: ProfileClient | undefined;
@@ -78,6 +82,10 @@ export class BusinessClient {
         return (this._productOrders ??= new ProductOrdersClient(this._options));
     }
 
+    public get documents(): DocumentsClient {
+        return (this._documents ??= new DocumentsClient(this._options));
+    }
+
     public get events(): EventsClient {
         return (this._events ??= new EventsClient(this._options));
     }
@@ -88,6 +96,10 @@ export class BusinessClient {
 
     public get hours(): HoursClient {
         return (this._hours ??= new HoursClient(this._options));
+    }
+
+    public get markets(): MarketsClient {
+        return (this._markets ??= new MarketsClient(this._options));
     }
 
     public get menus(): MenusClient {
