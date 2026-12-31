@@ -18,7 +18,8 @@ export interface CustomerUser {
      * the active business has buyer subscriptions switched on, or the buyer has a subscription that hasn't ended
      * (active or paused), so they can always manage or cancel it. It never opens signups; a product's offer says that.
      * The web shows its My subscriptions link by the same rule (`my_subscriptions` in its features).
-     * `communities` shows the Communities tab.
+     * `communities` shows the Communities tab. `markets_public` shows farmers markets to shoppers; `markets` is the
+     * manager and vendor side.
      */
     features: CustomerUser.Features;
     /**
@@ -35,10 +36,12 @@ export namespace CustomerUser {
      * the active business has buyer subscriptions switched on, or the buyer has a subscription that hasn't ended
      * (active or paused), so they can always manage or cancel it. It never opens signups; a product's offer says that.
      * The web shows its My subscriptions link by the same rule (`my_subscriptions` in its features).
-     * `communities` shows the Communities tab.
+     * `communities` shows the Communities tab. `markets_public` shows farmers markets to shoppers; `markets` is the
+     * manager and vendor side.
      */
     export interface Features {
         markets: boolean;
+        markets_public: boolean;
         wholesale: boolean;
         subscriptions: boolean;
         communities: boolean;

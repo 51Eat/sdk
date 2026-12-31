@@ -162,7 +162,9 @@ The viewer's area comes from `latitude` and `longitude`, or else from an estimat
 visitor's city by IP address, used for this request only. Unrented seats and viewers in no
 area get 51Eat's house ads, filtered to the requesting surface (the consumer app, by its
 `X-51eat-Client` header, or the web). An ad the viewer has already viewed three times today is
-skipped. Returns no ads while the `ads` flag is off for the viewer (for guests, until
+skipped, and a slot that leaves empty gets the house ad the viewer has viewed least today
+instead. A response never repeats an ad, so it can hold fewer than `count` when the viewer has
+fewer ads to see. Returns no ads while the `ads` flag is off for the viewer (for guests, until
 advertising opens).
 </dd>
 </dl>
@@ -14625,8 +14627,7 @@ await client.business.events.ticketTypes.delete({
 <dl>
 <dd>
 
-Lists every ticket order of the event, whether it was placed through the
-older ticket checkout or the commerce checkout (`commerce_order`).
+Lists every ticket order of the event, newest first.
 Accepts an optional `status` query param (`pending`, `paid`, `failed`, `refunded`, `partially_refunded`).
 </dd>
 </dl>
@@ -14693,7 +14694,7 @@ await client.business.events.orders.list({
 <dl>
 <dd>
 
-Either kind of order: an id from the list.
+An id from the list.
 </dd>
 </dl>
 </dd>
@@ -19641,7 +19642,8 @@ await client.customer.businessSubmissions.get({
 <dd>
 
 Retrieve core business information for the profile page, with its stores and stands
-(`locations`) and the one the page opens on (`selected_location`).
+(`locations`), the one the page opens on (`selected_location`), and the farmers markets
+to find it at (`markets`).
 </dd>
 </dl>
 </dd>
@@ -21121,6 +21123,142 @@ await client.customer.events.feed();
 <dd>
 
 **requestOptions:** `EventsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Customer Markets
+<details><summary><code>client.customer.markets.<a href="/src/api/resources/customer/resources/markets/client/Client.ts">list</a>({ ...params }) -> FiveOneEat.ListMarketsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Farmers markets with a day still to come, each with its next market day, soonest first: up to 20.
+Send `latitude` and `longitude` to put markets within about 50 miles before the rest, soonest first
+within each. The coordinates are used for this lookup only and are never stored.
+
+Answers 404 while markets are hidden from the viewer (`features.markets_public` on the user).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.markets.list();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.customer.ListMarketsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.markets.<a href="/src/api/resources/customer/resources/markets/client/Client.ts">get</a>({ ...params }) -> FiveOneEat.GetMarketsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+One farmers market: where and when it runs, what it accepts, its next days with any cancellations,
+who's at the next one, and the season's other vendors. Only public businesses are listed.
+
+Answers 404 while markets are hidden from the viewer (`features.markets_public` on the user).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.markets.get({
+    market: "troy-farmers-market"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.customer.GetMarketsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
     
 </dd>
 </dl>
@@ -23880,9 +24018,7 @@ await client.customer.me.tickets.appleWalletPass({
 <dd>
 
 Retrieve the authenticated user's ticket orders with pagination, newest
-first. Tickets bought at checkout on either path come back in this one
-shape, so a build of the app from before the commerce checkout still
-shows their QR codes.
+first.
 </dd>
 </dl>
 </dd>

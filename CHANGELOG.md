@@ -1,5 +1,26 @@
 # Changelog
 
+## 10.1.0
+
+Generated from 51Eat/web [`06948365`](https://github.com/51Eat/web/commit/069483656fb82aa0d7a5045cf9ee1c66327ac317) (51Eat/web#823, 51EAT-481, on `staging` at `c3f14f12`), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit has sha256 `9ca7ab38`.
+
+A minor version: nothing is removed. It adds farmers markets for shoppers, and the fields 51Eat/web gained since 10.0.0.
+
+### Added
+
+- `customer.markets.list({ latitude, longitude })`: up to 20 upcoming markets (`MarketSummary[]`), each with its `next_day`, soonest first. Both coordinates are optional; with them, markets within about 50 miles come first.
+- `customer.markets.get({ market })`: one market by slug (`MarketDetail`), with its `venue`, `payment_methods`, links, `seasons`, `upcoming_days`, `next_day`, `next_day_vendors` and `other_vendors`.
+- `CustomerBusinessProfile.markets`: the markets to find the business at (`MarketSummary[]`), sent by `customer.businesses.profile` only.
+- `MarketDay`, `MarketDayStatus`, `MarketDetail`, `MarketPaymentMethod`, `MarketSeason`, `MarketSummary`, `MarketVendor` and `MarketVenue`.
+- `features.markets_public` on `CustomerUser` and `BusinessMe`. Without it, both markets methods throw `FiveOneEatError` with `statusCode` 404 and `markets` is empty. These are public endpoints, so the SDK doesn't attach `token` to them: send `Authorization` in the client's `headers`, as the consumer app does, or a signed-in person is treated as a guest.
+- `Ad.advertiser_website` and `Ad.advertiser_checked_at`, both nullable.
+- `CommunityComment.edited_by_admin`.
+
+### Changed
+
+- `BusinessEventAttendee.order_id` and `BusinessEventOrderDetail.ticket_refund` are never null, and `BusinessEventOrderDetail.tickets` has one shape, with `order_item_id`, `price_cents` and `refundable`. The older ticket checkout's orders are gone.
+- Documentation: ticket orders and ads.
+
 ## 10.0.0
 
 Generated from 51Eat/web `staging` at [`56f254bb`](https://github.com/51Eat/web/commit/56f254bb8d187764a7783ba61bb21fed5b9585c3) (51Eat/web#771, advertising phase 1, and #775 and #776), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit has sha256 `c0b2a184`.

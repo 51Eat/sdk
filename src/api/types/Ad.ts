@@ -12,6 +12,13 @@ export interface Ad {
      * Always set when `kind` is `paid`; null when `kind` is `house`.
      */
     advertiser_town: string | null;
+    /**
+     * The advertiser's website, for the card about who runs the ad in "Why am I seeing this?".
+     * Null for house ads and advertisers with none. Their contact details and street address stay private.
+     */
+    advertiser_website: string | null;
+    /** When 51Eat checked the advertiser's address and brand, approving their first ad. Null for house ads. */
+    advertiser_checked_at: string | null;
     headline: string;
     /** One line. */
     body: string | null;

@@ -97,8 +97,8 @@ describe("TicketOrdersClient", () => {
                 event: {
                     id: "id",
                     title: "title",
-                    starts_at: "starts_at",
-                    ends_at: "ends_at",
+                    starts_at: "2024-01-15T09:30:00Z",
+                    ends_at: "2024-01-15T09:30:00Z",
                     location: "location",
                     address: "address",
                     city: "city",

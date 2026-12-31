@@ -63,6 +63,12 @@ export interface CustomerBusinessProfile {
      * endpoint only.
      */
     selected_location?: (CustomerBusinessProfile.SelectedLocation | null) | undefined;
+    /**
+     * "Find us at": the farmers markets where the business sells this season, each with the next day
+     * it will be there, soonest first. Empty while markets are hidden from the viewer
+     * (`features.markets_public` on the user). Sent by the profile endpoint only.
+     */
+    markets?: FiveOneEat.MarketSummary[] | undefined;
     temporary_locations?: FiveOneEat.CustomerTemporaryLocation[] | undefined;
 }
 

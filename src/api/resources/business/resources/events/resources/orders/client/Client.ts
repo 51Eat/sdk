@@ -26,8 +26,7 @@ export class OrdersClient {
     }
 
     /**
-     * Lists every ticket order of the event, whether it was placed through the
-     * older ticket checkout or the commerce checkout (`commerce_order`).
+     * Lists every ticket order of the event, newest first.
      * Accepts an optional `status` query param (`pending`, `paid`, `failed`, `refunded`, `partially_refunded`).
      *
      * @param {FiveOneEat.business.events.ListOrdersRequest} request
@@ -116,7 +115,7 @@ export class OrdersClient {
     }
 
     /**
-     * Either kind of order: an id from the list.
+     * An id from the list.
      *
      * @param {FiveOneEat.business.events.GetOrdersRequest} request
      * @param {OrdersClient.RequestOptions} requestOptions - Request-specific configuration.

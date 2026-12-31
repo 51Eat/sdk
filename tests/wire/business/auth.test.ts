@@ -31,7 +31,13 @@ describe("AuthClient", () => {
                     role: "role",
                     avatar_url: "avatar_url",
                     username: "username",
-                    features: { markets: true, wholesale: true, subscriptions: true, communities: true },
+                    features: {
+                        markets: true,
+                        markets_public: true,
+                        wholesale: true,
+                        subscriptions: true,
+                        communities: true,
+                    },
                     terms: { upcoming: null },
                 },
             },
@@ -150,7 +156,13 @@ describe("AuthClient", () => {
                     role: "role",
                     avatar_url: "avatar_url",
                     username: "username",
-                    features: { markets: true, wholesale: true, subscriptions: true, communities: true },
+                    features: {
+                        markets: true,
+                        markets_public: true,
+                        wholesale: true,
+                        subscriptions: true,
+                        communities: true,
+                    },
                     terms: { upcoming: null },
                 },
             },
@@ -401,7 +413,7 @@ describe("AuthClient", () => {
                         features: { wholesale: true, subscriptions: true },
                     },
                 ],
-                features: { markets: true, communities: true },
+                features: { markets: true, markets_public: true, communities: true },
             },
         };
 

@@ -36,7 +36,8 @@ export class BusinessesClient {
 
     /**
      * Retrieve core business information for the profile page, with its stores and stands
-     * (`locations`) and the one the page opens on (`selected_location`).
+     * (`locations`), the one the page opens on (`selected_location`), and the farmers markets
+     * to find it at (`markets`).
      *
      * @param {FiveOneEat.customer.ProfileBusinessesRequest} request
      * @param {BusinessesClient.RequestOptions} requestOptions - Request-specific configuration.
