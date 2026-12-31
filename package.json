@@ -1,6 +1,6 @@
 {
     "name": "@51eat/sdk",
-    "version": "10.1.0",
+    "version": "10.2.0",
     "private": false,
     "repository": {
         "type": "git",
@@ -154,6 +154,17 @@
             },
             "default": "./dist/cjs/api/resources/business/resources/productOrders/exports.js"
         },
+        "./business/documents": {
+            "import": {
+                "types": "./dist/esm/api/resources/business/resources/documents/exports.d.mts",
+                "default": "./dist/esm/api/resources/business/resources/documents/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/business/resources/documents/exports.d.ts",
+                "default": "./dist/cjs/api/resources/business/resources/documents/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/business/resources/documents/exports.js"
+        },
         "./business/events": {
             "import": {
                 "types": "./dist/esm/api/resources/business/resources/events/exports.d.mts",
@@ -186,6 +197,17 @@
                 "default": "./dist/cjs/api/resources/business/resources/hours/exports.js"
             },
             "default": "./dist/cjs/api/resources/business/resources/hours/exports.js"
+        },
+        "./business/markets": {
+            "import": {
+                "types": "./dist/esm/api/resources/business/resources/markets/exports.d.mts",
+                "default": "./dist/esm/api/resources/business/resources/markets/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/business/resources/markets/exports.d.ts",
+                "default": "./dist/cjs/api/resources/business/resources/markets/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/business/resources/markets/exports.js"
         },
         "./business/menus": {
             "import": {
@@ -538,6 +560,17 @@
                 "default": "./dist/cjs/api/resources/business/resources/hours/resources/exceptions/exports.js"
             },
             "default": "./dist/cjs/api/resources/business/resources/hours/resources/exceptions/exports.js"
+        },
+        "./business/markets/dues": {
+            "import": {
+                "types": "./dist/esm/api/resources/business/resources/markets/resources/dues/exports.d.mts",
+                "default": "./dist/esm/api/resources/business/resources/markets/resources/dues/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/business/resources/markets/resources/dues/exports.d.ts",
+                "default": "./dist/cjs/api/resources/business/resources/markets/resources/dues/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/business/resources/markets/resources/dues/exports.js"
         },
         "./business/menus/groups": {
             "import": {

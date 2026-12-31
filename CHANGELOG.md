@@ -1,5 +1,23 @@
 # Changelog
 
+## 10.2.0
+
+Generated from 51Eat/web [`811bfbf2`](https://github.com/51Eat/web/commit/811bfbf2361294a1aee5452480b4538b843c14b3) (51EAT-513: `staging` at `dae73cb8`, with 51Eat/web#838, #844 and #845, plus the generator setting that sends applications as JSON), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit has sha256 `857740b0`.
+
+A minor version: nothing is removed or changed. It adds farmers markets, dues and documents for vendors. All of it acts for the client's `businessId`.
+
+### Added
+
+- `business.documents.list`, `upload`, `replace` and `file`: the documents a business gives markets. `file` returns a link that expires at `expires_at`.
+- `business.markets.list`: the business's invitations, applications, market days for the next 14 days, sales reports, and the rules and documents still needed. `discover` finds markets nearby, and `declineInvitation` turns an invitation down.
+- `business.markets.getApplicationForm`, `apply`, `getApplication`, `withdrawApplication` and `getApplicationPhoto`. `apply` sends JSON, so it takes everything but photos. Send an application with photos as a multipart form to the same URL, with each file as `photos[<question id>][]`, lists as `requested_dates[]` and `add_on_ids[]`, and answers as `answers[<question id>]`.
+- `business.markets.acceptRules`, `reportAbsence`, `withdrawAbsence`, `getStallMap` and `fileSalesReport`. Sales are in cents by payment type.
+- `business.markets.dues.list` and `get`: what the business owes each market, what it can pay online, and its latest charges and payments.
+- `business.markets.dues.startPayment` and `confirmPayment`, and `startAutopay`, `confirmAutopay` and `turnOffAutopay`. The start methods return the `client_secret` and `publishable_key` for Stripe's payment sheet. The confirm methods return an `outcome`, which can still be `processing` or `confirming`.
+- `BusinessDocument`, `BusinessDocuments`, `BusinessMarkets`, `BusinessMarketApplication`, `BusinessMarketApplicationDetail`, `BusinessMarketApplicationForm`, `BusinessMarketDay`, `BusinessMarketDocumentRequirement`, `BusinessMarketDocumentsToProvide`, `BusinessMarketDocumentType`, `BusinessMarketDues`, `BusinessMarketInvitation`, `BusinessMarketSalesReport`, `BusinessMarketStallMap`, `BusinessNearbyMarket`, `BusinessNearbyMarkets` and `MarketDues`.
+
+`market` is always a market's ID, not its slug. Send `Accept: application/json` in the client's `headers`, as the business app does, or a refused request comes back as a web page instead of an error.
+
 ## 10.1.0
 
 Generated from 51Eat/web [`06948365`](https://github.com/51Eat/web/commit/069483656fb82aa0d7a5045cf9ee1c66327ac317) (51Eat/web#823, 51EAT-481, on `staging` at `c3f14f12`), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit has sha256 `9ca7ab38`.
