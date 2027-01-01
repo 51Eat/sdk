@@ -1,5 +1,17 @@
 # Changelog
 
+## 10.4.0
+
+Generated from 51Eat/web PR #881 at [`8974feec`](https://github.com/51Eat/web/commit/8974feecb270b96512a41814227081141b041b94), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit has sha256 `40316bef`. The endpoints answer once #881 is deployed.
+
+A minor version: nothing is removed or renamed. It adds advertiser setup in the consumer app and one-time website sign-in links for handing off to the web.
+
+### Added
+
+- `customer.me.advertiserSetup.get()`: whether advertiser setup is open to the person, the ad areas, and their advertiser account to prefill the form.
+- `customer.me.advertiserSetup.setUp({ name, contact_name, email, phone, website, address, city, state, zipcode })`: creates or updates the person's advertiser account. Returns `next`, the website path where picking areas, the ad and payment carry on. An address outside every area answers 422 on `address`.
+- `customer.auth.createWebSignInLink({ to })`: a one-time link that opens `to` (a path under `/advertiser`, `/business` or `/businesses`) on the website, signed in. It works once and expires after two minutes. Refused (403) for accounts with two-factor sign-in.
+
 ## 10.3.0
 
 Generated from 51Eat/web `staging` at [`9f507df3`](https://github.com/51Eat/web/commit/9f507df3dfd44a13013da513ba8d8d184da209ba) (51Eat/web#863, #871 and #874), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit has sha256 `3e1fbe0a`.

@@ -21038,6 +21038,76 @@ await client.customer.auth.deleteAvatar();
 </dl>
 </details>
 
+<details><summary><code>client.customer.auth.<a href="/src/api/resources/customer/resources/auth/client/Client.ts">createWebSignInLink</a>({ ...params }) -> FiveOneEat.CreateWebSignInLinkAuthResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+A one-time link that opens `to` on the website, signed in as the app's
+person, for handing off to the web without asking them to sign in again,
+such as after creating a business or setting up advertising. Open it at
+once: it works once and expires after two minutes. `to` is a path under
+`/advertiser`, `/business` or `/businesses`. Refused (403) for accounts
+with two-factor sign-in, which sign in on the web themselves.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.auth.createWebSignInLink({
+    to: "to"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.customer.StoreWebSignInLinkRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AuthClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.customer.auth.<a href="/src/api/resources/customer/resources/auth/client/Client.ts">logout</a>() -> FiveOneEat.LogoutAuthResponse</code></summary>
 <dl>
 <dd>
@@ -25156,6 +25226,137 @@ await client.customer.businesses.bulletins.comments.reply({
 <dd>
 
 **requestOptions:** `CommentsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Customer Me AdvertiserSetup
+<details><summary><code>client.customer.me.advertiserSetup.<a href="/src/api/resources/customer/resources/me/resources/advertiserSetup/client/Client.ts">get</a>() -> FiveOneEat.GetAdvertiserSetupResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+What the consumer app's Advertise page and setup form show: whether the
+person may set up an advertiser account (`open`, always true once they
+have one), the areas ads run in, and their advertiser account to prefill
+the form, or null.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.me.advertiserSetup.get();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `AdvertiserSetupClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.customer.me.advertiserSetup.<a href="/src/api/resources/customer/resources/me/resources/advertiserSetup/client/Client.ts">setUp</a>({ ...params }) -> FiveOneEat.SetUpAdvertiserSetupResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates the person's advertiser account, or updates it, from the same
+fields as the website's setup. With advertising open to them, the
+address must be in one of the areas (`address` answers 422 otherwise).
+Picking areas, the ad and payment happen on the website: open `next`
+there, through a website sign-in link (`createWebSignInLink`).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.customer.me.advertiserSetup.setUp({
+    name: "name",
+    contact_name: "contact_name",
+    email: "email",
+    phone: "phone"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.customer.me.SetUpAdvertiserProfileRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `AdvertiserSetupClient.RequestOptions` 
     
 </dd>
 </dl>

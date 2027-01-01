@@ -1,6 +1,9 @@
 export * from "./addresses/client/requests/index.js";
 export * as addresses from "./addresses/index.js";
 export * from "./addresses/types/index.js";
+export * from "./advertiserSetup/client/requests/index.js";
+export * as advertiserSetup from "./advertiserSetup/index.js";
+export * from "./advertiserSetup/types/index.js";
 export * from "./lists/client/requests/index.js";
 export * as lists from "./lists/index.js";
 export * from "./lists/types/index.js";
