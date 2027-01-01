@@ -15,10 +15,26 @@ export interface MarketDues {
     processing_cents: number;
     /** The next due date, `Y-m-d`. */
     next_due: MarketDues.NextDue | null;
+    /**
+     * Why a charge the business had paid is short again: a charge added later is due sooner, so it took the
+     * money. Null when that hasn't happened. Show `note` as it is, under a heading such as
+     * "Money goes to the charge due soonest". `covered` are the newer charges and what each took;
+     * `still_due` is what is left to pay on them and on the charges the money came from. Both are soonest
+     * first.
+     */
+    moved_money: MarketDues.MovedMoney | null;
     /** Up to five charges still to come, soonest first. */
     upcoming: MarketDues.Upcoming.Item[];
     /** The last five charges, payments and credits, newest first. Payments and credits are negative. */
     recent: MarketDues.Recent.Item[];
+    /**
+     * The last five bank payments and autopay charges that didn't go through, newest first; empty when there
+     * are none. Nothing was paid, so they aren't in `recent` and no balance counts them. `started_on` and
+     * `failed_on` are `Y-m-d`; a bank payment can fail days after it started. `amount_cents` includes the
+     * service fee. `reason` is a sentence to show as is. `next_step` is what to do about it, set only on the
+     * newest and only while it still needs paying: show that one as a notice, and the rest as history.
+     */
+    failed_payments: MarketDues.FailedPayments.Item[];
     /** False when the market doesn't take online payments: show `pay_directly` instead. */
     can_pay_online: boolean;
     /** Whether this person can turn on autopay here: the owner only, while the market takes online payments. */
@@ -68,6 +84,42 @@ export namespace MarketDues {
         amount_cents: number;
     }
 
+    /**
+     * Why a charge the business had paid is short again: a charge added later is due sooner, so it took the
+     * money. Null when that hasn't happened. Show `note` as it is, under a heading such as
+     * "Money goes to the charge due soonest". `covered` are the newer charges and what each took;
+     * `still_due` is what is left to pay on them and on the charges the money came from. Both are soonest
+     * first.
+     */
+    export interface MovedMoney {
+        amount_cents: number;
+        note: string;
+        covered: MovedMoney.Covered.Item[];
+        still_due: MovedMoney.StillDue.Item[];
+    }
+
+    export namespace MovedMoney {
+        export type Covered = Covered.Item[];
+
+        export namespace Covered {
+            export interface Item {
+                description: string;
+                due_on: string;
+                amount_cents: number;
+            }
+        }
+
+        export type StillDue = StillDue.Item[];
+
+        export namespace StillDue {
+            export interface Item {
+                description: string;
+                due_on: string;
+                amount_cents: number;
+            }
+        }
+    }
+
     export type Upcoming = Upcoming.Item[];
 
     export namespace Upcoming {
@@ -85,6 +137,20 @@ export namespace MarketDues {
             occurred_on: string;
             description: string;
             amount_cents: number;
+        }
+    }
+
+    export type FailedPayments = FailedPayments.Item[];
+
+    export namespace FailedPayments {
+        export interface Item {
+            started_on: string;
+            failed_on: string;
+            method_label: string;
+            is_autopay: boolean;
+            amount_cents: number;
+            reason: string;
+            next_step: string | null;
         }
     }
 

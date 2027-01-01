@@ -1,4 +1,5 @@
 export type { AcceptRulesMarketsRequest } from "./AcceptRulesMarketsRequest.js";
+export type { AnswerQuestionsRequest } from "./AnswerQuestionsRequest.js";
 export type { DeclineInvitationMarketsRequest } from "./DeclineInvitationMarketsRequest.js";
 export type { DiscoverMarketsRequest } from "./DiscoverMarketsRequest.js";
 export type { FileSalesReportRequest } from "./FileSalesReportRequest.js";

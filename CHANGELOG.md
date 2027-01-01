@@ -1,5 +1,24 @@
 # Changelog
 
+## 10.3.0
+
+Generated from 51Eat/web `staging` at [`9f507df3`](https://github.com/51Eat/web/commit/9f507df3dfd44a13013da513ba8d8d184da209ba) (51Eat/web#863, #871 and #874), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit has sha256 `3e1fbe0a`.
+
+A minor version: nothing is removed or renamed. It adds the questions a market asks vendors it put in a season itself, and explains failed and early dues payments.
+
+### Added
+
+- `business.markets.answerQuestions({ business, application, answers })`: answers a market's questions, all at once. It sends JSON, so it takes everything but photos. Send answers with photos as a multipart form to the same URL, with each file as `photos[<question id>][]` and answers as `answers[<question id>]`.
+- `BusinessMarkets.questions_to_answer`: the applications with questions waiting, and `BusinessMarketApplicationDetail.questions_to_answer`: the questions themselves, with what the market already filled in.
+- `MarketDues.failed_payments`: the last five bank payments and autopay charges that didn't go through, with the `reason` and, on the newest, the `next_step`.
+- `MarketDues.moved_money`: why a charge that was paid is short again. Null when that hasn't happened.
+- `late_warning` on `BusinessMarketApplicationDetail.recent_attendance`: a late arrival that was a warning instead of a fine.
+
+### Changed
+
+- `business.markets.discover` lists a market once for each season taking applications, so its `id` can repeat. Key a row on the market's `id` and the season's `id`.
+- Applying with a `pre_approved` invitation now needs the form's required questions answered. `what_you_sell` is still optional.
+
 ## 10.2.0
 
 Generated from 51Eat/web [`811bfbf2`](https://github.com/51Eat/web/commit/811bfbf2361294a1aee5452480b4538b843c14b3) (51EAT-513: `staging` at `dae73cb8`, with 51Eat/web#838, #844 and #845, plus the generator setting that sends applications as JSON), Fern CLI 4.78.0 and fern-typescript-sdk 3.64.1. `api.json` at that commit has sha256 `857740b0`.
