@@ -31,6 +31,12 @@ export interface BusinessMarketApplicationDetail {
      * opens; it's empty for the rest.
      */
     answers: BusinessMarketApplicationDetail.Answers.Item[];
+    /**
+     * The market's questions, when the business still has to answer them because the market put it in the
+     * season itself; empty otherwise. In the application form's shape, with what the market has already
+     * filled in: `value`, null for no answer and for `photo`, and `photo_ids` for a photo question.
+     */
+    questions_to_answer: BusinessMarketApplicationDetail.QuestionsToAnswer.Item[];
     /** Every document the market asks this business for. */
     documents: FiveOneEat.BusinessMarketDocumentRequirement[];
     /**
@@ -42,7 +48,8 @@ export interface BusinessMarketApplicationDetail {
     /**
      * The business's record on the market's last six closed days, any season, newest first; a day it has no
      * record on is left out. `checked_in_at` is an ISO 8601 instant with the market's offset.
-     * `decided_by_market`: the market excused the business or marked it absent.
+     * `decided_by_market`: the market excused the business or marked it absent. `late_warning`: this late
+     * arrival is the business's warning for the calendar year, so it wasn't fined.
      */
     recent_attendance: BusinessMarketApplicationDetail.RecentAttendance.Item[];
     /** What the business can upload, to look up a document's `type`. */
@@ -105,6 +112,34 @@ export namespace BusinessMarketApplicationDetail {
         }
     }
 
+    export type QuestionsToAnswer = QuestionsToAnswer.Item[];
+
+    export namespace QuestionsToAnswer {
+        export interface Item {
+            id: string;
+            type: Item.Type;
+            label: string;
+            help: string | null;
+            required: boolean;
+            options: string[];
+            value: Item.Value | null;
+            photo_ids: string[];
+        }
+
+        export namespace Item {
+            export const Type = {
+                ShortText: "short_text",
+                LongText: "long_text",
+                YesNo: "yes_no",
+                SingleChoice: "single_choice",
+                MultipleChoice: "multiple_choice",
+                Photo: "photo",
+            } as const;
+            export type Type = (typeof Type)[keyof typeof Type];
+            export type Value = string | boolean | string[];
+        }
+    }
+
     export type AddOns = AddOns.Item[];
 
     export namespace AddOns {
@@ -142,6 +177,7 @@ export namespace BusinessMarketApplicationDetail {
             checked_in_at: string | null;
             decided_by_market: boolean;
             stall_label: string | null;
+            late_warning: boolean;
         }
 
         export namespace Item {

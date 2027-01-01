@@ -12,6 +12,11 @@ export interface BusinessMarkets {
     /** The reports to file, then the ones filed for the last 30 days, latest day first in each. */
     sales_reports: FiveOneEat.BusinessMarketSalesReport[];
     /**
+     * The applications whose market put the business in the season itself, by importing or pre-approving
+     * it, and still waits for the business to answer its questions. Get the application for the questions.
+     */
+    questions_to_answer: BusinessMarkets.QuestionsToAnswer.Item[];
+    /**
      * The rules an approved business hasn't accepted yet, by season. `needs_to_reaccept`: the market changed
      * them since. `html` is safe to render: the market's own markup is stripped.
      */
@@ -23,6 +28,16 @@ export interface BusinessMarkets {
 }
 
 export namespace BusinessMarkets {
+    export type QuestionsToAnswer = QuestionsToAnswer.Item[];
+
+    export namespace QuestionsToAnswer {
+        export interface Item {
+            application_id: string;
+            market_name: string;
+            season_name: string;
+        }
+    }
+
     export type RulesToAccept = RulesToAccept.Item[];
 
     export namespace RulesToAccept {

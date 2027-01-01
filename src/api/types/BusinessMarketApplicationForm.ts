@@ -10,14 +10,14 @@ export interface BusinessMarketApplicationForm {
     market: BusinessMarketApplicationForm.Market;
     /** `starts_on` and `ends_on` are `Y-m-d`. */
     season: BusinessMarketApplicationForm.Season;
-    /** The pending invitation it applies with, which submitting accepts. With `pre_approved`, `what_you_sell` and the questions are optional, and applying approves the business at once. */
+    /** The pending invitation it applies with, which submitting accepts. With `pre_approved`, `what_you_sell` is optional, and applying approves the business at once. */
     invitation: BusinessMarketApplicationForm.Invitation | null;
     /**
      * The plans to choose one from. With `vendor_picks_dates`, ask for `requested_dates` out of
      * `scheduled_dates`. `price_cents` is null when the market gives no price.
      */
     plans: BusinessMarketApplicationForm.Plans.Item[];
-    /** The season's market days, `Y-m-d`, soonest first. */
+    /** The season's market days that aren't over, `Y-m-d`, soonest first. */
     scheduled_dates: string[];
     /**
      * The extras to ask for. A full one, with `taken_count` at its `capacity`, can still be asked for.
@@ -68,7 +68,7 @@ export namespace BusinessMarketApplicationForm {
     }
 
     /**
-     * The pending invitation it applies with, which submitting accepts. With `pre_approved`, `what_you_sell` and the questions are optional, and applying approves the business at once.
+     * The pending invitation it applies with, which submitting accepts. With `pre_approved`, `what_you_sell` is optional, and applying approves the business at once.
      */
     export interface Invitation {
         id: string;

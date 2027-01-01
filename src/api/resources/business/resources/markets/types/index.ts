@@ -1,3 +1,4 @@
+export * from "./AnswerQuestionsMarketsResponse.js";
 export * from "./ApplyMarketsResponse.js";
 export * from "./DiscoverMarketsResponse.js";
 export * from "./FileSalesReportMarketsResponse.js";

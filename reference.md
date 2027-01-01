@@ -5742,8 +5742,8 @@ await client.business.hours.update({
 <dd>
 
 Invitations to answer, every application, and what each market needs
-from the business: days it's expected at, sales reports, rules to
-accept and documents. Dues aren't here. The owner and Managers only.
+from the business: days it's expected at, sales reports, questions to
+answer, rules to accept and documents. Dues aren't here. The owner and Managers only.
 404 until markets are on for the person, which applying to one does.
 </dd>
 </dl>
@@ -5982,6 +5982,80 @@ await client.business.markets.getApplicationPhoto({
 <dd>
 
 **request:** `FiveOneEat.business.GetApplicationPhotoMarketsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `MarketsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.business.markets.<a href="/src/api/resources/business/resources/markets/client/Client.ts">answerQuestions</a>({ ...params }) -> FiveOneEat.AnswerQuestionsMarketsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+For a business the market put in a season itself, by importing or
+pre-approving it: the application's `questions_to_answer`. Send every
+answer at once, multipart when it has photos. A photo question that
+already has photos keeps them when it's left out, and counts as
+answered. Answers with the application, whose `documents` now include
+the ones the answers ask for. 422 with `answers.<question id>` for a
+required question left blank, and with `application` when the business
+has nothing to answer, such as once it has: only the market can change
+an answer after that.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.business.markets.answerQuestions({
+    business: "business",
+    application: "application"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `FiveOneEat.business.AnswerQuestionsRequest` 
     
 </dd>
 </dl>
@@ -6287,8 +6361,10 @@ await client.business.markets.getStallMap({
 <dl>
 <dd>
 
-Published markets around the business's address, nearest first, each
-with its current or next season and whether it takes applications.
+Published markets around the business's address, nearest first. A market
+taking applications for several seasons is listed once for each, so its
+`id` can repeat. One taking none is listed once, with its current or
+next season.
 </dd>
 </dl>
 </dd>
@@ -6559,7 +6635,8 @@ await client.business.markets.getApplicationForm({
 
 Multipart when it has photos. Answers 201 with the application, which
 is `approved` at once with a `pre_approved` invitation, or for a
-renewal the market approves automatically. Applying accepts a pending
+renewal the market approves automatically. The form's required
+questions are required either way. Applying accepts a pending
 invitation, and turns markets on for the business's owner and Managers.
 422 with `season` when the business can't apply, and with `documents`
 when one the market needs to apply is missing.

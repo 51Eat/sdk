@@ -30,8 +30,8 @@ export class MarketsClient {
 
     /**
      * Invitations to answer, every application, and what each market needs
-     * from the business: days it's expected at, sales reports, rules to
-     * accept and documents. Dues aren't here. The owner and Managers only.
+     * from the business: days it's expected at, sales reports, questions to
+     * answer, rules to accept and documents. Dues aren't here. The owner and Managers only.
      * 404 until markets are on for the person, which applying to one does.
      *
      * @param {FiveOneEat.business.ListMarketsRequest} request
@@ -364,6 +364,105 @@ export class MarketsClient {
             _response.rawResponse,
             "GET",
             "/businesses/{business}/markets/applications/{application}/photos/{photo}",
+        );
+    }
+
+    /**
+     * For a business the market put in a season itself, by importing or
+     * pre-approving it: the application's `questions_to_answer`. Send every
+     * answer at once, multipart when it has photos. A photo question that
+     * already has photos keeps them when it's left out, and counts as
+     * answered. Answers with the application, whose `documents` now include
+     * the ones the answers ask for. 422 with `answers.<question id>` for a
+     * required question left blank, and with `application` when the business
+     * has nothing to answer, such as once it has: only the market can change
+     * an answer after that.
+     *
+     * @param {FiveOneEat.business.AnswerQuestionsRequest} request
+     * @param {MarketsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.NotFoundError}
+     * @throws {@link FiveOneEat.UnprocessableEntityError}
+     *
+     * @example
+     *     await client.business.markets.answerQuestions({
+     *         business: "business",
+     *         application: "application"
+     *     })
+     */
+    public answerQuestions(
+        request: FiveOneEat.business.AnswerQuestionsRequest,
+        requestOptions?: MarketsClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.business.AnswerQuestionsMarketsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__answerQuestions(request, requestOptions));
+    }
+
+    private async __answerQuestions(
+        request: FiveOneEat.business.AnswerQuestionsRequest,
+        requestOptions?: MarketsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.business.AnswerQuestionsMarketsResponse>> {
+        const { business, application, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                `businesses/${core.url.encodePathParam(this._options.businessId)}/markets/applications/${core.url.encodePathParam(application)}/answers`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryParameters: requestOptions?.queryParams,
+            requestType: "json",
+            body: _body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.business.AnswerQuestionsMarketsResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new FiveOneEat.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new FiveOneEat.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/businesses/{business}/markets/applications/{application}/answers",
         );
     }
 
@@ -736,8 +835,10 @@ export class MarketsClient {
     }
 
     /**
-     * Published markets around the business's address, nearest first, each
-     * with its current or next season and whether it takes applications.
+     * Published markets around the business's address, nearest first. A market
+     * taking applications for several seasons is listed once for each, so its
+     * `id` can repeat. One taking none is listed once, with its current or
+     * next season.
      *
      * @param {FiveOneEat.business.DiscoverMarketsRequest} request
      * @param {MarketsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -1088,7 +1189,8 @@ export class MarketsClient {
     /**
      * Multipart when it has photos. Answers 201 with the application, which
      * is `approved` at once with a `pre_approved` invitation, or for a
-     * renewal the market approves automatically. Applying accepts a pending
+     * renewal the market approves automatically. The form's required
+     * questions are required either way. Applying accepts a pending
      * invitation, and turns markets on for the business's owner and Managers.
      * 422 with `season` when the business can't apply, and with `documents`
      * when one the market needs to apply is missing.

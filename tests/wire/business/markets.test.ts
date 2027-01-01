@@ -75,6 +75,9 @@ describe("MarketsClient", () => {
                         gross_cents: null,
                     },
                 ],
+                questions_to_answer: [
+                    { application_id: "application_id", market_name: "market_name", season_name: "season_name" },
+                ],
                 rules_to_accept: [
                     {
                         season_id: "season_id",
@@ -242,6 +245,18 @@ describe("MarketsClient", () => {
                 what_you_sell: "what_you_sell",
                 requested_dates: ["requested_dates"],
                 answers: [{ question_id: null, type: null, label: null, value: null, photo_ids: ["photo_ids"] }],
+                questions_to_answer: [
+                    {
+                        id: "id",
+                        type: "short_text",
+                        label: "label",
+                        help: null,
+                        required: true,
+                        options: ["options"],
+                        value: null,
+                        photo_ids: ["photo_ids"],
+                    },
+                ],
                 documents: [
                     {
                         id: "id",
@@ -271,7 +286,14 @@ describe("MarketsClient", () => {
                     },
                 ],
                 recent_attendance: [
-                    { date: "date", state: "present", checked_in_at: null, decided_by_market: true, stall_label: null },
+                    {
+                        date: "date",
+                        state: "present",
+                        checked_in_at: null,
+                        decided_by_market: true,
+                        stall_label: null,
+                        late_warning: true,
+                    },
                 ],
                 document_types: [
                     {
@@ -623,6 +645,223 @@ describe("MarketsClient", () => {
                 photo: "photo",
             });
         }).rejects.toThrow(FiveOneEat.NotFoundError);
+    });
+
+    test("answerQuestions (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            data: {
+                id: "id",
+                market: { id: "id", name: "name", slug: "slug" },
+                season: { id: "id", name: "name" },
+                plan: { id: "id", name: "name" },
+                status: "submitted",
+                status_label: "status_label",
+                decision_note: "decision_note",
+                submitted_on: "submitted_on",
+                decided_on: "decided_on",
+                can_withdraw: true,
+                can_resubmit: true,
+                what_you_sell: "what_you_sell",
+                requested_dates: ["requested_dates"],
+                answers: [{ question_id: null, type: null, label: null, value: null, photo_ids: ["photo_ids"] }],
+                questions_to_answer: [
+                    {
+                        id: "id",
+                        type: "short_text",
+                        label: "label",
+                        help: null,
+                        required: true,
+                        options: ["options"],
+                        value: null,
+                        photo_ids: ["photo_ids"],
+                    },
+                ],
+                documents: [
+                    {
+                        id: "id",
+                        market_id: "market_id",
+                        market_name: "market_name",
+                        type: "type",
+                        type_name: null,
+                        note: null,
+                        deadline: "to_apply",
+                        deadline_label: "deadline_label",
+                        names_market: true,
+                        question_id: null,
+                        status: "missing",
+                        status_label: "status_label",
+                        reason: null,
+                        document: null,
+                    },
+                ],
+                add_ons: [
+                    {
+                        id: "id",
+                        name: "name",
+                        price_cents: 1,
+                        price_unit: "per_season",
+                        status: "requested",
+                        label: "label",
+                    },
+                ],
+                recent_attendance: [
+                    {
+                        date: "date",
+                        state: "present",
+                        checked_in_at: null,
+                        decided_by_market: true,
+                        stall_label: null,
+                        late_warning: true,
+                    },
+                ],
+                document_types: [
+                    {
+                        value: "value",
+                        label: "label",
+                        group: "group",
+                        expires: true,
+                        market_id: null,
+                        retired: true,
+                        selectable: true,
+                    },
+                ],
+            },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/markets/applications/application/answers")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.business.markets.answerQuestions({
+            business: "business",
+            application: "application",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("answerQuestions (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/markets/applications/application/answers")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.markets.answerQuestions({
+                business: "business",
+                application: "application",
+            });
+        }).rejects.toThrow(FiveOneEat.UnauthorizedError);
+    });
+
+    test("answerQuestions (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/markets/applications/application/answers")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.markets.answerQuestions({
+                business: "business",
+                application: "application",
+            });
+        }).rejects.toThrow(FiveOneEat.ForbiddenError);
+    });
+
+    test("answerQuestions (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/markets/applications/application/answers")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.markets.answerQuestions({
+                business: "business",
+                application: "application",
+            });
+        }).rejects.toThrow(FiveOneEat.NotFoundError);
+    });
+
+    test("answerQuestions (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new FiveOneEatClient({
+            maxRetries: 0,
+            businessId: "business",
+            token: "test",
+            environment: server.baseUrl,
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/businesses/business/markets/applications/application/answers")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.business.markets.answerQuestions({
+                business: "business",
+                application: "application",
+            });
+        }).rejects.toThrow(FiveOneEat.UnprocessableEntityError);
     });
 
     test("reportAbsence (1)", async () => {
@@ -1855,6 +2094,18 @@ describe("MarketsClient", () => {
                 what_you_sell: "what_you_sell",
                 requested_dates: ["requested_dates"],
                 answers: [{ question_id: null, type: null, label: null, value: null, photo_ids: ["photo_ids"] }],
+                questions_to_answer: [
+                    {
+                        id: "id",
+                        type: "short_text",
+                        label: "label",
+                        help: null,
+                        required: true,
+                        options: ["options"],
+                        value: null,
+                        photo_ids: ["photo_ids"],
+                    },
+                ],
                 documents: [
                     {
                         id: "id",
@@ -1884,7 +2135,14 @@ describe("MarketsClient", () => {
                     },
                 ],
                 recent_attendance: [
-                    { date: "date", state: "present", checked_in_at: null, decided_by_market: true, stall_label: null },
+                    {
+                        date: "date",
+                        state: "present",
+                        checked_in_at: null,
+                        decided_by_market: true,
+                        stall_label: null,
+                        late_warning: true,
+                    },
                 ],
                 document_types: [
                     {
