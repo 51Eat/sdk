@@ -693,6 +693,95 @@ export class AuthClient {
     }
 
     /**
+     * A one-time link that opens `to` on the website, signed in as the app's
+     * person, for handing off to the web without asking them to sign in again,
+     * such as after creating a business or setting up advertising. Open it at
+     * once: it works once and expires after two minutes. `to` is a path under
+     * `/advertiser`, `/business` or `/businesses`. Refused (403) for accounts
+     * with two-factor sign-in, which sign in on the web themselves.
+     *
+     * @param {FiveOneEat.customer.StoreWebSignInLinkRequest} request
+     * @param {AuthClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link FiveOneEat.UnauthorizedError}
+     * @throws {@link FiveOneEat.ForbiddenError}
+     * @throws {@link FiveOneEat.UnprocessableEntityError}
+     * @throws {@link FiveOneEat.TooManyRequestsError}
+     *
+     * @example
+     *     await client.customer.auth.createWebSignInLink({
+     *         to: "to"
+     *     })
+     */
+    public createWebSignInLink(
+        request: FiveOneEat.customer.StoreWebSignInLinkRequest,
+        requestOptions?: AuthClient.RequestOptions,
+    ): core.HttpResponsePromise<FiveOneEat.customer.CreateWebSignInLinkAuthResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__createWebSignInLink(request, requestOptions));
+    }
+
+    private async __createWebSignInLink(
+        request: FiveOneEat.customer.StoreWebSignInLinkRequest,
+        requestOptions?: AuthClient.RequestOptions,
+    ): Promise<core.WithRawResponse<FiveOneEat.customer.CreateWebSignInLinkAuthResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            requestOptions?.headers,
+        );
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.FiveOneEatEnvironment.Production,
+                "customer/web-sign-in-links",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryParameters: requestOptions?.queryParams,
+            requestType: "json",
+            body: request,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as FiveOneEat.customer.CreateWebSignInLinkAuthResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new FiveOneEat.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new FiveOneEat.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 422:
+                    throw new FiveOneEat.UnprocessableEntityError(
+                        _response.error.body as unknown,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new FiveOneEat.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.FiveOneEatError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/customer/web-sign-in-links");
+    }
+
+    /**
      * Revoke the current API token and log out the user.
      *
      * @param {AuthClient.RequestOptions} requestOptions - Request-specific configuration.

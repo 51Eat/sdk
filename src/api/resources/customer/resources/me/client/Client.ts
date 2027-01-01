@@ -9,6 +9,7 @@ import { handleNonStatusCodeError } from "../../../../../../errors/handleNonStat
 import * as errors from "../../../../../../errors/index.js";
 import * as FiveOneEat from "../../../../../index.js";
 import { AddressesClient } from "../resources/addresses/client/Client.js";
+import { AdvertiserSetupClient } from "../resources/advertiserSetup/client/Client.js";
 import { ListsClient } from "../resources/lists/client/Client.js";
 import { PaymentMethodsClient } from "../resources/paymentMethods/client/Client.js";
 import { TicketOrdersClient } from "../resources/ticketOrders/client/Client.js";
@@ -22,6 +23,7 @@ export declare namespace MeClient {
 
 export class MeClient {
     protected readonly _options: NormalizedClientOptionsWithAuth<MeClient.Options>;
+    protected _advertiserSetup: AdvertiserSetupClient | undefined;
     protected _lists: ListsClient | undefined;
     protected _tickets: TicketsClient | undefined;
     protected _ticketOrders: TicketOrdersClient | undefined;
@@ -30,6 +32,10 @@ export class MeClient {
 
     constructor(options: MeClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
+    }
+
+    public get advertiserSetup(): AdvertiserSetupClient {
+        return (this._advertiserSetup ??= new AdvertiserSetupClient(this._options));
     }
 
     public get lists(): ListsClient {
